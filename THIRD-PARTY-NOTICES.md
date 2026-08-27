@@ -10,6 +10,10 @@ under `/sitl` that neither release carries. Components that only run on a develo
 test runners, linters) are not listed here, since neither build distributes them, though the policy gate
 described under [The rest of the npm tree](#the-rest-of-the-npm-tree) still checks their licenses.
 
+This file is distributed with both builds and readable inside the running application, under
+"Third-party software" in the About dialog. Standalone additionally carries it as a file in the
+application's resources.
+
 ## Contents
 
 - [Overview](#overview)
