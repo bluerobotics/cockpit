@@ -704,6 +704,13 @@ msgstr ""
 msgid "@ cursor:"
 msgstr "@ 光标："
 
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid ""
+"A Cockpit action runs when its key is pressed or when it is released, as "
+"chosen beside it. Add the same key twice to run one action on press and "
+"another on release. Leaving the Cockpit window releases every key."
+msgstr ""
+
 #: src/components/poi/PoiManager.vue
 msgid "A POI's ID can't be changed after creation"
 msgstr "POI 的 ID 创建后不可更改"
@@ -769,6 +776,13 @@ msgstr ""
 #: src/components/blueos-cloud/BlueOsCloudLoginDialog.vue
 msgid "A short verification code will be displayed."
 msgstr "将显示一个短验证码。"
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid ""
+"A variable mapped to a key is 1 while the key is held and 0 once it is "
+"released. To move the vehicle, create a variable for the key and add it to "
+"an axis output's transforming function, like"
+msgstr ""
 
 #: src/components/DataLakeVariableDialog.vue
 msgid "A variable with this ID already exists"
@@ -1014,6 +1028,10 @@ msgstr "添加围栏："
 #: src/components/configuration/HttpRequestActionConfig.vue
 msgid "Add header"
 msgstr "添加请求头"
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "Add key"
+msgstr ""
 
 #: src/components/map/MapLayerSelector.vue
 msgid "Add map provider"
@@ -1901,6 +1919,12 @@ msgstr "轴输入已重新映射。"
 #: src/views/ConfigurationJoystickView.vue
 msgid "Axis mapping"
 msgstr "轴映射"
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid ""
+"Axis outputs only reach the vehicle while a joystick is connected. Cockpit "
+"actions work without one."
+msgstr ""
 
 #: src/components/MapMeasureControl.vue
 msgid "Axolotl pink"
@@ -7399,6 +7423,7 @@ msgid ""
 msgstr "JavaScript 操作通过允许您编写自定义代码，为您提供完全的灵活性。"
 
 #: src/libs/menu-pages.ts
+#: src/views/ConfigurationJoystickView.vue
 #: src/views/ToolsDataLakeView.vue
 msgid "Joystick"
 msgstr "摇杆"
@@ -7551,8 +7576,33 @@ msgstr "已保持安全高度：升高了 ${ 0 }，降低了 ${ 1 }。"
 msgid "Kept a safe height: raised ${ 0 }."
 msgstr "已保持安全高度：升高了 ${ 0 }。"
 
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "Key mappings"
+msgstr ""
+
+#: src/views/ConfigurationJoystickView.vue
+msgid "Keyboard"
+msgstr "键盘"
+
 #: src/App.vue
 msgid "Keyboard controls are paused while a control on the screen is selected."
+msgstr ""
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "Keys combined with Ctrl, Alt or Cmd cannot be mapped."
+msgstr ""
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid ""
+"Keys do nothing while you type in a field, while Ctrl, Alt or Cmd is held, "
+"or while this page is open. Space, Enter and the arrow keys are left to a "
+"focused button, slider or list."
+msgstr ""
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid ""
+"Keys work alongside the joystick, running Cockpit actions or setting "
+"data-lake variables."
 msgstr ""
 
 #: src/libs/units.ts
@@ -9098,6 +9148,10 @@ msgstr "未连接手柄。实时输入不可用，但您仍可配置映射、导
 msgid "No joystick mapping suggestions available."
 msgstr "没有可用的摇杆映射建议。"
 
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "No keys mapped yet."
+msgstr ""
+
 #: src/composables/terrain/useSurveyCompensation.ts
 msgid "No line fits inside the survey area."
 msgstr ""
@@ -9499,6 +9553,14 @@ msgstr ""
 #: src/components/geofence/GeoFenceParametersPanel.vue
 msgid "On a fence breach, the planned vehicle can be set to:"
 msgstr "围栏被突破时，可将设备的响应设置为："
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "On press"
+msgstr ""
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "On release"
+msgstr ""
 
 #: src/views/ConfigurationLogsView.vue
 msgid "On screen telemetry data"
@@ -10279,6 +10341,10 @@ msgstr "已从 BlueOS 获取首选的视频流路由。"
 msgid "Presets"
 msgstr "预设"
 
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "Press a key (Esc to cancel)"
+msgstr ""
+
 #: src/views/ConfigurationJoystickView.vue
 msgid "Press a key or move an axis"
 msgstr "按下按键或移动轴"
@@ -10889,6 +10955,10 @@ msgid ""
 "Remove it from the ignored list, so if it becomes available again it will "
 "be mapped automatically."
 msgstr "将其从忽略列表中移除，这样它再次可用时会被自动映射。"
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "Remove key"
+msgstr ""
 
 #: src/components/map/CustomTileProvidersManager.vue
 msgid "Remove map provider?"
@@ -12719,6 +12789,10 @@ msgstr "建议更新系统"
 #: src/components/BaseStationConfigPanel.vue
 msgid "TX power (mW)"
 msgstr "发射功率（mW）"
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "Tab is kept for moving between controls, so it cannot be mapped."
+msgstr ""
 
 #: src/views/ConfigurationJoystickView.vue
 msgid "Table"
@@ -15858,6 +15932,12 @@ msgstr "观察者仍能辨认设备的最远距离。"
 #: src/components/BaseStationGnssSetupDialog.vue
 msgid "for GNSS data..."
 msgstr "以获取 GNSS 数据……"
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid ""
+"for a variable named \"forward-key\". Mapping a key to the joystick's own "
+"axis input instead makes the key and the stick overwrite each other."
+msgstr ""
 
 #: src/components/ExternalFeaturesDiscoveryModal.vue
 #, javascript-format
