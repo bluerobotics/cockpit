@@ -7551,6 +7551,10 @@ msgstr "已保持安全高度：升高了 ${ 0 }，降低了 ${ 1 }。"
 msgid "Kept a safe height: raised ${ 0 }."
 msgstr "已保持安全高度：升高了 ${ 0 }。"
 
+#: src/App.vue
+msgid "Keyboard controls are paused while a control on the screen is selected."
+msgstr ""
+
 #: src/libs/units.ts
 msgid "Kilometers per hour"
 msgstr "千米每小时"
@@ -11126,6 +11130,10 @@ msgstr "已恢复 ${ 0 } 个被忽略的操作。"
 #, javascript-format
 msgid "Restored ${ 0 } ignored joystick mappings from ${ 1 }."
 msgstr "已从 ${ 1 } 恢复 ${ 0 } 个被忽略的摇杆映射。"
+
+#: src/App.vue
+msgid "Resume keyboard controls"
+msgstr ""
 
 #: src/components/CameraGimbalControlButtons.vue
 msgid "Retract gimbal"
