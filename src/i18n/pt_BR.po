@@ -790,6 +790,17 @@ msgstr "4K Cam Low-Light ROV Camera"
 msgid "@ cursor:"
 msgstr "@ cursor:"
 
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid ""
+"A Cockpit action runs when its key is pressed or when it is released, as "
+"chosen beside it. Add the same key twice to run one action on press and "
+"another on release. Leaving the Cockpit window releases every key."
+msgstr ""
+"Uma ação do Cockpit é executada quando a tecla é pressionada ou quando é "
+"solta, conforme escolhido ao lado. Adicione a mesma tecla duas vezes para "
+"executar uma ação ao pressionar e outra ao soltar. Sair da janela do "
+"Cockpit solta todas as teclas."
+
 #: src/components/poi/PoiManager.vue
 msgid "A POI's ID can't be changed after creation"
 msgstr "O ID de um POI não pode ser alterado após a criação"
@@ -867,6 +878,16 @@ msgstr ""
 #: src/components/blueos-cloud/BlueOsCloudLoginDialog.vue
 msgid "A short verification code will be displayed."
 msgstr "Um código de verificação curto será exibido."
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid ""
+"A variable mapped to a key is 1 while the key is held and 0 once it is "
+"released. To move the vehicle, create a variable for the key and add it to "
+"an axis output's transforming function, like"
+msgstr ""
+"Uma variável mapeada a uma tecla vale 1 enquanto a tecla está pressionada e "
+"0 quando é solta. Para mover o veículo, crie uma variável para a tecla e "
+"adicione-a à função de transformação de uma saída de eixo, como"
 
 #: src/components/DataLakeVariableDialog.vue
 msgid "A variable with this ID already exists"
@@ -1126,6 +1147,10 @@ msgstr "Adicionar cerca:"
 #: src/components/configuration/HttpRequestActionConfig.vue
 msgid "Add header"
 msgstr "Adicionar cabeçalho"
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "Add key"
+msgstr "Adicionar tecla"
 
 #: src/components/map/MapLayerSelector.vue
 msgid "Add map provider"
@@ -2085,6 +2110,14 @@ msgstr "Entrada de eixo remapeada."
 #: src/views/ConfigurationJoystickView.vue
 msgid "Axis mapping"
 msgstr "Mapeamento de eixos"
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid ""
+"Axis outputs only reach the vehicle while a joystick is connected. Cockpit "
+"actions work without one."
+msgstr ""
+"As saídas de eixo só chegam ao veículo enquanto um joystick está conectado. "
+"As ações do Cockpit funcionam sem ele."
 
 #: src/components/MapMeasureControl.vue
 msgid "Axolotl pink"
@@ -7999,6 +8032,7 @@ msgstr ""
 "escreva código personalizado."
 
 #: src/libs/menu-pages.ts
+#: src/views/ConfigurationJoystickView.vue
 #: src/views/ToolsDataLakeView.vue
 msgid "Joystick"
 msgstr "Joystick"
@@ -8161,11 +8195,41 @@ msgstr "Altura segura mantida: elevou ${ 0 } e abaixou ${ 1 }."
 msgid "Kept a safe height: raised ${ 0 }."
 msgstr "Altura segura mantida: elevou ${ 0 }."
 
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "Key mappings"
+msgstr "Mapeamento de teclas"
+
+#: src/views/ConfigurationJoystickView.vue
+msgid "Keyboard"
+msgstr "Teclado"
+
 #: src/App.vue
 msgid "Keyboard controls are paused while a control on the screen is selected."
 msgstr ""
 "Os controles do teclado ficam pausados enquanto um controle da tela está "
 "selecionado."
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "Keys combined with Ctrl, Alt or Cmd cannot be mapped."
+msgstr "Teclas combinadas com Ctrl, Alt ou Cmd não podem ser mapeadas."
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid ""
+"Keys do nothing while you type in a field, while Ctrl, Alt or Cmd is held, "
+"or while this page is open. Space, Enter and the arrow keys are left to a "
+"focused button, slider or list."
+msgstr ""
+"As teclas não fazem nada enquanto você digita em um campo, enquanto Ctrl, "
+"Alt ou Cmd está pressionado ou enquanto esta página está aberta. Espaço, "
+"Enter e as setas ficam com o botão, controle deslizante ou lista em foco."
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid ""
+"Keys work alongside the joystick, running Cockpit actions or setting "
+"data-lake variables."
+msgstr ""
+"As teclas funcionam junto com o joystick, executando ações do Cockpit ou "
+"definindo variáveis do data lake."
 
 #: src/libs/units.ts
 msgid "Kilometers per hour"
@@ -9792,6 +9856,10 @@ msgstr ""
 msgid "No joystick mapping suggestions available."
 msgstr "Nenhuma sugestão de mapeamento de joystick disponível."
 
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "No keys mapped yet."
+msgstr "Nenhuma tecla mapeada ainda."
+
 #: src/composables/terrain/useSurveyCompensation.ts
 msgid "No line fits inside the survey area."
 msgstr "Nenhuma linha cabe dentro da área do levantamento."
@@ -10225,6 +10293,14 @@ msgstr ""
 #: src/components/geofence/GeoFenceParametersPanel.vue
 msgid "On a fence breach, the planned vehicle can be set to:"
 msgstr "Em uma violação da cerca, o veículo planejado pode ser configurado para:"
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "On press"
+msgstr "Ao pressionar"
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "On release"
+msgstr "Ao soltar"
 
 #: src/views/ConfigurationLogsView.vue
 msgid "On screen telemetry data"
@@ -11095,6 +11171,10 @@ msgstr "Rotas preferenciais de stream de vídeo obtidas do BlueOS."
 msgid "Presets"
 msgstr "Predefinições"
 
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "Press a key (Esc to cancel)"
+msgstr "Pressione uma tecla (Esc para cancelar)"
+
 #: src/views/ConfigurationJoystickView.vue
 msgid "Press a key or move an axis"
 msgstr "Pressione uma tecla ou mova um eixo"
@@ -11764,6 +11844,10 @@ msgid ""
 msgstr ""
 "Removê-lo da lista de ignorados, para que, se ficar disponível novamente, "
 "seja mapeado automaticamente."
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "Remove key"
+msgstr "Remover tecla"
 
 #: src/components/map/CustomTileProvidersManager.vue
 msgid "Remove map provider?"
@@ -13698,6 +13782,12 @@ msgstr "Recomenda-se atualizar o sistema"
 #: src/components/BaseStationConfigPanel.vue
 msgid "TX power (mW)"
 msgstr "Potência TX (mW)"
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "Tab is kept for moving between controls, so it cannot be mapped."
+msgstr ""
+"O Tab é reservado para navegar entre os controles, então não pode ser "
+"mapeado."
 
 #: src/views/ConfigurationJoystickView.vue
 msgid "Table"
@@ -17273,6 +17363,15 @@ msgstr "maior distância em que um observador ainda consegue distinguir o veícu
 #: src/components/BaseStationGnssSetupDialog.vue
 msgid "for GNSS data..."
 msgstr "em busca de dados GNSS..."
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid ""
+"for a variable named \"forward-key\". Mapping a key to the joystick's own "
+"axis input instead makes the key and the stick overwrite each other."
+msgstr ""
+"para uma variável chamada \"forward-key\". Mapear uma tecla diretamente à "
+"entrada de eixo do joystick faz a tecla e o stick sobrescreverem um ao "
+"outro."
 
 #: src/components/ExternalFeaturesDiscoveryModal.vue
 #, javascript-format
