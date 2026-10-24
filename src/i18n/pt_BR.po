@@ -8161,6 +8161,12 @@ msgstr "Altura segura mantida: elevou ${ 0 } e abaixou ${ 1 }."
 msgid "Kept a safe height: raised ${ 0 }."
 msgstr "Altura segura mantida: elevou ${ 0 }."
 
+#: src/App.vue
+msgid "Keyboard controls are paused while a control on the screen is selected."
+msgstr ""
+"Os controles do teclado ficam pausados enquanto um controle da tela está "
+"selecionado."
+
 #: src/libs/units.ts
 msgid "Kilometers per hour"
 msgstr "Quilômetros por hora"
@@ -12004,6 +12010,10 @@ msgstr "${ 0 } ação(ões) ignorada(s) restaurada(s)."
 #, javascript-format
 msgid "Restored ${ 0 } ignored joystick mappings from ${ 1 }."
 msgstr "${ 0 } mapeamentos de joystick ignorados restaurados de ${ 1 }."
+
+#: src/App.vue
+msgid "Resume keyboard controls"
+msgstr "Retomar controles do teclado"
 
 #: src/components/CameraGimbalControlButtons.vue
 msgid "Retract gimbal"
