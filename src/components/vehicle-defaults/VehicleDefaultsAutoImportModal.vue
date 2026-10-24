@@ -72,7 +72,7 @@
           </li>
           <li>
             <strong>{{ t`Default joystick mapping` }}</strong> — {{ t`open` }}
-            <strong>{{ t`Joystick configuration` }}</strong>
+            <strong>{{ t`Controllers configuration` }}</strong>
             {{ t`and use the import button on the mapping toolbar` }}
           </li>
         </ul>

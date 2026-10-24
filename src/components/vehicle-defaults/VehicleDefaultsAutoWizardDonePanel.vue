@@ -8,7 +8,7 @@
     <p>
       {{ t`If you want to import default views or joystick mapping later, use` }}
       <strong>{{ t`Import vehicle defaults` }}</strong> {{ t`in the` }} <strong>{{ t`Edit menu` }}</strong
-      >{{ t`, or the import button in` }} <strong>{{ t`Joystick configuration` }}</strong
+      >{{ t`, or the import button in` }} <strong>{{ t`Controllers configuration` }}</strong
       >.
     </p>
   </div>

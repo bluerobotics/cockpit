@@ -3439,13 +3439,13 @@ msgstr "O Cockpit agora responde às solicitações de terreno do veículo."
 msgid ""
 "Cockpit offers this walkthrough for this vehicle until you finish it. After "
 "that, it will not be offered again. You can still import defaults later "
-"from the Edit menu (views) or Joystick configuration (import button on the "
-"mapping toolbar)."
+"from the Edit menu (views) or Controllers configuration (import button on "
+"the mapping toolbar)."
 msgstr ""
 "O Cockpit oferece este passo a passo para este veículo até você concluí-lo. "
 "Depois disso, ele não será oferecido novamente. Você ainda pode importar os "
-"padrões mais tarde pelo menu Editar (visualizações) ou pela Configuração do "
-"joystick (botão de importar na barra de ferramentas do mapeamento)."
+"padrões mais tarde pelo menu Editar (visualizações) ou pela Configuração "
+"dos controles (botão de importar na barra de ferramentas do mapeamento)."
 
 #: src/components/configuration/CockpitSettingsManager.vue
 msgid "Cockpit settings manager"
@@ -3677,10 +3677,12 @@ msgstr ""
 #: src/components/Tutorial.vue
 msgid ""
 "Connect a controller and move a joystick or press a button to see the "
-"current function mapping."
+"current function mapping. Keyboard keys can also be mapped, on the Keyboard "
+"tab."
 msgstr ""
 "Conecte um controle e mova um joystick ou pressione um botão para ver o "
-"mapeamento de funções atual."
+"mapeamento de funções atual. Teclas do teclado também podem ser mapeadas, "
+"na aba Teclado."
 
 #: src/views/ConfigurationJoystickView.vue
 msgid "Connect a joystick to see its visual layout and live input."
@@ -3798,6 +3800,20 @@ msgstr "Continuar?"
 #: src/components/map/CustomTileProvidersManager.vue
 msgid "Contrast"
 msgstr "Contraste"
+
+#: src/libs/menu-pages.ts
+msgid "Controllers"
+msgstr "Controles"
+
+#: src/components/Tutorial.vue
+msgid "Controllers Configuration"
+msgstr "Configuração dos controles"
+
+#: src/components/vehicle-defaults/VehicleDefaultsAutoImportModal.vue
+#: src/components/vehicle-defaults/VehicleDefaultsAutoWizardDonePanel.vue
+#: src/views/ConfigurationJoystickView.vue
+msgid "Controllers configuration"
+msgstr "Configuração dos controles"
 
 #: src/components/widgets/URLVideoPlayer.vue
 msgid "Controls"
@@ -8031,7 +8047,6 @@ msgstr ""
 "As ações JavaScript oferecem total flexibilidade, permitindo que você "
 "escreva código personalizado."
 
-#: src/libs/menu-pages.ts
 #: src/views/ConfigurationJoystickView.vue
 #: src/views/ToolsDataLakeView.vue
 msgid "Joystick"
@@ -8040,10 +8055,6 @@ msgstr "Joystick"
 #: src/components/joysticks/JoystickCalibration.vue
 msgid "Joystick Calibration"
 msgstr "Calibração do joystick"
-
-#: src/components/Tutorial.vue
-msgid "Joystick Configuration"
-msgstr "Configuração do joystick"
 
 #: src/components/ExternalFeaturesDiscoveryModal.vue
 msgid "Joystick Mappings"
@@ -8056,12 +8067,6 @@ msgstr "Comandos do joystick ativados"
 #: src/components/mini-widgets/JoystickCommIndicator.vue
 msgid "Joystick commands paused"
 msgstr "Comandos do joystick pausados"
-
-#: src/components/vehicle-defaults/VehicleDefaultsAutoImportModal.vue
-#: src/components/vehicle-defaults/VehicleDefaultsAutoWizardDonePanel.vue
-#: src/views/ConfigurationJoystickView.vue
-msgid "Joystick configuration"
-msgstr "Configuração do joystick"
 
 #: src/components/mini-widgets/JoystickCommIndicator.vue
 msgid "Joystick connected"
@@ -18034,3 +18039,27 @@ msgstr ""
 
 #~ msgid "Import file"
 #~ msgstr "Importar arquivo"
+
+#~ msgid ""
+#~ "Connect a controller and move a joystick or press a button to see the "
+#~ "current function mapping."
+#~ msgstr ""
+#~ "Conecte um controle e mova um joystick ou pressione um botão para ver o "
+#~ "mapeamento de funções atual."
+
+#~ msgid "Joystick Configuration"
+#~ msgstr "Configuração do joystick"
+
+#~ msgid ""
+#~ "Cockpit offers this walkthrough for this vehicle until you finish it. After "
+#~ "that, it will not be offered again. You can still import defaults later "
+#~ "from the Edit menu (views) or Joystick configuration (import button on the "
+#~ "mapping toolbar)."
+#~ msgstr ""
+#~ "O Cockpit oferece este passo a passo para este veículo até você concluí-lo. "
+#~ "Depois disso, ele não será oferecido novamente. Você ainda pode importar os "
+#~ "padrões mais tarde pelo menu Editar (visualizações) ou pela Configuração do "
+#~ "joystick (botão de importar na barra de ferramentas do mapeamento)."
+
+#~ msgid "Joystick configuration"
+#~ msgstr "Configuração do joystick"
