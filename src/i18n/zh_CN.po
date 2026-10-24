@@ -3161,9 +3161,11 @@ msgstr "Cockpit 现在会响应设备的地形请求。"
 msgid ""
 "Cockpit offers this walkthrough for this vehicle until you finish it. After "
 "that, it will not be offered again. You can still import defaults later "
-"from the Edit menu (views) or Joystick configuration (import button on the "
-"mapping toolbar)."
-msgstr "Cockpit 会为此设备提供本引导，直至您完成它。完成后将不再提供。您之后仍可从“编辑”菜单（视图）或摇杆配置（映射工具栏上的导入按钮）导入默认配置。"
+"from the Edit menu (views) or Controllers configuration (import button on "
+"the mapping toolbar)."
+msgstr ""
+"Cockpit "
+"会为此设备提供本引导，直至您完成它。完成后将不再提供。您之后仍可从“编辑”菜单（视图）或控制器配置（映射工具栏上的导入按钮）导入默认配置。"
 
 #: src/components/configuration/CockpitSettingsManager.vue
 msgid "Cockpit settings manager"
@@ -3372,8 +3374,9 @@ msgstr "将 Cockpit 连接到您的 BlueOS Cloud 账户，即可直接在此应�
 #: src/components/Tutorial.vue
 msgid ""
 "Connect a controller and move a joystick or press a button to see the "
-"current function mapping."
-msgstr "连接控制器并移动摇杆或按下按钮以查看当前的功能映射。"
+"current function mapping. Keyboard keys can also be mapped, on the Keyboard "
+"tab."
+msgstr "连接控制器并移动摇杆或按下按钮以查看当前的功能映射。也可以在“键盘”选项卡中映射键盘按键。"
 
 #: src/views/ConfigurationJoystickView.vue
 msgid "Connect a joystick to see its visual layout and live input."
@@ -3483,6 +3486,20 @@ msgstr "是否继续？"
 #: src/components/map/CustomTileProvidersManager.vue
 msgid "Contrast"
 msgstr "对比度"
+
+#: src/libs/menu-pages.ts
+msgid "Controllers"
+msgstr "控制器"
+
+#: src/components/Tutorial.vue
+msgid "Controllers Configuration"
+msgstr "控制器配置"
+
+#: src/components/vehicle-defaults/VehicleDefaultsAutoImportModal.vue
+#: src/components/vehicle-defaults/VehicleDefaultsAutoWizardDonePanel.vue
+#: src/views/ConfigurationJoystickView.vue
+msgid "Controllers configuration"
+msgstr "控制器配置"
 
 #: src/components/widgets/URLVideoPlayer.vue
 msgid "Controls"
@@ -7422,7 +7439,6 @@ msgid ""
 "custom code."
 msgstr "JavaScript 操作通过允许您编写自定义代码，为您提供完全的灵活性。"
 
-#: src/libs/menu-pages.ts
 #: src/views/ConfigurationJoystickView.vue
 #: src/views/ToolsDataLakeView.vue
 msgid "Joystick"
@@ -7431,10 +7447,6 @@ msgstr "摇杆"
 #: src/components/joysticks/JoystickCalibration.vue
 msgid "Joystick Calibration"
 msgstr "摇杆校准"
-
-#: src/components/Tutorial.vue
-msgid "Joystick Configuration"
-msgstr "摇杆配置"
 
 #: src/components/ExternalFeaturesDiscoveryModal.vue
 msgid "Joystick Mappings"
@@ -7447,12 +7459,6 @@ msgstr "摇杆命令已启用"
 #: src/components/mini-widgets/JoystickCommIndicator.vue
 msgid "Joystick commands paused"
 msgstr "摇杆命令已暂停"
-
-#: src/components/vehicle-defaults/VehicleDefaultsAutoImportModal.vue
-#: src/components/vehicle-defaults/VehicleDefaultsAutoWizardDonePanel.vue
-#: src/views/ConfigurationJoystickView.vue
-msgid "Joystick configuration"
-msgstr "摇杆配置"
 
 #: src/components/mini-widgets/JoystickCommIndicator.vue
 msgid "Joystick connected"
@@ -16511,3 +16517,21 @@ msgstr "——以按该单位制读取，而不是设备发送的原始值。较
 
 #~ msgid "Import file"
 #~ msgstr "导入文件"
+
+#~ msgid ""
+#~ "Connect a controller and move a joystick or press a button to see the "
+#~ "current function mapping."
+#~ msgstr "连接控制器并移动摇杆或按下按钮以查看当前的功能映射。"
+
+#~ msgid "Joystick Configuration"
+#~ msgstr "摇杆配置"
+
+#~ msgid ""
+#~ "Cockpit offers this walkthrough for this vehicle until you finish it. After "
+#~ "that, it will not be offered again. You can still import defaults later "
+#~ "from the Edit menu (views) or Joystick configuration (import button on the "
+#~ "mapping toolbar)."
+#~ msgstr "Cockpit 会为此设备提供本引导，直至您完成它。完成后将不再提供。您之后仍可从“编辑”菜单（视图）或摇杆配置（映射工具栏上的导入按钮）导入默认配置。"
+
+#~ msgid "Joystick configuration"
+#~ msgstr "摇杆配置"
