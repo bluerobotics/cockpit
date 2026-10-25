@@ -1922,8 +1922,9 @@ msgstr "轴映射"
 
 #: src/components/configuration/KeyboardMappingConfig.vue
 msgid ""
-"Axis outputs only reach the vehicle while a joystick is connected. Cockpit "
-"actions work without one."
+"Axis outputs reach the vehicle while manual control is enabled in the "
+"joystick mini-widget, with or without a joystick. Without one, the axes "
+"start centred, as a released stick would leave them."
 msgstr ""
 
 #: src/components/MapMeasureControl.vue
@@ -7453,14 +7454,6 @@ msgid "Joystick Mappings"
 msgstr "摇杆映射"
 
 #: src/components/mini-widgets/JoystickCommIndicator.vue
-msgid "Joystick commands enabled"
-msgstr "摇杆命令已启用"
-
-#: src/components/mini-widgets/JoystickCommIndicator.vue
-msgid "Joystick commands paused"
-msgstr "摇杆命令已暂停"
-
-#: src/components/mini-widgets/JoystickCommIndicator.vue
 msgid "Joystick connected"
 msgstr "摇杆已连接"
 
@@ -7475,6 +7468,10 @@ msgstr "摇杆已连接但未启用"
 #: src/components/mini-widgets/JoystickCommIndicator.vue
 msgid "Joystick disconnected"
 msgstr "摇杆未连接"
+
+#: src/components/mini-widgets/JoystickCommIndicator.vue
+msgid "Joystick disconnected, keyboard commands enabled"
+msgstr "摇杆未连接，键盘命令已启用"
 
 #: src/components/OtherControlStationWarningDialog.vue
 msgid "Joystick forwarding enabled"
@@ -8103,6 +8100,14 @@ msgstr "管理用户"
 #, javascript-format
 msgid "Manage users on: ${ 0 }"
 msgstr "管理以下位置的用户：${ 0 }"
+
+#: src/components/mini-widgets/JoystickCommIndicator.vue
+msgid "Manual control enabled"
+msgstr "手动控制已启用"
+
+#: src/components/mini-widgets/JoystickCommIndicator.vue
+msgid "Manual control paused"
+msgstr "手动控制已暂停"
 
 #: src/composables/videoChunkManager.ts
 msgid "Manual processing is only available in Cockpit standalone"
@@ -15483,6 +15488,12 @@ msgid ""
 "settings of this computer."
 msgstr "Windows 防火墙仍在阻止 Cockpit。请在此计算机的 Windows 防火墙设置中允许它。"
 
+#: src/components/mini-widgets/JoystickCommIndicator.vue
+msgid ""
+"With no joystick, the sticks are held centred and only the keys set up in "
+"the Controllers menu move the vehicle."
+msgstr ""
+
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid ""
@@ -16525,6 +16536,12 @@ msgstr "——以按该单位制读取，而不是设备发送的原始值。较
 
 #~ msgid "Joystick Configuration"
 #~ msgstr "摇杆配置"
+
+#~ msgid "Joystick commands enabled"
+#~ msgstr "摇杆命令已启用"
+
+#~ msgid "Joystick commands paused"
+#~ msgstr "摇杆命令已暂停"
 
 #~ msgid ""
 #~ "Cockpit offers this walkthrough for this vehicle until you finish it. After "

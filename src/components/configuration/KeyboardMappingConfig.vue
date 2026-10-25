@@ -19,7 +19,9 @@
           }}
         </li>
         <li>
-          {{ t`Axis outputs only reach the vehicle while a joystick is connected. Cockpit actions work without one.` }}
+          {{
+            t`Axis outputs reach the vehicle while manual control is enabled in the joystick mini-widget, with or without a joystick. Without one, the axes start centred, as a released stick would leave them.`
+          }}
         </li>
         <li>
           {{
