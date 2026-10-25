@@ -2113,11 +2113,13 @@ msgstr "Mapeamento de eixos"
 
 #: src/components/configuration/KeyboardMappingConfig.vue
 msgid ""
-"Axis outputs only reach the vehicle while a joystick is connected. Cockpit "
-"actions work without one."
+"Axis outputs reach the vehicle while manual control is enabled in the "
+"joystick mini-widget, with or without a joystick. Without one, the axes "
+"start centred, as a released stick would leave them."
 msgstr ""
-"As saídas de eixo só chegam ao veículo enquanto um joystick está conectado. "
-"As ações do Cockpit funcionam sem ele."
+"As saídas de eixo chegam ao veículo enquanto o controle manual está ativado "
+"no mini-widget do joystick, com ou sem joystick. Sem um, os eixos começam "
+"centralizados, como um stick solto os deixaria."
 
 #: src/components/MapMeasureControl.vue
 msgid "Axolotl pink"
@@ -8061,14 +8063,6 @@ msgid "Joystick Mappings"
 msgstr "Mapeamentos do joystick"
 
 #: src/components/mini-widgets/JoystickCommIndicator.vue
-msgid "Joystick commands enabled"
-msgstr "Comandos do joystick ativados"
-
-#: src/components/mini-widgets/JoystickCommIndicator.vue
-msgid "Joystick commands paused"
-msgstr "Comandos do joystick pausados"
-
-#: src/components/mini-widgets/JoystickCommIndicator.vue
 msgid "Joystick connected"
 msgstr "Joystick conectado"
 
@@ -8083,6 +8077,10 @@ msgstr "Joystick conectado, mas desativado"
 #: src/components/mini-widgets/JoystickCommIndicator.vue
 msgid "Joystick disconnected"
 msgstr "Joystick desconectado"
+
+#: src/components/mini-widgets/JoystickCommIndicator.vue
+msgid "Joystick disconnected, keyboard commands enabled"
+msgstr "Joystick desconectado, comandos do teclado ativados"
 
 #: src/components/OtherControlStationWarningDialog.vue
 msgid "Joystick forwarding enabled"
@@ -8761,6 +8759,14 @@ msgstr "Gerenciar usuários"
 #, javascript-format
 msgid "Manage users on: ${ 0 }"
 msgstr "Gerenciar usuários em: ${ 0 }"
+
+#: src/components/mini-widgets/JoystickCommIndicator.vue
+msgid "Manual control enabled"
+msgstr "Controle manual ativado"
+
+#: src/components/mini-widgets/JoystickCommIndicator.vue
+msgid "Manual control paused"
+msgstr "Controle manual pausado"
 
 #: src/composables/videoChunkManager.ts
 msgid "Manual processing is only available in Cockpit standalone"
@@ -16856,6 +16862,14 @@ msgstr ""
 "O Firewall do Windows ainda bloqueia o Cockpit. Libere-o nas configurações "
 "do Firewall do Windows deste computador."
 
+#: src/components/mini-widgets/JoystickCommIndicator.vue
+msgid ""
+"With no joystick, the sticks are held centred and only the keys set up in "
+"the Controllers menu move the vehicle."
+msgstr ""
+"Sem joystick, os sticks ficam centralizados e apenas as teclas configuradas "
+"no menu Controles movem o veículo."
+
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid ""
@@ -18049,6 +18063,19 @@ msgstr ""
 
 #~ msgid "Joystick Configuration"
 #~ msgstr "Configuração do joystick"
+
+#~ msgid ""
+#~ "Axis outputs only reach the vehicle while a joystick is connected. Cockpit "
+#~ "actions work without one."
+#~ msgstr ""
+#~ "As saídas de eixo só chegam ao veículo enquanto um joystick está conectado. "
+#~ "As ações do Cockpit funcionam sem ele."
+
+#~ msgid "Joystick commands enabled"
+#~ msgstr "Comandos do joystick ativados"
+
+#~ msgid "Joystick commands paused"
+#~ msgstr "Comandos do joystick pausados"
 
 #~ msgid ""
 #~ "Cockpit offers this walkthrough for this vehicle until you finish it. After "
