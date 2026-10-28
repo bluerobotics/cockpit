@@ -3,6 +3,7 @@ import localforage from 'localforage'
 import { t } from 'ttag'
 import { type ComputedRef, computed, ref } from 'vue'
 
+import { useExternalMapMeshes } from '@/composables/map/useExternalMapMeshes'
 import { openSnackbar } from '@/composables/snackbar'
 import { listenToGenericWebSocketJsonMessages } from '@/libs/generic-websocket'
 import {
@@ -95,6 +96,7 @@ let state: ExternalMapOverlaysState | undefined
 
 const createState = (): ExternalMapOverlaysState => {
   const missionStore = useMissionStore()
+  const { meshes } = useExternalMapMeshes()
   const overlays = new Map<string, ReceivedMapOverlay>()
   // The overlays are plain objects, so a large mesh is not made deeply reactive; this counter is what changes.
   const changeCount = ref(0)
@@ -242,6 +244,11 @@ const createState = (): ExternalMapOverlaysState => {
       case 'cockpit:removeMapOverlay':
         if (overlays.has(command.id)) {
           removeOverlay(command.id)
+          return
+        }
+        // Map meshes have ids of their own, so a mesh is removed only when no overlay has its id.
+        if (!sentGeoTiff(command.id) && meshes.meshes.has(command.id)) {
+          meshes.remove(command.id)
           return
         }
         // Queued behind any download of the same overlay, so a removal is never overtaken by it.

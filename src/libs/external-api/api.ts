@@ -142,7 +142,9 @@ export function setMapGeoTiff(geoTiff: ExternalMapGeoTiff): void {
 }
 
 /**
- * Removes a map overlay from Cockpit, GeoJSON or GeoTIFF, including its saved copy.
+ * Removes a map overlay from Cockpit, GeoJSON or GeoTIFF, including its saved copy. Map meshes have ids of their own,
+ * apart from the overlays', so a mesh and an overlay may share an id: this removes the overlay when one has the id,
+ * and otherwise the map mesh with it.
  * @param {string} id - The id of the overlay
  */
 export function removeMapOverlay(id: string): void {
