@@ -8,6 +8,7 @@ import type { ExternalMapGeoTiff, ExternalMapOverlay } from '@/libs/map/external
 import type { ExternalPoi, ExternalPoiUpdate } from '@/libs/poi/external-api'
 
 import { CallbackRateLimiter } from './callback-rate-limiter'
+import { type MapMeshQuadBounds, quadFromBounds } from './map-mesh-geometry'
 
 export type { MapMeshQuadAround, MapMeshQuadBounds, MapMeshWedge } from './map-mesh-geometry'
 export { quadAround, quadFromBounds, wedge } from './map-mesh-geometry'
@@ -449,4 +450,123 @@ export function clearMapMesh(id: string, options?: MapMeshRequestOptions): Promi
  */
 export function removeMapMesh(id: string, options?: MapMeshRequestOptions): Promise<ExternalMapMeshResult> {
   return askCockpit({ type: 'cockpit:removeMapMesh', id }, options)
+}
+
+/**
+ * An image `setMapMeshImage` can show
+ */
+export type MapMeshImageSource = ImageBitmap | HTMLImageElement | HTMLCanvasElement | OffscreenCanvas | ImageData
+
+/**
+ * Where `setMapMeshImage` shows an image: the edges of a north-up rectangle, or 8 numbers, the (longitude, latitude) of
+ * the image's top-left, top-right, bottom-right and bottom-left corners, as `quadAround` and `wedge` return them
+ */
+export type MapMeshImagePlacement = MapMeshQuadBounds | ArrayLike<number>
+
+/**
+ * Options of `setMapMeshImage`
+ */
+export interface MapMeshImageOptions extends MapMeshRequestOptions {
+  /**
+   * Filter of the mesh, as `setMapMesh` takes it
+   */
+  filter?: ExternalMapMesh['filter']
+  /**
+   * Opacity of the mesh, as `setMapMesh` takes it
+   */
+  opacity?: ExternalMapMesh['opacity']
+  /**
+   * Downscales the image, keeping its aspect ratio, so that neither side has more texels than this
+   */
+  maxSide?: number
+}
+
+const mapMeshImageProblem = (
+  width: number,
+  height: number,
+  { meshes }: ExternalMapCapabilities
+): string | undefined => {
+  const size = `The image is ${width}x${height} texels`
+  const downscale = 'Downscale it, as the maxSide option does.'
+  if (Math.max(width, height) > meshes.maxTexelSide) {
+    return `${size}, more than the ${meshes.maxTexelSide} a side Cockpit takes. ${downscale}`
+  }
+  if (width * height * 4 > meshes.maxStripBytes) {
+    return `${size}, more than the ${meshes.maxStripBytes} bytes a strip Cockpit takes. ${downscale}`
+  }
+  return undefined
+}
+
+const drawnTexels = (image: CanvasImageSource, width: number, height: number): Uint8ClampedArray => {
+  const context =
+    typeof OffscreenCanvas === 'undefined'
+      ? Object.assign(document.createElement('canvas'), { width, height }).getContext('2d')
+      : new OffscreenCanvas(width, height).getContext('2d')
+  if (!context) throw new Error('Could not get a 2D canvas context to draw the image on.')
+  context.drawImage(image, 0, 0, width, height)
+  return context.getImageData(0, 0, width, height).data
+}
+
+const imageTexels = async (image: MapMeshImageSource, width: number, height: number): Promise<Uint8ClampedArray> => {
+  if (!('data' in image)) return drawnTexels(image, width, height)
+  if (image.width === width && image.height === height) return image.data
+  const bitmap = await createImageBitmap(image)
+  try {
+    return drawnTexels(bitmap, width, height)
+  } finally {
+    bitmap.close()
+  }
+}
+
+/**
+ * Shows an image on Cockpit's maps as a map mesh of one rgba8 quad: asks for the capabilities, sets the mesh, then
+ * writes the quad over the whole image, resolving with Cockpit's answer to the write. An image other than ImageData is
+ * drawn on a canvas to read its texels, so one from another origin must allow it through CORS. ImageData is sent as it
+ * is, without a copy, so its buffer is transferred and its `data` is empty afterwards, unless `maxSide` downscales it.
+ *
+ * The image must fit Cockpit's limits: at most `maxTexelSide` texels a side and `maxStripBytes` bytes at 4 a texel
+ * (about 724x724). An image past a limit rejects with an `Error` before the mesh is set, so downscale it, as `maxSide`
+ * does. An image sent again under its id at the same size keeps showing the old one until the new one is written,
+ * while another size empties the mesh. A write that fails leaves the mesh set, without the new image.
+ * @param {string} id - The id of the mesh, prefixed with your extension's name as `setMapMesh` describes
+ * @param {string} name - The name of the mesh
+ * @param {MapMeshImageSource} image - The image, loaded
+ * @param {MapMeshImagePlacement} placement - Where to show the image
+ * @param {MapMeshImageOptions} [options] - The mesh's filter and opacity, a downscale, and how long to wait for each
+ * answer
+ * @returns {Promise<ExternalMapMeshResult>} Cockpit's answer to the write. Rejects as described on
+ * `getMapCapabilities`, or with an `Error` for an image Cockpit cannot take.
+ * @example
+ * ```typescript
+ * const image = new Image()
+ * image.src = 'survey.png'
+ * await image.decode()
+ * const bounds = { west: -48.56057, east: -48.55651, north: -27.59305, south: -27.59395 }
+ * await setMapMeshImage('my-extension-survey', 'Survey', image, bounds, { maxSide: 512 })
+ * ```
+ */
+export async function setMapMeshImage(
+  id: string,
+  name: string,
+  image: MapMeshImageSource,
+  placement: MapMeshImagePlacement,
+  options: MapMeshImageOptions = {}
+): Promise<ExternalMapMeshResult> {
+  const corners = 'north' in placement ? quadFromBounds(placement) : new Float64Array(placement)
+  if (corners.length !== 8) {
+    throw new Error(`Corners need 8 numbers, 4 (longitude, latitude) pairs, not ${corners.length}.`)
+  }
+  const [imageWidth, imageHeight] =
+    'naturalWidth' in image ? [image.naturalWidth, image.naturalHeight] : [image.width, image.height]
+  if (!imageWidth || !imageHeight) throw new Error('The image has no texels: wait for it to load before sending it.')
+  const scale = Math.min(1, (options.maxSide ?? Infinity) / Math.max(imageWidth, imageHeight))
+  const width = Math.max(1, Math.round(imageWidth * scale))
+  const height = Math.max(1, Math.round(imageHeight * scale))
+
+  const problem = mapMeshImageProblem(width, height, await getMapCapabilities(options))
+  if (problem) throw new Error(problem)
+  const texels = await imageTexels(image, width, height)
+  const { filter, opacity, timeoutMs } = options
+  await setMapMesh({ id, name, capacity: 1, texels: { format: 'rgba8', width, height }, filter, opacity }, options)
+  return setMapMeshQuads(id, { first: 0, corners, texels }, { confirm: true, timeoutMs })
 }
