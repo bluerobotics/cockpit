@@ -2426,6 +2426,11 @@ msgstr "无法将地图居中到设备（设备位置未定义）。"
 msgid "Cannot delete the current active session"
 msgstr "无法删除当前活动会话"
 
+#: src/composables/map/useExternalMapMeshLayers.ts
+#, javascript-format
+msgid "Cannot draw the map mesh \"${ 0 }\": ${ 1 }"
+msgstr ""
+
 #: src/composables/map/useMissionInsertion.ts
 msgid "Cannot insert mission: invalid segment."
 msgstr "无法插入任务：线段无效。"
@@ -12848,6 +12853,16 @@ msgstr "此处水底可能接近龙骨。请查阅海图。"
 msgid "The bottom may come close to the surface here. Check a nautical chart."
 msgstr "此处水底可能接近水面。请查阅海图。"
 
+#: src/composables/map/useExternalMapMeshLayers.ts
+msgid ""
+"The browser could not recover its graphics, so map meshes stay hidden. "
+"Reload Cockpit to show them."
+msgstr ""
+
+#: src/composables/map/useExternalMapMeshLayers.ts
+msgid "The browser reset its graphics, so map meshes are hidden until it recovers."
+msgstr ""
+
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid ""
 "The camera described below, on any vehicle. Underwater, it is taken to look "
@@ -13414,6 +13429,12 @@ msgstr "这允许忽略每个摇杆中心附近的小幅不需要的移动。"
 #: src/components/map/CustomTileProvidersManager.vue
 msgid "This also deletes the archive stored on the vehicle, which cannot be undone."
 msgstr "这还会删除设备上保存的归档，且无法撤销。"
+
+#: src/composables/map/useExternalMapMeshLayers.ts
+msgid ""
+"This browser draws without graphics acceleration, so map meshes may slow "
+"Cockpit down. Try enabling hardware acceleration."
+msgstr ""
 
 #: src/components/widgets/VideoPlayer.vue
 msgid ""
@@ -16057,6 +16078,12 @@ msgid ""
 "the\n"
 "status below says all the terrain it needs is loaded."
 msgstr "设备会保存收到的数据，并在链路中断或 Cockpit 关闭后继续使用。起飞前，请上传任务并等待下方状态显示所需地形已全部加载。"
+
+#: src/composables/map/useExternalMapMeshLayers.ts
+msgid ""
+"this browser or graphics driver does not support WebGL2. Try enabling "
+"hardware acceleration."
+msgstr ""
 
 #: src/views/ConfigurationAlertsView.vue
 msgid "this computer's"

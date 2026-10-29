@@ -2616,6 +2616,11 @@ msgstr ""
 msgid "Cannot delete the current active session"
 msgstr "Não é possível excluir a sessão ativa atual"
 
+#: src/composables/map/useExternalMapMeshLayers.ts
+#, javascript-format
+msgid "Cannot draw the map mesh \"${ 0 }\": ${ 1 }"
+msgstr ""
+
 #: src/composables/map/useMissionInsertion.ts
 msgid "Cannot insert mission: invalid segment."
 msgstr "Não é possível inserir a missão: segmento inválido."
@@ -13767,6 +13772,16 @@ msgstr "O fundo pode chegar perto da quilha aqui. Consulte uma carta náutica."
 msgid "The bottom may come close to the surface here. Check a nautical chart."
 msgstr "O fundo pode chegar perto da superfície aqui. Consulte uma carta náutica."
 
+#: src/composables/map/useExternalMapMeshLayers.ts
+msgid ""
+"The browser could not recover its graphics, so map meshes stay hidden. "
+"Reload Cockpit to show them."
+msgstr ""
+
+#: src/composables/map/useExternalMapMeshLayers.ts
+msgid "The browser reset its graphics, so map meshes are hidden until it recovers."
+msgstr ""
+
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid ""
 "The camera described below, on any vehicle. Underwater, it is taken to look "
@@ -14459,6 +14474,12 @@ msgid "This also deletes the archive stored on the vehicle, which cannot be undo
 msgstr ""
 "Isto também exclui o arquivo armazenado no veículo, o que não pode ser "
 "desfeito."
+
+#: src/composables/map/useExternalMapMeshLayers.ts
+msgid ""
+"This browser draws without graphics acceleration, so map meshes may slow "
+"Cockpit down. Try enabling hardware acceleration."
+msgstr ""
 
 #: src/components/widgets/VideoPlayer.vue
 msgid ""
@@ -17374,6 +17395,12 @@ msgstr ""
 "o veículo armazena o que recebe e continua usando quando o link cai ou o "
 "Cockpit é fechado. Antes da decolagem, envie a missão e aguarde até que o "
 "status abaixo indique que todo o terreno necessário está carregado."
+
+#: src/composables/map/useExternalMapMeshLayers.ts
+msgid ""
+"this browser or graphics driver does not support WebGL2. Try enabling "
+"hardware acceleration."
+msgstr ""
 
 #: src/views/ConfigurationAlertsView.vue
 msgid "this computer's"
