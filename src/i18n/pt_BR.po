@@ -7018,6 +7018,10 @@ msgid "Hide map overlays"
 msgstr "Ocultar sobreposições do mapa"
 
 #: src/components/widgets/MiniMap.vue
+msgid "Hide mesh layers"
+msgstr ""
+
+#: src/components/widgets/MiniMap.vue
 msgid "Hide mission"
 msgstr "Ocultar missão"
 
@@ -8851,6 +8855,7 @@ msgid "Menu"
 msgstr "Menu"
 
 #: src/components/widgets/Map.vue
+#: src/components/widgets/MiniMap.vue
 msgid "Mesh layers"
 msgstr ""
 
@@ -12739,6 +12744,10 @@ msgstr "Mostrar sobreposições do mapa"
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Show measured cells on the map"
 msgstr "Mostrar células medidas no mapa"
+
+#: src/components/widgets/MiniMap.vue
+msgid "Show mesh layers"
+msgstr ""
 
 #: src/components/widgets/MiniMap.vue
 msgid "Show mission"
