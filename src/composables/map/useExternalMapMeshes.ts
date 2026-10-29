@@ -1,4 +1,4 @@
-import { watch } from 'vue'
+import { type ComputedRef, computed, ref, watch } from 'vue'
 
 import { listenToGenericWebSocketConnections, listenToGenericWebSocketJsonMessages } from '@/libs/generic-websocket'
 import {
@@ -29,6 +29,10 @@ export interface ExternalMapMeshesState {
    */
   meshes: MapMeshStore
   /**
+   * How many map meshes exist
+   */
+  meshCount: ComputedRef<number>
+  /**
    * Applies a map mesh command from external software, ignoring any other message. Mesh commands carrying a
    * `requestId`, and capability queries, are answered through `reply`. A mesh belongs to the `sender` that set it, and
    * any other sender's commands on it are refused. Without a `sender`, a command can only set or change a mesh that
@@ -53,6 +57,9 @@ let state: ExternalMapMeshesState | undefined
 
 const createState = (): ExternalMapMeshesState => {
   const meshes = new MapMeshStore()
+  // Runs on every quad write, but only a changed count reaches the components reading it.
+  const meshCount = ref(0)
+  meshes.subscribe(() => (meshCount.value = meshes.meshes.size))
 
   const applyCommand = (command: ExternalMapMeshCommand, sender?: MapMeshOwner): MapMeshWrittenSlots | undefined => {
     switch (command.type) {
@@ -160,7 +167,7 @@ const createState = (): ExternalMapMeshesState => {
     connectionUrls = urls
   })
 
-  return { meshes, handleExternalMapMeshMessage, removeWidgetMeshes }
+  return { meshes, meshCount: computed(() => meshCount.value), handleExternalMapMeshMessage, removeWidgetMeshes }
 }
 
 /**
