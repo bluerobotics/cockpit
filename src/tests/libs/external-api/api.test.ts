@@ -116,6 +116,13 @@ describe('map mesh helpers that wait for an answer', () => {
     expect(error).toMatchObject({ message: refusal.error, name: 'MapMeshCommandError', result: refusal })
   })
 
+  test('reject a budget refusal with its code and byte counts', async () => {
+    const set = api.setMapMesh(mesh)
+    const budget = { code: 'budget', usedBytes: 6, previousBytes: 0, requestedBytes: 8, budgetBytes: 10 } as const
+    answer(result(lastRequestId(), { ok: false, error: 'Over budget.', ...budget }))
+    await expect(set).rejects.toMatchObject({ message: 'Over budget.', result: budget })
+  })
+
   test('reject after the timeout, saying why Cockpit may not have answered, and ignore a late answer', async () => {
     vi.useFakeTimers()
     const set = api.setMapMesh(mesh)
@@ -188,6 +195,7 @@ describe('setMapMeshQuads', () => {
 
 describe('setMapMeshImage', () => {
   const bounds = { west: -48.56, east: -48.55, north: -27.59, south: -27.6 }
+  const roomy = { budgetBytes: 1_000_000, usedBytes: 0 }
 
   // jsdom has no ImageData. Its texels are over this realm's ArrayBuffer, as a canvas's would be in a browser.
   const imageData = (width: number, height: number): ImageData =>
@@ -211,9 +219,9 @@ describe('setMapMeshImage', () => {
   // Lets the helper reach its next request.
   const settle = (): Promise<void> => new Promise((resolve) => setTimeout(resolve))
 
-  const answerCapabilities = async (): Promise<void> => {
+  const answerCapabilities = async (budget = roomy): Promise<void> => {
     await settle()
-    answer(externalMapCapabilities(lastRequestId(), true))
+    answer(externalMapCapabilities(lastRequestId(), true, budget))
     await settle()
   }
 
@@ -280,6 +288,18 @@ describe('setMapMeshImage', () => {
     await answerCapabilities()
     expect(await failure).toContain(expected)
     expect(await failure).toContain('Downscale it, as the maxSide option does.')
+    expect(posted.map(([message]) => message.type)).toEqual(['cockpit:getMapCapabilities'])
+  })
+
+  test('rejects an image reserving more than the budget has left before setting the mesh', async () => {
+    const shown = api.setMapMeshImage('test-image', 'Image', imageData(4, 2), bounds)
+    const failure = shown.catch((error: Error) => error.message)
+    await answerCapabilities({ budgetBytes: 2000, usedBytes: 1000 })
+    // 1024 for the palette, 68 for the slot and 4x2 rgba8 texels.
+    expect(await failure).toBe(
+      "The image is 4x2 texels, reserving 1124 bytes, more than the 1000 left of Cockpit's map mesh budget. " +
+        'Downscale it, as the maxSide option does.'
+    )
     expect(posted.map(([message]) => message.type)).toEqual(['cockpit:getMapCapabilities'])
   })
 
