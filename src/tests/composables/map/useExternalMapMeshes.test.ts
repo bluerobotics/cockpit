@@ -568,7 +568,8 @@ describe('memory budget', () => {
         {
           message:
             'Cannot show the map mesh "Test": it needs 13.62 MiB of memory, but only 1 MiB of the ' +
-            `${formatBytes(usedBytes + 1024 * 1024)} map mesh memory limit is free.`,
+            `${formatBytes(usedBytes + 1024 * 1024)} map mesh memory limit is free. Raise the limit in the general ` +
+            'configuration.',
           variant: 'error',
         },
       ],
