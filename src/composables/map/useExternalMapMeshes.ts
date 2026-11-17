@@ -106,7 +106,7 @@ const createState = (): ExternalMapMeshesState => {
     const needed = formatBytes(error.requestedBytes)
     const free = formatBytes(Math.max(0, error.budgetBytes - error.usedBytes + error.previousBytes))
     const limit = formatBytes(error.budgetBytes)
-    const message = t`Cannot show the map mesh "${name}": it needs ${needed} of memory, but only ${free} of the ${limit} map mesh memory limit is free.`
+    const message = t`Cannot show the map mesh "${name}": it needs ${needed} of memory, but only ${free} of the ${limit} map mesh memory limit is free. Raise the limit in the general configuration.`
     openSnackbar({ message, variant: 'error' })
   }
 
