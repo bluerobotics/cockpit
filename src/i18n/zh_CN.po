@@ -2478,6 +2478,13 @@ msgstr "无法选择不可见的视图。"
 msgid "Cannot set global origin. Vehicle does not appear to be online."
 msgstr "无法设置全局原点。设备似乎不在线。"
 
+#: src/composables/map/useExternalMapMeshes.ts
+#, javascript-format
+msgid ""
+"Cannot show the map mesh \"${ 0 }\": it needs ${ 1 } of memory, but only ${ "
+"2 } of the ${ 3 } map mesh memory limit is free."
+msgstr ""
+
 #: src/components/widgets/Map.vue
 msgid "Cannot skip (vehicle offline or invalid WP)."
 msgstr "无法跳过（设备离线或航点无效）。"

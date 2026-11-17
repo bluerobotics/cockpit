@@ -1,5 +1,7 @@
+import { t } from 'ttag'
 import { type ComputedRef, computed, ref, watch } from 'vue'
 
+import { openSnackbar } from '@/composables/snackbar'
 import { listenToGenericWebSocketConnections, listenToGenericWebSocketJsonMessages } from '@/libs/generic-websocket'
 import {
   type ExternalMapMeshCommand,
@@ -10,6 +12,7 @@ import {
   externalMapRequestIdSchema,
   isExternalMapMeshCommand,
 } from '@/libs/map/external-map-mesh-api'
+import { MapMeshBudgetError } from '@/libs/map/external-map-mesh-budget'
 import {
   type MapMeshOwner,
   type MapMeshWrittenSlots,
@@ -17,7 +20,7 @@ import {
   mayChangeMapMesh,
 } from '@/libs/map/external-map-meshes'
 import { mapMeshGlRenderer } from '@/libs/map/external-map-meshes-gl'
-import { messageFromError } from '@/libs/utils'
+import { formatBytes, messageFromError } from '@/libs/utils'
 import { useWidgetManagerStore } from '@/stores/widgetManager'
 
 /**
@@ -47,6 +50,12 @@ export interface ExternalMapMeshesState {
 
 type MeshCommandOutcome = Omit<ExternalMapMeshResult, 'type' | 'requestId'>
 
+/**
+ * Local storage key holding how many bytes all map meshes together may reserve on this computer, as a positive whole
+ * number. Machine-local, never synced with the vehicle: what memory the meshes can take depends on this computer.
+ */
+export const mapMeshBudgetKey = 'cockpit-map-mesh-budget-bytes'
+
 // The mesh a command names, read before validation, so even a malformed command can be reported against it.
 const sentMeshId = (message: Record<string, unknown>): string => {
   const id = message.id ?? (message.mesh as Record<string, unknown> | null | undefined)?.id
@@ -56,7 +65,7 @@ const sentMeshId = (message: Record<string, unknown>): string => {
 let state: ExternalMapMeshesState | undefined
 
 const createState = (): ExternalMapMeshesState => {
-  const meshes = new MapMeshStore()
+  const meshes = new MapMeshStore(() => localStorage.getItem(mapMeshBudgetKey))
   // Runs on every quad write, but only a changed count reaches the components reading it.
   const meshCount = ref(0)
   meshes.subscribe(() => (meshCount.value = meshes.meshes.size))
@@ -89,6 +98,18 @@ const createState = (): ExternalMapMeshesState => {
     console.warn(`[ExternalMapMeshes] Ignoring command for mesh '${id}'. ${error}`)
   }
 
+  // A sender retries a refused mesh, so the operator is told about each mesh once a session.
+  const reportedBudgetRefusals = new Set<string>()
+  const reportBudgetRefusal = (id: string, name: string, error: MapMeshBudgetError): void => {
+    if (reportedBudgetRefusals.has(id)) return
+    reportedBudgetRefusals.add(id)
+    const needed = formatBytes(error.requestedBytes)
+    const free = formatBytes(Math.max(0, error.budgetBytes - error.usedBytes + error.previousBytes))
+    const limit = formatBytes(error.budgetBytes)
+    const message = t`Cannot show the map mesh "${name}": it needs ${needed} of memory, but only ${free} of the ${limit} map mesh memory limit is free.`
+    openSnackbar({ message, variant: 'error' })
+  }
+
   const applyMeshCommand = (command: ExternalMapMeshCommand, id: string, sender?: MapMeshOwner): MeshCommandOutcome => {
     if (!mayChangeMapMesh(meshes.meshes.get(id)?.owner, sender)) {
       return { id, ok: false, error: `Mesh '${id}' belongs to another sender.`, code: 'owner' }
@@ -97,7 +118,10 @@ const createState = (): ExternalMapMeshesState => {
     try {
       written = applyCommand(command, sender)
     } catch (error) {
-      return { id, ok: false, error: messageFromError(error) }
+      if (!(error instanceof MapMeshBudgetError)) return { id, ok: false, error: messageFromError(error) }
+      reportBudgetRefusal(id, command.type === 'cockpit:setMapMesh' ? command.mesh.name : id, error)
+      const { code, usedBytes, previousBytes, requestedBytes, budgetBytes } = error
+      return { id, ok: false, error: error.message, code, usedBytes, previousBytes, requestedBytes, budgetBytes }
     }
     const mesh = meshes.meshes.get(id)
     const slots = mesh ? { head: mesh.head % mesh.capacity, capacity: mesh.capacity } : {}
@@ -125,7 +149,8 @@ const createState = (): ExternalMapMeshesState => {
       outcome = { id: sentMeshId(sent), ok: false, error: `Invalid command. ${problem}` }
     } else if (parsed.data.type === 'cockpit:getMapCapabilities') {
       // This creates the renderer every map shares, which a sender asking for capabilities is about to need anyway.
-      reply?.(externalMapCapabilities(parsed.data.requestId, mapMeshGlRenderer(meshes) !== undefined))
+      const budget = { budgetBytes: meshes.budgetBytes(), usedBytes: meshes.reservedBytes() }
+      reply?.(externalMapCapabilities(parsed.data.requestId, mapMeshGlRenderer(meshes) !== undefined, budget))
       return
     } else {
       outcome = applyMeshCommand(parsed.data, sentMeshId(sent), sender)
