@@ -4,6 +4,7 @@ import type {
   ExternalMapMeshQuads,
   ExternalMapMeshResult,
 } from '@/libs/map/external-map-mesh-api'
+import { mapMeshReservedBytes } from '@/libs/map/external-map-mesh-layout'
 import type { ExternalMapGeoTiff, ExternalMapOverlay } from '@/libs/map/external-overlay-api'
 import type { ExternalPoi, ExternalPoiUpdate } from '@/libs/poi/external-api'
 
@@ -12,6 +13,7 @@ import { type MapMeshQuadBounds, quadFromBounds } from './map-mesh-geometry'
 
 export type { MapMeshQuadAround, MapMeshQuadBounds, MapMeshWedge } from './map-mesh-geometry'
 export { quadAround, quadFromBounds, wedge } from './map-mesh-geometry'
+export { mapMeshReservedBytes } from '@/libs/map/external-map-mesh-layout'
 
 /**
  * Current version of the Cockpit Widget API
@@ -186,8 +188,8 @@ export interface ConfirmedMapMeshQuadsOptions extends MapMeshRequestOptions {
  */
 export class MapMeshCommandError extends Error {
   /**
-   * @param {ExternalMapMeshResult} result - Cockpit's answer, with the `error` it refused the command for, and its
-   * `code` when it has one
+   * @param {ExternalMapMeshResult} result - Cockpit's answer: the `error`, its `code` when it has one, and the byte
+   * counts of a budget refusal
    */
   constructor(readonly result: ExternalMapMeshResult) {
     super(result.error)
@@ -270,7 +272,13 @@ const askCockpit = <T extends MapMeshAnswer>(
  * unknown fields may appear in either direction and are ignored), `drawn` (false without WebGL2: meshes are still kept
  * and their commands answered, but nothing is shown), the limits `maxCapacity`, `maxQuadsPerMessage`,
  * `maxMessageBytes`, `maxTexelSide` and `maxStripBytes` (the most texel bytes one untinted strip can have; subtract 4
- * when sending a tint, and keep a batch within `maxMessageBytes`), and the texel `formats`.
+ * when sending a tint, and keep a batch within `maxMessageBytes`), `budgetBytes` (the most all meshes together may
+ * reserve for their full capacity on this computer, past which `setMapMesh` is refused with `code: 'budget'`,
+ * `usedBytes`, `previousBytes`, `requestedBytes` and `budgetBytes`) and `usedBytes` (what they reserve now, the same
+ * total a refusal reports), and the texel `formats`. Capabilities are a snapshot: another sender can reserve space
+ * before your next `setMapMesh`. Size a mesh with `mapMeshReservedBytes`, the formula of version 1. To negotiate a
+ * smaller capacity, start from a refusal's `requestedBytes` and `previousBytes` rather than dividing bytes by bytes per
+ * strip.
  *
  * The mesh helpers that return a promise tag their command with a `requestId` of their own, and Cockpit answers
  * commands in the order they were sent. They reject with a {@link MapMeshCommandError} carrying Cockpit's answer when
@@ -295,8 +303,12 @@ export function getMapCapabilities(options?: MapMeshRequestOptions): Promise<Ext
  * Creates a mesh of textured quads on Cockpit's maps, for georeferenced imagery sent many times a second. Sending it
  * again with the same capacity and texels keeps its quads and its head, changing only its name, filter, palette and
  * opacity. An omitted filter, palette or opacity keeps the mesh's current one, whether or not the layout changed.
- * A new mesh defaults to the `'nearest'` filter, the gray ramp palette and opacity 1. Any other layout empties it.
- * Meshes are drawn only where WebGL2 is available.
+ * A new mesh defaults to the `'nearest'` filter, the gray ramp palette and opacity 1. Any other layout empties it,
+ * while a refused one keeps its quads. To grow a mesh, keep your source data, wait for the set to succeed, then replay
+ * oldest first. Meshes are drawn only where WebGL2 is available. A mesh reserves its whole capacity when set, whatever
+ * is later written, so ask for no more slots than you will show: 1024 bytes for its palette plus, per page, 68 bytes
+ * per slot and the page's texels, as `mapMeshReservedBytes` computes. All meshes together may reserve 218 MiB unless
+ * this computer sets another limit (`budgetBytes`), and a set past it is refused with `code: 'budget'`.
  *
  * Meshes are kept in memory only, so a Cockpit that reloads starts without them, while one whose connection to you
  * dropped keeps them as they were, without what you sent in between. A mesh belongs to the page or connection that
@@ -500,6 +512,11 @@ const mapMeshImageProblem = (
   if (width * height * 4 > meshes.maxStripBytes) {
     return `${size}, more than the ${meshes.maxStripBytes} bytes a strip Cockpit takes. ${downscale}`
   }
+  const reserved = mapMeshReservedBytes(1, { format: 'rgba8', width, height })
+  const free = meshes.budgetBytes - meshes.usedBytes
+  if (reserved > free) {
+    return `${size}, reserving ${reserved} bytes, more than the ${free} left of Cockpit's map mesh budget. ${downscale}`
+  }
   return undefined
 }
 
@@ -531,9 +548,11 @@ const imageTexels = async (image: MapMeshImageSource, width: number, height: num
  * is, without a copy, so its buffer is transferred and its `data` is empty afterwards, unless `maxSide` downscales it.
  *
  * The image must fit Cockpit's limits: at most `maxTexelSide` texels a side and `maxStripBytes` bytes at 4 a texel
- * (about 724x724). An image past a limit rejects with an `Error` before the mesh is set, so downscale it, as `maxSide`
- * does. An image sent again under its id at the same size keeps showing the old one until the new one is written,
- * while another size empties the mesh. A write that fails leaves the mesh set, without the new image.
+ * (about 724x724), reserving no more than the budget has left. The reservation of a mesh already set under the id
+ * counts as used, so near the budget remove a large image before replacing it. An image past a limit rejects with an
+ * `Error` before the mesh is set, so downscale it, as `maxSide` does. An image sent again under its id at the same size
+ * keeps showing the old one until the new one is written, while another size empties the mesh. A write that fails
+ * leaves the mesh set, without the new image.
  * @param {string} id - The id of the mesh, prefixed with your extension's name as `setMapMesh` describes
  * @param {string} name - The name of the mesh
  * @param {MapMeshImageSource} image - The image, loaded
