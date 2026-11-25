@@ -12408,13 +12408,15 @@ msgid ""
 "For best performance it is recommended to only use the most reliable "
 "interfaces - e.g. avoid wireless interfaces if there is a tethered/wired "
 "interface available. If no value is specified, all available routes are "
-"allowed."
+"allowed. This list is kept on this computer for each vehicle, and not "
+"synced with the vehicle."
 msgstr ""
 "Selecione os endereços IP aos quais é permitido conectar para o streaming "
 "de vídeo WebRTC. Para o melhor desempenho, recomenda-se usar apenas as "
 "interfaces mais confiáveis - ex.: evite interfaces sem fio se houver uma "
 "interface cabeada/tether disponível. Se nenhum valor for especificado, "
-"todas as rotas disponíveis são permitidas."
+"todas as rotas disponíveis são permitidas. Esta lista fica neste computador "
+"para cada veículo, e não é sincronizada com o veículo."
 
 #: src/components/terrain/TerrainProfileChart.vue
 #, javascript-format
@@ -16032,6 +16034,17 @@ msgid "Video connection (WebRTC)"
 msgstr "Conexão de vídeo (WebRTC)"
 
 #: src/stores/video.ts
+#, javascript-format
+msgid ""
+"Video could not connect through the allowed IP addresses, so it is using ${ "
+"0 }, the address Cockpit is connected to. Check the allowed IP addresses in "
+"the video settings."
+msgstr ""
+"O vídeo não conseguiu conectar pelos endereços IP permitidos, então está "
+"usando ${ 0 }, o endereço ao qual o Cockpit está conectado. Verifique os "
+"endereços IP permitidos nas configurações de vídeo."
+
+#: src/stores/video.ts
 msgid "Video is coming from multiple IPs, which can make it stutter."
 msgstr ""
 
@@ -17768,3 +17781,16 @@ msgstr ""
 
 #~ msgid "Import file"
 #~ msgstr "Importar arquivo"
+
+#~ msgid ""
+#~ "Select the IP addresses to allow connecting to for WebRTC video streaming. "
+#~ "For best performance it is recommended to only use the most reliable "
+#~ "interfaces - e.g. avoid wireless interfaces if there is a tethered/wired "
+#~ "interface available. If no value is specified, all available routes are "
+#~ "allowed."
+#~ msgstr ""
+#~ "Selecione os endereços IP aos quais é permitido conectar para o streaming "
+#~ "de vídeo WebRTC. Para o melhor desempenho, recomenda-se usar apenas as "
+#~ "interfaces mais confiáveis - ex.: evite interfaces sem fio se houver uma "
+#~ "interface cabeada/tether disponível. Se nenhum valor for especificado, "
+#~ "todas as rotas disponíveis são permitidas."
