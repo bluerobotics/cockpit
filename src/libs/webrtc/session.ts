@@ -221,10 +221,12 @@ export class Session {
     }
 
     // Ignores unwanted routes, useful, for example, to prevent WebRTC to chose the wrong route, like when the OS default is WiFi but you want to receive the video via tether because of reliability
+    // A server-reflexive or relayed candidate is let in by its base address too, as STUN and TURN setups rely on.
+    const relatedAddress = candidate.candidate.match(/\braddr (\S+)/)?.[1]
     if (
       Array.isArray(this.selectedICEIPs) &&
       !this.selectedICEIPs.isEmpty() &&
-      !this.selectedICEIPs.some((address) => candidate.candidate!.includes(address))
+      ![ipAddress, relatedAddress].some((address) => address && this.selectedICEIPs.includes(address))
     ) {
       this.onStatusChange?.(`Ignoring ICE candidate ${candidate.candidate} by IP filter`)
       console.debug(`[WebRTC] [Session] ICE candidate ignored by IP filter: ${JSON.stringify(candidate, null, 4)}`)
