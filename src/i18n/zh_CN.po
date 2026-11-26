@@ -11918,6 +11918,10 @@ msgstr "共享详细硬件规格"
 msgid "Shared Data"
 msgstr "共享数据"
 
+#: src/components/configuration/CockpitSettingsManager.vue
+msgid "Shared across vehicles"
+msgstr ""
+
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Shift every height by"
 msgstr "所有高度偏移"
