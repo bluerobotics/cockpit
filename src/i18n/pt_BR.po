@@ -4647,6 +4647,10 @@ msgstr "Desarmar o veículo e continuar"
 msgid "Disarmed"
 msgstr "Desarmado"
 
+#: src/composables/vehicleDefaults/vehicleDefaultsAutoImport.ts
+msgid "Discard edits"
+msgstr ""
+
 #: src/components/geofence/GeoFenceDrawingActionButtons.vue
 msgid "Discard polygon fence"
 msgstr "Descartar cerca virtual poligonal"
@@ -5386,6 +5390,10 @@ msgstr ""
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "Every waypoint set to ${ 0 } m deep."
+msgstr ""
+
+#: src/views/WidgetsView.vue
+msgid "Example layout. Your vehicle's layout loads when it connects."
 msgstr ""
 
 #: src/components/ConsoleViewer.vue
@@ -14302,6 +14310,10 @@ msgstr "Usar o último selecionado"
 msgid "Use measured terrain"
 msgstr ""
 
+#: src/composables/vehicleDefaults/vehicleDefaultsAutoImport.ts
+msgid "Use my edits"
+msgstr ""
+
 #: src/components/BaseStationConfigPanel.vue
 msgid "Use serial/USB device"
 msgstr "Usar dispositivo serial/USB"
@@ -14317,6 +14329,10 @@ msgstr "Use os editores de HTML, CSS e JS para criar seu widget personalizado"
 #: src/components/mini-widgets/VeryGenericIndicator.vue
 msgid "Use the variable's own unit"
 msgstr "Usar a unidade da própria variável"
+
+#: src/composables/vehicleDefaults/vehicleDefaultsAutoImport.ts
+msgid "Use the views you edited before connecting?"
+msgstr ""
 
 #: src/components/geofence/GeoFenceParametersPanel.vue
 msgid "Use this action"
@@ -15413,9 +15429,20 @@ msgstr "Você não pode excluir o usuário atual."
 msgid "You cannot hide the current view."
 msgstr "Você não pode ocultar a visualização atual."
 
+#: src/composables/vehicleDefaults/vehicleDefaultsAutoImport.ts
+msgid ""
+"You changed the example views before this computer first connected to a "
+"vehicle. Use them for this vehicle, replacing its current views, or discard "
+"them."
+msgstr ""
+
 #: src/views/WidgetsView.vue
 msgid "You currently have no widgets!"
 msgstr "Você ainda não tem widgets!"
+
+#: src/composables/vehicleDefaults/vehicleDefaultsAutoImport.ts
+msgid "You edited the example views before connecting. Use them for this vehicle?"
+msgstr ""
 
 #: src/stores/video.ts
 msgid ""

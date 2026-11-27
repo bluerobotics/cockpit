@@ -1,6 +1,6 @@
 import '@/libs/cosmos'
 
-import { useStorage, useWindowSize } from '@vueuse/core'
+import { StorageSerializers, useStorage, useWindowSize } from '@vueuse/core'
 import { saveAs } from 'file-saver'
 import { defineStore } from 'pinia'
 import { t } from 'ttag'
@@ -13,6 +13,7 @@ import {
   defaultMiniWidgetManagerVars,
   defaultWidgetManagerVars,
   miniWidgetsProfile,
+  previewViewsGroup,
 } from '@/assets/defaults'
 import { useInteractionDialog } from '@/composables/interactionDialog'
 import { useBlueOsStorage } from '@/composables/settingsSyncer'
@@ -32,6 +33,7 @@ import router, { flightRouteName } from '@/router'
 import { useAppInterfaceStore } from '@/stores/appInterface'
 import { useMainVehicleStore } from '@/stores/mainVehicle'
 import type { Point2D, SizeRect2D } from '@/types/general'
+import { fallbackVehicleId } from '@/types/settings-management'
 import {
   type MiniWidget,
   type MiniWidgetContainer,
@@ -56,30 +58,90 @@ const { height: windowHeight } = useWindowSize()
 
 const viewsGroupKey = 'cockpit-views-group-v1'
 
+/**
+ * Edits made to the example layout before the first vehicle connected
+ */
+type PreviewViewsGroupDraft = {
+  /**
+   * The example layout as the user edited it
+   */
+  edits: Profile
+  /**
+   * The layout signature the edits started from, empty when an import or reset replaced it outright
+   */
+  startedFrom: string
+}
+
+// ponytail: only the structure counts as an edit by content, since widgets fill in their own settings on mount and
+// when a stream appears, and fit their position to the window, which no comparison can tell apart from the user's.
+// Moving, resizing or maximizing a widget is recorded as an edit where the user commits it instead, and a
+// settings-only change to the example is not offered; recording changes made from the widget menus would lift that.
+const previewLayoutSignature = (profile: Profile): string =>
+  JSON.stringify(
+    profile.views.map((view) => [
+      view.hash,
+      view.name,
+      view.visible,
+      view.showBottomBarOnBoot,
+      view.widgets.map((widget) => [widget.hash, widget.component, widget.name]),
+      view.miniWidgetContainers.map((container) => container.widgets.map((miniWidget) => miniWidget.hash)),
+    ])
+  )
+
 export const useWidgetManagerStore = defineStore('widget-manager', () => {
   const interfaceStore = useAppInterfaceStore()
   const editingMode = ref(false)
   const snapToGrid = ref(true)
   const gridInterval = ref(0.01)
   const currentMiniWidgetsProfile = useBlueOsStorage('cockpit-mini-widgets-profile-v4', miniWidgetsProfile)
-  const viewsGroup = useBlueOsStorage<Profile>(viewsGroupKey, migrateLegacyViewsGroup() ?? blankViewsGroup)
+  const storedViewsGroup = useBlueOsStorage<Profile>(viewsGroupKey, migrateLegacyViewsGroup() ?? blankViewsGroup)
+  // Until a vehicle first connects, a blank stored layout shows an example one instead. Edits to it are kept on this
+  // computer only, so nothing done before connecting reaches a vehicle unless the user asks for it. The draft key only
+  // exists while it holds such edits, and keeps the layout it started from so "edited" is decided by the layout.
+  const previewViewsGroupExample = ref<Profile>(structuredClone(previewViewsGroup))
+  const previewViewsGroupDraft = useStorage<PreviewViewsGroupDraft | null>(
+    'cockpit-views-group-preview-draft',
+    null,
+    undefined,
+    { serializer: StorageSerializers.object }
+  )
+  const isPreviewViewsGroupDraftEdited = (): boolean =>
+    previewViewsGroupDraft.value !== null &&
+    previewLayoutSignature(previewViewsGroupDraft.value.edits) !== previewViewsGroupDraft.value.startedFrom
+  const hasConnectedToAVehicle = useStorage(
+    'cockpit-has-connected-to-a-vehicle',
+    settingsManager.currentVehicleId !== fallbackVehicleId
+  )
+  const isShowingPreviewViewsGroup = computed(
+    () => !hasConnectedToAVehicle.value && isViewsGroupBlank(storedViewsGroup.value)
+  )
+  const viewsGroup = computed<Profile>({
+    get: () =>
+      isShowingPreviewViewsGroup.value
+        ? previewViewsGroupDraft.value?.edits ?? previewViewsGroupExample.value
+        : storedViewsGroup.value,
+    set: (newValue) => {
+      if (isShowingPreviewViewsGroup.value) previewViewsGroupDraft.value = { edits: newValue, startedFrom: '' }
+      else storedViewsGroup.value = newValue
+    },
+  })
   const currentViewIndex = useBlueOsStorage<number>('cockpit-current-view-index-v1', 0)
   const unmountHiddenViews = useStorage('cockpit-unmount-hidden-views', false)
 
   // Self-heal: if we booted with a blank ViewsGroup but legacy data is reachable now (e.g. from raw localStorage or
   // from a late settings-manager import), migrate it in place so the user doesn't have to lose their profile.
-  if (isViewsGroupBlank(viewsGroup.value)) {
+  if (isViewsGroupBlank(storedViewsGroup.value)) {
     const migrated = migrateLegacyViewsGroup()
-    if (migrated) viewsGroup.value = migrated
+    if (migrated) storedViewsGroup.value = migrated
   }
 
   // Re-run migration when the vehicle sync pulls the legacy key into local storage, as long as we haven't already
   // received a real (non-blank) ViewsGroup from the user / vehicle.
   settingsManager.registerListener(legacySavedProfilesKey, () => {
-    if (!isViewsGroupBlank(viewsGroup.value)) return
+    if (!isViewsGroupBlank(storedViewsGroup.value)) return
     const vehicleType = useMainVehicleStore().vehicleType
     const migrated = migrateLegacyViewsGroup(vehicleType)
-    if (migrated) viewsGroup.value = migrated
+    if (migrated) storedViewsGroup.value = migrated
   })
 
   const diyWidgetHashes = (group: Profile | undefined): string[] =>
@@ -93,7 +155,8 @@ export const useWidgetManagerStore = defineStore('widget-manager', () => {
     const storedLayouts = Object.values(settingsManager.getLocalSettings())
       .flatMap((vehicles) => Object.values(vehicles ?? {}))
       .map((settings) => settings?.[viewsGroupKey]?.value as Profile | undefined)
-    keepOnlyDiyWidgetStorage(new Set([viewsGroup.value, ...storedLayouts].flatMap(diyWidgetHashes)))
+    const draftLayout = previewViewsGroupDraft.value?.edits
+    keepOnlyDiyWidgetStorage(new Set([viewsGroup.value, draftLayout, ...storedLayouts].flatMap(diyWidgetHashes)))
   }
   pruneDiyWidgetStorage()
   settingsManager.registerListener(viewsGroupKey, pruneDiyWidgetStorage)
@@ -681,6 +744,7 @@ export const useWidgetManagerStore = defineStore('widget-manager', () => {
 
   const toggleFullScreen = (widget: Widget): void => {
     logUserAction(`${isFullScreen(widget) ? 'Restored' : 'Maximized'} widget '${widget.name}'`)
+    markPreviewViewsGroupEdited()
     if (!isFullScreen(widget)) {
       widgetManagerVars(widget.hash).lastNonMaximizedX = widget.position.x
       widgetManagerVars(widget.hash).lastNonMaximizedY = widget.position.y
@@ -726,6 +790,62 @@ export const useWidgetManagerStore = defineStore('widget-manager', () => {
   }
 
   watch(editingMode, () => resetWidgetsEditingState())
+  // Edit mode on the example works on a draft that survives a restart and is dropped again when nothing changed in it.
+  watch(editingMode, (isEditing) => {
+    if (!isShowingPreviewViewsGroup.value) return
+    if (!isEditing) {
+      if (!isPreviewViewsGroupDraftEdited()) previewViewsGroupDraft.value = null
+      return
+    }
+    if (previewViewsGroupDraft.value !== null) return
+    const example = structuredClone(toRaw(previewViewsGroupExample.value))
+    previewViewsGroupDraft.value = { edits: example, startedFrom: previewLayoutSignature(example) }
+  })
+
+  /**
+   * Stops showing the example layout, once the first vehicle connected and its own layout was loaded
+   */
+  const stopShowingPreviewViewsGroup = (): void => {
+    hasConnectedToAVehicle.value = true
+  }
+
+  /**
+   * Whether the user changed the example layout before connecting and has not yet chosen what to do with it. An
+   * unchanged draft is dropped here, since it holds nothing to offer.
+   * @returns {boolean} True while there are edits waiting for the user's choice
+   */
+  const hasPendingPreviewViewsGroupEdits = (): boolean => {
+    if (isPreviewViewsGroupDraftEdited()) return true
+    previewViewsGroupDraft.value = null
+    return false
+  }
+
+  /**
+   * Records that the user moved, resized or maximized a widget of the example layout, which widgets also do on their
+   * own when they fit the window, so the layout's content cannot tell the two apart
+   */
+  const markPreviewViewsGroupEdited = (): void => {
+    if (isShowingPreviewViewsGroup.value && previewViewsGroupDraft.value !== null) {
+      previewViewsGroupDraft.value.startedFrom = ''
+    }
+  }
+
+  /**
+   * Replaces the current layout with the edits made to the example layout, and forgets them
+   */
+  const applyPreviewViewsGroupEdits = (): void => {
+    const draft = previewViewsGroupDraft.value
+    if (draft === null) return
+    storedViewsGroup.value = { ...structuredClone(toRaw(draft.edits)), hash: uuid4() }
+    previewViewsGroupDraft.value = null
+  }
+
+  /**
+   * Forgets the edits made to the example layout without using them
+   */
+  const discardPreviewViewsGroupEdits = (): void => {
+    previewViewsGroupDraft.value = null
+  }
 
   // Centralized logging for opening/closing of widget and mini-widget configuration menus. Their open state is
   // owned here (configMenuOpen on the manager vars), so the log lives here instead of in each individual widget.
@@ -931,6 +1051,12 @@ export const useWidgetManagerStore = defineStore('widget-manager', () => {
     miniWidgetContainersInCurrentView,
     currentMiniWidgetsProfile,
     viewsGroup,
+    isShowingPreviewViewsGroup,
+    stopShowingPreviewViewsGroup,
+    hasPendingPreviewViewsGroupEdits,
+    markPreviewViewsGroupEdited,
+    applyPreviewViewsGroupEdits,
+    discardPreviewViewsGroupEdits,
     allowMovingAndResizing,
     closeOpenWidgetConfigMenus,
     resetViewsGroup,

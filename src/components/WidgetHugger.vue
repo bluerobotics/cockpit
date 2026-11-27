@@ -558,9 +558,18 @@ const handleResize = (event: MouseEvent): void => {
   updateAlignmentGuides()
 }
 
+// A press that ends where it started is not an edit, which matters while the example layout's draft is open.
+const gestureChangedGeometry = (): boolean => {
+  const startSize = pinchStart?.size ?? initialWidgetSize.value
+  const moved = position.value.x !== initialWidgetPos.value.x || position.value.y !== initialWidgetPos.value.y
+  const resized = size.value.width !== startSize.width || size.value.height !== startSize.height
+  return moved || (isResizing.value && resized)
+}
+
 const handleEnd = (): void => {
   if (!outerWidgetRef.value) return
   if (draggingWidget.value || isResizing.value) {
+    if (gestureChangedGeometry()) widgetStore.markPreviewViewsGroupEdited()
     activeAlignmentGuides.value = { x: [], y: [] }
     touchPoints.clear()
     pinchStart = undefined
