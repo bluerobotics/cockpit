@@ -791,9 +791,17 @@ msgstr "@ cursor:"
 msgid "A POI's ID can't be changed after creation"
 msgstr "O ID de um POI não pode ser alterado após a criação"
 
+#: src/components/configuration/HttpRequestActionConfig.vue
+msgid "A URL parameter with this key already exists"
+msgstr "Já existe um parâmetro de URL com esta chave"
+
 #: src/components/CameraReplacementDialog.vue
 msgid "A camera used by your widgets is gone, and another one is available."
 msgstr "Uma câmera usada pelos seus widgets sumiu, e outra está disponível."
+
+#: src/components/configuration/HttpRequestActionConfig.vue
+msgid "A header with this key already exists"
+msgstr "Já existe um cabeçalho com esta chave"
 
 #: src/stores/mainVehicle.ts
 msgid ""
@@ -5456,6 +5464,10 @@ msgstr "Editar ponto de interesse"
 msgid "Edit URL"
 msgstr "Editar URL"
 
+#: src/components/configuration/HttpRequestActionConfig.vue
+msgid "Edit URL parameter"
+msgstr "Editar parâmetro de URL"
+
 #: src/components/DataLakeVariableDialog.vue
 msgid "Edit Variable"
 msgstr "Editar variável"
@@ -5469,6 +5481,10 @@ msgstr "Editar valor da variável"
 #: src/components/configuration/MavlinkMessageActionConfig.vue
 msgid "Edit action"
 msgstr "Editar ação"
+
+#: src/components/configuration/HttpRequestActionConfig.vue
+msgid "Edit header"
+msgstr "Editar cabeçalho"
 
 #: src/components/vehicle-defaults/VehicleDefaultsAutoImportModal.vue
 #: src/components/vehicle-defaults/VehicleDefaultsAutoWizardDonePanel.vue
