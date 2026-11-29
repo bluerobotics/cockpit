@@ -376,22 +376,22 @@
       </ExpansiblePanel>
     </div>
   </div>
-  <div class="flex items-center justify-between edit-panel bottom-panel" :class="{ active: editMode }">
+  <div ref="palette" class="flex items-center justify-between edit-panel bottom-panel" :class="{ active: editMode }">
     <div class="w-px h-full bg-[#FFFFFF18]" />
     <div
-      class="flex flex-col items-center 2xl:w-[40%] w-[35%] max-w-[280px] h-full text-white 2xl:pr-2 px-1 2xl:py-3 xl:py-4 lg:py-1 overflow-y-auto"
+      class="flex flex-col items-center short-landscape:min-w-[9.5rem] 2xl:w-[40%] w-[35%] max-w-[280px] h-full text-white 2xl:pr-2 px-1 2xl:py-3 xl:py-4 lg:py-1 overflow-y-auto"
     >
-      <div class="flex flex-col items-center justify-center w-full h-[50%]">
+      <div class="flex flex-col items-center justify-center w-full h-[50%] short-landscape:h-[42%]">
         <div class="w-full">
           <p class="2xl:text-md text-xs text-center pb-3">{{ t`Widget type:` }}</p>
-          <div class="flex w-full gap-3 mt-1 px-3">
+          <div class="flex w-full gap-3 mt-1 px-3 short-landscape:gap-1 short-landscape:px-1">
             <v-btn
               v-for="mode in widgetModes"
               :key="mode"
               size="small"
               variant="flat"
               rounded="md"
-              class="flex-1 min-w-0 text-xs"
+              class="flex-1 min-w-0 text-xs short-landscape:!px-0 short-landscape:!text-[10px] short-landscape:!tracking-normal"
               :class="
                 widgetMode === mode ? 'bg-[#3B7B62] text-white' : 'bg-[#27384255] text-[#FFFFFFAA] hover:brightness-125'
               "
@@ -403,20 +403,29 @@
         </div>
       </div>
       <div class="flex flex-col items-center justify-start w-full h-[50%] pl-2">
-        <div v-show="widgetMode === 'Regular'" class="w-[90%] 2xl:text-[16px] text-xs text-center mt-6">
+        <div
+          v-show="widgetMode === 'Regular'"
+          class="w-[90%] 2xl:text-[16px] text-xs text-center mt-6 short-landscape:mt-2"
+        >
           {{ t`To be placed on the main view area` }}
         </div>
-        <div v-show="widgetMode === 'Regular'" class="text-xs mt-3 2xl:px-3 px-2 rounded-lg">
+        <div v-show="widgetMode === 'Regular'" class="text-xs mt-3 short-landscape:mt-1 2xl:px-3 px-2 rounded-lg">
           {{ t`(Drag card to add)` }}
         </div>
-        <div v-show="widgetMode === 'Mini'" class="w-[90%] 2xl:text-[16px] text-xs text-center mt-6">
+        <div
+          v-show="widgetMode === 'Mini'"
+          class="w-[90%] 2xl:text-[16px] text-xs text-center mt-6 short-landscape:mt-2"
+        >
           {{ t`To be placed on the top and bottom bars` }}
         </div>
-        <div v-show="widgetMode === 'Mini'" class="text-xs mt-3 2xl:px-3 px-2 rounded-lg">
+        <div v-show="widgetMode === 'Mini'" class="text-xs mt-3 short-landscape:mt-1 2xl:px-3 px-2 rounded-lg">
           {{ t`(Drag card to add)` }}
         </div>
-        <div v-show="widgetMode === 'Input'" class="mt-6">
-          <v-btn type="flat" class="bg-[#FFFFFF33] text-white w-[95%]" @click="addContainer"
+        <div v-show="widgetMode === 'Input'" class="mt-6 short-landscape:mt-2">
+          <v-btn
+            type="flat"
+            class="bg-[#FFFFFF33] text-white w-[95%] short-landscape:!px-0 short-landscape:!text-[10px] short-landscape:!tracking-normal"
+            @click="addContainer"
             >{{ t`Add new container` }}
           </v-btn>
         </div>
@@ -426,7 +435,7 @@
     <div
       v-show="widgetMode === 'Regular'"
       ref="availableWidgetsContainer"
-      class="flex items-center justify-between w-full h-full gap-3 overflow-x-scroll overflow-y-hidden text-white -mb-1 pr-2 cursor-pointer"
+      class="flex items-center justify-between w-full h-full gap-3 overflow-x-scroll overflow-y-hidden text-white pr-2 cursor-pointer"
     >
       <div
         v-for="widget in allAvailableWidgets"
@@ -449,9 +458,14 @@
         <v-tooltip location="top" theme="light">
           <template #activator="{ props: tooltipProps }">
             <div />
-            <img v-bind="tooltipProps" :src="widget.icon" alt="widget-icon" class="p-4 max-h-[75%] max-w-[95%]" />
+            <img
+              v-bind="tooltipProps"
+              :src="widget.icon"
+              alt="widget-icon"
+              class="p-4 min-h-0 max-h-[75%] max-w-[95%] object-contain"
+            />
             <div
-              class="flex items-center justify-center w-full py-1 px-2 transition-all rounded-b-md text-white"
+              class="flex shrink-0 items-center justify-center w-full py-1 px-2 transition-all rounded-b-md text-white"
               :class="{ 'bg-[#135da3]': widget.isExternal, 'bg-[#3B7B62]': !widget.isExternal }"
             >
               <span class="whitespace-normal text-center">{{
@@ -552,7 +566,7 @@
 </template>
 
 <script setup lang="ts">
-import { useConfirmDialog, useTimeoutPoll } from '@vueuse/core'
+import { useConfirmDialog, useElementSize, useTimeoutPoll } from '@vueuse/core'
 import { t } from 'ttag'
 import { v4 as uuid } from 'uuid'
 import { computed, onMounted, ref, toRefs, watch } from 'vue'
@@ -669,7 +683,12 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   (e: 'update:editMode', editMode: boolean): void
+  (e: 'paletteResize', height: number): void
 }>()
+
+const palette = ref<HTMLElement>()
+const { height: paletteHeight } = useElementSize(palette)
+watch(paletteHeight, (height) => emit('paletteResize', height))
 
 watch(
   () => store.elementToShowOnDrawer,
@@ -1248,10 +1267,16 @@ const onRegularWidgetDragEnd = (widget: InternalWidgetSetupInfo, event: DragEven
   left: 0%;
 }
 .bottom-panel {
+  --edit-palette-height: 22%;
   right: 0%;
-  bottom: -22%;
-  height: 22%;
+  bottom: calc(-1 * var(--edit-palette-height));
+  height: var(--edit-palette-height);
   width: 78%;
+}
+@screen short-landscape {
+  .bottom-panel {
+    --edit-palette-height: max(22%, 9rem);
+  }
 }
 .bottom-panel.active {
   bottom: 0%;
