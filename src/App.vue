@@ -532,6 +532,23 @@ body.hide-cursor {
   transform: scale(v-bind('editViewScale'));
 }
 
+@screen phone-portrait {
+  .router-view {
+    --portrait-edit-scale: 0.5;
+    --portrait-palette-height: 22%;
+    --edit-sidebar-width: calc((1 - var(--portrait-edit-scale)) * 100%);
+  }
+
+  .router-view:has(> .main-view.edit-mode) {
+    background-color: #031c2b;
+  }
+
+  .main-view.edit-mode {
+    transform: scale(var(--portrait-edit-scale));
+    top: calc((100% - var(--portrait-palette-height) - var(--portrait-edit-scale) * 100%) / 2);
+  }
+}
+
 /* A scale of 0.78 leaves a seam a 1px overlap does not cover, so tiles overlap by 2px. This replaces the mini map's overlap while edit mode is on. */
 .main-view.edit-mode .leaflet-container .leaflet-tile {
   width: 258px !important;

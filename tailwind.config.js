@@ -20,6 +20,7 @@ module.exports = {
         'lg': { min: '1280px', max: '1599px' }, // Large devices (HD in landscape)
         'xl': { min: '1600px', max: '1919px' }, // Extra large devices (HD+ desktop/laptop screens in landscape)
         '2xl': { min: '1920px' }, // FullHD and above - Extra extra large devices
+        'phone-portrait': { raw: '(orientation: portrait) and (max-width: 599px)' },
       },
       // Top of the app's stacking order, stated here because no single component can see the whole ladder:
       // notifications clear every panel, and the startup screen clears the notifications.

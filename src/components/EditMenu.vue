@@ -1,16 +1,19 @@
 <template>
   <div
     v-if="editMode"
-    class="flex fixed top-[5vh] 2xl:left-[22.5vw] xl:left-[21.5vw] left-[20.7vw] pr-4 rounded-full cursor-pointer hover:brightness-125 2xl:scale-90 xl:scale-75 scale-[60%]"
+    class="flex fixed top-[5vh] 2xl:left-[22.5vw] xl:left-[21.5vw] left-[20.7vw] phone-portrait:left-[var(--edit-sidebar-width)] phone-portrait:origin-left pr-4 rounded-full cursor-pointer hover:brightness-125 2xl:scale-90 xl:scale-75 scale-[60%]"
     :style="interfaceStore.globalGlassMenuStyles"
     @click="exitEditMode"
   >
     <v-btn icon="mdi-close" size="54" class="bg-[#334a5755] text-[#FFFFFFCC] text-[28px] rounded-full elevation-5" />
     <div class="ml-2 mt-[7px] text-[26px]">{{ t`Exit` }}</div>
   </div>
-  <div v-if="editMode" class="flex fixed top-0 left-0 h-[100vh] w-[22vw] bg-[#031C2B]" />
   <div
-    class="relative flex flex-col justify-start overflow-y-auto text-white edit-panel left-panel h-full"
+    v-if="editMode"
+    class="flex fixed top-0 left-0 h-[100vh] w-[22vw] phone-portrait:h-[calc(100%-var(--portrait-palette-height))] phone-portrait:w-[var(--edit-sidebar-width)] bg-[#031C2B]"
+  />
+  <div
+    class="relative flex flex-col justify-start overflow-y-auto text-white edit-panel left-panel h-full phone-portrait:h-[calc(100%-var(--portrait-palette-height))]"
     :class="{ active: editMode }"
   >
     <div :key="forceUpdate" class="bg-[#041e2e99]">
@@ -68,7 +71,7 @@
           <div
             v-for="view in store.currentProfile.views"
             :key="view.hash"
-            class="flex items-center justify-center border-[1px] border-[#FFFFFF24] rounded-md mx-2 my-[6px] 2xl:p-1 pl-1 pr-[2px] py-[2px] cursor-pointer"
+            class="flex items-center phone-portrait:flex-wrap justify-center border-[1px] border-[#FFFFFF24] rounded-md mx-2 my-[6px] 2xl:p-1 pl-1 pr-[2px] py-[2px] cursor-pointer"
             :class="view === store.currentView ? 'bg-[#CBCBCB64]' : 'bg-[#CBCBCB2A]'"
             @click="selectView(view)"
           >
@@ -77,17 +80,21 @@
               class="view-drag-handle cursor-grab mr-1 -ml-[1px] opacity-40 2xl:text-[24px] xl:text-[22px] text-[18px]"
             />
             <v-divider vertical />
-            <p class="overflow-hidden text-sm text-ellipsis ml-3 whitespace-nowrap">{{ view.name }}</p>
-            <div class="grow" />
-            <div
-              class="icon-btn mdi mdi-eye"
-              :class="{ 'mdi-eye-closed': !view.visible }"
-              @click.stop="toggleViewVisibility(view)"
-            />
-            <div class="icon-btn mdi mdi-download" @click.stop="exportView(view)" />
-            <div class="icon-btn mdi mdi-content-copy" @click.stop="duplicateView(view)" />
-            <div class="icon-btn mdi mdi-cog" @click.stop="renameView(view)" />
-            <div class="icon-btn mdi mdi-trash-can" @click.stop="deleteView(view)" />
+            <p class="overflow-hidden text-sm text-ellipsis ml-3 whitespace-nowrap phone-portrait:flex-1">
+              {{ view.name }}
+            </p>
+            <div class="grow phone-portrait:hidden" />
+            <div class="flex phone-portrait:!w-full phone-portrait:justify-between phone-portrait:[&_.icon-btn]:!ml-0">
+              <div
+                class="icon-btn mdi mdi-eye"
+                :class="{ 'mdi-eye-closed': !view.visible }"
+                @click.stop="toggleViewVisibility(view)"
+              />
+              <div class="icon-btn mdi mdi-download" @click.stop="exportView(view)" />
+              <div class="icon-btn mdi mdi-content-copy" @click.stop="duplicateView(view)" />
+              <div class="icon-btn mdi mdi-cog" @click.stop="renameView(view)" />
+              <div class="icon-btn mdi mdi-trash-can" @click.stop="deleteView(view)" />
+            </div>
           </div>
         </VueDraggable>
         <div ref="managementContainer" class="flex items-end justify-end w-full gap-x-2 mt-2 mb-2 -ml-3 opacity-80">
@@ -121,14 +128,14 @@
       >
         <template #title>
           <div
-            class="flex w-[90%] justify-between items-center 2xl:text-[18px] xl:text-[16px] lg:text-[14px] -mb-3 font-normal ml-2"
+            class="flex w-[90%] phone-portrait:w-4/5 phone-portrait:gap-1 justify-between items-center 2xl:text-[18px] xl:text-[16px] lg:text-[14px] phone-portrait:text-sm -mb-3 font-normal ml-2"
           >
             {{ t`Main view area` }}
             <v-badge
               :content="store.currentView.widgets.length"
               color="#3B7B62"
               rounded="md"
-              class="ml-10 2xl:mb-1 opacity-90"
+              class="ml-10 phone-portrait:!ml-0 2xl:mb-1 opacity-90"
               :class="interfaceStore.isLg || interfaceStore.isOnSmallScreen ? 'scale-75' : ''"
             />
           </div>
@@ -147,7 +154,7 @@
                 class="flex items-center justify-between w-full"
               >
                 <div
-                  class="flex items-center justify-center w-full border-[1px] border-[#FFFFFF15] rounded-md 2xl:mx-2 xl:mx-1 my-[3px] 2xl:p-1 pl-1 pr-[2px] py-[2px] cursor-pointer"
+                  class="flex items-center phone-portrait:flex-wrap justify-center w-full border-[1px] border-[#FFFFFF15] rounded-md 2xl:mx-2 xl:mx-1 my-[3px] 2xl:p-1 pl-1 pr-[2px] py-[2px] cursor-pointer"
                   :class="store.widgetManagerVars(widget.hash).highlighted ? 'bg-[#CBCBCB64]' : 'bg-[#CBCBCB2A]'"
                   @mouseover="store.widgetManagerVars(widget.hash).highlighted = true"
                   @mouseleave="store.widgetManagerVars(widget.hash).highlighted = false"
@@ -157,7 +164,9 @@
                     class="cursor-grab mr-1 -ml-[1px] opacity-40 2xl:text-[24px] xl:text-[22px] text-[18px]"
                   />
                   <v-divider vertical />
-                  <p class="ml-3 overflow-hidden 2xl:text-sm text-xs text-ellipsis whitespace-nowrap">
+                  <p
+                    class="ml-3 overflow-hidden 2xl:text-sm text-xs text-ellipsis whitespace-nowrap phone-portrait:!ml-1 phone-portrait:w-[calc(100%-2rem)] phone-portrait:whitespace-normal phone-portrait:[overflow-wrap:anywhere]"
+                  >
                     {{ widget.name }}
                   </p>
                   <div class="grow" />
@@ -189,7 +198,7 @@
       >
         <template #title>
           <div
-            class="flex w-[90%] justify-between items-center 2xl:text-[18px] xl:text-[16px] lg:text-[14px] -mb-3 font-normal ml-2"
+            class="flex w-[90%] phone-portrait:w-4/5 phone-portrait:gap-1 justify-between items-center 2xl:text-[18px] xl:text-[16px] lg:text-[14px] phone-portrait:text-sm -mb-3 font-normal ml-2"
           >
             {{ t`Top Bar` }}
             <v-badge
@@ -200,7 +209,7 @@
               "
               color="#3B7B62"
               rounded="md"
-              class="ml-10 2xl:mb-1 opacity-90"
+              class="ml-10 phone-portrait:!ml-0 2xl:mb-1 opacity-90"
               :class="interfaceStore.isLg || interfaceStore.isOnSmallScreen ? 'scale-75' : ''"
             />
           </div>
@@ -229,7 +238,9 @@
                     @mouseleave="store.miniWidgetManagerVars(widget.hash).highlighted = false"
                   >
                     <div class="flex items-center justify-start w-full overflow-auto">
-                      <p class="overflow-hidden select-none text-ellipsis whitespace-nowrap 2xl:text-sm text-xs ml-3">
+                      <p
+                        class="overflow-hidden select-none text-ellipsis whitespace-nowrap 2xl:text-sm text-xs ml-3 phone-portrait:!ml-1 phone-portrait:min-w-0 phone-portrait:whitespace-normal phone-portrait:[overflow-wrap:anywhere]"
+                      >
                         {{ widget.name || widget.component }}
                       </p>
                     </div>
@@ -256,7 +267,7 @@
       >
         <template #title>
           <div
-            class="flex w-[90%] justify-between items-center 2xl:text-[18px] xl:text-[16px] lg:text-[14px] -mb-3 font-normal ml-2"
+            class="flex w-[90%] phone-portrait:w-4/5 phone-portrait:gap-1 justify-between items-center 2xl:text-[18px] xl:text-[16px] lg:text-[14px] phone-portrait:text-sm -mb-3 font-normal ml-2"
           >
             {{ t`Bottom Bar` }}
             <v-badge
@@ -267,7 +278,7 @@
               "
               color="#3B7B62"
               rounded="md"
-              class="ml-10 2xl:mb-1 opacity-90"
+              class="ml-10 phone-portrait:!ml-0 2xl:mb-1 opacity-90"
               :class="interfaceStore.isLg || interfaceStore.isOnSmallScreen ? 'scale-75' : ''"
             />
           </div>
@@ -299,7 +310,9 @@
                     @mouseleave="store.miniWidgetManagerVars(widget.hash).highlighted = false"
                   >
                     <div class="flex items-center justify-start w-full overflow-auto">
-                      <p class="overflow-hidden select-none text-ellipsis whitespace-nowrap 2xl:text-sm text-xs ml-3">
+                      <p
+                        class="overflow-hidden select-none text-ellipsis whitespace-nowrap 2xl:text-sm text-xs ml-3 phone-portrait:!ml-1 phone-portrait:min-w-0 phone-portrait:whitespace-normal phone-portrait:[overflow-wrap:anywhere]"
+                      >
                         {{ widget.name || widget.component }}
                       </p>
                     </div>
@@ -329,14 +342,14 @@
       >
         <template #title>
           <div
-            class="flex w-[90%] justify-between items-center 2xl:text-[18px] xl:text-[16px] lg:text-[14px] -mb-3 font-normal ml-2"
+            class="flex w-[90%] phone-portrait:w-4/5 phone-portrait:gap-1 justify-between items-center 2xl:text-[18px] xl:text-[16px] lg:text-[14px] phone-portrait:text-sm -mb-3 font-normal ml-2"
           >
             {{ miniWidgetContainer.name }}
             <v-badge
               :content="miniWidgetContainer.widgets?.length"
               color="#3B7B62"
               rounded="md"
-              class="ml-10 2xl:mb-1 opacity-90"
+              class="ml-10 phone-portrait:!ml-0 2xl:mb-1 opacity-90"
               :class="interfaceStore.isLg || interfaceStore.isOnSmallScreen ? 'scale-75' : ''"
             />
           </div>
@@ -357,7 +370,9 @@
                   @mouseleave="store.miniWidgetManagerVars(widget.hash).highlighted = false"
                 >
                   <div class="flex items-center justify-start w-full overflow-auto">
-                    <p class="overflow-hidden select-none text-ellipsis whitespace-nowrap 2xl:text-sm text-xs ml-3">
+                    <p
+                      class="overflow-hidden select-none text-ellipsis whitespace-nowrap 2xl:text-sm text-xs ml-3 phone-portrait:!ml-1 phone-portrait:min-w-0 phone-portrait:whitespace-normal phone-portrait:[overflow-wrap:anywhere]"
+                    >
                       {{ widget.name || widget.component }}
                     </p>
                   </div>
@@ -379,19 +394,23 @@
   <div ref="palette" class="flex items-center justify-between edit-panel bottom-panel" :class="{ active: editMode }">
     <div class="w-px h-full bg-[#FFFFFF18]" />
     <div
-      class="flex flex-col items-center short-landscape:min-w-[9.5rem] 2xl:w-[40%] w-[35%] max-w-[280px] h-full text-white 2xl:pr-2 px-1 2xl:py-3 xl:py-4 lg:py-1 overflow-y-auto"
+      class="flex flex-col items-center short-landscape:min-w-[9.5rem] 2xl:w-[40%] w-[35%] phone-portrait:min-w-[9rem] max-w-[280px] h-full text-white 2xl:pr-2 px-1 2xl:py-3 xl:py-4 lg:py-1 overflow-y-auto"
     >
-      <div class="flex flex-col items-center justify-center w-full h-[50%] short-landscape:h-[42%]">
+      <div
+        class="flex flex-col items-center justify-center w-full h-[50%] short-landscape:h-[42%] phone-portrait:h-auto phone-portrait:shrink-0"
+      >
         <div class="w-full">
-          <p class="2xl:text-md text-xs text-center pb-3">{{ t`Widget type:` }}</p>
-          <div class="flex w-full gap-3 mt-1 px-3 short-landscape:gap-1 short-landscape:px-1">
+          <p class="2xl:text-md text-xs text-center pb-3 phone-portrait:!pb-1">{{ t`Widget type:` }}</p>
+          <div
+            class="flex w-full gap-3 mt-1 px-3 short-landscape:gap-1 short-landscape:px-1 phone-portrait:flex-col phone-portrait:!gap-1 phone-portrait:!px-1"
+          >
             <v-btn
               v-for="mode in widgetModes"
               :key="mode"
               size="small"
               variant="flat"
               rounded="md"
-              class="flex-1 min-w-0 text-xs short-landscape:!px-0 short-landscape:!text-[10px] short-landscape:!tracking-normal"
+              class="flex-1 min-w-0 text-xs short-landscape:!px-0 short-landscape:!text-[10px] short-landscape:!tracking-normal phone-portrait:!flex-none phone-portrait:w-full"
               :class="
                 widgetMode === mode ? 'bg-[#3B7B62] text-white' : 'bg-[#27384255] text-[#FFFFFFAA] hover:brightness-125'
               "
@@ -402,29 +421,37 @@
           </div>
         </div>
       </div>
-      <div class="flex flex-col items-center justify-start w-full h-[50%] pl-2">
+      <div
+        class="flex flex-col items-center justify-start w-full h-[50%] phone-portrait:h-auto pl-2 phone-portrait:!pl-0"
+      >
         <div
           v-show="widgetMode === 'Regular'"
-          class="w-[90%] 2xl:text-[16px] text-xs text-center mt-6 short-landscape:mt-2"
+          class="w-[90%] 2xl:text-[16px] text-xs text-center mt-6 short-landscape:mt-2 phone-portrait:!mt-2 phone-portrait:w-full"
         >
           {{ t`To be placed on the main view area` }}
         </div>
-        <div v-show="widgetMode === 'Regular'" class="text-xs mt-3 short-landscape:mt-1 2xl:px-3 px-2 rounded-lg">
+        <div
+          v-show="widgetMode === 'Regular'"
+          class="text-xs mt-3 short-landscape:mt-1 phone-portrait:!mt-1 2xl:px-3 px-2 rounded-lg"
+        >
           {{ t`(Drag card to add)` }}
         </div>
         <div
           v-show="widgetMode === 'Mini'"
-          class="w-[90%] 2xl:text-[16px] text-xs text-center mt-6 short-landscape:mt-2"
+          class="w-[90%] 2xl:text-[16px] text-xs text-center mt-6 short-landscape:mt-2 phone-portrait:!mt-2 phone-portrait:w-full"
         >
           {{ t`To be placed on the top and bottom bars` }}
         </div>
-        <div v-show="widgetMode === 'Mini'" class="text-xs mt-3 short-landscape:mt-1 2xl:px-3 px-2 rounded-lg">
+        <div
+          v-show="widgetMode === 'Mini'"
+          class="text-xs mt-3 short-landscape:mt-1 phone-portrait:!mt-1 2xl:px-3 px-2 rounded-lg"
+        >
           {{ t`(Drag card to add)` }}
         </div>
-        <div v-show="widgetMode === 'Input'" class="mt-6 short-landscape:mt-2">
+        <div v-show="widgetMode === 'Input'" class="mt-6 short-landscape:mt-2 phone-portrait:!mt-2">
           <v-btn
             type="flat"
-            class="bg-[#FFFFFF33] text-white w-[95%] short-landscape:!px-0 short-landscape:!text-[10px] short-landscape:!tracking-normal"
+            class="bg-[#FFFFFF33] text-white w-[95%] short-landscape:!px-0 short-landscape:!text-[10px] short-landscape:!tracking-normal phone-portrait:!px-1 phone-portrait:!text-[10px] phone-portrait:!tracking-normal"
             @click="addContainer"
             >{{ t`Add new container` }}
           </v-btn>
@@ -540,7 +567,7 @@
   </div>
   <teleport to="body">
     <GlassModal :is-visible="viewRenameDialogRevealed" class="rounded-lg">
-      <v-card class="bg-transparent text-white w-[36rem] pt-6 px-4 pb-2">
+      <v-card class="bg-transparent text-white w-[36rem] phone-portrait:max-w-[calc(100dvw-3.5rem)] pt-6 px-4 pb-2">
         <v-card-text>
           <p>{{ t`New view name` }}</p>
           <v-text-field v-model="newViewName" counter="25" variant="filled" />
@@ -1281,6 +1308,22 @@ const onRegularWidgetDragEnd = (widget: InternalWidgetSetupInfo, event: DragEven
 .bottom-panel.active {
   bottom: 0%;
 }
+@screen phone-portrait {
+  .left-panel {
+    width: var(--edit-sidebar-width);
+    left: calc(-1 * var(--edit-sidebar-width));
+  }
+
+  .left-panel.active {
+    left: 0;
+  }
+
+  .bottom-panel {
+    --edit-palette-height: var(--portrait-palette-height);
+    width: 100%;
+  }
+}
+
 .v-expansion-panel {
   background-color: rgba(0, 0, 0, 0);
   color: white;
