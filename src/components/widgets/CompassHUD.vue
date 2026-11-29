@@ -44,7 +44,11 @@
       </div>
     </div>
   </div>
-  <v-dialog v-model="widgetStore.widgetManagerVars(widget.hash).configMenuOpen" min-width="400" max-width="35%">
+  <v-dialog
+    v-model="widgetStore.widgetManagerVars(widget.hash).configMenuOpen"
+    min-width="min(400px, calc(100% - 48px))"
+    max-width="35%"
+  >
     <v-card class="px-8 pb-2 pt-2" :style="interfaceStore.globalGlassMenuStyles">
       <v-card-title class="text-center">{{ t`HUD Compass widget config` }}</v-card-title>
       <v-btn

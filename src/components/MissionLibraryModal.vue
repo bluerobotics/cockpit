@@ -4,7 +4,7 @@
       <div class="mission-modal" :style="[interfaceStore.globalGlassMenuStyles, interfaceStore.glassMenuCssVars]">
         <div class="modal-content">
           <!-- Left Vertical Menu -->
-          <div class="flex flex-col justify-between h-full px-5 py-3 align-center">
+          <div class="flex flex-col justify-between h-full px-5 py-3 align-center xs:px-2">
             <div class="flex flex-col justify-between pt-2 align-center gap-y-8">
               <button
                 v-for="entry in SECTIONS"
@@ -47,7 +47,7 @@
             <div
               v-else-if="missionStore.savedMissions.length > 0"
               class="grid gap-4 flex-1 min-h-0 overflow-y-auto w-full pt-4 px-6 pb-4 content-start"
-              style="grid-template-columns: repeat(auto-fill, minmax(180px, 1fr))"
+              style="grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr))"
             >
               <div
                 v-for="mission in missionStore.savedMissions"
@@ -696,7 +696,6 @@ const onImportFileSelected = (event: Event): void => {
   transform: translate(-50%, -50%);
   width: 860px;
   height: 650px;
-  min-width: 600px;
   max-width: 90%;
   max-height: 90vh;
   border: 1px solid #cbcbcb33;

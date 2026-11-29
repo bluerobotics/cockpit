@@ -2,7 +2,11 @@
   <div class="main">
     <canvas ref="canvasRef" :width="canvasSize.width" :height="canvasSize.height" />
   </div>
-  <v-dialog v-model="widgetStore.widgetManagerVars(widget.hash).configMenuOpen" min-width="400" max-width="45%">
+  <v-dialog
+    v-model="widgetStore.widgetManagerVars(widget.hash).configMenuOpen"
+    min-width="min(400px, calc(100% - 48px))"
+    max-width="45%"
+  >
     <v-card class="pa-4" :style="interfaceStore.globalGlassMenuStyles" style="border-radius: 15px">
       <v-card-title class="text-center">{{ t`Attitude widget config` }}</v-card-title>
       <v-card-text>
