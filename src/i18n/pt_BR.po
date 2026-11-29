@@ -1561,6 +1561,10 @@ msgstr "Sempre mostrar os números dos waypoints"
 msgid "Always switch to Flight Mode"
 msgstr "Sempre mudar para o modo de voo"
 
+#: src/libs/units.ts
+msgid "Amperes"
+msgstr "Amperes"
+
 #: src/views/ConfigurationAlertsView.vue
 msgid ""
 "Amy reverts to the built-in voice, and the others are removed until "
@@ -2097,6 +2101,10 @@ msgstr "Opacidade do fundo:"
 #: src/components/VideoLibraryModal.vue
 msgid "Backup raw data"
 msgstr "Backup dos dados brutos"
+
+#: src/libs/units.ts
+msgid "Bar"
+msgstr "Bar"
 
 #: src/libs/terrain/sources.ts
 msgid ""
@@ -2693,6 +2701,10 @@ msgstr ""
 #: src/components/poi/PoiManager.vue
 msgid "Car"
 msgstr "Carro"
+
+#: src/libs/units.ts
+msgid "Celsius"
+msgstr "Celsius"
 
 #: src/components/widgets/Attitude.vue
 msgid "Center circle radius"
@@ -4619,6 +4631,10 @@ msgstr "Visualizações padrão (${ 0 })"
 msgid "Defines the initial center and zoom level for the map."
 msgstr "Define o centro e o nível de zoom iniciais do mapa."
 
+#: src/libs/units.ts
+msgid "Degrees"
+msgstr "Graus"
+
 #: src/components/InputElementConfig.vue
 #: src/components/MissionLibraryModal.vue
 #: src/components/UserNameInputDialog.vue
@@ -5901,6 +5917,10 @@ msgstr "Olhos"
 msgid "Eyes ${ 0 } m, moves with the base station"
 msgstr "Olhos a ${ 0 } m, acompanha a estação base"
 
+#: src/libs/units.ts
+msgid "Fahrenheit"
+msgstr "Fahrenheit"
+
 #: src/components/UserNameInputDialog.vue
 #, javascript-format
 msgid "Failed deleting '${ 0 }'"
@@ -6157,6 +6177,10 @@ msgstr "Falha ao gravar ${ 0 }: ${ 1 }"
 #, javascript-format
 msgid "Farthest point ${ 0 } of ${ 1 } tether"
 msgstr ""
+
+#: src/libs/units.ts
+msgid "Feet"
+msgstr "Pés"
 
 #: src/components/geofence/GeoFenceEnforcementControl.vue
 msgid "Fence enforcement can only be toggled on ArduPilot vehicles"
@@ -6878,6 +6902,10 @@ msgstr ""
 msgid "Heatmap intensity"
 msgstr "Intensidade do mapa de calor"
 
+#: src/libs/units.ts
+msgid "Hectopascal"
+msgstr "Hectopascal"
+
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Height above home"
 msgstr "Altura acima do Home"
@@ -7429,6 +7457,10 @@ msgstr ""
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "Imaging sensors:"
 msgstr ""
+
+#: src/views/ConfigurationUIView.vue
+msgid "Imperial"
+msgstr "Imperial"
 
 #: src/components/MissionLibraryModal.vue
 #: src/components/terrain/TerrainLibrarySection.vue
@@ -8082,6 +8114,18 @@ msgstr "Altura segura mantida: elevou ${ 0 } e abaixou ${ 1 }."
 #, javascript-format
 msgid "Kept a safe height: raised ${ 0 }."
 msgstr "Altura segura mantida: elevou ${ 0 }."
+
+#: src/libs/units.ts
+msgid "Kilometers per hour"
+msgstr "Quilômetros por hora"
+
+#: src/libs/units.ts
+msgid "Kilopascal"
+msgstr "Quilopascal"
+
+#: src/libs/units.ts
+msgid "Knots"
+msgstr "Nós"
 
 #: src/components/custom-widget-elements/Label.vue
 msgid "Label"
@@ -8889,11 +8933,27 @@ msgstr "As mensagens devem estar no formato"
 msgid "Messages:"
 msgstr "Mensagens:"
 
+#: src/libs/units.ts
+msgid "Meters"
+msgstr "Metros"
+
+#: src/libs/units.ts
+msgid "Meters per second"
+msgstr "Metros por segundo"
+
+#: src/views/ConfigurationUIView.vue
+msgid "Metric"
+msgstr "Métrico"
+
 #: src/composables/useVoiceRecorder.ts
 msgid ""
 "Microphone access needs the Standalone app, or Cockpit opened over HTTPS or "
 "localhost."
 msgstr ""
+
+#: src/libs/units.ts
+msgid "Miles per hour"
+msgstr "Milhas por hora"
 
 #: src/components/joysticks/AxisRangeWarningDialog.vue
 #: src/components/widgets/Plotter.vue
@@ -9342,6 +9402,14 @@ msgstr "O nome é obrigatório"
 #: src/components/widgets/CollapsibleContainer.vue
 msgid "Name:"
 msgstr "Nome:"
+
+#: src/views/ConfigurationUIView.vue
+msgid "Nautical"
+msgstr "Náutico"
+
+#: src/libs/units.ts
+msgid "Nautical miles"
+msgstr "Milhas náuticas"
 
 #: src/components/widgets/DoItYourself.vue
 msgid "Navigate between editors using Cmd/Ctrl + Option/Alt + ↑/↓"
@@ -10481,6 +10549,10 @@ msgstr "POI não encontrado."
 #: src/components/widgets/MiniMap.vue
 msgid "POI position unavailable"
 msgstr "Posição do POI indisponível"
+
+#: src/libs/units.ts
+msgid "PSI"
+msgstr "PSI"
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid ""
@@ -13027,6 +13099,18 @@ msgstr "Velocidade"
 #: src/composables/terrain/useSurveyCompensation.ts
 msgid "Split the area into smaller surveys or pick a sensor with a wider view."
 msgstr ""
+
+#: src/libs/units.ts
+msgid "Square feet"
+msgstr "Pés quadrados"
+
+#: src/libs/units.ts
+msgid "Square meters"
+msgstr "Metros quadrados"
+
+#: src/libs/units.ts
+msgid "Square nautical miles"
+msgstr "Milhas náuticas quadradas"
 
 #: src/components/VideoPlayerStatsForNerds.vue
 msgid "Stalls"
@@ -16174,6 +16258,10 @@ msgstr ""
 #: src/views/ConfigurationAlertsView.vue
 msgid "Voice system not working: no speech voice found."
 msgstr "O sistema de voz não está funcionando: nenhuma voz de fala encontrada."
+
+#: src/libs/units.ts
+msgid "Volts"
+msgstr "Volts"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Wait"
