@@ -673,9 +673,17 @@ msgstr "@ 光标："
 msgid "A POI's ID can't be changed after creation"
 msgstr "POI 的 ID 创建后不可更改"
 
+#: src/components/configuration/HttpRequestActionConfig.vue
+msgid "A URL parameter with this key already exists"
+msgstr "已存在使用此键的 URL 参数"
+
 #: src/components/CameraReplacementDialog.vue
 msgid "A camera used by your widgets is gone, and another one is available."
 msgstr "您的小部件使用的摄像头已不存在，但有另一个摄像头可用。"
+
+#: src/components/configuration/HttpRequestActionConfig.vue
+msgid "A header with this key already exists"
+msgstr "已存在使用此键的请求头"
 
 #: src/stores/mainVehicle.ts
 msgid ""
@@ -4887,6 +4895,10 @@ msgstr "编辑兴趣点"
 msgid "Edit URL"
 msgstr "编辑 URL"
 
+#: src/components/configuration/HttpRequestActionConfig.vue
+msgid "Edit URL parameter"
+msgstr "编辑 URL 参数"
+
 #: src/components/DataLakeVariableDialog.vue
 msgid "Edit Variable"
 msgstr "编辑变量"
@@ -4900,6 +4912,10 @@ msgstr "编辑变量值"
 #: src/components/configuration/MavlinkMessageActionConfig.vue
 msgid "Edit action"
 msgstr "编辑动作"
+
+#: src/components/configuration/HttpRequestActionConfig.vue
+msgid "Edit header"
+msgstr "编辑请求头"
 
 #: src/components/vehicle-defaults/VehicleDefaultsAutoImportModal.vue
 #: src/components/vehicle-defaults/VehicleDefaultsAutoWizardDonePanel.vue
