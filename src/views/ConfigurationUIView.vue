@@ -205,9 +205,9 @@
                       <v-radio
                         v-for="system in selectableUnitSystems"
                         :key="system"
-                        :label="system"
+                        :label="unitSystemNames[system]"
                         :value="system"
-                        class="capitalize mr-6"
+                        class="mr-6"
                       />
                     </v-radio-group>
                     <span v-if="currentUnitSystem === UnitSystem.Custom" class="text-sm opacity-60">
@@ -355,6 +355,12 @@ const shownUnitChoices = computed(() => {
 })
 
 const selectableUnitSystems = Object.keys(unitSystems) as (keyof typeof unitSystems)[]
+
+const unitSystemNames: Record<keyof typeof unitSystems, string> = {
+  [UnitSystem.Metric]: t`Metric`,
+  [UnitSystem.Imperial]: t`Imperial`,
+  [UnitSystem.Nautical]: t`Nautical`,
+}
 
 const currentUnitSystem = computed(() => unitSystemFromPreferences(interfaceStore.displayUnitPreferences))
 

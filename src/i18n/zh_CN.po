@@ -1438,6 +1438,10 @@ msgstr "始终显示航点编号"
 msgid "Always switch to Flight Mode"
 msgstr "总是切换到飞行模式"
 
+#: src/libs/units.ts
+msgid "Amperes"
+msgstr "安培"
+
 #: src/views/ConfigurationAlertsView.vue
 msgid ""
 "Amy reverts to the built-in voice, and the others are removed until "
@@ -1931,6 +1935,10 @@ msgstr "背景不透明度："
 #: src/components/VideoLibraryModal.vue
 msgid "Backup raw data"
 msgstr "备份原始数据"
+
+#: src/libs/units.ts
+msgid "Bar"
+msgstr "巴"
 
 #: src/libs/terrain/sources.ts
 msgid ""
@@ -2497,6 +2505,10 @@ msgstr "捕获与主连接交换的每条 MAVLink 消息（包括接收和发送
 #: src/components/poi/PoiManager.vue
 msgid "Car"
 msgstr "汽车"
+
+#: src/libs/units.ts
+msgid "Celsius"
+msgstr "摄氏度"
 
 #: src/components/widgets/Attitude.vue
 msgid "Center circle radius"
@@ -4286,6 +4298,10 @@ msgstr "默认视图 (${ 0 })"
 msgid "Defines the initial center and zoom level for the map."
 msgstr "定义地图的初始中心和缩放级别。"
 
+#: src/libs/units.ts
+msgid "Degrees"
+msgstr "度"
+
 #: src/components/InputElementConfig.vue
 #: src/components/MissionLibraryModal.vue
 #: src/components/UserNameInputDialog.vue
@@ -5498,6 +5514,10 @@ msgstr "眼高"
 msgid "Eyes ${ 0 } m, moves with the base station"
 msgstr "眼高 ${ 0 } m，随基站移动"
 
+#: src/libs/units.ts
+msgid "Fahrenheit"
+msgstr "华氏度"
+
 #: src/components/UserNameInputDialog.vue
 #, javascript-format
 msgid "Failed deleting '${ 0 }'"
@@ -5746,6 +5766,10 @@ msgstr "写入 ${ 0 } 失败：${ 1 }"
 #, javascript-format
 msgid "Farthest point ${ 0 } of ${ 1 } tether"
 msgstr ""
+
+#: src/libs/units.ts
+msgid "Feet"
+msgstr "英尺"
 
 #: src/components/geofence/GeoFenceEnforcementControl.vue
 msgid "Fence enforcement can only be toggled on ArduPilot vehicles"
@@ -6414,6 +6438,10 @@ msgstr ""
 msgid "Heatmap intensity"
 msgstr "热力图强度"
 
+#: src/libs/units.ts
+msgid "Hectopascal"
+msgstr "百帕"
+
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Height above home"
 msgstr "高于起点的高度"
@@ -6902,6 +6930,10 @@ msgstr ""
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "Imaging sensors:"
 msgstr ""
+
+#: src/views/ConfigurationUIView.vue
+msgid "Imperial"
+msgstr "英制"
 
 #: src/components/MissionLibraryModal.vue
 #: src/components/terrain/TerrainLibrarySection.vue
@@ -7518,6 +7550,18 @@ msgstr "已保持安全高度：升高了 ${ 0 }，降低了 ${ 1 }。"
 #, javascript-format
 msgid "Kept a safe height: raised ${ 0 }."
 msgstr "已保持安全高度：升高了 ${ 0 }。"
+
+#: src/libs/units.ts
+msgid "Kilometers per hour"
+msgstr "千米每小时"
+
+#: src/libs/units.ts
+msgid "Kilopascal"
+msgstr "千帕"
+
+#: src/libs/units.ts
+msgid "Knots"
+msgstr "节"
 
 #: src/components/custom-widget-elements/Label.vue
 msgid "Label"
@@ -8282,11 +8326,27 @@ msgstr "消息应为格式"
 msgid "Messages:"
 msgstr "消息数："
 
+#: src/libs/units.ts
+msgid "Meters"
+msgstr "米"
+
+#: src/libs/units.ts
+msgid "Meters per second"
+msgstr "米每秒"
+
+#: src/views/ConfigurationUIView.vue
+msgid "Metric"
+msgstr "公制"
+
 #: src/composables/useVoiceRecorder.ts
 msgid ""
 "Microphone access needs the Standalone app, or Cockpit opened over HTTPS or "
 "localhost."
 msgstr ""
+
+#: src/libs/units.ts
+msgid "Miles per hour"
+msgstr "英里每小时"
 
 #: src/components/joysticks/AxisRangeWarningDialog.vue
 #: src/components/widgets/Plotter.vue
@@ -8716,6 +8776,14 @@ msgstr "名称为必填项"
 #: src/components/widgets/CollapsibleContainer.vue
 msgid "Name:"
 msgstr "名称："
+
+#: src/views/ConfigurationUIView.vue
+msgid "Nautical"
+msgstr "航海制"
+
+#: src/libs/units.ts
+msgid "Nautical miles"
+msgstr "海里"
 
 #: src/components/widgets/DoItYourself.vue
 msgid "Navigate between editors using Cmd/Ctrl + Option/Alt + ↑/↓"
@@ -9768,6 +9836,10 @@ msgstr "未找到兴趣点。"
 #: src/components/widgets/MiniMap.vue
 msgid "POI position unavailable"
 msgstr "兴趣点位置不可用"
+
+#: src/libs/units.ts
+msgid "PSI"
+msgstr "磅力每平方英寸"
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid ""
@@ -12166,6 +12238,18 @@ msgstr "速度"
 #: src/composables/terrain/useSurveyCompensation.ts
 msgid "Split the area into smaller surveys or pick a sensor with a wider view."
 msgstr ""
+
+#: src/libs/units.ts
+msgid "Square feet"
+msgstr "平方英尺"
+
+#: src/libs/units.ts
+msgid "Square meters"
+msgstr "平方米"
+
+#: src/libs/units.ts
+msgid "Square nautical miles"
+msgstr "平方海里"
 
 #: src/components/VideoPlayerStatsForNerds.vue
 msgid "Stalls"
@@ -14984,6 +15068,10 @@ msgstr "语音系统未正常工作。请检查警报设置中的警报语音。
 #: src/views/ConfigurationAlertsView.vue
 msgid "Voice system not working: no speech voice found."
 msgstr "语音系统未正常工作：未找到语音。"
+
+#: src/libs/units.ts
+msgid "Volts"
+msgstr "伏特"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Wait"

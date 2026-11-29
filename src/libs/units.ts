@@ -1,4 +1,5 @@
 import { createUnit, Unit, unit } from 'mathjs'
+import { t } from 'ttag'
 
 // Knots and nautical miles are what marine operators ask for and mathjs knows neither. Overriding keeps a hot
 // module reload from throwing on the second definition.
@@ -163,45 +164,49 @@ interface DisplayUnitInfo {
 const metricOrNautical = [UnitSystem.Metric, UnitSystem.Nautical]
 
 const displayUnits: Record<DisplayUnit, DisplayUnitInfo> = {
-  [DistanceDisplayUnit.Meters]: { prettyName: 'Meters', abbreviation: 'm', systems: metricOrNautical },
-  [DistanceDisplayUnit.Feet]: { prettyName: 'Feet', abbreviation: 'ft', systems: [UnitSystem.Imperial] },
+  [DistanceDisplayUnit.Meters]: { prettyName: t`Meters`, abbreviation: 'm', systems: metricOrNautical },
+  [DistanceDisplayUnit.Feet]: { prettyName: t`Feet`, abbreviation: 'ft', systems: [UnitSystem.Imperial] },
   [DistanceDisplayUnit.NauticalMiles]: {
-    prettyName: 'Nautical miles',
+    prettyName: t`Nautical miles`,
     abbreviation: 'nmi',
     systems: [UnitSystem.Nautical],
   },
-  [AreaDisplayUnit.SquareMeters]: { prettyName: 'Square meters', abbreviation: 'm²', systems: [UnitSystem.Metric] },
-  [AreaDisplayUnit.SquareFeet]: { prettyName: 'Square feet', abbreviation: 'ft²', systems: [UnitSystem.Imperial] },
+  [AreaDisplayUnit.SquareMeters]: { prettyName: t`Square meters`, abbreviation: 'm²', systems: [UnitSystem.Metric] },
+  [AreaDisplayUnit.SquareFeet]: { prettyName: t`Square feet`, abbreviation: 'ft²', systems: [UnitSystem.Imperial] },
   [AreaDisplayUnit.SquareNauticalMiles]: {
-    prettyName: 'Square nautical miles',
+    prettyName: t`Square nautical miles`,
     abbreviation: 'nmi²',
     systems: [UnitSystem.Nautical],
   },
   [SpeedDisplayUnit.MetersPerSecond]: {
-    prettyName: 'Meters per second',
+    prettyName: t`Meters per second`,
     abbreviation: 'm/s',
     systems: [UnitSystem.Metric],
   },
   [SpeedDisplayUnit.KilometersPerHour]: {
-    prettyName: 'Kilometers per hour',
+    prettyName: t`Kilometers per hour`,
     abbreviation: 'km/h',
     systems: [UnitSystem.Metric],
   },
-  [SpeedDisplayUnit.Knots]: { prettyName: 'Knots', abbreviation: 'kn', systems: [UnitSystem.Nautical] },
+  [SpeedDisplayUnit.Knots]: { prettyName: t`Knots`, abbreviation: 'kn', systems: [UnitSystem.Nautical] },
   [SpeedDisplayUnit.MilesPerHour]: {
-    prettyName: 'Miles per hour',
+    prettyName: t`Miles per hour`,
     abbreviation: 'mph',
     systems: [UnitSystem.Imperial],
   },
-  [TemperatureDisplayUnit.Celsius]: { prettyName: 'Celsius', abbreviation: '°C', systems: metricOrNautical },
-  [TemperatureDisplayUnit.Fahrenheit]: { prettyName: 'Fahrenheit', abbreviation: '°F', systems: [UnitSystem.Imperial] },
-  [PressureDisplayUnit.HectoPascal]: { prettyName: 'Hectopascal', abbreviation: 'hPa', systems: metricOrNautical },
-  [PressureDisplayUnit.KiloPascal]: { prettyName: 'Kilopascal', abbreviation: 'kPa', systems: metricOrNautical },
-  [PressureDisplayUnit.Bar]: { prettyName: 'Bar', abbreviation: 'bar', systems: metricOrNautical },
-  [PressureDisplayUnit.Psi]: { prettyName: 'PSI', abbreviation: 'psi', systems: [UnitSystem.Imperial] },
-  [FixedDisplayUnit.Degrees]: { prettyName: 'Degrees', abbreviation: '°', systems: [] },
-  [FixedDisplayUnit.Amperes]: { prettyName: 'Amperes', abbreviation: 'A', systems: [] },
-  [FixedDisplayUnit.Volts]: { prettyName: 'Volts', abbreviation: 'V', systems: [] },
+  [TemperatureDisplayUnit.Celsius]: { prettyName: t`Celsius`, abbreviation: '°C', systems: metricOrNautical },
+  [TemperatureDisplayUnit.Fahrenheit]: {
+    prettyName: t`Fahrenheit`,
+    abbreviation: '°F',
+    systems: [UnitSystem.Imperial],
+  },
+  [PressureDisplayUnit.HectoPascal]: { prettyName: t`Hectopascal`, abbreviation: 'hPa', systems: metricOrNautical },
+  [PressureDisplayUnit.KiloPascal]: { prettyName: t`Kilopascal`, abbreviation: 'kPa', systems: metricOrNautical },
+  [PressureDisplayUnit.Bar]: { prettyName: t`Bar`, abbreviation: 'bar', systems: metricOrNautical },
+  [PressureDisplayUnit.Psi]: { prettyName: t`PSI`, abbreviation: 'psi', systems: [UnitSystem.Imperial] },
+  [FixedDisplayUnit.Degrees]: { prettyName: t`Degrees`, abbreviation: '°', systems: [] },
+  [FixedDisplayUnit.Amperes]: { prettyName: t`Amperes`, abbreviation: 'A', systems: [] },
+  [FixedDisplayUnit.Volts]: { prettyName: t`Volts`, abbreviation: 'V', systems: [] },
 }
 
 export const unitPrettyName = Object.fromEntries(
