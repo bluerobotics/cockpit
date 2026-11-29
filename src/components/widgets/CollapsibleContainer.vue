@@ -165,8 +165,10 @@
   <Teleport to="body">
     <v-dialog v-model="widgetStore.widgetManagerVars(widget.hash).configMenuOpen" persistent>
       <GlassModal :is-visible="widgetStore.widgetManagerVars(widget.hash).configMenuOpen">
-        <v-card class="px-8 pb-6 pt-2 rounded-lg w-[400px] bg-transparent">
-          <v-card-title class="text-center -mt-1">{{ t`Custom Widget options` }}</v-card-title>
+        <v-card class="px-8 pb-6 pt-2 rounded-lg w-[min(400px,calc(100dvw-3rem))] bg-transparent">
+          <v-card-title class="text-center xs:!whitespace-normal xs:pr-8 -mt-1">{{
+            t`Custom Widget options`
+          }}</v-card-title>
           <v-btn
             class="absolute top-3 right-0 text-lg rounded-full"
             variant="text"

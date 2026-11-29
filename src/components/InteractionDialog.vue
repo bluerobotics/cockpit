@@ -8,7 +8,7 @@
   >
     <v-card
       :width="maxWidth || 'auto'"
-      class="main-dialog px-2 rounded-lg"
+      class="main-dialog max-w-full px-2 rounded-lg"
       :style="interfaceStore.globalGlassMenuStyles"
     >
       <v-card-title>

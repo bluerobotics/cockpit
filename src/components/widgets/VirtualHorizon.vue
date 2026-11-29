@@ -7,7 +7,11 @@
       class="rounded-[15%] bg-slate-950/70"
     ></canvas>
   </div>
-  <v-dialog v-model="widgetStore.widgetManagerVars(widget.hash).configMenuOpen" min-width="400" max-width="45%">
+  <v-dialog
+    v-model="widgetStore.widgetManagerVars(widget.hash).configMenuOpen"
+    min-width="min(400px, calc(100% - 48px))"
+    max-width="45%"
+  >
     <v-card class="pa-4" :style="interfaceStore.globalGlassMenuStyles">
       <v-card-title class="text-center">{{ t`Virtual horizon config` }}</v-card-title>
       <v-btn

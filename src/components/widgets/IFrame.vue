@@ -124,7 +124,11 @@
         </div>
       </teleport>
     </div>
-    <v-dialog v-model="widgetStore.widgetManagerVars(widget.hash).configMenuOpen" min-width="600" max-width="45%">
+    <v-dialog
+      v-model="widgetStore.widgetManagerVars(widget.hash).configMenuOpen"
+      min-width="min(600px, calc(100% - 48px))"
+      max-width="45%"
+    >
       <v-card class="pa-2" :style="interfaceStore.globalGlassMenuStyles">
         <v-card-title class="text-center">{{ t`Settings` }}</v-card-title>
         <v-card-text>

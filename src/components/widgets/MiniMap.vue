@@ -64,7 +64,11 @@
     </div>
   </div>
 
-  <v-dialog v-model="widgetStore.widgetManagerVars(widget.hash).configMenuOpen" min-width="400" max-width="35%">
+  <v-dialog
+    v-model="widgetStore.widgetManagerVars(widget.hash).configMenuOpen"
+    min-width="min(400px, calc(100% - 48px))"
+    max-width="35%"
+  >
     <v-card class="py-2 px-5" :style="interfaceStore.globalGlassMenuStyles">
       <v-card-title class="text-center">{{ t`MiniMap widget settings` }}</v-card-title>
       <v-btn

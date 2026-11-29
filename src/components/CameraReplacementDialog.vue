@@ -8,7 +8,7 @@
     @update:show-dialog="handleDialogClose"
   >
     <template #content>
-      <div class="flex flex-col gap-4 min-w-[340px]">
+      <div class="flex flex-col gap-4 min-w-[min(340px,100%)]">
         <p class="text-sm text-gray-300">
           {{
             t`We noticed that a stream used by your widgets is no longer available, but a new stream has appeared. This usually happens when replacing a camera. Would you like to update your widgets to use the new stream?`

@@ -6,7 +6,7 @@
     storage-key="cockpit-tutorial-modal"
     is-persistent
   >
-    <div class="w-[600px]" :class="tallContent ? 'h-[350px]' : 'h-[280px]'">
+    <div class="w-[min(600px,calc(100dvw-3.5rem))]" :class="tallContent ? 'h-[350px]' : 'h-[280px]'">
       <v-window v-model="currentTutorialStep" class="w-full h-full cursor-move" reverse>
         <v-window-item v-for="step in steps" :key="step.id" :value="step.id" class="flex justify-center items-center">
           <v-timeline direction="horizontal" class="custom-timeline">
@@ -59,17 +59,19 @@
         @click="closeTutorial"
       ></v-btn>
     </div>
-    <div class="fixed bottom-0 flex justify-between w-full -ml-5 pa-4">
+    <div
+      class="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-y-1 p-4 xs:static xs:p-0 xs:pt-2"
+    >
       <v-btn v-if="currentTutorialStep > 1" variant="text" @click="backTutorialStep">{{ t`Previous` }}</v-btn>
       <v-btn
         variant="text"
-        :class="{ 'mr-11 opacity-[50%]': currentTutorialStep > 1 }"
+        :class="{ 'opacity-[50%] mr-11 xs:mr-0': currentTutorialStep > 1 }"
         @click="toggleShowTutorialOnStartup"
         >{{ interfaceStore.userHasSeenTutorial ? t`Show on startup` : t`Don't show again` }}</v-btn
       >
       <v-btn
         variant="flat"
-        class="bg-[#3B78A8] opacity-1 shadow-md"
+        class="bg-[#3B78A8] opacity-1 shadow-md xs:ml-auto"
         @click="nextTutorialStep"
         @keydown.enter="nextTutorialStep"
       >

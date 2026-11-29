@@ -10,8 +10,14 @@
     </div>
   </div>
   <v-dialog v-model="widgetStore.miniWidgetManagerVars(miniWidget.hash).configMenuOpen" width="auto">
-    <v-card class="pa-4 text-white w-[400px]" style="border-radius: 15px" :style="interfaceStore.globalGlassMenuStyles">
-      <v-card-title class="text-center">{{ t`Relative Altitude Indicator Config` }}</v-card-title>
+    <v-card
+      class="pa-4 text-white w-[min(400px,calc(100dvw-3rem))]"
+      style="border-radius: 15px"
+      :style="interfaceStore.globalGlassMenuStyles"
+    >
+      <v-card-title class="text-center xs:!whitespace-normal xs:pr-8">{{
+        t`Relative Altitude Indicator Config`
+      }}</v-card-title>
       <v-card-text class="flex flex-col gap-y-4">
         <div class="absolute top-2 right-2 z-10">
           <v-btn

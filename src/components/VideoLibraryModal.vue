@@ -4,7 +4,7 @@
       <div class="video-modal" :style="interfaceStore.globalGlassMenuStyles">
         <div class="modal-content">
           <!-- Left Vertical Menu -->
-          <div class="flex flex-col justify-between h-full px-5 py-3 align-center">
+          <div class="flex flex-col justify-between h-full px-5 py-3 align-center xs:px-2">
             <div class="flex flex-col justify-between pt-2 align-center gap-y-8">
               <button
                 v-for="button in menuButtons"
@@ -82,7 +82,7 @@
               <div
                 v-if="availablePictures.length > 0"
                 class="grid gap-4 flex-1 min-h-0 overflow-y-auto w-full pt-6 px-6 content-start"
-                style="grid-template-columns: repeat(auto-fill, minmax(150px, 1fr))"
+                style="grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr))"
               >
                 <div
                   v-for="picture in availablePictures"
@@ -92,7 +92,7 @@
                 >
                   <div
                     :class="[
-                      'relative w-[178px] aspect-video overflow-hidden',
+                      'relative w-[178px] max-w-full aspect-video overflow-hidden',
                       'border-4 border-white rounded-md cursor-pointer transition duration-75 ease-in',
                       selectedPicSet.has(picture.filename) ? 'border-opacity-40' : 'border-opacity-10',
                     ]"
@@ -1537,8 +1537,8 @@ onBeforeUnmount(() => {
   transform: translate(-50%, -50%);
   width: 860px;
   height: 650px;
-  min-width: 600px;
   max-width: 90%;
+  max-height: 90dvh;
   border: 1px solid #cbcbcb33;
   border-radius: 12px;
   box-shadow: 0px 4px 4px 0px #0000004c, 0px 8px 12px 6px #00000026;
