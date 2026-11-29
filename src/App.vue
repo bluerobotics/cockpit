@@ -76,7 +76,11 @@
           </div>
           <MissionPlanningView v-if="baseRouteName === 'Mission planning'" />
         </div>
-        <EditMenu :edit-mode="widgetStore.editingMode" @update:edit-mode="setEditMode" />
+        <EditMenu
+          :edit-mode="widgetStore.editingMode"
+          @update:edit-mode="setEditMode"
+          @palette-resize="editPaletteHeight = $event"
+        />
       </div>
     </v-main>
   </v-app>
@@ -125,7 +129,7 @@
 </template>
 
 <script setup lang="ts">
-import { useStorage, useThrottleFn } from '@vueuse/core'
+import { useElementSize, useStorage, useThrottleFn } from '@vueuse/core'
 import { t } from 'ttag'
 import { type Component, computed, onBeforeMount, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
@@ -390,7 +394,14 @@ watch(
   }
 )
 
-const routerSection = ref()
+const routerSection = ref<HTMLElement>()
+const { height: routerHeight } = useElementSize(routerSection)
+const editPaletteHeight = ref(0)
+const editViewScale = computed(() => {
+  if (!routerHeight.value) return 0.78
+  // Scale the entire canvas to leave room for the palette without changing widget layout dimensions.
+  return Math.max(0, Math.min(0.78, 1 - editPaletteHeight.value / routerHeight.value))
+})
 const currentSelectedViewName = computed(() => widgetStore.currentView.name)
 
 // Control showing mouse
@@ -501,7 +512,14 @@ body.hide-cursor {
   position: relative;
 }
 
+@screen short-landscape {
+  .router-view:has(> .main-view.edit-mode) {
+    background-color: #031c2b;
+  }
+}
+
 .main-view {
+  transform-origin: top right;
   transition: all 0.2s;
   width: 100%;
   height: 100%;
@@ -511,9 +529,7 @@ body.hide-cursor {
 }
 
 .main-view.edit-mode {
-  transform: scale(0.78);
-  right: -11%;
-  top: -11%;
+  transform: scale(v-bind('editViewScale'));
 }
 
 /* A scale of 0.78 leaves a seam a 1px overlap does not cover, so tiles overlap by 2px. This replaces the mini map's overlap while edit mode is on. */

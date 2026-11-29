@@ -13,6 +13,7 @@ module.exports = {
         spacing: 'margin, padding',
       },
       screens: {
+        'short-landscape': { raw: '(orientation: landscape) and (max-height: 500px)' },
         'xs': { max: '719px' }, // Extra small devices (5-6" mobile screens in landscape)
         'sm': { min: '720px', max: '979px' }, // Small devices (6-7" mobile screens in landscape)
         'md': { min: '980px', max: '1279px' }, // Medium devices (7-10" tablets in landscape)
