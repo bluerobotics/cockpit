@@ -18,7 +18,7 @@
       :style="{ top: `${guideOffsetInBand(guide)}%` }"
     />
   </div>
-  <div ref="outerWidgetRef" class="outerWidget">
+  <div ref="outerWidgetRef" class="outerWidget" @pointermove="lastPointerType = $event.pointerType">
     <div
       v-if="widgetHasOwnContextMenu[widget.component as WidgetType]"
       class="innerWidget"
@@ -38,7 +38,7 @@
       <slot></slot>
     </div>
     <v-btn
-      v-if="widgetStore.editingMode && hoveringWidgetOrOverlay"
+      v-if="showMaximizeButton"
       v-tooltip="fullScreenToggleLabel"
       :icon="isWidgetFullScreen ? 'mdi-fullscreen-exit' : 'mdi-fullscreen'"
       :aria-label="fullScreenToggleLabel"
@@ -46,8 +46,8 @@
       class="editing-buttons"
       size="32"
       variant="text"
-      @pointerdown.stop
-      @click="widgetStore.toggleFullScreen(widget)"
+      @pointerdown="handleMaximizePointerDown"
+      @click="handleMaximizeClick"
     />
     <div class="resize-handle top-left" :class="{ hoveringWidgetOrOverlay, allowResizing }" />
     <div class="resize-handle top-right" :class="{ hoveringWidgetOrOverlay, allowResizing }" />
@@ -84,7 +84,7 @@
 </template>
 
 <script setup lang="ts">
-import { useElementHover, useWindowSize } from '@vueuse/core'
+import { useElementHover, useElementSize, useMediaQuery, useWindowSize } from '@vueuse/core'
 import { t } from 'ttag'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, toRefs, watch } from 'vue'
 
@@ -312,8 +312,15 @@ const handleDragStart = (event: MouseEvent): void => {
   event.preventDefault()
 }
 
-const handleResizeStart = (event: MouseEvent): void => {
+const handleResizeStart = (event: PointerEvent): void => {
   if (!allowResizing.value || draggingWidget.value || !outerWidgetRef.value) return
+  if (event.pointerType === 'touch') {
+    // Keep the middle available for moving even when a resize handle's touch target reaches it.
+    const { left, top, width, height } = outerWidgetRef.value.getBoundingClientRect()
+    const fromCenterX = event.clientX - left - width / 2
+    const fromCenterY = event.clientY - top - height / 2
+    if (Math.abs(fromCenterX) < width / 4 && Math.abs(fromCenterY) < height / 4) return
+  }
   isResizing.value = true
   resizeHandle.value = event.target
   initialMousePos.value = { x: event.clientX, y: event.clientY }
@@ -624,6 +631,7 @@ onMounted(async () => {
 
   outerWidgetRef.value?.addEventListener('pointerdown', function (event: PointerEvent) {
     // A pointerdown prevented inside never produced the mousedown this listened to before, so it still starts no drag.
+    lastPointerType.value = event.pointerType
     if (event.button === 0 && !event.defaultPrevented) {
       handleDragStart(event)
       trackTouch(event)
@@ -692,6 +700,27 @@ const cursorStyle = computed(() => {
   }
   return 'grab'
 })
+
+const lastPointerType = ref<string>()
+const hasNoHover = useMediaQuery('(hover: none)')
+const editingWidget = computed(() => (widgetStore.editingMode ? outerWidgetRef.value : undefined))
+const { width: widgetWidth, height: widgetHeight } = useElementSize(editingWidget)
+// Leave space to grab the widget on either side of the 32px button, even on the scaled edit canvas.
+const hasRoomForTouchControls = computed(() => Math.min(widgetWidth.value, widgetHeight.value) >= 144)
+const showMaximizeButton = computed(() => {
+  if (!widgetStore.editingMode) return false
+  if (hasNoHover.value || lastPointerType.value === 'touch') return hasRoomForTouchControls.value
+  return hoveringWidgetOrOverlay.value
+})
+const handleMaximizePointerDown = (event: PointerEvent): void => {
+  lastPointerType.value = event.pointerType
+  if (event.pointerType !== 'touch' || hasRoomForTouchControls.value) event.stopPropagation()
+}
+const handleMaximizeClick = (): void => {
+  if (lastPointerType.value !== 'touch' || hasRoomForTouchControls.value) {
+    widgetStore.toggleFullScreen(widget.value)
+  }
+}
 
 const isWidgetFullScreen = computed(() => widgetStore.isFullScreen(widget.value))
 const fullScreenToggleLabel = computed(() => (isWidgetFullScreen.value ? t`Restore widget size` : t`Maximize widget`))
