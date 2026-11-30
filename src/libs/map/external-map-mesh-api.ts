@@ -312,6 +312,10 @@ export interface ExternalMapMeshResult {
    */
   error?: string
   /**
+   * Machine-readable reason for the rejection: `owner` when the mesh belongs to another sender
+   */
+  code?: 'owner'
+  /**
    * First slot a `cockpit:setMapMeshQuads` wrote
    */
   first?: number

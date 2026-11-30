@@ -135,6 +135,56 @@ export interface MapMeshPage {
 }
 
 /**
+ * IFrame widget whose page sent a mesh
+ */
+export interface MapMeshWidgetOwner {
+  /**
+   * Kind of sender
+   */
+  kind: 'widget'
+  /**
+   * Hash of the widget
+   */
+  widgetHash: string
+  /**
+   * Origin of the page that sent the mesh
+   */
+  origin: string
+}
+
+/**
+ * Generic WebSocket connection a mesh came through
+ */
+export interface MapMeshWebSocketOwner {
+  /**
+   * Kind of sender
+   */
+  kind: 'websocket'
+  /**
+   * URL of the connection, as the operator entered it
+   */
+  url: string
+}
+
+/**
+ * Sender of a mesh
+ */
+export type MapMeshOwner = MapMeshWidgetOwner | MapMeshWebSocketOwner
+
+/**
+ * Whether a sender's command may change a mesh: only its owner's can, and anyone's can change a mesh without one. An
+ * IFrame widget's page that navigated to another origin is another sender.
+ * @param {MapMeshOwner | undefined} owner - The mesh's owner
+ * @param {MapMeshOwner | undefined} sender - The command's sender, if it has one
+ * @returns {boolean} Whether the command may change the mesh
+ */
+export const mayChangeMapMesh = (owner?: MapMeshOwner, sender?: MapMeshOwner): boolean => {
+  if (!owner) return true
+  if (owner.kind === 'websocket') return sender?.kind === 'websocket' && sender.url === owner.url
+  return sender?.kind === 'widget' && sender.widgetHash === owner.widgetHash && sender.origin === owner.origin
+}
+
+/**
  * A map mesh, as kept on the CPU for every map to draw
  */
 export interface MapMesh {
@@ -146,6 +196,10 @@ export interface MapMesh {
    * Name shown to the operator
    */
   name: string
+  /**
+   * Sender that set the mesh, the only one whose commands change it, and whose meshes are removed when it goes away
+   */
+  owner?: MapMeshOwner
   /**
    * How many quads the mesh holds
    */
@@ -393,10 +447,12 @@ export class MapMeshStore {
   /**
    * Creates or redefines a mesh. One with the same capacity and texel layout keeps its quads; a changed capacity,
    * format or strip size starts empty. An omitted filter, opacity or palette keeps the mesh's current one, and a new
-   * mesh gets the `'nearest'` filter, opacity 1 and the opaque gray ramp.
+   * mesh gets the `'nearest'` filter, opacity 1 and the opaque gray ramp. Records `owner` as given: a sender's
+   * command is checked with {@link mayChangeMapMesh} before it gets here, so Cockpit's own changes are never refused.
    * @param {ValidatedMapMesh} definition - The mesh as the sender defined it
+   * @param {MapMeshOwner} owner - The sender
    */
-  set(definition: ValidatedMapMesh): void {
+  set(definition: ValidatedMapMesh, owner?: MapMeshOwner): void {
     const { id, name, capacity, texels } = definition
     const previous = this.meshes.get(id)
     const palette = definition.palette?.slice() ?? previous?.palette ?? greyRamp()
@@ -408,7 +464,7 @@ export class MapMeshStore {
       previous.stripWidth === texels.width &&
       previous.stripHeight === texels.height
     if (previous && sameLayout) {
-      Object.assign(previous, { name, filter, opacity, palette, settingsDirty: true })
+      Object.assign(previous, { name, owner, filter, opacity, palette, settingsDirty: true })
       this.dirty.add(id)
       this.emit({ id })
       return
@@ -417,6 +473,7 @@ export class MapMeshStore {
     this.meshes.set(id, {
       id,
       name,
+      owner,
       ...layout,
       format: texels.format,
       filter,
