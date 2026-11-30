@@ -393,6 +393,12 @@ msgstr "${ 0 } de ${ 1 } item(ns) escolhido(s)"
 msgid "${ 0 } of ${ 1 } item(s) chosen."
 msgstr "${ 0 } de ${ 1 } item(ns) escolhido(s)."
 
+#: src/components/map/MapOverlaysDialog.vue
+#, javascript-format
+msgid "${ 0 } of ${ 1 } quad used, ${ 2 } of memory reserved"
+msgid_plural "${ 0 } of ${ 1 } quads used, ${ 2 } of memory reserved"
+msgstr[0] ""
+
 #: src/stores/terrain.ts
 #, javascript-format
 msgid ""
@@ -2957,6 +2963,10 @@ msgstr "Limpar cerca no veículo"
 #: src/components/geofence/GeoFenceEditor.vue
 msgid "Clear local fence plan"
 msgstr "Limpar plano de cerca local"
+
+#: src/components/map/MapOverlaysDialog.vue
+msgid "Clear mesh"
+msgstr ""
 
 #: src/components/widgets/MissionControlPanel.vue
 msgid "Clear mission on map"
@@ -8656,6 +8666,10 @@ msgstr ""
 msgid "Map mesh memory limit set to ${ 0 } MiB. Existing meshes are kept."
 msgstr ""
 
+#: src/components/map/MapOverlaysDialog.vue
+msgid "Map meshes from external software"
+msgstr ""
+
 #: src/views/ConfigurationMissionView.vue
 msgid "Map options"
 msgstr "Opções do mapa"
@@ -9725,6 +9739,12 @@ msgstr ""
 #: src/views/ConfigurationDevelopmentView.vue
 msgid "No logs could be read"
 msgstr "Nenhum log pôde ser lido"
+
+#: src/components/map/MapOverlaysDialog.vue
+msgid ""
+"No map meshes received. Extensions and other software can send them to show "
+"live data on the map."
+msgstr ""
 
 #: src/components/widgets/Map.vue
 #: src/views/MissionPlanningView.vue
@@ -11661,6 +11681,10 @@ msgstr ""
 msgid "Remove map provider?"
 msgstr "Remover provedor de mapa?"
 
+#: src/components/map/MapOverlaysDialog.vue
+msgid "Remove mesh"
+msgstr ""
+
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
 msgid "Remove observer ${ 0 }"
@@ -12437,6 +12461,10 @@ msgstr "Enviar comandos mesmo para um gimbal ou câmera que o veículo não info
 msgid "Send without detection"
 msgstr "Enviar sem detecção"
 
+#: src/components/map/MapOverlaysDialog.vue
+msgid "Sender unknown"
+msgstr ""
+
 #: src/stores/mainVehicle.ts
 msgid "Sending the new position to the vehicle..."
 msgstr "Enviando a nova posição ao veículo..."
@@ -12497,8 +12525,23 @@ msgid "Sent at: ${ 0 }"
 msgstr "Enviada em: ${ 0 }"
 
 #: src/components/map/MapOverlaysDialog.vue
+#, javascript-format
+msgid "Sent by a page from ${ 0 }"
+msgstr ""
+
+#: src/components/map/MapOverlaysDialog.vue
 msgid "Sent by extensions and other software"
 msgstr "Enviadas por extensões e outros softwares"
+
+#: src/components/map/MapOverlaysDialog.vue
+#, javascript-format
+msgid "Sent by the IFrame widget \"${ 0 }\""
+msgstr ""
+
+#: src/components/map/MapOverlaysDialog.vue
+#, javascript-format
+msgid "Sent through the WebSocket connection ${ 0 }"
+msgstr ""
 
 #: src/components/sources/GnssDeviceDialog.vue
 msgid "Serial console"
