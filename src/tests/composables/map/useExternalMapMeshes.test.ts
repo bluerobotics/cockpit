@@ -1,13 +1,28 @@
 import { afterEach, describe, expect, test, vi } from 'vitest'
+import { nextTick, reactive } from 'vue'
 
 import { useExternalMapMeshes } from '@/composables/map/useExternalMapMeshes'
+import {
+  type GenericWebSocketConnection,
+  listenToGenericWebSocketConnections,
+  listenToGenericWebSocketJsonMessages,
+} from '@/libs/generic-websocket'
 import type { ExternalMapCapabilities, ExternalMapMeshResult } from '@/libs/map/external-map-mesh-api'
+import type { MapMeshOwner } from '@/libs/map/external-map-meshes'
 
-vi.mock('@/libs/generic-websocket', () => ({ listenToGenericWebSocketJsonMessages: vi.fn() }))
+vi.mock('@/libs/generic-websocket', () => ({
+  listenToGenericWebSocketConnections: vi.fn(),
+  listenToGenericWebSocketJsonMessages: vi.fn(),
+}))
 let hasWebGl2 = true
 vi.mock('@/libs/map/external-map-meshes-gl', () => ({ mapMeshGlRenderer: () => (hasWebGl2 ? {} : undefined) }))
+vi.mock('@/stores/widgetManager', () => ({ useWidgetManagerStore: () => ({ currentProfile: profile }) }))
 
-const { handleExternalMapMeshMessage, meshes } = useExternalMapMeshes()
+const profile = reactive({ views: [] as Record<'widgets', Record<'hash', string>[]>[] })
+const { handleExternalMapMeshMessage, meshes, removeWidgetMeshes } = useExternalMapMeshes()
+// What the generic WebSocket connections are handed, taken before any test resets the mocks.
+const [[onWebSocketMessage]] = vi.mocked(listenToGenericWebSocketJsonMessages).mock.calls
+const [[onWebSocketConnections]] = vi.mocked(listenToGenericWebSocketConnections).mock.calls
 
 // `count` quads of about 10 m side, side by side eastwards from Florianópolis, each with a 1-texel strip.
 const quads = (count: number): Record<string, ArrayBufferView> => {
@@ -275,5 +290,164 @@ describe('strip sizes', () => {
     expect(refused).toMatchObject({ ok: false, id: 'strips-refused' })
     expect(refused.error).toContain('mesh.texels')
     expect(meshes.meshes.get('strips-refused')).toMatchObject({ stripWidth: 1, stripHeight: 1, capacity: 4, head: 1 })
+  })
+})
+
+describe('mesh owners', () => {
+  const widget = (widgetHash: string, origin = 'http://sonar.local'): MapMeshOwner => ({
+    kind: 'widget',
+    widgetHash,
+    origin,
+  })
+  const sendFrom = (sender: MapMeshOwner | undefined, message: Record<string, unknown>): ExternalMapMeshResult[] => {
+    const answers: ExternalMapMeshResult[] = []
+    const reply = (answer: object): number => answers.push(answer as ExternalMapMeshResult)
+    if (sender?.kind === 'websocket') onWebSocketMessage(message, reply, sender.url)
+    else handleExternalMapMeshMessage(message, reply, sender)
+    return answers
+  }
+  const setFrom = (sender: MapMeshOwner, id: string): void =>
+    handleExternalMapMeshMessage({ type: 'cockpit:setMapMesh', mesh: mesh(id) }, undefined, sender)
+  const setOverWebSocket = (url: string, id: string): void =>
+    onWebSocketMessage({ type: 'cockpit:setMapMesh', mesh: mesh(id) }, () => undefined, url)
+  const connections = (...urls: [string, GenericWebSocketConnection['status']][]): void =>
+    onWebSocketConnections(Object.fromEntries(urls.map(([url, status]) => [url, { url, status }])))
+  const ownerOf = (id: string): MapMeshOwner | undefined => meshes.meshes.get(id)?.owner
+
+  test('refuses every change from any sender but the one that set the mesh, warning once and changing nothing', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+    const owner = widget('owner-a')
+    setFrom(owner, 'owner-kept-by-a')
+    sendFrom(owner, { type: 'cockpit:setMapMeshQuads', id: 'owner-kept-by-a', first: 0, ...quads(2) })
+    const before = structuredClone(meshes.meshes.get('owner-kept-by-a'))
+    const others = [
+      widget('owner-b'),
+      widget('owner-a', 'http://elsewhere.local'),
+      { kind: 'websocket', url: 'ws://owner-sender' } as const,
+      undefined,
+    ]
+    const commands = (): Record<string, unknown>[] => [
+      { type: 'cockpit:setMapMesh', mesh: { ...mesh('owner-kept-by-a', 8), name: 'Taken' } },
+      { type: 'cockpit:setMapMeshQuads', id: 'owner-kept-by-a', first: 0, ...quads(1) },
+      { type: 'cockpit:removeMapMeshQuads', id: 'owner-kept-by-a', first: 0, count: 1 },
+      { type: 'cockpit:clearMapMesh', id: 'owner-kept-by-a' },
+      { type: 'cockpit:removeMapMesh', id: 'owner-kept-by-a' },
+    ]
+
+    const answers = others.flatMap((sender) =>
+      commands().flatMap((command) => sendFrom(sender, { ...command, requestId: 'not-yours' }))
+    )
+    const error = "Mesh 'owner-kept-by-a' belongs to another sender."
+    const refusal = { type: 'cockpit:mapMeshResult', requestId: 'not-yours', id: 'owner-kept-by-a', ok: false, error }
+    expect(answers).toEqual(Array(others.length * commands().length).fill({ ...refusal, code: 'owner' }))
+    expect(meshes.meshes.get('owner-kept-by-a')).toEqual(before)
+    expect(warn.mock.calls).toEqual([[`[ExternalMapMeshes] Ignoring command for mesh 'owner-kept-by-a'. ${error}`]])
+
+    expect(sendFrom(owner, { type: 'cockpit:setMapMesh', requestId: 'mine', mesh: mesh('owner-kept-by-a') })).toEqual([
+      { type: 'cockpit:mapMeshResult', requestId: 'mine', id: 'owner-kept-by-a', ok: true, head: 2, capacity: 4 },
+    ])
+    expect(sendFrom(owner, { type: 'cockpit:removeMapMesh', requestId: 'mine', id: 'owner-kept-by-a' })).toEqual([
+      { type: 'cockpit:mapMeshResult', requestId: 'mine', id: 'owner-kept-by-a', ok: true },
+    ])
+  })
+
+  test('lets anyone change a mesh set without a sender, the first sender to set it again becoming its owner', () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+    send({ type: 'cockpit:setMapMesh', mesh: mesh('owner-none') })
+    expect(ownerOf('owner-none')).toBeUndefined()
+    const [written] = send({ type: 'cockpit:setMapMeshQuads', id: 'owner-none', requestId: 'any', ...quads(1) })
+    expect(written).toMatchObject({ ok: true })
+    sendFrom(widget('owner-b'), { type: 'cockpit:setMapMeshQuads', id: 'owner-none', ...quads(1) })
+    expect(meshes.meshes.get('owner-none')).toMatchObject({ head: 2, owner: undefined })
+
+    setFrom(widget('owner-b'), 'owner-none')
+    expect(ownerOf('owner-none')).toEqual(widget('owner-b'))
+    const [refused] = send({ type: 'cockpit:clearMapMesh', id: 'owner-none', requestId: 'any' })
+    expect(refused).toMatchObject({ ok: false, code: 'owner' })
+    removeWidgetMeshes('owner-b')
+  })
+
+  test('frees the id once its owner goes away, for the next sender to set it and own it', () => {
+    setFrom(widget('owner-leaving'), 'owner-freed-by-widget')
+    removeWidgetMeshes('owner-leaving')
+    setFrom(widget('owner-next'), 'owner-freed-by-widget')
+    expect(ownerOf('owner-freed-by-widget')).toEqual(widget('owner-next'))
+
+    connections(['ws://owner-leaving', 'connected'])
+    setOverWebSocket('ws://owner-leaving', 'owner-freed-by-connection')
+    connections()
+    setFrom(widget('owner-next'), 'owner-freed-by-connection')
+    expect(ownerOf('owner-freed-by-connection')).toEqual(widget('owner-next'))
+    removeWidgetMeshes('owner-next')
+  })
+
+  test('lets Cockpit itself clear or remove a mesh whoever set it, which frees its id', () => {
+    setFrom(widget('owner-a'), 'owner-operated')
+    sendFrom(widget('owner-a'), { type: 'cockpit:setMapMeshQuads', id: 'owner-operated', ...quads(2) })
+    meshes.clear('owner-operated')
+    expect(meshes.meshes.get('owner-operated')).toMatchObject({ head: 0, highWater: 0, owner: widget('owner-a') })
+    meshes.remove('owner-operated')
+    expect(meshes.meshes.has('owner-operated')).toBe(false)
+    setOverWebSocket('ws://owner-sender', 'owner-operated')
+    expect(ownerOf('owner-operated')).toEqual({ kind: 'websocket', url: 'ws://owner-sender' })
+    meshes.remove('owner-operated')
+  })
+
+  test('removes only the meshes of the widget whose page went away', () => {
+    setFrom(widget('owner-gone'), 'owner-gone-1')
+    setFrom(widget('owner-gone'), 'owner-gone-2')
+    setFrom(widget('owner-staying'), 'owner-staying')
+    setOverWebSocket('ws://owner-sender', 'owner-over-websocket')
+    removeWidgetMeshes('owner-gone')
+    const left = ['owner-gone-1', 'owner-gone-2', 'owner-staying', 'owner-over-websocket'].filter((id) =>
+      meshes.meshes.has(id)
+    )
+    expect(left).toEqual(['owner-staying', 'owner-over-websocket'])
+    left.forEach((id) => meshes.remove(id))
+  })
+
+  test('removes the meshes of a removed WebSocket connection, and keeps those of one that only disconnected', () => {
+    connections(['ws://owner-removed', 'connected'], ['ws://owner-kept', 'connected'])
+    setOverWebSocket('ws://owner-removed', 'owner-removed')
+    setOverWebSocket('ws://owner-kept', 'owner-kept')
+    setFrom(widget('owner-widget'), 'owner-widget')
+    connections(['ws://owner-removed', 'disconnected'], ['ws://owner-kept', 'disconnected'])
+    connections(['ws://owner-removed', 'connecting'], ['ws://owner-kept', 'connected'])
+    expect(['owner-removed', 'owner-kept', 'owner-widget'].every((id) => meshes.meshes.has(id))).toBe(true)
+    connections(['ws://owner-kept', 'connected'])
+    expect(meshes.meshes.has('owner-removed')).toBe(false)
+    expect(meshes.meshes.has('owner-kept')).toBe(true)
+    expect(meshes.meshes.has('owner-widget')).toBe(true)
+  })
+
+  test('removes the meshes of a widget that left the profile, and keeps those of one that only unmounted', async () => {
+    profile.views = [
+      { widgets: [{ hash: 'owner-profile-deleted' }, { hash: 'owner-profile-kept' }] },
+      { widgets: [{ hash: 'owner-profile-in-deleted-view' }] },
+    ]
+    await nextTick()
+    const ids = [
+      'owner-profile-deleted',
+      'owner-profile-kept',
+      'owner-profile-in-deleted-view',
+      'owner-profile-never-in',
+    ]
+    ids.forEach((id) => setFrom(widget(id), id))
+    const left = (): string[] => ids.filter((id) => meshes.meshes.has(id))
+
+    profile.views[0].widgets.splice(0, 1)
+    await nextTick()
+    expect(left()).toEqual(['owner-profile-kept', 'owner-profile-in-deleted-view', 'owner-profile-never-in'])
+    profile.views.splice(1, 1)
+    await nextTick()
+    expect(left()).toEqual(['owner-profile-kept', 'owner-profile-never-in'])
+    // Another profile holding the same widget, as a copy of the layout synced from the vehicle does.
+    profile.views = [{ widgets: [{ hash: 'owner-profile-kept' }] }]
+    await nextTick()
+    expect(left()).toEqual(['owner-profile-kept', 'owner-profile-never-in'])
+    profile.views = []
+    await nextTick()
+    expect(left()).toEqual(['owner-profile-never-in'])
+    meshes.remove('owner-profile-never-in')
   })
 })

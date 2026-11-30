@@ -1,4 +1,6 @@
-import { listenToGenericWebSocketJsonMessages } from '@/libs/generic-websocket'
+import { watch } from 'vue'
+
+import { listenToGenericWebSocketConnections, listenToGenericWebSocketJsonMessages } from '@/libs/generic-websocket'
 import {
   type ExternalMapMeshCommand,
   type ExternalMapMeshResult,
@@ -8,9 +10,15 @@ import {
   externalMapRequestIdSchema,
   isExternalMapMeshCommand,
 } from '@/libs/map/external-map-mesh-api'
-import { type MapMeshWrittenSlots, MapMeshStore } from '@/libs/map/external-map-meshes'
+import {
+  type MapMeshOwner,
+  type MapMeshWrittenSlots,
+  MapMeshStore,
+  mayChangeMapMesh,
+} from '@/libs/map/external-map-meshes'
 import { mapMeshGlRenderer } from '@/libs/map/external-map-meshes-gl'
 import { messageFromError } from '@/libs/utils'
+import { useWidgetManagerStore } from '@/stores/widgetManager'
 
 /**
  * Shared state of the map meshes received from external software
@@ -22,9 +30,15 @@ export interface ExternalMapMeshesState {
   meshes: MapMeshStore
   /**
    * Applies a map mesh command from external software, ignoring any other message. Mesh commands carrying a
-   * `requestId`, and capability queries, are answered through `reply`.
+   * `requestId`, and capability queries, are answered through `reply`. A mesh belongs to the `sender` that set it, and
+   * any other sender's commands on it are refused. Without a `sender`, a command can only set or change a mesh that
+   * belongs to none.
    */
-  handleExternalMapMeshMessage: (message: unknown, reply?: ExternalMapReply) => void
+  handleExternalMapMeshMessage: (message: unknown, reply?: ExternalMapReply, sender?: MapMeshOwner) => void
+  /**
+   * Removes the meshes an IFrame widget owns, for when its page goes away
+   */
+  removeWidgetMeshes: (widgetHash: string) => void
 }
 
 type MeshCommandOutcome = Omit<ExternalMapMeshResult, 'type' | 'requestId'>
@@ -40,10 +54,10 @@ let state: ExternalMapMeshesState | undefined
 const createState = (): ExternalMapMeshesState => {
   const meshes = new MapMeshStore()
 
-  const applyCommand = (command: ExternalMapMeshCommand): MapMeshWrittenSlots | undefined => {
+  const applyCommand = (command: ExternalMapMeshCommand, sender?: MapMeshOwner): MapMeshWrittenSlots | undefined => {
     switch (command.type) {
       case 'cockpit:setMapMesh':
-        meshes.set(command.mesh)
+        meshes.set(command.mesh, sender)
         return
       case 'cockpit:setMapMeshQuads':
         return meshes.writeQuads(command.id, command)
@@ -68,10 +82,13 @@ const createState = (): ExternalMapMeshesState => {
     console.warn(`[ExternalMapMeshes] Ignoring command for mesh '${id}'. ${error}`)
   }
 
-  const applyMeshCommand = (command: ExternalMapMeshCommand, id: string): MeshCommandOutcome => {
+  const applyMeshCommand = (command: ExternalMapMeshCommand, id: string, sender?: MapMeshOwner): MeshCommandOutcome => {
+    if (!mayChangeMapMesh(meshes.meshes.get(id)?.owner, sender)) {
+      return { id, ok: false, error: `Mesh '${id}' belongs to another sender.`, code: 'owner' }
+    }
     let written: MapMeshWrittenSlots | undefined
     try {
-      written = applyCommand(command)
+      written = applyCommand(command, sender)
     } catch (error) {
       return { id, ok: false, error: messageFromError(error) }
     }
@@ -80,7 +97,7 @@ const createState = (): ExternalMapMeshesState => {
     return { id, ok: true, ...written, ...slots }
   }
 
-  const handleExternalMapMeshMessage = (message: unknown, reply?: ExternalMapReply): void => {
+  const handleExternalMapMeshMessage = (message: unknown, reply?: ExternalMapReply, sender?: MapMeshOwner): void => {
     if (!isExternalMapMeshCommand(message)) return
     const sent = message as Record<string, unknown>
     const isMeshCommand = String(sent.type).includes('MapMesh')
@@ -104,16 +121,46 @@ const createState = (): ExternalMapMeshesState => {
       reply?.(externalMapCapabilities(parsed.data.requestId, mapMeshGlRenderer(meshes) !== undefined))
       return
     } else {
-      outcome = applyMeshCommand(parsed.data, sentMeshId(sent))
+      outcome = applyMeshCommand(parsed.data, sentMeshId(sent), sender)
     }
     if (outcome.error) warnRejection(outcome.id, outcome.error)
     if (requestId !== undefined) reply?.({ type: 'cockpit:mapMeshResult', requestId, ...outcome })
   }
 
-  // The singleton outlives every consumer, so this listener is never removed.
-  listenToGenericWebSocketJsonMessages(handleExternalMapMeshMessage)
+  const removeMeshesOwnedBy = (owns: (owner: MapMeshOwner) => boolean): void => {
+    for (const { id, owner } of [...meshes.meshes.values()]) if (owner && owns(owner)) meshes.remove(id)
+  }
 
-  return { meshes, handleExternalMapMeshMessage }
+  const removeWidgetMeshes = (widgetHash: string): void => {
+    removeMeshesOwnedBy((owner) => owner.kind === 'widget' && owner.widgetHash === widgetHash)
+  }
+
+  // Only a widget that left the profile loses its meshes, so one that only unmounted, like a hidden view's, keeps
+  // them for when it mounts again.
+  const widgetStore = useWidgetManagerStore()
+  const profileWidgetHashes = (): Set<string> =>
+    new Set(widgetStore.currentProfile.views.flatMap((view) => view.widgets.map((widget) => widget.hash)))
+  watch(profileWidgetHashes, (hashes, previousHashes) => {
+    previousHashes.forEach((hash) => {
+      if (!hashes.has(hash)) removeWidgetMeshes(hash)
+    })
+  })
+
+  // The singleton outlives every consumer, so these listeners are never removed.
+  listenToGenericWebSocketJsonMessages((message, reply, url) =>
+    handleExternalMapMeshMessage(message, reply, { kind: 'websocket', url })
+  )
+  // Only a connection the operator removed leaves the list, so one that dropped keeps its meshes for its reconnection.
+  let connectionUrls = new Set<string>()
+  listenToGenericWebSocketConnections((connections) => {
+    const urls = new Set(Object.keys(connections))
+    connectionUrls.forEach((url) => {
+      if (!urls.has(url)) removeMeshesOwnedBy((owner) => owner.kind === 'websocket' && owner.url === url)
+    })
+    connectionUrls = urls
+  })
+
+  return { meshes, handleExternalMapMeshMessage, removeWidgetMeshes }
 }
 
 /**

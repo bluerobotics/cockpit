@@ -80,6 +80,18 @@ describe('MapMeshStore', () => {
     expect(meshOf(store).pages.filter(Boolean)).toHaveLength(0)
   })
 
+  it('records the owner it is given on every set, with or without a new layout, leaving who may set to its callers', () => {
+    const store = new MapMeshStore()
+    const widget = { kind: 'widget', widgetHash: 'sonar', origin: 'http://sonar.local' } as const
+    const websocket = { kind: 'websocket', url: 'ws://sonar.local' } as const
+    store.set(definition(), widget)
+    expect(meshOf(store).owner).toEqual(widget)
+    store.set(definition(), websocket)
+    expect(meshOf(store).owner).toEqual(websocket)
+    store.set(definition({ capacity: 16 }), widget)
+    expect(meshOf(store).owner).toEqual(widget)
+  })
+
   it('defaults an omitted filter, opacity and palette on the first set, and keeps them when the mesh is set again', () => {
     const store = new MapMeshStore()
     const bare: ValidatedMapMesh = {

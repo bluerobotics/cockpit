@@ -700,7 +700,7 @@ const apiListenerIds = new Map<string, string>()
 
 const { handleExternalPoiMessage } = usePointsOfInterest()
 const { handleExternalMapOverlayMessage } = useExternalMapOverlays()
-const { handleExternalMapMeshMessage } = useExternalMapMeshes()
+const { handleExternalMapMeshMessage, removeWidgetMeshes } = useExternalMapMeshes()
 
 // ponytail: a link followed inside the frame keeps the same window, so its new page inherits these subscriptions.
 const stopApiListeners = (): void => {
@@ -712,8 +712,9 @@ const apiEventCallback = (event: MessageEvent): void => {
   // Every iframe widget hears every message, so only the one embedding the sender applies a command.
   if (event.source !== iframe.value?.contentWindow) return
   handleExternalPoiMessage(event.data)
-  handleExternalMapOverlayMessage(event.data)
-  handleExternalMapMeshMessage(event.data, replyToMessageSender(event))
+  const sender = { kind: 'widget', widgetHash: widget.value.hash, origin: event.origin } as const
+  handleExternalMapOverlayMessage(event.data, sender)
+  handleExternalMapMeshMessage(event.data, replyToMessageSender(event), sender)
   if (event.data?.type !== 'cockpit:listenToDatalakeVariables') {
     return
   }
@@ -733,6 +734,7 @@ const apiEventCallback = (event: MessageEvent): void => {
 // hidden until the new URL passes the check and finishes loading.
 watch(toBeUsedURL, () => {
   stopApiListeners()
+  removeWidgetMeshes(widget.value.hash)
   iframe_loaded.value = false
   urlCheckStatus.value = 'checking'
   checkUrlStatus()
