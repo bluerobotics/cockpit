@@ -8,7 +8,7 @@ import { defaultJoystickCalibration } from '@/assets/defaults'
 import { blankMapping } from '@/assets/joystick-profiles'
 import { useInteractionDialog } from '@/composables/interactionDialog'
 import { useBlueOsStorage } from '@/composables/settingsSyncer'
-import { openActionErrorSnackbar } from '@/composables/snackbar'
+import { openActionErrorSnackbar, openSnackbar } from '@/composables/snackbar'
 import { checkForOtherManualControlSources } from '@/libs/blueos'
 import {
   joystickCalibrationOptionsKey,
@@ -199,12 +199,16 @@ export const useControllerStore = defineStore('controller', () => {
     // a deliberate action, and a check that only now came back should not undo it — but the warning is still worth
     // showing, and a detected conflict blocks the automatic re-enables the user did not ask for.
     if (otherSourceDetected) {
-      console.warn('Other GCS sending MANUAL_CONTROL messages detected.')
       otherSourceWasDetected = true
       if (!userChangedForwarding) enableForwarding.value = false
       updateForwardingPrevention()
 
-      showOtherControlStationWarning.value = true
+      openSnackbar({
+        message: t`Another ground control station is sending joystick commands to this vehicle.`,
+        variant: 'warning',
+        persistent: true,
+        action: { label: t`Details`, handler: () => (showOtherControlStationWarning.value = true) },
+      })
     } else if (!userChangedForwarding) {
       console.info('No other sources of joystick commands detected. Enabling joystick forwarding.')
       enableForwarding.value = true

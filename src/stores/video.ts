@@ -1682,6 +1682,10 @@ export const useVideoStore = defineStore('video', () => {
     })
   }
 
+  const offerVideoStreamingWarning = (message: string, showDetails: () => void): void => {
+    openSnackbar({ message, variant: 'warning', persistent: true, action: { label: t`Details`, handler: showDetails } })
+  }
+
   if (enableAutoIceIpFetch.value) {
     // Routine to make sure the user has chosen the allowed ICE candidate IPs, so the stream works as expected
     let noIpSelectedWarningIssued = false
@@ -1695,8 +1699,10 @@ export const useVideoStore = defineStore('video', () => {
         // Otherwise, if IPs are selected and available, clear the check routine.
         const availableSelectedIps = availableIceIps.value.filter((ip) => allowedIceIps.value.includes(ip))
         if (availableSelectedIps.isEmpty() && !selectedIpNotAvailableWarningIssued) {
-          console.warn('Selected ICE IPs are not available. Warning user.')
-          issueSelectedIpNotAvailableWarning()
+          offerVideoStreamingWarning(
+            t`None of the allowed IPs are streaming video, so no video will be shown.`,
+            issueSelectedIpNotAvailableWarning
+          )
           selectedIpNotAvailableWarningIssued = true
         }
         clearInterval(iceIpCheckInterval)
@@ -1723,10 +1729,10 @@ export const useVideoStore = defineStore('video', () => {
           })
           allowedIceIps.value = newAllowedIps
           if (!allowedIceIps.value.isEmpty()) {
-            showDialog({
+            openSnackbar({
               message: t`Preferred video stream routes fetched from BlueOS.`,
               variant: 'success',
-              timer: 5000,
+              duration: 5000,
             })
           }
         } catch (error) {
@@ -1736,8 +1742,10 @@ export const useVideoStore = defineStore('video', () => {
         // If the system was still not able to populate the allowed IPs list yet, warn the user.
         // Otherwise, clear the check routine.
         if (allowedIceIps.value.isEmpty() && !noIpSelectedWarningIssued && !currentlyOnWirelessConnection) {
-          console.info('No ICE IPs selected for the allowed list. Warning user.')
-          issueNoIpSelectedWarning()
+          offerVideoStreamingWarning(
+            t`Video is coming from multiple IPs, which can make it stutter.`,
+            issueNoIpSelectedWarning
+          )
           noIpSelectedWarningIssued = true
         }
         clearInterval(iceIpCheckInterval)

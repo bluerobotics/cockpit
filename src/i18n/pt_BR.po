@@ -1626,6 +1626,10 @@ msgstr ""
 "para este veículo, e usar vários joysticks simultaneamente pode causar "
 "comportamento imprevisível."
 
+#: src/stores/controller.ts
+msgid "Another ground control station is sending joystick commands to this vehicle."
+msgstr ""
+
 #: src/composables/terrain/useTerrainDock.ts
 msgid "Answer terrain requests"
 msgstr "Responder às solicitações de terreno"
@@ -2849,6 +2853,10 @@ msgstr "Escolher tudo"
 #: src/components/recipes/ReadRecipeDialog.vue
 msgid "Choose recipe file"
 msgstr "Escolher arquivo de receita"
+
+#: src/stores/mission.ts
+msgid "Choose user"
+msgstr ""
 
 #: src/views/ConfigurationVideoView.vue
 msgid ""
@@ -4860,6 +4868,8 @@ msgid "Detailed hardware specifications"
 msgstr "Especificações detalhadas do hardware"
 
 #: src/components/ArchitectureWarning.vue
+#: src/stores/controller.ts
+#: src/stores/video.ts
 msgid "Details"
 msgstr "Detalhes"
 
@@ -9820,6 +9830,10 @@ msgstr ""
 msgid "No time trigger"
 msgstr "Sem gatilho de tempo"
 
+#: src/stores/mission.ts
+msgid "No user is set, so your settings are not saved under your name."
+msgstr ""
+
 #: src/views/MissionPlanningView.vue
 msgid ""
 "No valid path could be generated. Try adjusting the angle or distance "
@@ -9908,6 +9922,10 @@ msgstr "Valor não dinâmico."
 #: src/libs/terrain/bathymetry.ts
 msgid "None"
 msgstr "Nenhum"
+
+#: src/stores/video.ts
+msgid "None of the allowed IPs are streaming video, so no video will be shown."
+msgstr ""
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "None yet"
@@ -15912,6 +15930,10 @@ msgstr "Configuração de vídeo"
 #: src/views/ConfigurationGeneralView.vue
 msgid "Video connection (WebRTC)"
 msgstr "Conexão de vídeo (WebRTC)"
+
+#: src/stores/video.ts
+msgid "Video is coming from multiple IPs, which can make it stutter."
+msgstr ""
 
 #: src/views/ConfigurationVideoView.vue
 msgid "Video library options:"
