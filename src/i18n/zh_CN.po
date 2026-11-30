@@ -12195,6 +12195,10 @@ msgstr ""
 msgid "Terrain and mission profile"
 msgstr "地形与任务剖面"
 
+#: src/components/terrain/TerrainPlanningDock.vue
+msgid "Terrain data credits"
+msgstr "地形数据来源"
+
 #: src/components/terrain/TerrainSettingsPanel.vue
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Terrain following tolerance"

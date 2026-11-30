@@ -5076,6 +5076,7 @@ onMounted(async () => {
 
   extraOsm?.addTo(planningMap.value)
   planningMap.value.zoomControl.setPosition('bottomright')
+  planningMap.value.attributionControl.setPosition('topleft')
 
   // Replace failed tiles with a procedural noise background sampled by lat/lon, so
   // operators retain a motion-trackable backdrop where imagery is unavailable.
@@ -5959,7 +5960,7 @@ watch(
 
 /* Style the Leaflet zoom control */
 :deep(.leaflet-control-zoom.leaflet-bar) {
-  bottom: 33px;
+  bottom: 50px;
   background: var(--glass-background);
   backdrop-filter: var(--glass-filter);
   box-shadow: var(--glass-box-shadow);
@@ -5976,5 +5977,17 @@ watch(
 :deep(.leaflet-control-zoom.leaflet-bar a:hover),
 :deep(.leaflet-control-zoom.leaflet-bar a:focus) {
   background: transparent !important;
+}
+
+:deep(.leaflet-control-attribution) {
+  white-space: nowrap;
+  opacity: 0.15;
+  transition: opacity 150ms;
+}
+
+:deep(.leaflet-control-attribution:hover),
+:deep(.leaflet-control-attribution:active),
+:deep(.leaflet-control-attribution:focus-within) {
+  opacity: 0.5;
 }
 </style>

@@ -34,12 +34,12 @@ const props = withDefaults(
     /**
      * Size of the information icon
      */
-    size?: 'small' | 'medium' | 'large'
+    size?: 'x-small' | 'small' | 'medium' | 'large'
   }>(),
   { text: undefined, size: 'medium' }
 )
 
-const iconSizes = { small: 16, medium: 19, large: 22 }
+const iconSizes = { 'x-small': 14, 'small': 16, 'medium': 19, 'large': 22 }
 
 const interfaceStore = useAppInterfaceStore()
 

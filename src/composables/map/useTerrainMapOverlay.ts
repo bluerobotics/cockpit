@@ -2,7 +2,6 @@ import L, { type Map as LeafletMap } from 'leaflet'
 import { t } from 'ttag'
 import { type Ref, onBeforeUnmount, watch } from 'vue'
 
-import { terrainAttribution } from '@/libs/terrain/elevation-service'
 import type { TerrainTileBounds } from '@/libs/terrain/tiles'
 import type { WaypointCoordinates } from '@/types/mission'
 import type { TerrainObserver } from '@/types/terrain'
@@ -175,13 +174,12 @@ export const useTerrainMapOverlay = (
       const weight = dashed && !highlighted ? 4 : 7
       const layer =
         path.length === 1
-          ? L.circleMarker(path[0], { radius: 6, color, weight: 3, fill: false, attribution: terrainAttribution() })
+          ? L.circleMarker(path[0], { radius: 6, color, weight: 3, fill: false })
           : L.polyline(path, {
               color,
               weight,
               opacity: highlighted ? 1 : 0.9,
               dashArray: dashed ? '6 6' : undefined,
-              attribution: terrainAttribution(),
             })
       layer.bindTooltip(message, {
         ...ABOVE_PATH_TOOLTIP,
@@ -237,7 +235,7 @@ export const useTerrainMapOverlay = (
         [south, west],
         [north, east],
       ],
-      { opacity: IMAGE_OPACITY, interactive: false, attribution: terrainAttribution() }
+      { opacity: IMAGE_OPACITY, interactive: false }
     )
     if (map.value) imageLayer.addTo(map.value)
   })
@@ -288,7 +286,6 @@ export const useTerrainMapOverlay = (
           weight: 2,
           fillColor: '#0B1A24',
           fillOpacity: 1,
-          attribution: terrainAttribution(),
         }).bindTooltip(label, ABOVE_PATH_TOOLTIP)
       )
     })
