@@ -12,7 +12,7 @@ msgstr "无法导入“${ 0 }”：${ 1 }"
 #: src/composables/terrain/useTerrainLibrary.ts
 #, javascript-format
 msgid "\"${ 0 }\" deleted."
-msgstr ""
+msgstr "已删除“${ 0 }”。"
 
 #: src/composables/useExtensionWebSocketOffers.ts
 #, javascript-format
@@ -32,19 +32,19 @@ msgstr "“${ 0 }”不是 GeoTIFF 文件。"
 #: src/composables/terrain/useTerrainLibrary.ts
 #, javascript-format
 msgid "\"${ 0 }\" is now drawn on the maps."
-msgstr ""
+msgstr "“${ 0 }”现已显示在地图上。"
 
 #: src/composables/terrain/useTerrainLibrary.ts
 #, javascript-format
 msgid ""
 "\"${ 0 }\" kept with ${ 1 } measured cells, and copied to the vehicle when "
 "it is online."
-msgstr ""
+msgstr "已保留“${ 0 }”及其 ${ 1 } 个实测单元，设备在线时将复制到设备。"
 
 #: src/composables/terrain/useTerrainLibrary.ts
 #, javascript-format
 msgid "\"${ 0 }\" saved as ${ 1 }."
-msgstr ""
+msgstr "“${ 0 }”已保存为 ${ 1 }。"
 
 #: src/components/map/CustomTileProvidersManager.vue
 #, javascript-format
@@ -63,34 +63,34 @@ msgid ""
 "\"Add observer\", then click the map where a person stands. Eyes is their "
 "eye height above the ground. The base station, when placed, is always an "
 "observer."
-msgstr ""
+msgstr "点击“添加观察者”，然后在地图上点击人员所在位置。眼高是其眼睛离地面的高度。基站放置后始终作为观察者。"
 
 #: src/composables/map/useMapCursorTerrain.ts
 #, javascript-format
 msgid "${ 0 } ${ 1 } above the ground"
-msgstr ""
+msgstr "${ 0 } 离地 ${ 1 }"
 
 #: src/composables/map/useMapCursorTerrain.ts
 #, javascript-format
 msgid "${ 0 } ${ 1 } above the seabed"
-msgstr ""
+msgstr "${ 0 } 离海床 ${ 1 }"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 #, javascript-format
 msgid ""
 "${ 0 } ${ 1 }: the brown fill is the measured ground and the ${ 2 } is "
 "where the model puts it.${ 3 }"
-msgstr ""
+msgstr "${ 0 } ${ 1 }：棕色填充为实测地面，${ 2 }为模型给出的位置。${ 3 }"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 #, javascript-format
 msgid "${ 0 } (Cockpit Standalone)"
-msgstr ""
+msgstr "${ 0 }（Cockpit Standalone）"
 
 #: src/composables/terrain/useTerrainLibrary.ts
 #, javascript-format
 msgid "${ 0 } (measured terrain)"
-msgstr ""
+msgstr "${ 0 }（实测地形）"
 
 #: src/components/widgets/IFrame.vue
 #, javascript-format
@@ -107,7 +107,7 @@ msgstr "已成功处理 ${ 0 } 个 ZIP 文件！视频现在可在“视频”�
 #: src/components/terrain/TerrainProfileChart.vue
 #, javascript-format
 msgid "${ 0 } along"
-msgstr ""
+msgstr "沿线 ${ 0 }"
 
 #: src/components/recipes/ReadRecipeDialog.vue
 #, javascript-format
@@ -122,17 +122,17 @@ msgstr ""
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 #, javascript-format
 msgid "${ 0 } camera targets aimed at the ground"
-msgstr ""
+msgstr "${ 0 } 个相机目标已对准地面"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "${ 0 } cells measured, ${ 1 } with enough readings to trust."
-msgstr ""
+msgstr "已测量 ${ 0 } 个单元，其中 ${ 1 } 个读数足够可信。"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "${ 0 } cells over the mission"
-msgstr ""
+msgstr "任务范围内 ${ 0 } 个单元"
 
 #: src/components/VideoLibraryModal.vue
 #, javascript-format
@@ -206,7 +206,7 @@ msgstr "${ 0 } 悬浮容器"
 #: src/composables/terrain/useTerrainDock.ts
 #, javascript-format
 msgid "${ 0 } from ${ 1 }."
-msgstr ""
+msgstr "${ 1 } 之间：${ 0 }。"
 
 #: src/composables/secondaryVehicles.ts
 #, javascript-format
@@ -224,14 +224,14 @@ msgstr "${ 0 }（单位：${ 1 }）"
 #: src/components/terrain/TerrainSettingsPanel.vue
 #, javascript-format
 msgid "${ 0 } information"
-msgstr ""
+msgstr "${ 0 } 信息"
 
 #: src/stores/terrain.ts
 #, javascript-format
 msgid ""
 "${ 0 } is available in Cockpit Standalone, so Cockpit Lite reads Tilezen "
 "instead."
-msgstr ""
+msgstr "${ 0 } 仅在 Cockpit Standalone 中可用，因此 Cockpit Lite 改用 Tilezen。"
 
 #: src/components/MissionLibraryModal.vue
 #: src/components/terrain/TerrainLibrarySection.vue
@@ -255,27 +255,27 @@ msgstr "该配置方案中有 ${ 0 } 项被排除，因此它可能无法按制�
 #: src/components/terrain/TerrainPlanningDock.vue
 #, javascript-format
 msgid "${ 0 } itself"
-msgstr ""
+msgstr "${ 0 } 本身"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 #, javascript-format
 msgid "${ 0 } m above model"
-msgstr ""
+msgstr "比模型高 ${ 0 } m"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 #, javascript-format
 msgid "${ 0 } m below model"
-msgstr ""
+msgstr "比模型低 ${ 0 } m"
 
 #: src/components/terrain/TerrainTidePanel.vue
 #, javascript-format
 msgid "${ 0 } m under the keel"
-msgstr ""
+msgstr "龙骨下 ${ 0 } m"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "${ 0 } m under the keel from ${ 1 }."
-msgstr ""
+msgstr "${ 1 } 之间龙骨下 ${ 0 } m。"
 
 #: src/components/map/MapOverlaysDialog.vue
 #, javascript-format
@@ -291,32 +291,32 @@ msgid ""
 msgid_plural ""
 "${ 0 } measured cells from \"${ 1 }\" added to the measured terrain, ${ 2 } "
 "features ignored."
-msgstr[0] ""
+msgstr[0] "已将“${ 1 }”中的 ${ 0 } 个实测单元添加到实测地形，忽略了 ${ 2 } 个要素。"
 
 #: src/composables/terrain/useTerrainLibrary.ts
 #, javascript-format
 msgid "${ 0 } measured cells from \"${ 1 }\" added to the measured terrain."
-msgstr ""
+msgstr "已将“${ 1 }”中的 ${ 0 } 个实测单元添加到实测地形。"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 #, javascript-format
 msgid "${ 0 } measured cells over the mission on the planner"
-msgstr ""
+msgstr "规划器中任务范围内的 ${ 0 } 个实测单元"
 
 #: src/composables/terrain/useTerrainLibrary.ts
 #, javascript-format
 msgid "${ 0 } measured cells saved as ${ 1 }."
-msgstr ""
+msgstr "${ 0 } 个实测单元已保存为 ${ 1 }。"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "${ 0 } min ${ 1 } s into the mission, ${ 2 } m along, ${ 3 } m clearance."
-msgstr ""
+msgstr "任务进行 ${ 0 } min ${ 1 } s，已行进 ${ 2 } m，间距 ${ 3 } m。"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "${ 0 } min ${ 1 } s into the mission, ${ 2 } m along, unknown clearance."
-msgstr ""
+msgstr "任务进行 ${ 0 } min ${ 1 } s，已行进 ${ 2 } m，间距未知。"
 
 #: src/composables/map/useMissionFenceBreaches.ts
 #, javascript-format
@@ -329,7 +329,7 @@ msgstr[0] "${ 0 } 个任务航点超出地理围栏，在地图上标记为红�
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "${ 0 } of ${ 1 } checked waypoints have terrain on the vehicle."
-msgstr ""
+msgstr "已检查的 ${ 1 } 个航点中有 ${ 0 } 个在设备上有地形数据。"
 
 #: src/components/recipes/CreateRecipeDialog.vue
 #, javascript-format
@@ -346,12 +346,12 @@ msgstr "已选择 ${ 0 }/${ 1 } 项。"
 msgid ""
 "${ 0 } of ${ 1 } terrain tiles stored for offline use, ${ 2 } could not be "
 "downloaded."
-msgstr ""
+msgstr "已存储 ${ 0 }/${ 1 } 个地形瓦片供离线使用，${ 2 } 个无法下载。"
 
 #: src/stores/terrain.ts
 #, javascript-format
 msgid "${ 0 } of ${ 1 } terrain tiles stored for offline use."
-msgstr ""
+msgstr "已存储 ${ 0 }/${ 1 } 个地形瓦片供离线使用。"
 
 #: src/views/ConfigurationAlertsView.vue
 #, javascript-format
@@ -418,62 +418,62 @@ msgstr "所选 ${ 0 } 项依赖已被排除的其他项，可能无法工作。�
 #, javascript-format
 msgid "${ 0 } stretch still too close; see the findings."
 msgid_plural "${ 0 } stretches still too close; see the findings."
-msgstr[0] ""
+msgstr[0] "${ 0 } 段仍然过近；请查看检查结果。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "${ 0 } surfacing added, every ${ 1 } min."
 msgid_plural "${ 0 } surfacings added, every ${ 1 } min."
-msgstr[0] ""
+msgstr[0] "已添加 ${ 0 } 次上浮，每 ${ 1 } min 一次。"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "${ 0 } terrain blocks sent, last asked ${ 1 } ago."
-msgstr ""
+msgstr "已发送 ${ 0 } 个地形块，上次请求于 ${ 1 } 前。"
 
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 #, javascript-format
 msgid "${ 0 } terrain-following waypoints set above sea level"
-msgstr ""
+msgstr "${ 0 } 个地形跟随航点设为海拔高度"
 
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 #, javascript-format
 msgid ""
 "${ 0 } terrain-following waypoints were sent as planned, as the terrain "
 "under them is unknown."
-msgstr ""
+msgstr "${ 0 } 个地形跟随航点已按计划发送，因为其下方地形未知。"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 #, javascript-format
 msgid "${ 0 } tiles, ${ 1 } MB"
-msgstr ""
+msgstr "${ 0 } 个瓦片，${ 1 } MB"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 #, javascript-format
 msgid "${ 0 } to ${ 1 } m"
-msgstr ""
+msgstr "${ 0 } 至 ${ 1 } m"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 #, javascript-format
 msgid "${ 0 } to ${ 1 } m deep"
-msgstr ""
+msgstr "深 ${ 0 } 至 ${ 1 } m"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 #, javascript-format
 msgid "${ 0 } to review"
 msgid_plural "${ 0 } to review"
-msgstr[0] ""
+msgstr[0] "${ 0 } 项待检查"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "${ 0 } trusted cells"
-msgstr ""
+msgstr "${ 0 } 个可信单元"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "${ 0 } turn added between ${ 1 } and ${ 2 } m."
 msgid_plural "${ 0 } turns added between ${ 1 } and ${ 2 } m."
-msgstr[0] ""
+msgstr[0] "已添加 ${ 0 } 个转折点，深度介于 ${ 1 } 和 ${ 2 } m 之间。"
 
 #: src/components/VideoLibraryModal.vue
 #, javascript-format
@@ -500,7 +500,7 @@ msgstr[0] "${ 0 } 个已存在。"
 #, javascript-format
 msgid "${ 0 } waypoint"
 msgid_plural "${ 0 } waypoints"
-msgstr[0] ""
+msgstr[0] "${ 0 } 个航点"
 
 #: src/views/MissionPlanningView.vue
 #, javascript-format
@@ -512,24 +512,24 @@ msgstr[0] "${ 0 } 个航点超出地理围栏"
 #, javascript-format
 msgid "${ 0 } waypoint lowered to ${ 1 } m over the ground."
 msgid_plural "${ 0 } waypoints lowered to ${ 1 } m over the ground."
-msgstr[0] ""
+msgstr[0] "已将 ${ 0 } 个航点降低至离地 ${ 1 } m。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "${ 0 } waypoint moved inside the safe depths."
 msgid_plural "${ 0 } waypoints moved inside the safe depths."
-msgstr[0] ""
+msgstr[0] "已将 ${ 0 } 个航点移入安全深度范围。"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "${ 0 } waypoint set ${ 1 } m over the ground, held on upload."
 msgid_plural "${ 0 } waypoints set ${ 1 } m over the ground, held on upload."
-msgstr[0] ""
+msgstr[0] "${ 0 } 个航点设为离地 ${ 1 } m，上传时保持。"
 
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 #, javascript-format
 msgid "${ 0 } waypoints added to hold the height over the ground"
-msgstr ""
+msgstr "已添加 ${ 0 } 个航点以保持离地高度"
 
 #: src/components/CameraReplacementDialog.vue
 #, javascript-format
@@ -567,19 +567,19 @@ msgstr "${ 0 } — 设备未确认上一次请求，因此它可能未执行"
 #: src/components/terrain/TerrainPlanningDock.vue
 #, javascript-format
 msgid "${ 0 }${ 1 }${ 2 } The sources are picked in Settings > Mission > Terrain."
-msgstr ""
+msgstr "${ 0 }${ 1 }${ 2 } 数据源可在 设置 > 任务 > 地形 中选择。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "${ 0 }% grade from ${ 1 }."
-msgstr ""
+msgstr "${ 1 } 之间坡度 ${ 0 }%。"
 
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
 msgid ""
 "${ 0 }% of the mission has a clear link. Worst from ${ 1 }, at ${ 2 }% of "
 "the space the signal needs."
-msgstr ""
+msgstr "任务中 ${ 0 }% 的航程链路畅通。最差在 ${ 1 } 之间，仅有信号所需空间的 ${ 2 }%。"
 
 #: src/composables/menuRouting.ts
 #, javascript-format
@@ -646,7 +646,7 @@ msgstr "。可使用以下内容更新"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "0 means a clear sky."
-msgstr ""
+msgstr "0 表示晴空。"
 
 #: src/components/ArchitectureWarning.vue
 msgid "2x the memory usage"
@@ -663,7 +663,7 @@ msgstr ""
 
 #: src/views/ConfigurationMissionView.vue
 msgid "3D model with attitude and altitude (copters and boats)"
-msgstr ""
+msgstr "带姿态和高度的 3D 模型（多旋翼和船只）"
 
 #: src/components/MavlinkDumpViewer.vue
 msgid "@ cursor:"
@@ -707,14 +707,14 @@ msgstr "录制意外停止。${ 0 }"
 msgid ""
 "A return home started from ${ 0 } would pass ${ 1 } into the terrain on the "
 "straight line home."
-msgstr ""
+msgstr "从 ${ 0 } 开始返航时，沿直线返回起点会深入地形 ${ 1 }。"
 
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid ""
 "A return home started from ${ 0 } would pass only ${ 1 } over the terrain "
 "on the straight line home."
-msgstr ""
+msgstr "从 ${ 0 } 开始返航时，沿直线返回起点仅高出地形 ${ 1 }。"
 
 #: src/components/widgets/DoItYourself.vue
 msgid ""
@@ -790,7 +790,7 @@ msgstr "关于估算"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Above the seabed by at least"
-msgstr ""
+msgstr "距海床至少"
 
 #: src/components/ExternalFeaturesDiscoveryModal.vue
 msgid "Accept All"
@@ -930,7 +930,7 @@ msgstr "为可以触发任务关键操作的 UI 元素添加额外的确认步�
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Add at least one waypoint to see the terrain under the mission."
-msgstr ""
+msgstr "至少添加一个航点以查看任务下方的地形。"
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid "Add breach return point"
@@ -990,7 +990,7 @@ msgstr "从库中添加任务"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Add mission home"
-msgstr ""
+msgstr "添加任务起点"
 
 #: src/components/EditMenu.vue
 msgid "Add new container"
@@ -1002,7 +1002,7 @@ msgstr "添加新消息"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Add observer"
-msgstr ""
+msgstr "添加观察者"
 
 #: src/components/mission-planning/ContextMenu.vue
 #: src/components/widgets/Map.vue
@@ -1062,7 +1062,7 @@ msgstr "在此添加航点"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Add waypoints to the mission to reshape it from here."
-msgstr ""
+msgstr "向任务添加航点后即可在此调整任务。"
 
 #: src/views/ToolsMapView.vue
 msgid ""
@@ -1096,7 +1096,7 @@ msgstr "已在投放目标周边添加 ${ 0 } ${ 1 }。"
 #: src/composables/terrain/useTerrainDock.ts
 #, javascript-format
 msgid "Added on upload, ${ 0 } m above sea level"
-msgstr ""
+msgstr "上传时添加，海拔 ${ 0 } m"
 
 #: src/views/ConfigurationJoystickView.vue
 msgid "Additional axes"
@@ -1129,6 +1129,8 @@ msgid ""
 "of the terrain settings above the\n"
 "seabed. Survey lines are left as they are."
 msgstr ""
+"沿每段航线添加深浅交替的航点，形成锯齿形路径，从近水面到近海床对水体进行采样。深处转折点停在海床上方，\n"
+"距离为地形设置中的最小间距。测绘线保持不变。"
 
 #: src/components/widgets/Plotter.vue
 msgid ""
@@ -1162,11 +1164,11 @@ msgstr "指向设备"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Aim regions of interest at the ground"
-msgstr ""
+msgstr "将兴趣区域对准地面"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 msgid "Aircraft"
-msgstr ""
+msgstr "飞行器"
 
 #: src/views/ConfigurationAlertsView.vue
 msgid "Alert levels:"
@@ -1299,7 +1301,7 @@ msgstr "同时列出 ${ 0 } 个默认语音"
 #: src/components/MissionLibraryModal.vue
 #, javascript-format
 msgid "Also save the measured terrain of this mission (${ 0 } cells)"
-msgstr ""
+msgstr "同时保存此任务的实测地形（${ 0 } 个单元）"
 
 #: src/components/recipes/RecipeDialog.vue
 #, javascript-format
@@ -1374,11 +1376,11 @@ msgstr "请始终确保您的设备具有足够的电池容量，并针对具体
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Always keep a safe height"
-msgstr ""
+msgstr "始终保持安全高度"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Always keep a safe height information"
-msgstr ""
+msgstr "始终保持安全高度信息"
 
 #: src/components/DataPrivacyModal.vue
 msgid "Always shared"
@@ -1403,11 +1405,11 @@ msgstr "Amy 将恢复为内置语音，其他语音会被移除，直到再次�
 msgid ""
 "An aircraft waypoint placed on the map below the minimum clearance over the "
 "terrain is raised to it."
-msgstr ""
+msgstr "在地图上放置的飞行器航点若低于地形上方的最小间距，将被抬升至该间距。"
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "An observer sees the vehicle here."
-msgstr ""
+msgstr "观察者可在此处看到设备。"
 
 #: src/components/joysticks/JoystickCalibration.vue
 msgid ""
@@ -1428,7 +1430,7 @@ msgstr "还有 ${ 0 } 条，列在危险提示面板中。"
 #, javascript-format
 msgid "And ${ 0 } more, listed in the terrain panel."
 msgid_plural "And ${ 0 } more, listed in the terrain panel."
-msgstr[0] ""
+msgstr[0] "另有 ${ 0 } 项，列于地形面板中。"
 
 #: src/components/mission-planning/HomePositionSettingHelp.vue
 msgid "Animated help"
@@ -1454,11 +1456,11 @@ msgstr "另一个地面控制站已经在向该载具发送摇杆指令，同时
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "Answer terrain requests"
-msgstr ""
+msgstr "响应地形请求"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Answer the vehicle's terrain requests"
-msgstr ""
+msgstr "响应设备的地形请求"
 
 #: src/components/BaseStationConfigPanel.vue
 msgid "Antenna"
@@ -1546,7 +1548,7 @@ msgstr "应用摇杆映射建议"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Applying"
-msgstr ""
+msgstr "正在应用"
 
 #: src/components/map/CustomTileProvidersManager.vue
 msgid ""
@@ -1569,6 +1571,8 @@ msgid ""
 "For that the vehicle needs its own map of ground heights, kept on its SD "
 "card. When it has none for an area, it asks the ground station for it."
 msgstr ""
+"ArduPilot 多旋翼和固定翼飞机可以在离地一定高度飞行：设为“Relative to terrain”的航点、越过山丘返回起点，以及地形跟随。\n"
+"为此设备需要自己的地面高度地图，保存在其 SD 卡上。当某个区域没有地图时，它会向地面站请求。"
 
 #: src/components/CameraGimbalControlButtons.vue
 msgid "ArduPilot only points its primary gimbal (gimbal 1) at home"
@@ -1662,6 +1666,9 @@ msgid ""
 "another height reference, and its terrain-relative heights are off by that "
 "much."
 msgstr ""
+"逐个询问设备在最多 ${ 0 } 个任务航点下方保存的地面高度，并与 Cockpit 的地形模型比较。\n"
+"报告有多少航点在设备上有地形数据，以及两者差值的中位数。模型之间相差几米属正常；\n"
+"差异较大通常意味着设备的地形数据过旧或使用了不同的高度基准，其相对地形高度也会偏差相同的量。"
 
 #: src/views/ConfigurationJoystickView.vue
 msgid "Assign as Shift"
@@ -1680,6 +1687,9 @@ msgid ""
 "marks the\n"
 "waypoints the upload adds."
 msgstr ""
+"每次上传时，设为“Relative to terrain”的航点会以海拔高度发送，并在地面起伏处添加航点，使设备无需自带地形即可在任务中跟随地形。\n"
+"航点之间的直线最多比要求的离地高度高出容差值，绝不会更低。\n"
+"规划的任务保留离地高度，图表以虚线绘制上传的路径，地图则标出上传时添加的航点。"
 
 #: src/views/MissionPlanningView.vue
 msgid "At its original location"
@@ -1703,11 +1713,11 @@ msgstr ""
 
 #: src/libs/terrain/bathymetry.ts
 msgid "AusBathyTopo"
-msgstr ""
+msgstr "AusBathyTopo"
 
 #: src/libs/terrain/bathymetry.ts
 msgid "AusBathyTopo (Australia)"
-msgstr ""
+msgstr "AusBathyTopo（澳大利亚）"
 
 #: src/components/widgets/IFrame.vue
 #: src/libs/terrain/bathymetry.ts
@@ -1717,7 +1727,7 @@ msgstr "自动"
 #: src/components/terrain/TerrainPlanningDock.vue
 #, javascript-format
 msgid "Auto (${ 0 })"
-msgstr ""
+msgstr "自动（${ 0 }）"
 
 #: src/components/widgets/DoItYourself.vue
 msgid "Auto Save"
@@ -1765,7 +1775,7 @@ msgstr "自动触发器"
 
 #: src/libs/terrain/bathymetry.ts
 msgid "Automatic, by area"
-msgstr ""
+msgstr "自动，按区域"
 
 #: src/components/widgets/URLVideoPlayer.vue
 msgid "Autoplay"
@@ -1871,7 +1881,7 @@ msgstr "备份原始数据"
 msgid ""
 "Bare ground, about 30 m per sample in most of the world, with coarse ocean "
 "depths of its own."
-msgstr ""
+msgstr "裸地高程，全球大部分地区每个采样约 30 m，并自带较粗略的海洋深度。"
 
 #: src/views/ConfigurationMissionView.vue
 msgid "Base color"
@@ -1893,7 +1903,7 @@ msgstr "基站"
 #: src/composables/map/useMapCursorTerrain.ts
 #, javascript-format
 msgid "Base station ${ 0 } of ${ 1 } tether"
-msgstr ""
+msgstr "距基站 ${ 0 }，系缆长 ${ 1 }"
 
 #: src/composables/baseStation/useBaseStation.ts
 #, javascript-format
@@ -1922,15 +1932,15 @@ msgstr "水深图"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Bathymetry source"
-msgstr ""
+msgstr "水深数据源"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Bathymetry source information"
-msgstr ""
+msgstr "水深数据源信息"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Bathymetry source:"
-msgstr ""
+msgstr "水深数据源："
 
 #: src/components/mini-widgets/BatteryIndicator.vue
 msgid "Battery Indicator Config"
@@ -1982,12 +1992,12 @@ msgstr "之前"
 #: src/components/terrain/TerrainTideChart.vue
 #, javascript-format
 msgid "Best start ${ 0 }, tide ${ 1 }: ${ 2 }"
-msgstr ""
+msgstr "最佳开始时间 ${ 0 }，潮位 ${ 1 }：${ 2 }"
 
 #: src/components/terrain/TerrainTideChart.vue
 #, javascript-format
 msgid "Best start ${ 0 }: ${ 1 }"
-msgstr ""
+msgstr "最佳开始时间 ${ 0 }：${ 1 }"
 
 #: src/components/poi/PoiManager.vue
 msgid "Bike"
@@ -2057,7 +2067,7 @@ msgstr "船只"
 msgid ""
 "Boats, rovers and submarines do not use this terrain; with them the switch "
 "has no effect."
-msgstr ""
+msgstr "船只、地面车和潜水器不使用此地形；对它们而言此开关无效。"
 
 #: src/views/ConfigurationLogsView.vue
 msgid "Bold"
@@ -2070,7 +2080,7 @@ msgstr "布尔值"
 
 #: src/components/terrain/TerrainProfileChart.vue
 msgid "Bottom"
-msgstr ""
+msgstr "水底"
 
 #: src/components/EditMenu.vue
 msgid "Bottom Bar"
@@ -2132,6 +2142,8 @@ msgid ""
 "used everywhere and these controls are hidden, and what was recorded is "
 "kept."
 msgstr ""
+"利用设备自身朝下的声呐或测距仪构建真实地面或海床的地图，跨会话保存在本机。\n"
+"此标题旁的开关可将其完全关闭：不记录任何数据，所有地方都使用模型，这些控件被隐藏，已记录的数据会保留。"
 
 #: src/components/custom-widget-elements/Button.vue
 msgid "Button"
@@ -2170,11 +2182,11 @@ msgstr "按钮"
 
 #: src/libs/terrain/bathymetry.ts
 msgid "CHS NONNA"
-msgstr ""
+msgstr "CHS NONNA"
 
 #: src/libs/terrain/bathymetry.ts
 msgid "CHS NONNA (Canada)"
-msgstr ""
+msgstr "CHS NONNA（加拿大）"
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid "CLEAR CURRENT FENCE"
@@ -2186,7 +2198,7 @@ msgstr "清除当前任务"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "CSV, every cell"
-msgstr ""
+msgstr "CSV，所有单元"
 
 #: src/components/joysticks/JoystickCalibration.vue
 msgid "Calibrate"
@@ -2240,7 +2252,7 @@ msgid ""
 "Canadian Hydrographic Service surveys of Canadian waters, 10 m per sample "
 "where surveyed and 100 m elsewhere. Depths are below chart datum, so they "
 "read shallower than at mean sea level."
-msgstr ""
+msgstr "加拿大水文局对加拿大水域的测量数据，已测量区域每个采样 10 m，其他区域 100 m。深度以海图基准面为准，因此比相对平均海平面的读数更浅。"
 
 #: src/components/BaseStationConfigPanel.vue
 #: src/components/BaseStationGnssSetupDialog.vue
@@ -2323,7 +2335,7 @@ msgstr "取消绘制多边形"
 #: src/stores/terrain.ts
 #, javascript-format
 msgid "Cancelled: ${ 0 }"
-msgstr ""
+msgstr "已取消：${ 0 }"
 
 #: src/components/MapCenterControl.vue
 msgid "Cannot center map on home (home position undefined)."
@@ -2384,7 +2396,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Cap the height above the ground at"
-msgstr ""
+msgstr "离地高度上限为"
 
 #: src/components/mini-widgets/SnapshotTool.vue
 msgid "Capture Cockpit work area (standalone-only feature)"
@@ -2431,7 +2443,7 @@ msgstr "居中左侧标签"
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid "Centered the map, but could not draw that dataset:"
-msgstr ""
+msgstr "已将地图居中，但无法绘制该数据集："
 
 #: src/components/mini-widgets/ChangeAltitudeCommander.vue
 msgid "Change Alt"
@@ -2443,11 +2455,11 @@ msgstr "按电压改变颜色"
 
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "Change in the mission settings"
-msgstr ""
+msgstr "在任务设置中更改"
 
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "Change the draft and minimum under the keel in the mission settings"
-msgstr ""
+msgstr "在任务设置中更改吃水和龙骨下最小深度"
 
 #: src/components/widgets/DoItYourself.vue
 msgid "Changes are applied when you click Apply or press Cmd/Ctrl + Enter/S"
@@ -2455,11 +2467,11 @@ msgstr "当您点击应用或按 Cmd/Ctrl + Enter/S 时，更改将被应用"
 
 #: src/libs/terrain/shallows-osm.ts
 msgid "Charted feature"
-msgstr ""
+msgstr "海图要素"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Check failed"
-msgstr ""
+msgstr "检查失败"
 
 #: src/components/About.vue
 msgid "Check for updates"
@@ -2467,15 +2479,15 @@ msgstr "检查更新"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Check link"
-msgstr ""
+msgstr "检查链路"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Check the terrain before upload"
-msgstr ""
+msgstr "上传前检查地形"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Check waypoints on the vehicle"
-msgstr ""
+msgstr "在设备上检查航点"
 
 #: src/components/BaseStationGnssSetupDialog.vue
 #: src/components/terrain/TerrainPlanningDock.vue
@@ -2488,22 +2500,22 @@ msgstr "检查更新"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Checking the link"
-msgstr ""
+msgstr "正在检查链路"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Checking the terrain..."
-msgstr ""
+msgstr "正在检查地形..."
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Checking the vehicle"
-msgstr ""
+msgstr "正在检查设备"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid ""
 "Checks an aircraft mission against the terrain before each upload, and asks "
 "to confirm when anything is found. Boat and submarine findings stay in the "
 "terrain panel."
-msgstr ""
+msgstr "每次上传前根据地形检查飞行器任务，发现问题时请求确认。船只和潜水器的检查结果保留在地形面板中。"
 
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
@@ -2513,6 +2525,9 @@ msgid ""
 "signal needs around that line. Buildings and trees are only seen by the "
 "surface model."
 msgstr ""
+"检查从基站天线（高 ${ 0 } m）\n"
+"到设备的直线在 ${ 1 } MHz 下的链路，考虑地球曲率以及\n"
+"信号在该直线周围所需的空间。建筑物和树木只有地表模型才能识别。"
 
 #: src/components/recipes/ReadRecipeDialog.vue
 msgid "Choose a recipe file to see what it holds."
@@ -2622,7 +2637,7 @@ msgstr "清除调查区域"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Clear the measured terrain?"
-msgstr ""
+msgstr "清除实测地形？"
 
 #: src/components/MapMeasureControl.vue
 msgid "Clear the measurements and flags"
@@ -2630,7 +2645,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Clear the stored terrain?"
-msgstr ""
+msgstr "清除已存储的地形？"
 
 #: src/components/mission-planning/ContextMenu.vue
 #: src/components/widgets/Map.vue
@@ -2652,20 +2667,20 @@ msgstr "安全距离 (m)"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Clearance above the terrain"
-msgstr ""
+msgstr "地形上方间距"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid ""
 "Clearances the mission is checked against, before upload when that check is "
 "on."
-msgstr ""
+msgstr "检查任务时使用的间距；启用该检查时在上传前执行。"
 
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid ""
 "Clears the terrain by ${ 0 } from ${ 1 }, within the terrain model's ${ 2 } "
 "m error."
-msgstr ""
+msgstr "${ 1 } 之间高出地形 ${ 0 }，在地形模型 ${ 2 } m 的误差范围内。"
 
 #: src/components/blueos-cloud/BlueOsCloudLoginDialog.vue
 #: src/components/geofence/GeoFenceEditor.vue
@@ -2712,7 +2727,7 @@ msgstr "点击输入框选择数据湖变量，或以以下方式包裹变量"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Click the map"
-msgstr ""
+msgstr "点击地图"
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid "Click the map to add vertices."
@@ -2724,7 +2739,7 @@ msgstr "点击地图设置圆心，然后再次点击设置半径。"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Click the map where the observer stands. Escape cancels."
-msgstr ""
+msgstr "在地图上点击观察者所在位置。按 Esc 取消。"
 
 #: src/components/MapCenterControl.vue
 msgid "Click to center the map on the current mission."
@@ -2748,7 +2763,7 @@ msgstr "点击在地图上选取一个点，或将内容拖放到地图上"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Climb over home to"
-msgstr ""
+msgstr "在起点上空爬升至"
 
 #: src/components/widgets/CollapsibleContainer.vue
 msgid "Clone to another view"
@@ -2829,7 +2844,7 @@ msgstr "关闭调查创建"
 #: src/components/DrawerPanel.vue
 #, javascript-format
 msgid "Close the ${ 0 }"
-msgstr ""
+msgstr "关闭${ 0 }"
 
 #: src/components/widgets/MiniMap.vue
 msgid "Close the MiniMap settings"
@@ -2849,11 +2864,11 @@ msgstr "云"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Cloud base above the observers"
-msgstr ""
+msgstr "观察者上方的云底高度"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Cloud base:"
-msgstr ""
+msgstr "云底高度："
 
 #: src/views/ConfigurationCloudView.vue
 msgid "Cloud configuration"
@@ -2986,10 +3001,12 @@ msgid ""
 "point. Terrain has to be enabled on the vehicle (its TERRAIN_ENABLE "
 "parameter) for it to ask at all."
 msgstr ""
+"Cockpit 从不主动发送地形。设备会请求其所在位置周围的区域，上传任务后还会请求每个航点和集结点周围的区域。\n"
+"必须在设备上启用地形（其 TERRAIN_ENABLE 参数），设备才会发出请求。"
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "Cockpit now answers the vehicle's terrain requests."
-msgstr ""
+msgstr "Cockpit 现在会响应设备的地形请求。"
 
 #: src/composables/vehicleDefaults/useVehicleDefaultsAutoImportWizard.ts
 msgid ""
@@ -3049,7 +3066,7 @@ msgstr "编解码器"
 
 #: src/components/mission-planning/MissionPlanningSidebar.vue
 msgid "Collapse the planning panel"
-msgstr ""
+msgstr "收起规划面板"
 
 #: src/components/mini-widgets/CameraGimbalControl.vue
 msgid "Collapsed, with the controls in a popup"
@@ -3080,7 +3097,7 @@ msgstr "请稍后再来，或谨慎选择以下选项之一继续："
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Come up for a position fix every"
-msgstr ""
+msgstr "上浮获取定位，间隔"
 
 #: src/components/mission-planning/CommandInputForm.vue
 msgid "Command"
@@ -3104,15 +3121,15 @@ msgstr "通信"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Compare with the model"
-msgstr ""
+msgstr "与模型比较"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Compare with the model:"
-msgstr ""
+msgstr "与模型比较："
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Comparing"
-msgstr ""
+msgstr "正在比较"
 
 #: src/components/mini-widgets/EkfStateIndicator.vue
 msgid "Compass"
@@ -3221,7 +3238,7 @@ msgstr "连接设备，以便 Cockpit 识别可用的默认配置。"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Connect a vehicle to check its terrain."
-msgstr ""
+msgstr "连接设备以检查其地形。"
 
 #: src/components/geofence/GeoFenceParametersPanel.vue
 msgid "Connect a vehicle to view its geofence parameters."
@@ -3337,11 +3354,11 @@ msgstr "坐标未知"
 
 #: src/libs/terrain/sources.ts
 msgid "Copernicus"
-msgstr ""
+msgstr "Copernicus"
 
 #: src/libs/terrain/sources.ts
 msgid "Copernicus surface model"
-msgstr ""
+msgstr "Copernicus 地表模型"
 
 #: src/views/ToolsDataLakeView.vue
 msgid "Copy ID"
@@ -3388,7 +3405,7 @@ msgstr "无法添加设备：${ 0 }。"
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "Could not apply \"${ 0 }\": ${ 1 }"
-msgstr ""
+msgstr "无法应用“${ 0 }”：${ 1 }"
 
 #: src/components/ExternalFeaturesDiscoveryModal.vue
 #, javascript-format
@@ -3409,32 +3426,32 @@ msgstr "当前无法检查更新。请稍后重试。"
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
 msgid "Could not check the radio link: ${ 0 }"
-msgstr ""
+msgstr "无法检查无线电链路：${ 0 }"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "Could not check the vehicle terrain: ${ 0 }"
-msgstr ""
+msgstr "无法检查设备地形：${ 0 }"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "Could not clear the stored measured terrain: ${ 0 }"
-msgstr ""
+msgstr "无法清除已存储的实测地形：${ 0 }"
 
 #: src/stores/terrain.ts
 #, javascript-format
 msgid "Could not clear the stored terrain: ${ 0 }"
-msgstr ""
+msgstr "无法清除已存储的地形：${ 0 }"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "Could not compare with the model: ${ 0 }"
-msgstr ""
+msgstr "无法与模型比较：${ 0 }"
 
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
 msgid "Could not compute the line of sight: ${ 0 }"
-msgstr ""
+msgstr "无法计算视线：${ 0 }"
 
 #: src/components/BaseStationGnssSetupDialog.vue
 #, javascript-format
@@ -3452,7 +3469,7 @@ msgstr "无法复制命令。请选中后手动复制。"
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid "Could not delete that dataset:"
-msgstr ""
+msgstr "无法删除该数据集："
 
 #: src/components/VoiceRecordingsLibrary.vue
 #, javascript-format
@@ -3474,7 +3491,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Could not download the water map. Try again in a minute."
-msgstr ""
+msgstr "无法下载水域地图。请一分钟后重试。"
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid "Could not expand fence storage"
@@ -3513,11 +3530,11 @@ msgstr "无法为处理后的视频生成遥测叠加层：${ 0 }"
 #: src/composables/terrain/useSafeAltitude.ts
 #, javascript-format
 msgid "Could not keep a safe height: ${ 0 }"
-msgstr ""
+msgstr "无法保持安全高度：${ 0 }"
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid "Could not keep the measured terrain:"
-msgstr ""
+msgstr "无法保留实测地形："
 
 #: src/components/VoiceRecordingsLibrary.vue
 #, javascript-format
@@ -3541,7 +3558,7 @@ msgstr "无法从此文件加载围栏计划。"
 #: src/components/terrain/TerrainTidePanel.vue
 #, javascript-format
 msgid "Could not look up the tide stations: ${ 0 }"
-msgstr ""
+msgstr "无法查询潮汐站：${ 0 }"
 
 #: src/composables/usePwaInstallation.ts
 msgid "Could not open app installation. Try installing from your browser menu."
@@ -3562,7 +3579,7 @@ msgstr "无法打开已保存的设备路径历史。先前的路径不会显示
 #: src/composables/terrain/useSafeAltitude.ts
 #, javascript-format
 msgid "Could not raise the waypoints: ${ 0 }"
-msgstr ""
+msgstr "无法升高航点：${ 0 }"
 
 #: src/components/BaseStationGnssSetupDialog.vue
 #: src/components/recipes/ReadRecipeDialog.vue
@@ -3573,28 +3590,28 @@ msgstr "无法读取 ${ 0 }：${ 1 }"
 #: src/composables/terrain/useShallowsNotes.ts
 #, javascript-format
 msgid "Could not read OpenStreetMap: ${ 0 }"
-msgstr ""
+msgstr "无法读取 OpenStreetMap：${ 0 }"
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid "Could not read that file:"
-msgstr ""
+msgstr "无法读取该文件："
 
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 #, javascript-format
 msgid ""
 "Could not read the terrain to prepare the upload, so the mission is sent as "
 "planned: ${ 0 }"
-msgstr ""
+msgstr "无法读取地形以准备上传，因此按计划发送任务：${ 0 }"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 #, javascript-format
 msgid "Could not read the terrain: ${ 0 }"
-msgstr ""
+msgstr "无法读取地形：${ 0 }"
 
 #: src/components/terrain/TerrainTidePanel.vue
 #, javascript-format
 msgid "Could not read the tide: ${ 0 }"
-msgstr ""
+msgstr "无法读取潮汐：${ 0 }"
 
 #: src/components/VoiceRecordingsLibrary.vue
 #, javascript-format
@@ -3604,7 +3621,7 @@ msgstr ""
 #: src/components/terrain/TerrainPlanningDock.vue
 #, javascript-format
 msgid "Could not rebuild the terrain model: ${ 0 }"
-msgstr ""
+msgstr "无法重建地形模型：${ 0 }"
 
 #: src/stores/video.ts
 #, javascript-format
@@ -3617,11 +3634,11 @@ msgstr "无法移除已下载的语音。"
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid "Could not save that dataset:"
-msgstr ""
+msgstr "无法保存该数据集："
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid "Could not save the measured terrain:"
-msgstr ""
+msgstr "无法保存实测地形："
 
 #: src/stores/mission.ts
 msgid "Could not save the traveled distances. They may be lost when Cockpit closes."
@@ -3646,7 +3663,7 @@ msgstr "无法设置设备位置：${ 0 }"
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid "Could not show that dataset on the map:"
-msgstr ""
+msgstr "无法在地图上显示该数据集："
 
 #: src/composables/map/useExternalMapOverlays.ts
 #, javascript-format
@@ -3672,7 +3689,7 @@ msgstr "无法启动：${ 0 }"
 #: src/stores/terrain.ts
 #, javascript-format
 msgid "Could not store the terrain for offline use: ${ 0 }"
-msgstr ""
+msgstr "无法存储地形以供离线使用：${ 0 }"
 
 #: src/views/ConfigurationGeneralView.vue
 #, javascript-format
@@ -3701,7 +3718,7 @@ msgstr[0] "无法将 ${ 0 } 地图上传到设备。Cockpit 将在下次连接�
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid "Could not use that dataset as measured terrain:"
-msgstr ""
+msgstr "无法将该数据集用作实测地形："
 
 #: src/components/UserNameInputDialog.vue
 msgid ""
@@ -3812,7 +3829,7 @@ msgstr "临界阈值 (V)"
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid "Crosses land from ${ 0 }."
-msgstr ""
+msgstr "从 ${ 0 } 起穿越陆地。"
 
 #: src/views/MissionPlanningView.vue
 #, javascript-format
@@ -3826,7 +3843,7 @@ msgstr "交叉扫描间距 (${ 0 })"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Cruise at a depth of"
-msgstr ""
+msgstr "巡航深度"
 
 #: src/components/MissionLibraryModal.vue
 #: src/components/mission-planning/CruiseSpeedControl.vue
@@ -3898,7 +3915,7 @@ msgstr "自定义消息"
 
 #: src/libs/terrain/sources.ts
 msgid "Custom Terrarium tiles"
-msgstr ""
+msgstr "自定义 Terrarium 瓦片"
 
 #: src/views/ConfigurationGeneralView.vue
 msgid "Custom WebRTC Configuration"
@@ -3942,7 +3959,7 @@ msgstr "无法从地图目标工具获取自定义叠加层。"
 
 #: src/libs/terrain/sources.ts
 msgid "Custom tiles"
-msgstr ""
+msgstr "自定义瓦片"
 
 #: src/components/mission-planning/ContextMenu.vue
 msgid "Custom..."
@@ -4066,7 +4083,7 @@ msgstr "减小 ${ 0 } 的死区"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Deepest"
-msgstr ""
+msgstr "最深"
 
 #: src/components/joysticks/AxisRangeWarningDialog.vue
 msgid "Default"
@@ -4220,7 +4237,7 @@ msgstr "删除自定义图标"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 msgid "Delete dataset"
-msgstr ""
+msgstr "删除数据集"
 
 #: src/components/sources/GnssDeviceDialog.vue
 msgid "Delete device"
@@ -4329,7 +4346,7 @@ msgstr "深度"
 #: src/composables/map/useMapCursorTerrain.ts
 #, javascript-format
 msgid "Depth ${ 0 }"
-msgstr ""
+msgstr "深度 ${ 0 }"
 
 #: src/components/widgets/DepthHUD.vue
 msgid "Depth HUD config"
@@ -4343,7 +4360,7 @@ msgstr "深度指示器配置"
 msgid ""
 "Depth model read wherever the land source reads sea level or below. "
 "Automatic picks the most detailed one published for each point."
-msgstr ""
+msgstr "在陆地数据源读数为海平面或更低之处使用的水深模型。“自动”会为每个点选择已发布的最详细模型。"
 
 #: src/components/DataLakeVariableDialog.vue
 #: src/components/InputElementConfig.vue
@@ -4402,7 +4419,7 @@ msgstr "设备状态"
 msgid ""
 "Difference between high and low tide. While no tide predictions are loaded, "
 "the profile outlines this band around the water level."
-msgstr ""
+msgstr "高潮与低潮之间的差值。未加载潮汐预报时，剖面图会在水位周围勾勒出这一范围。"
 
 #: src/components/mission-planning/ScanDirectionDial.vue
 #: src/views/ConfigurationJoystickView.vue
@@ -4510,7 +4527,7 @@ msgstr "线间距 (${ 0 })"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Distance between turns"
-msgstr ""
+msgstr "转向点间距"
 
 #: src/components/widgets/MissionControlPanel.vue
 msgid "Distance traveled during the current mission, since waypoint 1"
@@ -4670,11 +4687,11 @@ msgstr "已在 ${ 1 } 个压缩包中下载 ${ 0 } 个数据块"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Downloaded the water map along the mission."
-msgstr ""
+msgstr "已下载沿任务路线的水域地图。"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Downloading"
-msgstr ""
+msgstr "下载中"
 
 #: src/composables/videoChunkManager.ts
 #, javascript-format
@@ -4693,7 +4710,7 @@ msgstr "下载四个高质量神经语音：Amy 和 Lessac（女声），Ryan �
 
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "Draft and minimum under the keel"
-msgstr ""
+msgstr "吃水与龙骨下最小水深"
 
 #: src/views/MissionPlanningView.vue
 msgid "Draft mission loaded."
@@ -4815,11 +4832,11 @@ msgstr "EKF 垂直速度估计质量：表示对垂直速度测量的可信度"
 
 #: src/libs/terrain/bathymetry.ts
 msgid "EMODnet"
-msgstr ""
+msgstr "EMODnet"
 
 #: src/libs/terrain/bathymetry.ts
 msgid "EMODnet Bathymetry (Europe)"
-msgstr ""
+msgstr "EMODnet Bathymetry（欧洲）"
 
 #: src/views/MissionPlanningView.vue
 msgid "END SIMPLE PATH"
@@ -4932,7 +4949,7 @@ msgstr "编辑器说明"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Elevation model used for every terrain check, the profile and the upload."
-msgstr ""
+msgstr "用于所有地形检查、剖面图和上传的高程模型。"
 
 #: src/components/mission-planning/ContextMenu.vue
 #: src/views/MissionPlanningView.vue
@@ -5137,31 +5154,31 @@ msgstr "会依次尝试所有常用波特率，因此最长可能需要 15 秒�
 msgid ""
 "Every ground and bottom measurement recorded on this computer is removed. "
 "Export it first to keep a copy."
-msgstr ""
+msgstr "此计算机上记录的所有地面和水底测量数据都将被删除。请先导出以保留副本。"
 
 #: src/composables/terrain/useSafeAltitude.ts
 msgid "Every waypoint already keeps a safe height."
-msgstr ""
+msgstr "所有航点均已保持安全高度。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "Every waypoint moved down ${ 0 } m."
-msgstr ""
+msgstr "所有航点已下移 ${ 0 } m。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "Every waypoint moved up ${ 0 } m."
-msgstr ""
+msgstr "所有航点已上移 ${ 0 } m。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "Every waypoint set to ${ 0 } m above home."
-msgstr ""
+msgstr "所有航点已设为高于起点 ${ 0 } m。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "Every waypoint set to ${ 0 } m deep."
-msgstr ""
+msgstr "所有航点已设为深度 ${ 0 } m。"
 
 #: src/components/ConsoleViewer.vue
 msgid "Excluding lines that match the filter"
@@ -5199,11 +5216,11 @@ msgstr "扩展存储"
 
 #: src/components/mission-planning/MissionPlanningSidebar.vue
 msgid "Expand the planning panel"
-msgstr ""
+msgstr "展开规划面板"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Expected tide range"
-msgstr ""
+msgstr "预计潮差"
 
 #: src/components/joysticks/JoystickCalibration.vue
 msgid "Exponential Calibration"
@@ -5240,7 +5257,7 @@ msgstr "导出 `.plan`（任务 + 围栏）"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 msgid "Export as GeoJSON"
-msgstr ""
+msgstr "导出为 GeoJSON"
 
 #: src/components/widgets/DoItYourself.vue
 msgid "Export configuration"
@@ -5252,7 +5269,7 @@ msgstr "导出视图"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Exporting"
-msgstr ""
+msgstr "导出中"
 
 #: src/components/TransformingFunctionDialog.vue
 msgid "Expression"
@@ -5289,12 +5306,12 @@ msgstr "正在解压 ZIP 文件..."
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Eyes"
-msgstr ""
+msgstr "眼高"
 
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
 msgid "Eyes ${ 0 } m, moves with the base station"
-msgstr ""
+msgstr "眼高 ${ 0 } m，随基站移动"
 
 #: src/components/UserNameInputDialog.vue
 #, javascript-format
@@ -5617,7 +5634,7 @@ msgstr "查找已连接的 GNSS 接收器，并用它设置基站位置"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Findings"
-msgstr ""
+msgstr "检查结果"
 
 #: src/components/geofence/GeoFenceDrawingActionButtons.vue
 msgid "Finish polygon fence"
@@ -5710,11 +5727,11 @@ msgstr "垂直翻转"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Flying without Cockpit:"
-msgstr ""
+msgstr "脱离 Cockpit 飞行："
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Follow the terrain contour over"
-msgstr ""
+msgstr "沿地形轮廓飞行，离地"
 
 #: src/views/ConfigurationLogsView.vue
 #: src/views/ConfigurationUIView.vue
@@ -5776,6 +5793,8 @@ msgid ""
 "enabled (its TERRAIN_ENABLE parameter). Turn on \"Hold terrain height on "
 "upload\" in the Vehicle tab to need no terrain on the vehicle."
 msgstr ""
+"从 ${ 0 } 起，航点设为“Relative to terrain”，而设备尚未从 Cockpit 收到地形：只有启用地形（其 "
+"TERRAIN_ENABLE 参数）时它才会请求。在“设备”选项卡中开启“上传时保持离地高度”，设备即无需地形数据。"
 
 #: src/composables/terrain/useTerrainDock.ts
 #, javascript-format
@@ -5785,11 +5804,13 @@ msgid ""
 "\"Answer the vehicle's terrain requests\" or \"Hold terrain height on "
 "upload\" in the Vehicle tab."
 msgstr ""
+"从 ${ 0 } 起，航点设为“Relative to "
+"terrain”，因此设备需要自带地形数据才能保持离地高度。请在“设备”选项卡中开启“响应设备的地形请求”或“上传时保持离地高度”。"
 
 #: src/composables/map/useMapCursorTerrain.ts
 #, javascript-format
 msgid "From the vehicle ${ 0 } · ${ 1 }"
-msgstr ""
+msgstr "距设备 ${ 0 } · ${ 1 }"
 
 #: src/components/VideoLibraryModal.vue
 msgid "Full Screen Picture"
@@ -5825,11 +5846,11 @@ msgstr "功能映射导入成功。"
 
 #: src/libs/terrain/bathymetry.ts
 msgid "GEBCO"
-msgstr ""
+msgstr "GEBCO"
 
 #: src/libs/terrain/bathymetry.ts
 msgid "GEBCO 2024"
-msgstr ""
+msgstr "GEBCO 2024"
 
 #: src/views/MissionPlanningView.vue
 msgid "GENERATE WAYPOINTS"
@@ -5837,11 +5858,11 @@ msgstr "生成航点"
 
 #: src/libs/terrain/bathymetry.ts
 msgid "GMRT"
-msgstr ""
+msgstr "GMRT"
 
 #: src/libs/terrain/bathymetry.ts
 msgid "GMRT multibeam synthesis"
-msgstr ""
+msgstr "GMRT 多波束合成"
 
 #: src/views/ToolsDataLakeView.vue
 msgid "GNSS receiver"
@@ -5924,7 +5945,7 @@ msgstr "地理围栏"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "GeoJSON, this mission's area"
-msgstr ""
+msgstr "GeoJSON，此任务区域"
 
 #: src/components/geofence/GeoFenceEnforcementControl.vue
 msgid "Geofence and hazard layers"
@@ -5984,19 +6005,19 @@ msgstr "地理围栏已上传到设备。强制状态保持不变。"
 msgid ""
 "Geoscience Australia's model of the waters around Australia and its "
 "territories, 250 m per sample."
-msgstr ""
+msgstr "Geoscience Australia 发布的澳大利亚及其领地周边水域模型，每个采样点 250 m。"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Ghost run"
-msgstr ""
+msgstr "模拟运行"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Ghost run information"
-msgstr ""
+msgstr "模拟运行信息"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Ghost run position along the mission"
-msgstr ""
+msgstr "模拟运行在任务中的位置"
 
 #: src/components/CameraGimbalControlButtons.vue
 #, javascript-format
@@ -6013,13 +6034,13 @@ msgstr "玻璃颜色"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Glide over the seabed at"
-msgstr ""
+msgstr "贴海床滑行，离底"
 
 #: src/libs/terrain/bathymetry.ts
 msgid ""
 "Global ocean depths from grids 1 to 2 km apart at sea, so coastal waters "
 "often read as land or sea level."
-msgstr ""
+msgstr "全球海洋深度，海上网格间距为 1 到 2 km，因此近岸水域常被读作陆地或海平面。"
 
 #: src/components/GlobalOriginDialog.vue
 #, javascript-format
@@ -6070,11 +6091,11 @@ msgstr "前往请求失败"
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid "Goes ${ 0 } into the terrain from ${ 1 }."
-msgstr ""
+msgstr "从 ${ 1 } 起撞入地形 ${ 0 }。"
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "Goes into the terrain"
-msgstr ""
+msgstr "撞入地形"
 
 #: src/components/BaseStationConfigPanel.vue
 msgid "Got it"
@@ -6082,7 +6103,7 @@ msgstr "知道了"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Grade"
-msgstr ""
+msgstr "坡度"
 
 #: src/components/map/MapOverlaysDialog.vue
 msgid "Grayscale / RGB"
@@ -6091,22 +6112,22 @@ msgstr "灰度 / RGB"
 #: src/components/terrain/TerrainLibrarySection.vue
 #: src/components/terrain/TerrainProfileChart.vue
 msgid "Ground"
-msgstr ""
+msgstr "地面"
 
 #: src/composables/map/useMapCursorTerrain.ts
 #, javascript-format
 msgid "Ground ${ 0 } above home"
-msgstr ""
+msgstr "地面高于起点 ${ 0 }"
 
 #: src/composables/map/useMapCursorTerrain.ts
 #, javascript-format
 msgid "Ground ${ 0 } above sea level"
-msgstr ""
+msgstr "地面海拔 ${ 0 }"
 
 #: src/composables/map/useMapCursorTerrain.ts
 #, javascript-format
 msgid "Ground ${ 0 } below home"
-msgstr ""
+msgstr "地面低于起点 ${ 0 }"
 
 #: src/libs/mission/library.ts
 msgid "Ground Rover"
@@ -6116,7 +6137,7 @@ msgstr "地面漫游车"
 msgid ""
 "Ground with trees and buildings, 30 m per sample worldwide; the sea reads "
 "as 0 m."
-msgstr ""
+msgstr "包含树木和建筑物的地面，全球每个采样点 30 m；海面读作 0 m。"
 
 #: src/views/ConfigurationActionsView.vue
 msgid "HTTP Request Action"
@@ -6199,7 +6220,7 @@ msgstr "热力图强度"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Height above home"
-msgstr ""
+msgstr "高于起点的高度"
 
 #: src/components/MeasureProfilePanel.vue
 msgid "Height difference"
@@ -6209,16 +6230,16 @@ msgstr ""
 msgid ""
 "Height of the water above the terrain model sea level, for lakes, rivers or "
 "the tide at mission time. Loaded tide predictions are added to it."
-msgstr ""
+msgstr "水面高于地形模型海平面的高度，适用于湖泊、河流或任务时段的潮汐。已加载的潮汐预报会叠加到该值上。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Height over the ground"
-msgstr ""
+msgstr "离地高度"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Height over the seabed"
-msgstr ""
+msgstr "离海床高度"
 
 #: src/components/mission-planning/MissionPlacementToolbar.vue
 msgid "Height scale (%) — drag corners to resize, hold Shift for uniform"
@@ -6232,12 +6253,12 @@ msgstr "高度比例百分比"
 msgid ""
 "Height the waypoints set relative to home are moved to, measured from the "
 "ground under each one. Waypoints set above sea level keep theirs."
-msgstr ""
+msgstr "相对起点设置的航点会被移到此高度，从每个航点下方的地面起算。设为海拔高度的航点保持原高度。"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 #, javascript-format
 msgid "Heights on the chart come from ${ 0 }, and depths from ${ 1 }."
-msgstr ""
+msgstr "图表中的高度来自 ${ 0 }，深度来自 ${ 1 }。"
 
 #: src/views/ConfigurationLogsView.vue
 msgid "Help"
@@ -6296,7 +6317,7 @@ msgstr "隐藏围栏操作"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 msgid "Hide from the map"
-msgstr ""
+msgstr "从地图中隐藏"
 
 #: src/components/ExternalFeaturesDiscoveryModal.vue
 msgid "Hide ignored actions"
@@ -6324,7 +6345,7 @@ msgstr "隐藏指北针"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Hide the comparison"
-msgstr ""
+msgstr "隐藏对比"
 
 #: src/components/widgets/MiniMap.vue
 msgid "Hide vehicle path"
@@ -6343,19 +6364,19 @@ msgstr "高"
 #: src/components/terrain/TerrainProfileChart.vue
 #, javascript-format
 msgid "High and low tide ±${ 0 } m"
-msgstr ""
+msgstr "高低潮 ±${ 0 } m"
 
 #: src/libs/hazards/sources.ts
 msgid "High ground"
-msgstr ""
+msgstr "高地"
 
 #: src/components/hazards/HazardAdvisoryPanel.vue
 msgid "High ground above (m)"
-msgstr ""
+msgstr "高地阈值（m）"
 
 #: src/components/hazards/HazardAdvisoryPanel.vue
 msgid "High ground setting"
-msgstr ""
+msgstr "高地设置"
 
 #: src/components/BaseStationConfigPanel.vue
 msgid ""
@@ -6385,7 +6406,7 @@ msgstr "高质量语音已移除。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Highest over the ground"
-msgstr ""
+msgstr "最大离地高度"
 
 #: src/components/widgets/CompassHUD.vue
 msgid "Highlighted marker only"
@@ -6403,32 +6424,32 @@ msgstr "窗口隐藏时保持最后的摇杆输入（标签页切换或窗口最
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "Hold terrain height"
-msgstr ""
+msgstr "保持离地高度"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Hold terrain height on upload"
-msgstr ""
+msgstr "上传时保持离地高度"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Hold terrain height on upload information"
-msgstr ""
+msgstr "上传时保持离地高度信息"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Hold terrain height on upload:"
-msgstr ""
+msgstr "上传时保持离地高度："
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "Holding ${ 0 } m over the ground, with ${ 1 } waypoint added."
 msgid_plural "Holding ${ 0 } m over the ground, with ${ 1 } waypoints added."
-msgstr[0] ""
+msgstr[0] "保持离地 ${ 0 } m，新增 ${ 1 } 个航点。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "Holding ${ 0 } m over the seabed, with ${ 1 } waypoint added."
 msgid_plural "Holding ${ 0 } m over the seabed, with ${ 1 } waypoints added."
-msgstr[0] ""
+msgstr[0] "保持离海床 ${ 0 } m，新增 ${ 1 } 个航点。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid ""
@@ -6439,6 +6460,8 @@ msgid ""
 "to drift from it. Heights end up fixed above sea level, so the vehicle "
 "needs no terrain data of its own."
 msgstr ""
+"整个任务保持同一离地高度。每个航点都设为其下方地面以上的该高度，并在地面起伏足以让直线偏离地面之处于航点间添加航点。高度最终固定为海拔高度，因此设备无需"
+"自带地形数据。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid ""
@@ -6447,7 +6470,7 @@ msgid ""
 "wherever the seabed rises or falls enough for a straight line to drift from "
 "it, so the vehicle needs no\n"
 "altimeter reading to follow it."
-msgstr ""
+msgstr "整个任务保持同一离海床高度，且绝不浮出水面。在海床起伏足以让直线偏离海床之处添加航点，因此设备无需高度计读数即可跟随。"
 
 #: src/components/mission-planning/WaypointConfigPanel.vue
 #: src/components/poi/PoiManager.vue
@@ -6472,7 +6495,7 @@ msgstr "已在设备上设置原点。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Horizontal distance between a deep turn and the next shallow one."
-msgstr ""
+msgstr "深处转向点与下一个浅处转向点之间的水平距离。"
 
 #: src/components/poi/PoiManager.vue
 msgid "Hospital"
@@ -6482,7 +6505,7 @@ msgstr "医院"
 msgid ""
 "How deep the hull reaches below the waterline. Water under the keel is "
 "counted from there, and sonar depths are taken from that depth."
-msgstr ""
+msgstr "船体在水线以下的深度。龙骨下水深从此处起算，声呐深度也以此深度为基准。"
 
 #: src/views/ToolsLogsView.vue
 msgid "How each variable's column is named in the exported files."
@@ -6500,14 +6523,14 @@ msgid ""
 "How far above that height the line between two waypoints may pass. A "
 "smaller value adds more waypoints,\n"
 "so the vehicle follows the ground more closely."
-msgstr ""
+msgstr "两个航点之间的连线可高出该高度的幅度。数值越小，添加的航点越多，设备越贴近地面。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid ""
 "How far above that height the line between two waypoints may pass. A "
 "smaller value adds more waypoints,\n"
 "so the vehicle follows the seabed more closely."
-msgstr ""
+msgstr "两个航点之间的连线可高出该高度的幅度。数值越小，添加的航点越多，设备越贴近海床。"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 #: src/components/terrain/TerrainVehiclePanel.vue
@@ -6515,7 +6538,7 @@ msgid ""
 "How much higher than the height asked above the terrain the path between "
 "waypoints may pass, never lower. A smaller tolerance adds more waypoints at "
 "upload."
-msgstr ""
+msgstr "航点间路径可高出所需离地高度的幅度，绝不会更低。容差越小，上传时添加的航点越多。"
 
 #: src/views/ToolsLogsView.vue
 msgid "How often selected variables are recorded."
@@ -6734,7 +6757,7 @@ msgstr "已在另一台计算机上导入。在该计算机将其上传到设备
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Importing"
-msgstr ""
+msgstr "导入中"
 
 #: src/components/map/CustomTileProvidersManager.vue
 msgid "Importing…"
@@ -6756,7 +6779,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "In sight"
-msgstr ""
+msgstr "可见"
 
 #: src/components/development/MAVLinkMessagesDumper.vue
 msgid "In-memory buffer"
@@ -7046,7 +7069,7 @@ msgid ""
 "what the upload cannot, such as returning home over the terrain and "
 "waypoints\n"
 "whose ground is unknown at upload."
-msgstr ""
+msgstr "可与“响应设备的地形请求”配合使用：后者仍会覆盖上传无法处理的情况，例如越过地形返回起点，以及上传时地面未知的航点。"
 
 #: src/views/ConfigurationLogsView.vue
 msgid "Italic"
@@ -7067,7 +7090,7 @@ msgstr "其中点偏离设备默认值，因此摇杆静止时电机也可能转
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "Its terrain reads ${ 0 } m against Cockpit's."
-msgstr ""
+msgstr "其地形与 Cockpit 的相差 ${ 0 } m。"
 
 #: src/components/configuration/HttpRequestActionConfig.vue
 msgid "JSON Body"
@@ -7171,7 +7194,7 @@ msgstr "保留当前原点"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Keep inside safe depths"
-msgstr ""
+msgstr "保持在安全深度内"
 
 #: src/views/ConfigurationVideoView.vue
 msgid "Keep it ignored:"
@@ -7200,14 +7223,14 @@ msgstr ""
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Keep the terrain of the visible map for offline use"
-msgstr ""
+msgstr "保存可见地图的地形以供离线使用"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid ""
 "Keep the terrain of the visible map for offline use. What the mission "
 "crosses is already kept as it is checked; this adds the area around it, so\n"
 "waypoints can still be moved with no internet connection."
-msgstr ""
+msgstr "保存可见地图的地形以供离线使用。任务经过的区域在检查时已被保存；此操作会补充其周边区域，以便在没有网络连接时仍可移动航点。"
 
 #: src/components/hazards/HazardExclusionDialog.vue
 #, javascript-format
@@ -7219,12 +7242,12 @@ msgstr "使设备与 \"${ 0 }\" 保持此距离。"
 msgid ""
 "Keeping each waypoint at its planned height, raised where needed to stay ${ "
 "0 } m over the terrain. ${ 1 }"
-msgstr ""
+msgstr "将每个航点保持在计划高度，必要时升高以保持离地形 ${ 0 } m。${ 1 }"
 
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid "Keeps ${ 0 } under the keel from ${ 1 }, under the ${ 2 } m minimum."
-msgstr ""
+msgstr "从 ${ 1 } 起龙骨下水深为 ${ 0 }，低于 ${ 2 } m 的最小值。"
 
 #: src/views/ConfigurationUIView.vue
 msgid ""
@@ -7236,17 +7259,17 @@ msgstr "在深色景物上方保持窗口和菜单透明，在明亮景物（如
 #: src/composables/terrain/useSafeAltitude.ts
 #, javascript-format
 msgid "Kept a safe height: lowered ${ 0 }."
-msgstr ""
+msgstr "已保持安全高度：降低了 ${ 0 }。"
 
 #: src/composables/terrain/useSafeAltitude.ts
 #, javascript-format
 msgid "Kept a safe height: raised ${ 0 } and lowered ${ 1 }."
-msgstr ""
+msgstr "已保持安全高度：升高了 ${ 0 }，降低了 ${ 1 }。"
 
 #: src/composables/terrain/useSafeAltitude.ts
 #, javascript-format
 msgid "Kept a safe height: raised ${ 0 }."
-msgstr ""
+msgstr "已保持安全高度：升高了 ${ 0 }。"
 
 #: src/components/custom-widget-elements/Label.vue
 msgid "Label"
@@ -7263,20 +7286,20 @@ msgstr "降落请求失败：${ 0 }"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Land source"
-msgstr ""
+msgstr "陆地数据源"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Land source information"
-msgstr ""
+msgstr "陆地数据源信息"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Land source:"
-msgstr ""
+msgstr "陆地数据源："
 
 #: src/components/terrain/TerrainPlanningDock.vue
 #, javascript-format
 msgid "Land: ${ 0 } - Bathymetry: ${ 1 }"
-msgstr ""
+msgstr "陆地：${ 0 } - 水深：${ 1 }"
 
 #: src/views/ConfigurationUIView.vue
 msgid "Language"
@@ -7344,7 +7367,7 @@ msgstr "包含 {z}、{x}、{y} 占位符的 Leaflet TileLayer URL。如果您的
 msgid ""
 "Least water a boat keeps between its hull and the seabed. Less is listed in "
 "Findings."
-msgstr ""
+msgstr "船体与海床之间保持的最小水深。低于此值会列入“检查结果”。"
 
 #: src/views/MissionPlanningView.vue
 msgid "Leave empty to use the vehicle's own speed."
@@ -7388,7 +7411,7 @@ msgstr "级别"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Level flight at"
-msgstr ""
+msgstr "定高飞行，高度"
 
 #: src/components/About.vue
 msgid "Licensed under AGPL-3.0-only or LicenseRef-Cockpit-Custom"
@@ -7404,7 +7427,7 @@ msgstr "限制样本数"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Limitations:"
-msgstr ""
+msgstr "限制："
 
 #: src/views/ConfigurationMissionView.vue
 msgid ""
@@ -7430,7 +7453,7 @@ msgstr "线角度 (度)"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Link and sight"
-msgstr ""
+msgstr "链路与视线"
 
 #: src/views/ConfigurationActionsView.vue
 msgid "Linked Variables"
@@ -7445,7 +7468,7 @@ msgstr "正在监听 127.0.0.1:${ 0 }"
 msgid ""
 "Lists the stretches where the ground along the path rises or falls more "
 "steeply than this grade."
-msgstr ""
+msgstr "列出沿路径地面起伏比该坡度更陡的路段。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid ""
@@ -7455,6 +7478,8 @@ msgid ""
 "the minimum in the terrain settings.\n"
 "Both read the same terrain profile, so a stretch can show up in both."
 msgstr ""
+"列出扣除船只吃水后龙骨下水深小于此值的路段。“检查结果”中的可能浅水警告不采用此值：它们标记的是低于地形设置中最小值的水深。两者读取相同的地形剖面，因此"
+"一个路段可能同时出现在两处。"
 
 #: src/views/ToolsMapView.vue
 msgid "Live"
@@ -7486,7 +7511,7 @@ msgstr "加载并绘图"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Load coastline"
-msgstr ""
+msgstr "加载海岸线"
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid "Load fence from file (.cfp / .plan)"
@@ -7511,7 +7536,7 @@ msgstr "正在加载视频块"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Loading data"
-msgstr ""
+msgstr "正在加载数据"
 
 #: src/components/widgets/Map.vue
 #: src/views/MissionPlanningView.vue
@@ -7547,7 +7572,7 @@ msgstr "记录间隔"
 msgid ""
 "Long enough for the GPS to get a fix; a cold start can take a minute or "
 "more."
-msgstr ""
+msgstr "足够让 GPS 完成定位；冷启动可能需要一分钟或更久。"
 
 #: src/components/VideoLibraryModal.vue
 msgid "Long press to select multiple videos."
@@ -7591,7 +7616,7 @@ msgstr "经度："
 
 #: src/components/terrain/TerrainShallowsMarker.vue
 msgid "Looking for charted shoals in OpenStreetMap..."
-msgstr ""
+msgstr "正在 OpenStreetMap 中查找海图标注的浅滩..."
 
 #: src/components/UpdateNotification.vue
 msgid "Looking for new versions of the application..."
@@ -7599,7 +7624,7 @@ msgstr "正在查找应用程序的新版本..."
 
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "Looking for the tide stations near the mission..."
-msgstr ""
+msgstr "正在查找任务附近的潮汐站..."
 
 #: src/components/widgets/URLVideoPlayer.vue
 msgid "Loop"
@@ -7620,13 +7645,13 @@ msgid ""
 "120 m many countries allow.\n"
 "Between waypoints, the path can still pass higher over valleys; those "
 "stretches are listed below."
-msgstr ""
+msgstr "降低离地高度超过此值的航点，例如许多国家允许的 120 m。航点之间的路径经过山谷时仍可能更高；这些路段列在下方。"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid ""
 "Lowest height aircraft keep over the ground or the water, and submarines "
 "over the seabed. Passing lower is listed in Findings."
-msgstr ""
+msgstr "飞行器与地面或水面、潜水器与海床之间保持的最低高度。低于此值会列入“检查结果”。"
 
 #: src/libs/menu-pages.ts
 msgid "MAVLink"
@@ -7689,7 +7714,7 @@ msgid ""
 "Makes the vehicle wait at each waypoint before going on, for a sample, a "
 "photo or a look around. Survey\n"
 "lines are left as they are. Set 0 to stop pausing."
-msgstr ""
+msgstr "使设备在每个航点停留后再继续，用于采样、拍照或环顾四周。测绘航线保持不变。设为 0 即可停止暂停。"
 
 #: src/views/ConfigurationGeneralView.vue
 msgid "Manage Cockpit settings"
@@ -7729,7 +7754,7 @@ msgstr "地图标记"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Map colors:"
-msgstr ""
+msgstr "地图颜色："
 
 #: src/views/ConfigurationJoystickView.vue
 msgid "Map function to button"
@@ -7822,7 +7847,7 @@ msgstr "最大设备位置更新速率："
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Max. zoom"
-msgstr ""
+msgstr "最大缩放"
 
 #: src/components/widgets/Plotter.vue
 #, javascript-format
@@ -7866,53 +7891,53 @@ msgstr ""
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Measured"
-msgstr ""
+msgstr "实测"
 
 #: src/libs/terrain/measured-terrain.ts
 #, javascript-format
 msgid "Measured depth ${ 0 } m, from ${ 1 } readings"
-msgstr ""
+msgstr "实测深度 ${ 0 } m，来自 ${ 1 } 次读数"
 
 #: src/libs/terrain/measured-terrain.ts
 #, javascript-format
 msgid "Measured ground ${ 0 } m above sea level, from ${ 1 } readings"
-msgstr ""
+msgstr "实测地面海拔 ${ 0 } m，来自 ${ 1 } 次读数"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid ""
 "Measured ground sits ${ 0 } m above the model, by the median of ${ 1 } "
 "cells."
-msgstr ""
+msgstr "实测地面比模型高 ${ 0 } m（基于 ${ 1 } 个单元格的中位数）。"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid ""
 "Measured ground sits ${ 0 } m below the model, by the median of ${ 1 } "
 "cells."
-msgstr ""
+msgstr "实测地面比模型低 ${ 0 } m（基于 ${ 1 } 个单元格的中位数）。"
 
 #: src/components/MissionLibraryModal.vue
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Measured terrain"
-msgstr ""
+msgstr "实测地形"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Measured terrain cleared."
-msgstr ""
+msgstr "已清除实测地形。"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Measured terrain information"
-msgstr ""
+msgstr "实测地形信息"
 
 #: src/components/MissionLibraryModal.vue
 msgid "Measured terrain is kept for this mission"
-msgstr ""
+msgstr "已为此任务保留实测地形"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "Measured terrain saved as ${ 0 }."
-msgstr ""
+msgstr "实测地形已保存为 ${ 0 }。"
 
 #: src/components/MapMeasureControl.vue
 #, javascript-format
@@ -8046,11 +8071,11 @@ msgstr "最小超时为 ${ 0 } 秒。"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Minimums and water"
-msgstr ""
+msgstr "最小值与水域"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Minimums:"
-msgstr ""
+msgstr "最小值："
 
 #: src/components/MainMenu.vue
 #: src/components/mission-planning/MissionPlanningSidebar.vue
@@ -8120,7 +8145,7 @@ msgstr "任务检查清单将不再显示。您可以在设置中重新启用。
 
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 msgid "Mission comes too close to the terrain"
-msgstr ""
+msgstr "任务离地形过近"
 
 #: src/components/mini-widgets/MissionIdentifier.vue
 #: src/views/ConfigurationMissionView.vue
@@ -8137,7 +8162,7 @@ msgstr "任务控制面板已添加到此视图"
 
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "Mission date"
-msgstr ""
+msgstr "任务日期"
 
 #: src/components/MissionLibraryModal.vue
 msgid "Mission deleted from library."
@@ -8165,7 +8190,7 @@ msgstr "任务估算"
 
 #: src/components/mission-planning/MissionEstimates.vue
 msgid "Mission estimates settings"
-msgstr ""
+msgstr "任务估算设置"
 
 #: src/components/MissionLibraryModal.vue
 msgid "Mission exported."
@@ -8183,7 +8208,7 @@ msgstr "任务没有可添加的内容。"
 msgid ""
 "Mission heights over the ground are sent as heights above sea level, so the "
 "mission needs no terrain on the vehicle; its own terrain covers the rest."
-msgstr ""
+msgstr "任务的离地高度以海拔高度发送，因此任务不需要设备上的地形；设备自身的地形覆盖其余部分。"
 
 #: src/components/mission-planning/HomePositionSettingHelp.vue
 msgid "Mission home not set"
@@ -8220,7 +8245,7 @@ msgstr "任务名称"
 
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 msgid "Mission needs terrain on the vehicle"
-msgstr ""
+msgstr "任务需要设备上的地形"
 
 #: src/components/MissionLibraryModal.vue
 msgid "Mission saved to library."
@@ -8233,7 +8258,7 @@ msgstr "任务设置"
 #: src/components/terrain/TerrainTidePanel.vue
 #, javascript-format
 msgid "Mission start on ${ 0 }"
-msgstr ""
+msgstr "${ 0 } 的任务开始时间"
 
 #: src/components/MissionLibraryModal.vue
 msgid "Mission thumbnail"
@@ -8314,7 +8339,7 @@ msgstr "移动起始位置"
 
 #: src/components/mission-planning/ContextMenu.vue
 msgid "Move mission home here"
-msgstr ""
+msgstr "将任务起点移到此处"
 
 #: src/views/MissionPlanningView.vue
 msgid "Move the vehicle home?"
@@ -8325,14 +8350,14 @@ msgid ""
 "Moves every waypoint up or down by the same amount, keeping the shape of "
 "the mission and the altitude\n"
 "reference of each waypoint."
-msgstr ""
+msgstr "将所有航点上移或下移相同的量，保持任务形状和每个航点的高度基准不变。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid ""
 "Moves the waypoints that go deeper than the limit, or closer to the seabed "
 "than the clearance, back inside\n"
 "both. Where the seabed is too shallow for both, the clearance wins."
-msgstr ""
+msgstr "将深于限值或离海床近于间距的航点移回两者范围内。海床过浅无法同时满足时，以间距为准。"
 
 #: src/components/VideoLibraryModal.vue
 msgid "Multi"
@@ -8381,7 +8406,7 @@ msgstr "必须大于 0"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Must climb to be seen"
-msgstr ""
+msgstr "需爬升才能被看到"
 
 #: src/components/widgets/URLVideoPlayer.vue
 msgid "Muted"
@@ -8389,17 +8414,17 @@ msgstr "静音"
 
 #: src/libs/terrain/bathymetry.ts
 msgid "NOAA"
-msgstr ""
+msgstr "NOAA"
 
 #: src/libs/terrain/bathymetry.ts
 msgid ""
 "NOAA coastal elevation models of the United States and its territories, "
 "down to a few meters per sample, with the 450 m ETOPO 2022 grid elsewhere."
-msgstr ""
+msgstr "NOAA 美国及其领地的海岸高程模型，分辨率可达每个采样点几米，其他地区使用 450 m 的 ETOPO 2022 网格。"
 
 #: src/libs/terrain/bathymetry.ts
 msgid "NOAA coastal models (United States)"
-msgstr ""
+msgstr "NOAA 海岸模型（美国）"
 
 #: src/components/BaseStationConfigPanel.vue
 #: src/components/BaseStationGnssSetupDialog.vue
@@ -8437,12 +8462,12 @@ msgstr "导航"
 
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "Nearest to the mission"
-msgstr ""
+msgstr "离任务最近"
 
 #: src/components/terrain/TerrainTidePanel.vue
 #, javascript-format
 msgid "Nearest: ${ 0 }"
-msgstr ""
+msgstr "最近：${ 0 }"
 
 #: src/components/recipes/RecipeDialog.vue
 #, javascript-format
@@ -8460,11 +8485,11 @@ msgstr "需要 Cockpit Standalone 或基于 Chromium 的浏览器，例如 Chrom
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "Needs terrain on the vehicle"
-msgstr ""
+msgstr "需要设备上的地形"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Never seen"
-msgstr ""
+msgstr "始终不可见"
 
 #: src/components/ExternalFeaturesDiscoveryModal.vue
 msgid "New Actions"
@@ -8644,7 +8669,7 @@ msgstr "未找到数据会话。请在数据湖表中选择要记录的变量。
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "No deeper than"
-msgstr ""
+msgstr "不深于"
 
 #: src/components/vehicle-defaults/VehicleDefaultsJoystickMappingContent.vue
 #, javascript-format
@@ -8747,14 +8772,14 @@ msgstr "无匹配变量"
 #: src/components/terrain/TerrainLibrarySection.vue
 #, javascript-format
 msgid "No measurement falls within ${ 0 } m of the mission on the planner"
-msgstr ""
+msgstr "没有测量数据位于规划器中任务 ${ 0 } m 范围内"
 
 #: src/composables/terrain/useTerrainLibrary.ts
 #, javascript-format
 msgid ""
 "No measurement the vehicle recorded falls within ${ 0 } m of this mission. "
 "Record along its path, or load a dataset from a file."
-msgstr ""
+msgstr "设备记录的测量数据均不在此任务 ${ 0 } m 范围内。请沿其路径记录，或从文件加载数据集。"
 
 #: src/components/development/MAVLinkInspector.vue
 msgid "No messages found"
@@ -8786,11 +8811,11 @@ msgstr "没有新的建议，所有摇杆映射建议均已审核。"
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "No observer can see the vehicle"
-msgstr ""
+msgstr "没有观察者能看到设备"
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "No observer can see the vehicle here, at any height."
-msgstr ""
+msgstr "在此处，任何高度下都没有观察者能看到设备。"
 
 #: src/views/ToolsLogsView.vue
 msgid "No old sessions to delete"
@@ -8875,18 +8900,18 @@ msgstr "未选择调查区域。"
 
 #: src/composables/map/useMapCursorTerrain.ts
 msgid "No terrain data here"
-msgstr ""
+msgstr "此处无地形数据"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 msgid "No terrain saved"
-msgstr ""
+msgstr "未保存地形"
 
 #: src/components/terrain/TerrainTidePanel.vue
 #, javascript-format
 msgid ""
 "No tide station within ${ 0 } km of the mission. The water level is the "
 "offset set in the terrain settings."
-msgstr ""
+msgstr "任务 ${ 0 } km 范围内没有潮汐站。水位采用地形设置中的偏移量。"
 
 #: src/components/configuration/ActionLinkConfig.vue
 msgid "No time trigger"
@@ -8954,7 +8979,7 @@ msgstr ""
 msgid ""
 "No waypoint is set \"Relative to terrain\", so the upload sends the mission "
 "as planned."
-msgstr ""
+msgstr "没有航点设为“Relative to terrain”，因此上传将按规划发送任务。"
 
 #: src/views/ConfigurationMissionView.vue
 msgid "Noise intensity"
@@ -8974,7 +8999,7 @@ msgstr "无"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "None yet"
-msgstr ""
+msgstr "暂无"
 
 #: src/components/MavlinkDumpViewer.vue
 msgid "Normalize per series"
@@ -8994,7 +9019,7 @@ msgstr "不是现在"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Not checked"
-msgstr ""
+msgstr "未检查"
 
 #: src/views/ConfigurationCloudView.vue
 msgid "Not connected"
@@ -9012,15 +9037,15 @@ msgstr "注意："
 msgid ""
 "Nothing along the mission comes closer to the terrain than the minimums in "
 "the terrain settings."
-msgstr ""
+msgstr "任务沿途没有任何位置离地形近于地形设置中的最小值。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Nothing in the mission needed to change."
-msgstr ""
+msgstr "任务无需任何更改。"
 
 #: src/components/MissionLibraryModal.vue
 msgid "Nothing is planned on the map yet"
-msgstr ""
+msgstr "地图上尚未规划任何内容"
 
 #: src/components/MapMeasureControl.vue
 msgid "Nothing measured to clear"
@@ -9029,7 +9054,7 @@ msgstr ""
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "Nothing measured within ${ 0 } m of the mission"
-msgstr ""
+msgstr "任务 ${ 0 } m 范围内没有测量数据"
 
 #: src/views/MissionPlanningView.vue
 msgid "Nothing to undo."
@@ -9055,20 +9080,20 @@ msgstr "OSM 通信塔"
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
 msgid "Observer ${ 0 }"
-msgstr ""
+msgstr "观察者 ${ 0 }"
 
 #: src/composables/map/useTerrainMapOverlay.ts
 #, javascript-format
 msgid "Observer ${ 0 }, eyes ${ 1 } m above the ground"
-msgstr ""
+msgstr "观察者 ${ 0 }，眼睛离地 ${ 1 } m"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Observers:"
-msgstr ""
+msgstr "观察者："
 
 #: src/libs/terrain/shallows-osm.ts
 msgid "Obstruction"
-msgstr ""
+msgstr "障碍物"
 
 #: src/components/geofence/GeoFenceParametersPanel.vue
 msgid "Off"
@@ -9199,7 +9224,7 @@ msgid ""
 "Only the depths the terrain source holds itself, such as those of your "
 "custom tiles. The Copernicus model holds none, so the depth under water is "
 "unknown."
-msgstr ""
+msgstr "仅使用地形数据源自带的深度，例如自定义瓦片中的深度。Copernicus 模型不含深度，因此水下深度未知。"
 
 #: src/components/mini-widgets/ViewSelector.vue
 msgid ""
@@ -9210,7 +9235,7 @@ msgstr "只有您当前查看的视图会保持加载。其他视图上的小部
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Only when asked:"
-msgstr ""
+msgstr "仅在请求时："
 
 #: src/stores/video.ts
 msgid "Oops, looks like a video chunk could not be saved. Retrying..."
@@ -9275,7 +9300,7 @@ msgstr "打开快照文件夹"
 #: src/components/DrawerPanel.vue
 #, javascript-format
 msgid "Open the ${ 0 }"
-msgstr ""
+msgstr "打开${ 0 }"
 
 #: src/components/blueos-cloud/BlueOsCloudLoginDialog.vue
 msgid ""
@@ -9289,7 +9314,7 @@ msgstr "打开链接，登录 BlueOS Cloud 并确认验证码。"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Open the mission settings"
-msgstr ""
+msgstr "打开任务设置"
 
 #: src/stores/video.ts
 msgid "Open video settings"
@@ -9345,7 +9370,7 @@ msgstr "OpenCellID 站点"
 
 #: src/components/terrain/TerrainShallowsMarker.vue
 msgid "OpenStreetMap charts no shoal, reef, rock or wreck here."
-msgstr ""
+msgstr "OpenStreetMap 在此处未标注浅滩、礁石、岩石或沉船。"
 
 #: src/components/BaseStationConfigPanel.vue
 msgid "Operator"
@@ -9379,6 +9404,8 @@ msgid ""
 "asks with its terrain enabled (the TERRAIN_ENABLE parameter), and has to "
 "finish loading before the upload."
 msgstr ""
+"或在地形面板的“设备”选项卡中开启“响应设备的地形请求”，让设备从 Cockpit 加载地形。设备只有在启用地形（TERRAIN_ENABLE "
+"参数）时才会请求，并且必须在上传前完成加载。"
 
 #: src/views/ConfigurationGeneralView.vue
 msgid "Other vehicles (telemetry only)"
@@ -9405,7 +9432,7 @@ msgstr "轮廓颜色"
 
 #: src/components/terrain/TerrainProfileChart.vue
 msgid "Over water"
-msgstr ""
+msgstr "水面上方"
 
 #: src/views/ConfigurationLogsView.vue
 msgid "Overlay Options"
@@ -9491,7 +9518,7 @@ msgstr "停车场"
 msgid ""
 "Part of the mission is outside the loaded coastline map, so shallow water "
 "cannot be told from land there."
-msgstr ""
+msgstr "部分任务位于已加载的海岸线地图之外，因此无法在该处区分浅水与陆地。"
 
 #: src/components/VehicleDiscoveryDialog.vue
 #, javascript-format
@@ -9501,11 +9528,11 @@ msgstr "在 ${ 2 }ms 内通过 ${ 0 }/${ 1 }"
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid "Passes ${ 0 } over the terrain from ${ 1 }, under the ${ 2 } m minimum."
-msgstr ""
+msgstr "从 ${ 1 } 起离地形 ${ 0 }，低于 ${ 2 } m 的最小值。"
 
 #: src/components/terrain/TerrainProfileChart.vue
 msgid "Path sent on upload, with the waypoints it adds"
-msgstr ""
+msgstr "上传时发送的路径，包括其添加的航点"
 
 #: src/components/VoiceRecordingsLibrary.vue
 msgid "Pause"
@@ -9513,7 +9540,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Pause at every waypoint for"
-msgstr ""
+msgstr "在每个航点暂停"
 
 #: src/components/mini-widgets/MiniMissionControlPanel.vue
 #: src/components/widgets/MissionControlPanel.vue
@@ -9522,7 +9549,7 @@ msgstr "暂停任务"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Pause the ghost run"
-msgstr ""
+msgstr "暂停模拟运行"
 
 #: src/components/ExternalFeaturesDiscoveryModal.vue
 msgid "Pending Extension Features"
@@ -9602,7 +9629,7 @@ msgstr "放置兴趣点"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Place home on the map before reshaping the mission."
-msgstr ""
+msgstr "调整任务前，请先在地图上放置起点。"
 
 #: src/components/mission-planning/MissionPlacementToolbar.vue
 msgid "Place mission here"
@@ -9618,7 +9645,7 @@ msgstr "放置兴趣点"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Place the base station on the map to check the radio link."
-msgstr ""
+msgstr "在地图上放置基站以检查无线电链路。"
 
 #: src/views/ConfigurationGeneralView.vue
 msgid "Place these vehicles on the map"
@@ -9646,7 +9673,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Play the ghost run"
-msgstr ""
+msgstr "播放模拟运行"
 
 #: src/components/VideoLibraryModal.vue
 msgid "Play video"
@@ -9698,7 +9725,7 @@ msgstr "绘图器配置"
 
 #: src/components/terrain/TerrainTideChart.vue
 msgid "Point at the chart to read a start time"
-msgstr ""
+msgstr "指向图表以读取开始时间"
 
 #: src/components/CameraGimbalControlButtons.vue
 msgid "Point gimbal at home"
@@ -9718,11 +9745,11 @@ msgstr "兴趣点"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Point out slopes steeper than"
-msgstr ""
+msgstr "标出坡度大于"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Point out water shallower than"
-msgstr ""
+msgstr "标出水深小于"
 
 #: src/views/ToolsMapView.vue
 msgid "Points of Interest"
@@ -9759,23 +9786,23 @@ msgstr "定位"
 
 #: src/components/terrain/TerrainShallowsMarker.vue
 msgid "Possible shallow water"
-msgstr ""
+msgstr "可能为浅水"
 
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid "Possible shallow water from ${ 0 }. Check a nautical chart."
-msgstr ""
+msgstr "从 ${ 0 } 起可能为浅水。请查阅海图。"
 
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid ""
 "Possible shallow water from ${ 0 }: the map shows water where the terrain "
 "model reads land. Check a nautical chart."
-msgstr ""
+msgstr "从 ${ 0 } 起可能为浅水：地图显示为水域，而地形模型显示为陆地。请查阅海图。"
 
 #: src/components/terrain/TerrainProfileChart.vue
 msgid "Possible shallow water, depth unknown"
-msgstr ""
+msgstr "可能为浅水，深度未知"
 
 #: src/components/MissionChecklist.vue
 msgid "Pre-arm checklist disabled. You can re-enable it in the mission settings."
@@ -9783,33 +9810,33 @@ msgstr "解锁前检查清单已禁用。您可以在任务设置中重新启用
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Precision"
-msgstr ""
+msgstr "精度"
 
 #: src/components/terrain/TerrainTidePanel.vue
 #, javascript-format
 msgid ""
 "Predicted tide at ${ 0 }, ${ 1 } km from the mission. Wind and pressure can "
 "move the real water by tens of centimeters."
-msgstr ""
+msgstr "${ 0 } 的预测潮汐，距任务 ${ 1 } km。风和气压可能使实际水位变化数十厘米。"
 
 #: src/components/terrain/TerrainTidePanel.vue
 #, javascript-format
 msgid ""
 "Predicted tide at ${ 0 }. Wind and pressure can move the real water by tens "
 "of centimeters."
-msgstr ""
+msgstr "${ 0 } 的预测潮汐。风和气压可能使实际水位变化数十厘米。"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Prefer measured terrain"
-msgstr ""
+msgstr "优先使用实测地形"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Prefer measurements over the model where they exist"
-msgstr ""
+msgstr "有测量数据时优先于模型使用"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Prefer measurements:"
-msgstr ""
+msgstr "优先使用测量数据："
 
 #: src/components/CameraReplacementDialog.vue
 msgid "Preferred"
@@ -9843,6 +9870,8 @@ msgid ""
 "the time into the mission, the distance along it and the clearance under "
 "the vehicle at that point. Nothing is sent to the vehicle."
 msgstr ""
+"预览任务：以规划巡航速度的 ${ 0 } "
+"倍播放，或拖动滑块。剖面图和地图上会有标记跟随，显示该点的任务已用时间、沿途距离以及设备下方的间距。不会向设备发送任何内容。"
 
 #: src/components/Tutorial.vue
 msgid "Previous"
@@ -9919,7 +9948,7 @@ msgstr "处理完成！"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Profile the water column between"
-msgstr ""
+msgstr "剖面测量水柱，范围"
 
 #: src/components/map/CustomTileProvidersManager.vue
 msgid "Provider name is required."
@@ -9930,18 +9959,18 @@ msgid ""
 "Puts every waypoint, surveys included, at the same depth below the surface "
 "at home. Where the seabed rises\n"
 "above that depth, check the findings afterwards."
-msgstr ""
+msgstr "将所有航点（包括测绘）置于起点水面以下相同深度。海床高于该深度处，之后请查看检查结果。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid ""
 "Puts every waypoint, surveys included, at the same height above home, so "
 "the vehicle flies level. Ground\n"
 "that rises above home comes closer, so check the findings afterwards."
-msgstr ""
+msgstr "将所有航点（包括测绘）置于起点以上相同高度，使设备水平飞行。高于起点的地面会更近，之后请查看检查结果。"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Quick actions"
-msgstr ""
+msgstr "快捷操作"
 
 #: src/components/joysticks/JoystickCalibration.vue
 msgid "RESET"
@@ -9969,15 +9998,15 @@ msgstr "无线电与系绳链路"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Radio frequency"
-msgstr ""
+msgstr "无线电频率"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Radio link check information"
-msgstr ""
+msgstr "无线电链路检查信息"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Radio link from the base station"
-msgstr ""
+msgstr "来自基站的无线电链路"
 
 #: src/components/BaseStationConfigPanel.vue
 msgid "Radio model"
@@ -9994,34 +10023,34 @@ msgstr ""
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Raise new waypoints clear of the terrain"
-msgstr ""
+msgstr "将新航点抬升至地形之上"
 
 #: src/components/terrain/TerrainSafeAltitude.vue
 #, javascript-format
 msgid ""
 "Raise the waypoints so the whole mission keeps ${ 0 } m over the terrain: "
 "your ${ 1 } m safety margin plus the terrain model's ${ 2 } m error."
-msgstr ""
+msgstr "抬升航点，使整个任务保持离地形 ${ 0 } m：即 ${ 1 } m 的安全余量加上地形模型 ${ 2 } m 的误差。"
 
 #: src/components/terrain/TerrainSafeAltitude.vue
 msgid "Raise to a safe height"
-msgstr ""
+msgstr "抬升至安全高度"
 
 #: src/composables/terrain/useSafeAltitude.ts
 #, javascript-format
 msgid "Raised ${ 0 } waypoint by up to ${ 1 } m."
 msgid_plural "Raised ${ 0 } waypoints by up to ${ 1 } m."
-msgstr[0] ""
+msgstr[0] "已将 ${ 0 } 个航点抬升最多 ${ 1 } m。"
 
 #: src/components/terrain/TerrainSafeAltitude.vue
 msgid "Raising the waypoints"
-msgstr ""
+msgstr "正在抬升航点"
 
 #: src/composables/terrain/useSafeAltitude.ts
 msgid ""
 "Raising the waypoints cannot clear what is left, which is all in the climb "
 "out of home."
-msgstr ""
+msgstr "抬升航点无法解决剩余问题，这些问题都位于从起点爬升的阶段。"
 
 #: src/components/BaseStationConfigPanel.vue
 #, javascript-format
@@ -10112,7 +10141,7 @@ msgstr "已到达"
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid "Reaches the coastline from ${ 0 }, onto land."
-msgstr ""
+msgstr "从 ${ 0 } 起到达海岸线并进入陆地。"
 
 #: src/components/recipes/ReadRecipeDialog.vue
 #, javascript-format
@@ -10153,15 +10182,15 @@ msgstr "读取外部串口 GNSS 接收器仅在 Cockpit 独立版中可用。浏
 
 #: src/composables/map/useMapCursorTerrain.ts
 msgid "Reading the terrain…"
-msgstr ""
+msgstr "正在读取地形…"
 
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "Reading the tide..."
-msgstr ""
+msgstr "正在读取潮汐..."
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Reading..."
-msgstr ""
+msgstr "正在读取..."
 
 #: src/components/BaseStationConfigPanel.vue
 msgid ""
@@ -10180,15 +10209,15 @@ msgstr "重启自动驾驶仪？"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Rebuild the terrain model"
-msgstr ""
+msgstr "重建地形模型"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Rebuilt the terrain model."
-msgstr ""
+msgstr "已重建地形模型。"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Recalculating heights..."
-msgstr ""
+msgstr "正在重新计算高度..."
 
 #: src/components/development/MAVLinkInspectorItem.vue
 #, javascript-format
@@ -10223,21 +10252,21 @@ msgstr "录制"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Record measured terrain"
-msgstr ""
+msgstr "记录实测地形"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 msgid ""
 "Record the ground or bottom under the vehicle, then keep the measurements "
 "of a mission here, or import a GeoJSON file measured elsewhere."
-msgstr ""
+msgstr "记录设备下方的地面或水底，然后在此保存某次任务的测量数据，或导入在其他地方测量的 GeoJSON 文件。"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Record the ground or seabed under the vehicle"
-msgstr ""
+msgstr "记录设备下方的地面或海床"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Record:"
-msgstr ""
+msgstr "记录："
 
 #: src/stores/video.ts
 #, javascript-format
@@ -10290,7 +10319,7 @@ msgstr "整体性能下降"
 
 #: src/libs/terrain/shallows-osm.ts
 msgid "Reef"
-msgstr ""
+msgstr "礁石"
 
 #: src/components/BaseStationGnssSetupDialog.vue
 msgid "Refresh"
@@ -10312,7 +10341,7 @@ msgstr "重新生成噪声模式"
 msgid ""
 "Regions of interest left at zero altitude are sent at the ground height "
 "under them, so the camera points at the ground there."
-msgstr ""
+msgstr "高度为零的兴趣区域将以其下方的地面高度发送，使相机指向该处地面。"
 
 #: src/components/configuration/JavascriptActionConfig.vue
 msgid "Register listeners and timers through"
@@ -10419,7 +10448,7 @@ msgstr "移除地图提供商？"
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
 msgid "Remove observer ${ 0 }"
-msgstr ""
+msgstr "移除观察者 ${ 0 }"
 
 #: src/components/map/MapOverlaysDialog.vue
 msgid "Remove overlay"
@@ -10439,7 +10468,7 @@ msgstr "移除基站？这将清除其位置和配置。"
 
 #: src/composables/map/useMapCursorTerrain.ts
 msgid "Remove this flag"
-msgstr ""
+msgstr "移除此标记"
 
 #: src/views/ConfigurationGeneralView.vue
 msgid "Remove vehicle"
@@ -10660,7 +10689,7 @@ msgstr "收起云台"
 #: src/components/terrain/TerrainPlanningDock.vue
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "Retry"
-msgstr ""
+msgstr "重试"
 
 #: src/components/widgets/IFrame.vue
 msgid "Retrying..."
@@ -10679,7 +10708,7 @@ msgstr "返航"
 msgid ""
 "Reverses the order of the waypoints, so the vehicle runs the same path from "
 "its far end."
-msgstr ""
+msgstr "反转航点顺序，使设备从另一端沿相同路径运行。"
 
 #: src/components/joysticks/AxisDraftActions.vue
 msgid "Revert changes"
@@ -10693,11 +10722,11 @@ msgstr "查看"
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid "Rises above the water surface from ${ 0 }."
-msgstr ""
+msgstr "从 ${ 0 } 起高出水面。"
 
 #: src/libs/terrain/shallows-osm.ts
 msgid "Rock"
-msgstr ""
+msgstr "岩石"
 
 #: src/components/widgets/Attitude.vue
 #: src/components/widgets/VirtualHorizon.vue
@@ -10759,12 +10788,12 @@ msgstr "在独立作用域中运行脚本"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Run the mission backwards"
-msgstr ""
+msgstr "反向执行任务"
 
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid "Runs aground from ${ 0 }, with the bottom ${ 1 } above the keel."
-msgstr ""
+msgstr "从 ${ 0 } 起搁浅，水底高出龙骨 ${ 1 }。"
 
 #: src/views/MissionPlanningView.vue
 #, javascript-format
@@ -10776,7 +10805,7 @@ msgid ""
 "Sampled from the terrain model chosen in the mission settings, roughly 30 m "
 "between samples, so it can miss masts and, on the bare-ground models, trees "
 "and buildings."
-msgstr ""
+msgstr "从任务设置中选择的地形模型采样，采样间距约 30 m，因此可能遗漏桅杆，在裸地模型中还可能遗漏树木和建筑物。"
 
 #: src/libs/sensors/gnss.ts
 msgid "Satellites in view"
@@ -10838,7 +10867,7 @@ msgstr "将围栏保存到文件"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 msgid "Save measured terrain"
-msgstr ""
+msgstr "保存实测地形"
 
 #: src/components/MissionLibraryModal.vue
 #: src/components/mission-planning/ContextMenu.vue
@@ -10954,12 +10983,12 @@ msgstr "学校"
 #: src/composables/map/useMapCursorTerrain.ts
 #, javascript-format
 msgid "Seabed ${ 0 } above home"
-msgstr ""
+msgstr "海床高于起点 ${ 0 }"
 
 #: src/composables/map/useMapCursorTerrain.ts
 #, javascript-format
 msgid "Seabed ${ 0 } below home"
-msgstr ""
+msgstr "海床低于起点 ${ 0 }"
 
 #: src/views/ConfigurationJoystickView.vue
 msgid "Search actions..."
@@ -11116,7 +11145,7 @@ msgstr ""
 #: src/components/terrain/TerrainProfileChart.vue
 #, javascript-format
 msgid "Select waypoint ${ 0 }"
-msgstr ""
+msgstr "选择航点 ${ 0 }"
 
 #: src/views/ConfigurationVideoView.vue
 msgid ""
@@ -11163,19 +11192,21 @@ msgid ""
 "draws. It only asks with terrain enabled (its TERRAIN_ENABLE parameter), "
 "and keeps what it gets for flying without Cockpit."
 msgstr ""
+"每当设备请求时，向其发送 Cockpit 地形模型中的地面高度，由设备自行沿图表所绘线路跟随地形。设备只有在启用地形（其 TERRAIN_ENABLE "
+"参数）时才会请求，并会保留所得数据以便脱离 Cockpit 飞行。"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid ""
 "Sends waypoints set above the terrain as heights above sea level, adding "
 "waypoints where the ground changes, so vehicles without terrain data still "
 "follow it."
-msgstr ""
+msgstr "将设为地形以上的航点以海拔高度发送，并在地面变化处添加航点，使没有地形数据的设备也能跟随地形。"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid ""
 "Sends waypoints set above the terrain as heights above sea level, so "
 "vehicles without terrain data still follow the ground."
-msgstr ""
+msgstr "将设为地形以上的航点以海拔高度发送，使没有地形数据的设备也能跟随地面。"
 
 #: src/views/ConfigurationUIView.vue
 msgid "Sensitivity"
@@ -11256,7 +11287,7 @@ msgstr "设置任务原点"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Set relative to terrain"
-msgstr ""
+msgstr "设为相对地形"
 
 #: src/views/ConfigurationMAVLinkView.vue
 msgid "Set the interval for a new message"
@@ -11314,7 +11345,7 @@ msgstr "阴影大小"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Shallowest"
-msgstr ""
+msgstr "最浅"
 
 #: src/components/DataPrivacyModal.vue
 msgid "Share detailed hardware specifications"
@@ -11327,17 +11358,17 @@ msgstr "共享数据"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Shift every height by"
-msgstr ""
+msgstr "所有高度偏移"
 
 #: src/libs/terrain/bathymetry.ts
 msgid ""
 "Ship multibeam surveys from around the world, about 100 m per sample where "
 "surveyed, over GEBCO everywhere else."
-msgstr ""
+msgstr "来自全球的船载多波束测量数据，已测区域每个采样点约 100 m，其他地区使用 GEBCO。"
 
 #: src/libs/terrain/shallows-osm.ts
 msgid "Shoal"
-msgstr ""
+msgstr "浅滩"
 
 #: src/components/poi/PoiManager.vue
 msgid "Shopping"
@@ -11452,7 +11483,7 @@ msgstr "显示地图叠加层"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Show measured cells on the map"
-msgstr ""
+msgstr "在地图上显示实测单元格"
 
 #: src/components/widgets/MiniMap.vue
 msgid "Show mission"
@@ -11486,15 +11517,15 @@ msgstr "启动时显示"
 #: src/components/terrain/TerrainPlanningDock.vue
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Show on the map"
-msgstr ""
+msgstr "在地图上显示"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 msgid "Show on the map and center it here"
-msgstr ""
+msgstr "在地图上显示并居中"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Show on the map:"
-msgstr ""
+msgstr "在地图上显示："
 
 #: src/components/widgets/Attitude.vue
 msgid "Show pitch lines"
@@ -11546,7 +11577,7 @@ msgstr "选择会让船只漂流不止的围栏操作时显示警告"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Show where the vehicle stays in sight"
-msgstr ""
+msgstr "显示设备保持可见的区域"
 
 #: src/components/widgets/CompassHUD.vue
 msgid "Show yaw value"
@@ -11559,13 +11590,13 @@ msgstr "显示："
 #: src/composables/terrain/useTerrainLibrary.ts
 #, javascript-format
 msgid "Showing \"${ 0 }\" on the map."
-msgstr ""
+msgstr "正在地图上显示“${ 0 }”。"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid ""
 "Shows where people on the ground can still see the vehicle, with the "
 "terrain in the way."
-msgstr ""
+msgstr "显示在地形遮挡下，地面上的人仍能看到设备的区域。"
 
 #: src/views/ConfigurationCloudView.vue
 msgid "Sign in"
@@ -11716,12 +11747,12 @@ msgstr "开始"
 #: src/components/terrain/TerrainTideChart.vue
 #, javascript-format
 msgid "Start ${ 0 }, tide ${ 1 }: ${ 2 }"
-msgstr ""
+msgstr "开始 ${ 0 }，潮汐 ${ 1 }：${ 2 }"
 
 #: src/components/terrain/TerrainTideChart.vue
 #, javascript-format
 msgid "Start ${ 0 }: ${ 1 }"
-msgstr ""
+msgstr "开始 ${ 0 }：${ 1 }"
 
 #: src/components/mini-widgets/MiniMissionControlPanel.vue
 #: src/components/widgets/MissionControlPanel.vue
@@ -11794,7 +11825,7 @@ msgid ""
 "climbs before heading out over\n"
 "rising ground or obstacles. Applying it again changes the height of that "
 "same waypoint."
-msgstr ""
+msgstr "在任务开头添加一个位于起点正上方的航点，使设备在飞越上升地面或障碍物前先爬升。再次应用会更改该航点的高度。"
 
 #: src/components/configuration/ActionLinkConfig.vue
 msgid "Startup delay cannot be negative"
@@ -11856,6 +11887,8 @@ msgid ""
 "heights over the ground; the chart and the map preview the waypoints the "
 "upload adds."
 msgstr ""
+"仍会跟随地形，且设备上无需地形数据：上传时在地面起伏处添加航点，使航点间的直线最多高出离地高度 ${ 0 } "
+"m，并以海拔高度发送所有高度。规划的任务保持其离地高度；图表和地图会预览上传添加的航点。"
 
 #: src/components/VehicleDiscoveryDialog.vue
 #: src/components/development/MAVLinkMessagesDumper.vue
@@ -11868,7 +11901,7 @@ msgstr "停止录制"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Stop storing terrain"
-msgstr ""
+msgstr "停止存储地形"
 
 #: src/components/development/MAVLinkInspectorItem.vue
 msgid "Stop tracking this message"
@@ -11900,20 +11933,20 @@ msgstr "已存储的遥测数据"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Stored terrain"
-msgstr ""
+msgstr "已存储的地形"
 
 #: src/stores/terrain.ts
 msgid "Stored terrain cleared."
-msgstr ""
+msgstr "已清除存储的地形。"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Stored terrain information"
-msgstr ""
+msgstr "已存储地形信息"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 #, javascript-format
 msgid "Storing terrain ${ 0 } / ${ 1 }"
-msgstr ""
+msgstr "正在存储地形 ${ 0 } / ${ 1 }"
 
 #: src/components/VideoPlayerStatsForNerds.vue
 #: src/components/mini-widgets/MiniVideoRecorder.vue
@@ -12031,7 +12064,7 @@ msgstr "水下探头会影响阻力，从而影响功耗估算。"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 msgid "Submersible"
-msgstr ""
+msgstr "潜水器"
 
 #: src/components/Tutorial.vue
 msgid ""
@@ -12152,47 +12185,47 @@ msgstr ""
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Terrain and mission profile"
-msgstr ""
+msgstr "地形与任务剖面"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Terrain following tolerance"
-msgstr ""
+msgstr "地形跟随容差"
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid ""
 "Terrain height is now held on upload. The chart and the map show the "
 "waypoints it adds."
-msgstr ""
+msgstr "现在上传时会保持地形高度。图表和地图会显示其添加的航点。"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid ""
 "Terrain kept for offline use is removed too, and has to be downloaded again "
 "before flying without a connection."
-msgstr ""
+msgstr "为离线使用保存的地形也会被删除，在无连接飞行前必须重新下载。"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Terrain on the vehicle"
-msgstr ""
+msgstr "设备上的地形"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Terrain on the vehicle information"
-msgstr ""
+msgstr "设备上的地形信息"
 
 #: src/components/terrain/TerrainProfileChart.vue
 msgid "Terrain profile of the mission"
-msgstr ""
+msgstr "任务地形剖面"
 
 #: src/components/terrain/TerrainProfileChart.vue
 #, javascript-format
 msgid "Terrain profile of the mission, smallest ${ 0 } ${ 1 } m"
-msgstr ""
+msgstr "任务地形剖面，最小${ 0 } ${ 1 } m"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid ""
 "Terrain tiles kept on this computer. Keep an area for offline use from the "
 "terrain panel in mission planning."
-msgstr ""
+msgstr "保存在本计算机上的地形瓦片。可在任务规划的地形面板中保存区域以供离线使用。"
 
 #: src/components/MapMeasureControl.vue
 msgid "Terrain under the cursor, click the map to flag its height"
@@ -12200,7 +12233,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Terrarium-encoded PNG tiles, with {z}, {x} and {y} in the address."
-msgstr ""
+msgstr "Terrarium 编码的 PNG 瓦片，地址中包含 {z}、{x} 和 {y}。"
 
 #: src/components/configuration/JavascriptActionConfig.vue
 msgid "Test Action"
@@ -12236,7 +12269,7 @@ msgstr "感谢您试用我们的控制站软件 - 希望您喜欢！"
 #: src/stores/terrain.ts
 #, javascript-format
 msgid "That area needs ${ 0 } terrain tiles; zoom in to under ${ 1 }."
-msgstr ""
+msgstr "该区域需要 ${ 0 } 个地形瓦片；请放大到少于 ${ 1 } 个。"
 
 #: src/composables/secondaryVehicles.ts
 msgid "That is the address of the main vehicle, which is already connected."
@@ -12249,26 +12282,26 @@ msgstr "该设备已经添加过了。"
 #: src/components/terrain/TerrainPlanningDock.vue
 #, javascript-format
 msgid "The ${ 0 } outlines the model."
-msgstr ""
+msgstr "${ 0 }为模型的轮廓。"
 
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid ""
 "The ${ 0 }% climb from ${ 1 } is steeper than the vehicle can follow at "
 "cruise speed."
-msgstr ""
+msgstr "${ 1 } 段 ${ 0 }% 的爬升过陡，设备无法以巡航速度跟随。"
 
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid ""
 "The ${ 0 }% descent from ${ 1 } is steeper than the vehicle can follow at "
 "cruise speed."
-msgstr ""
+msgstr "${ 1 } 段 ${ 0 }% 的下降过陡，设备无法以巡航速度跟随。"
 
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid "The ${ 0 }% grade from ${ 1 } slows the vehicle to ${ 2 } m/s."
-msgstr ""
+msgstr "${ 1 } 段 ${ 0 }% 的坡度使设备减速至 ${ 2 } m/s。"
 
 #: src/components/Tutorial.vue
 msgid ""
@@ -12299,7 +12332,7 @@ msgstr "BlueBoat 天线及配件桅杆可将设备天线抬升到甲板上方约
 msgid ""
 "The Copernicus surface model includes trees and buildings and needs Cockpit "
 "Standalone; Cockpit Lite uses Tilezen instead."
-msgstr ""
+msgstr "Copernicus 地表模型包含树木和建筑物，需要 Cockpit Standalone；Cockpit Lite 改用 Tilezen。"
 
 #: src/libs/terrain/bathymetry.ts
 msgid ""
@@ -12307,6 +12340,8 @@ msgid ""
 "Hydrographic Office surveys. Depths are below the lowest astronomical tide, "
 "so they read shallower than at mean sea level."
 msgstr ""
+"欧洲海域模型，每个采样点约 115 m，包含 UK Hydrographic Office "
+"的测量数据。深度以最低天文潮为基准，因此读数比平均海平面基准更浅。"
 
 #: src/components/VideoLibraryModal.vue
 msgid ""
@@ -12316,7 +12351,7 @@ msgstr "ZIP 文件已成功处理。视频现在可在\"视频\"选项卡中找�
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "The address needs {z}, {x} and {y}, and to start with http:// or https://."
-msgstr ""
+msgstr "地址需包含 {z}、{x} 和 {y}，并以 http:// 或 https:// 开头。"
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid ""
@@ -12336,25 +12371,25 @@ msgstr ""
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "The blue strip along the bottom marks water, from OpenStreetMap."
-msgstr ""
+msgstr "底部的蓝色条带标出水域，数据来自 OpenStreetMap。"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "The bottom may be above the keel here. Check a nautical chart."
-msgstr ""
+msgstr "此处水底可能高于龙骨。请查阅海图。"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "The bottom may come close to the keel here. Check a nautical chart."
-msgstr ""
+msgstr "此处水底可能接近龙骨。请查阅海图。"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "The bottom may come close to the surface here. Check a nautical chart."
-msgstr ""
+msgstr "此处水底可能接近水面。请查阅海图。"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid ""
 "The coastline map shows water here, but the bottom may come close to the "
 "surface. Check a nautical chart."
-msgstr ""
+msgstr "海岸线地图显示此处为水域，但水底可能接近水面。请查阅海图。"
 
 #: src/components/map/CustomTileProvidersManager.vue
 msgid ""
@@ -12370,13 +12405,13 @@ msgstr "设备上保存的副本会被保留，因为没有已连接的设备可
 
 #: src/stores/terrain.ts
 msgid "The custom tile address needs http(s) and the {z}, {x} and {y} placeholders."
-msgstr ""
+msgstr "自定义瓦片地址需使用 http(s)，并包含 {z}、{x} 和 {y} 占位符。"
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid ""
 "The dataset is removed from this computer and from the vehicle. "
 "Measurements already added to the measured terrain stay."
-msgstr ""
+msgstr "该数据集将从此计算机和设备中删除。已添加到实测地形的测量数据会保留。"
 
 #: src/components/joysticks/JoystickCalibration.vue
 msgid ""
@@ -12393,7 +12428,7 @@ msgstr ""
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid "The depth is unknown along part of the path from ${ 0 }."
-msgstr ""
+msgstr "${ 0 } 段的部分路径深度未知。"
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid ""
@@ -12419,13 +12454,13 @@ msgstr "设备上存储的围栏不受影响，任务仍会按其进行检查。
 msgid ""
 "The global ocean model, about 450 m per sample. Coastal waters are often "
 "interpolated."
-msgstr ""
+msgstr "全球海洋模型，每个采样点约 450 m。近岸水域通常为插值数据。"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid ""
 "The grid is coarse: cliffs, buildings and trees narrower than its spacing "
 "are missed."
-msgstr ""
+msgstr "网格较粗：比网格间距更窄的悬崖、建筑物和树木会被遗漏。"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
@@ -12435,7 +12470,7 @@ msgid ""
 msgid_plural ""
 "The ground under ${ 0 } waypoints is unknown, so they still need terrain on "
 "the vehicle."
-msgstr[0] ""
+msgstr[0] "${ 0 } 个航点下方的地面未知，因此仍需要设备上的地形数据。"
 
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 msgid ""
@@ -12461,7 +12496,7 @@ msgstr "链接按钮可用于将操作链接到 Data Lake 变量，以便变量�
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "The map shows where the vehicle can be seen."
-msgstr ""
+msgstr "地图显示可以看到设备的区域。"
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid "The mission in it is kept and restored if you export it again."
@@ -12469,16 +12504,16 @@ msgstr "其中的任务会被保留，并在您再次导出时恢复。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "The mission now runs backwards."
-msgstr ""
+msgstr "任务现在按反向执行。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "The mission starts with a climb to ${ 0 } m over home."
-msgstr ""
+msgstr "任务开始时先在起点上方爬升至 ${ 0 } m。"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "The model has no heights where the vehicle measured."
-msgstr ""
+msgstr "模型在设备测量的位置没有高度数据。"
 
 #: src/libs/terrain/bathymetry.ts
 msgid ""
@@ -12486,6 +12521,8 @@ msgid ""
 "United States, EMODnet in Europe and AusBathyTopo around Australia, then "
 "GMRT, GEBCO and Tilezen anywhere else."
 msgstr ""
+"为每个区域选用最详细的数据源：加拿大使用 CHS NONNA，美国使用 NOAA，欧洲使用 EMODnet，澳大利亚周边使用 "
+"AusBathyTopo，其他地区依次使用 GMRT、GEBCO 和 Tilezen。"
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid ""
@@ -12503,7 +12540,7 @@ msgstr "处理后的视频将出现在\"视频\"标签页中"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "The radio link stays clear of the terrain along the mission."
-msgstr ""
+msgstr "整个任务中无线电链路均不受地形遮挡。"
 
 #: src/components/joysticks/AxisRangeWarningDialog.vue
 msgid "The range you typed for"
@@ -12534,6 +12571,8 @@ msgid ""
 "Findings. The antenna\n"
 "height and the vehicle mast come from the base station settings."
 msgstr ""
+"结果显示任务中有多少部分保持链路畅通，以及地形最接近链路的位置。地形占据该空间超过 ${ 0 }% "
+"的路段会列在“检查结果”中。天线高度和设备天线杆高度取自基站设置。"
 
 #: src/components/widgets/DoItYourself.vue
 msgid ""
@@ -12566,31 +12605,31 @@ msgstr "流"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "The terrain between the base and the vehicle is unknown."
-msgstr ""
+msgstr "基站与设备之间的地形未知。"
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "The terrain blocks the radio link"
-msgstr ""
+msgstr "地形阻挡了无线电链路"
 
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 msgid ""
 "The terrain check did not finish, so the mission was not checked against "
 "the terrain."
-msgstr ""
+msgstr "地形检查未完成，因此任务未经过地形检查。"
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "The terrain crowds the radio link"
-msgstr ""
+msgstr "地形过于接近无线电链路"
 
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
 msgid "The terrain gets in the way of the radio link in ${ 0 } places."
-msgstr ""
+msgstr "地形在 ${ 0 } 处阻挡无线电链路。"
 
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid "The terrain is unknown along part of the path from ${ 0 }."
-msgstr ""
+msgstr "${ 0 } 段的部分路径地形未知。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
@@ -12598,32 +12637,32 @@ msgid "The terrain under ${ 0 } waypoint could not be read, so it kept its heigh
 msgid_plural ""
 "The terrain under ${ 0 } waypoints could not be read, so they kept their "
 "height."
-msgstr[0] ""
+msgstr[0] "无法读取 ${ 0 } 个航点下方的地形，因此保留了其高度。"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "The terrain under the mission is checked once the mission has a home."
-msgstr ""
+msgstr "任务设置起点后将检查任务下方的地形。"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "The terrain under the mission is checked once the mission has waypoints."
-msgstr ""
+msgstr "任务添加航点后将检查任务下方的地形。"
 
 #: src/libs/terrain/water-level.ts
 #, javascript-format
 msgid "The tide service answered HTTP ${ 0 }."
-msgstr ""
+msgstr "潮汐服务返回 HTTP ${ 0 }。"
 
 #: src/libs/terrain/water-level.ts
 msgid "The tide service sent no predictions."
-msgstr ""
+msgstr "潮汐服务未返回预测数据。"
 
 #: src/libs/terrain/water-level.ts
 msgid "The tide service sent no station list."
-msgstr ""
+msgstr "潮汐服务未返回站点列表。"
 
 #: src/libs/terrain/water-level.ts
 msgid "The tide service sent no usable predictions."
-msgstr ""
+msgstr "潮汐服务未返回可用的预测数据。"
 
 #: src/components/widgets/MissionControlPanel.vue
 #, javascript-format
@@ -12646,7 +12685,7 @@ msgid ""
 msgid_plural ""
 "The upload adds ${ 0 } waypoints to hold the height over the ground, dashed "
 "on the chart."
-msgstr[0] ""
+msgstr[0] "上传时会添加 ${ 0 } 个航点以保持离地高度，在图表上以虚线显示。"
 
 #: src/components/UserNameInputDialog.vue
 msgid "The user can be set or changed later in the General menu."
@@ -12661,19 +12700,19 @@ msgstr "此面板中的数值是根据任务几何、设备配置和制造商提
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "The vehicle flies too low for any observer to see it"
-msgstr ""
+msgstr "设备飞得太低，任何观察者都看不到"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid ""
 "The vehicle has ${ 0 } terrain blocks, with ${ 1 } terrain blocks still to "
 "load."
-msgstr ""
+msgstr "设备有 ${ 0 } 个地形块，还有 ${ 1 } 个地形块待加载。"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "The vehicle has ${ 0 } terrain blocks, with all terrain it needs loaded."
-msgstr ""
+msgstr "设备有 ${ 0 } 个地形块，所需地形已全部加载。"
 
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 #, javascript-format
@@ -12682,10 +12721,12 @@ msgid ""
 "checked waypoints set \"Relative to terrain\", so it can only hold their "
 "height over the ground with a rangefinder."
 msgstr ""
+"在已检查的 ${ 1 } 个设为“Relative to terrain”的航点中，设备在其中 ${ 0 } "
+"个下方没有地形数据或未响应，因此只能借助测距仪保持其离地高度。"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "The vehicle has not asked for terrain this session."
-msgstr ""
+msgstr "本次会话中设备尚未请求地形数据。"
 
 #: src/components/widgets/Map.vue
 msgid "The vehicle has not reported this home position"
@@ -12706,13 +12747,13 @@ msgstr "设备当前已解锁，主菜单包含可能导致不安全情况的配
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
 msgid "The vehicle leaves every observer's sight in ${ 0 } places."
-msgstr ""
+msgstr "设备在 ${ 0 } 处离开所有观察者的视线。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "The vehicle no longer waits at ${ 0 } waypoint."
 msgid_plural "The vehicle no longer waits at ${ 0 } waypoints."
-msgstr[0] ""
+msgstr[0] "设备不再在 ${ 0 } 个航点处等待。"
 
 #: src/components/geofence/GeoFenceTooLargeDialog.vue
 #, javascript-format
@@ -12723,23 +12764,23 @@ msgstr "设备因空间不足而拒绝了此围栏。它有 ${ 0 } 个点，而�
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "The vehicle stays in sight along the whole mission."
-msgstr ""
+msgstr "整个任务中设备始终可见。"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "The vehicle uses only the terrain on its own storage."
-msgstr ""
+msgstr "设备仅使用自身存储中的地形数据。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "The vehicle waits ${ 0 } s at ${ 1 } waypoint."
 msgid_plural "The vehicle waits ${ 0 } s at ${ 1 } waypoints."
-msgstr[0] ""
+msgstr[0] "设备在 ${ 1 } 个航点处各等待 ${ 0 } s。"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid ""
 "The vehicle's terrain is only as good as the model it came from. \"Check "
 "waypoints on the vehicle\" compares the two."
-msgstr ""
+msgstr "设备上的地形数据只与其来源模型一样准确。“在设备上检查航点”会比较两者。"
 
 #: src/views/ConfigurationVideoView.vue
 msgid ""
@@ -12765,7 +12806,7 @@ msgstr "此前录制的视频已保留，可在视频库中查看。"
 msgid ""
 "The water map could not be downloaded for part of the mission, so water is "
 "not marked on the chart there."
-msgstr ""
+msgstr "部分任务区域的水域地图无法下载，因此图表上该处未标出水域。"
 
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 msgid ""
@@ -13082,24 +13123,24 @@ msgstr "这会将当前任务替换为最后上传到设备的任务。是否继
 
 #: src/libs/terrain/shallows-osm.ts
 msgid "Tidal flat"
-msgstr ""
+msgstr "潮滩"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Tide"
-msgstr ""
+msgstr "潮汐"
 
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "Tide data credit"
-msgstr ""
+msgstr "潮汐数据来源"
 
 #: src/components/terrain/TerrainTideChart.vue
 #, javascript-format
 msgid "Tide over the day: ${ 0 }. ${ 1 }."
-msgstr ""
+msgstr "全天潮汐：${ 0 }。${ 1 }。"
 
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "Tide station"
-msgstr ""
+msgstr "潮汐站"
 
 #: src/components/map/CustomTileProvidersManager.vue
 msgid ""
@@ -13124,20 +13165,20 @@ msgstr "瓦片 URL 必须包含 {z}、{x} 和 {y} 占位符。"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Tile address"
-msgstr ""
+msgstr "瓦片地址"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Tile address information"
-msgstr ""
+msgstr "瓦片地址说明"
 
 #: src/libs/terrain/bathymetry.ts
 #: src/libs/terrain/sources.ts
 msgid "Tilezen"
-msgstr ""
+msgstr "Tilezen"
 
 #: src/libs/terrain/sources.ts
 msgid "Tilezen terrain"
-msgstr ""
+msgstr "Tilezen 地形"
 
 #: src/components/widgets/Plotter.vue
 msgid "Time Axis"
@@ -13145,11 +13186,11 @@ msgstr "时间轴"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Time at the surface"
-msgstr ""
+msgstr "水面停留时间"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Time between surfacings"
-msgstr ""
+msgstr "上浮间隔时间"
 
 #: src/components/configuration/ActionLinkConfig.vue
 msgid "Time-based:"
@@ -13242,7 +13283,7 @@ msgstr "切换间隔（毫秒）"
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "Too low here for any observer to see the vehicle."
-msgstr ""
+msgstr "此处过低，任何观察者都看不到设备。"
 
 #: src/components/WidgetBar.vue
 msgid "Too many widgets in this bar — some are being cropped or hidden."
@@ -13341,7 +13382,7 @@ msgstr[0] "${ 0 } 秒后重试"
 msgid ""
 "Turn on \"Hold terrain height on upload\" to send their heights above sea "
 "level, which needs no terrain on the vehicle."
-msgstr ""
+msgstr "开启“上传时保持离地高度”可改为发送其海拔高度，这样设备上无需地形数据。"
 
 #: src/components/CameraGimbalControlButtons.vue
 msgid "Turn on \"Send without detection\" in the widget settings to try anyway."
@@ -13371,7 +13412,7 @@ msgstr "类型"
 
 #: src/components/RotaryEncoderDial.vue
 msgid "Type a value"
-msgstr ""
+msgstr "输入数值"
 
 #: src/components/MissionChecklist.vue
 msgid "Type an item and press Enter"
@@ -13452,7 +13493,7 @@ msgstr "不可用瓦片背景："
 
 #: src/components/terrain/TerrainProfileChart.vue
 msgid "Under keel"
-msgstr ""
+msgstr "龙骨下"
 
 #: src/views/ConfigurationLogsView.vue
 msgid "Underline"
@@ -13465,7 +13506,7 @@ msgid ""
 "surface along the path, where it can take a new fix. The distance between "
 "them comes from the time and the\n"
 "mission's cruise speed."
-msgstr ""
+msgstr "水下设备没有 GPS，导航所用的位置会逐渐漂移。此操作会沿路径添加水面停靠点，设备可在此重新定位。停靠点之间的距离由时间和任务的巡航速度决定。"
 
 #: src/views/MissionPlanningView.vue
 msgid "Undo (Ctrl+Z / Cmd+Z)"
@@ -13584,11 +13625,11 @@ msgstr "上"
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "Up to ${ 0 } m over the ground from ${ 1 }."
-msgstr ""
+msgstr "从 ${ 1 } 起离地最高 ${ 0 } m。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Up, negative for down"
-msgstr ""
+msgstr "向上，负值为向下"
 
 #: src/components/map/CustomTileProvidersManager.vue
 #: src/components/mission-planning/CommandInputForm.vue
@@ -13673,7 +13714,7 @@ msgstr "正在上传任务到设备..."
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 #, javascript-format
 msgid "Uploading with ${ 0 }."
-msgstr ""
+msgstr "正在以 ${ 0 } 上传。"
 
 #: src/components/BaseStationGnssSetupDialog.vue
 #, javascript-format
@@ -13700,7 +13741,7 @@ msgstr "使用串口/USB 设备"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 msgid "Use as measured terrain"
-msgstr ""
+msgstr "用作实测地形"
 
 #: src/components/DataSourceSelect.vue
 msgid "Use custom data lake variable"
@@ -13716,7 +13757,7 @@ msgstr "使用上次选择"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Use measured terrain"
-msgstr ""
+msgstr "使用实测地形"
 
 #: src/components/BaseStationConfigPanel.vue
 msgid "Use serial/USB device"
@@ -14086,7 +14127,7 @@ msgstr "设备类型"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Vehicle waypoint check information"
-msgstr ""
+msgstr "设备航点检查说明"
 
 #: src/components/VehicleDiscoveryDialog.vue
 msgid "Vehicles found!"
@@ -14130,11 +14171,11 @@ msgstr "通用指示器"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 msgid "Vessel"
-msgstr ""
+msgstr "船舶"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Vessel draft"
-msgstr ""
+msgstr "船舶吃水"
 
 #: src/libs/menu-pages.ts
 msgid "Video"
@@ -14309,19 +14350,19 @@ msgstr "可视化"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Visual line of sight"
-msgstr ""
+msgstr "目视视距"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Visual line of sight information"
-msgstr ""
+msgstr "目视视距说明"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Visual range"
-msgstr ""
+msgstr "目视范围"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Visual range:"
-msgstr ""
+msgstr "目视范围："
 
 #: src/components/Tutorial.vue
 msgid ""
@@ -14368,7 +14409,7 @@ msgstr "语音系统未正常工作：未找到语音。"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Wait"
-msgstr ""
+msgstr "等待"
 
 #: src/components/mini-widgets/EkfStateIndicator.vue
 msgid "Waiting for EKF data..."
@@ -14380,7 +14421,7 @@ msgstr "正在等待授权……"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Waiting for the terrain check of the mission."
-msgstr ""
+msgstr "正在等待任务的地形检查。"
 
 #: src/views/ConfigurationGeneralView.vue
 msgid "Waiting for these vehicles to report their positions"
@@ -14442,16 +14483,16 @@ msgstr "水域"
 
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "Water level now"
-msgstr ""
+msgstr "当前水位"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Water level offset"
-msgstr ""
+msgstr "水位偏移"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Water under the keel"
-msgstr ""
+msgstr "龙骨下水深"
 
 #: src/components/mission-planning/ContextMenu.vue
 msgid "Waypoint"
@@ -14467,7 +14508,7 @@ msgstr ""
 #: src/components/terrain/TerrainProfileChart.vue
 #, javascript-format
 msgid "Waypoint ${ 0 } height, drag up or down or use the arrow keys"
-msgstr ""
+msgstr "航点 ${ 0 } 高度，上下拖动或使用方向键调整"
 
 #: src/components/mission-planning/WaypointConfigPanel.vue
 msgid "Waypoint Commands"
@@ -14475,7 +14516,7 @@ msgstr "航点指令"
 
 #: src/composables/terrain/useSafeAltitude.ts
 msgid "Waypoint altitudes restored."
-msgstr ""
+msgstr "航点高度已恢复。"
 
 #: src/components/mission-planning/WaypointConfigPanel.vue
 msgid "Waypoint parameters"
@@ -14484,7 +14525,7 @@ msgstr "航点参数"
 #: src/composables/mission-planning/useNextWaypointAltitude.ts
 #, javascript-format
 msgid "Waypoint raised to ${ 0 } m, to keep it clear of the terrain."
-msgstr ""
+msgstr "航点已升高至 ${ 0 } m，以避开地形。"
 
 #: src/components/MissionLibraryModal.vue
 msgid "Waypoints"
@@ -14498,7 +14539,7 @@ msgstr "已从调查路径生成航点。"
 msgid ""
 "Waypoints more than about 3 km apart can leave areas in between the vehicle "
 "has not asked for yet. It asks for them in flight, which needs the link."
-msgstr ""
+msgstr "相距超过约 3 km 的航点之间可能存在设备尚未请求的区域。设备会在飞行中请求这些区域，这需要保持链路。"
 
 #: src/components/CameraReplacementDialog.vue
 msgid ""
@@ -14529,11 +14570,11 @@ msgstr "欢迎使用 Cockpit！"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "What Cockpit sends:"
-msgstr ""
+msgstr "Cockpit 发送的内容："
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "What it is for:"
-msgstr ""
+msgstr "用途："
 
 #: src/components/geofence/GeoFenceParametersPanel.vue
 msgid "What the vehicle does when it crosses the fence."
@@ -14588,7 +14629,7 @@ msgstr "“${ 0 }”应放置在何处？"
 msgid ""
 "Where the vehicle measured the ground or seabed with enough readings, those "
 "measurements are used instead"
-msgstr ""
+msgstr "在设备以足够读数测得地面或海底的位置，改用这些测量值"
 
 #: src/components/geofence/GeoFenceParametersPanel.vue
 msgid ""
@@ -14617,6 +14658,8 @@ msgid ""
 "waypoints the terrain no longer needs high come back down. Lasts until you "
 "leave mission planning."
 msgstr ""
+"开启后，任务的每次更改（移动、添加或删除航点，调整或旋转测绘区域）都会重新进行地形检查。每个航点会恢复到您规划时的高度，并仅升高到足以让路径和返回起点的"
+"航段保持安全余量加地形模型误差的程度，因此地形不再需要抬高的航点会降回原位。此设置持续到您离开任务规划。"
 
 #: src/components/VehicleDiscoveryDialog.vue
 msgid "Wi-Fi"
@@ -14687,29 +14730,29 @@ msgstr "Windows 防火墙仍在阻止 Cockpit。请在此计算机的 Windows �
 msgid ""
 "Without a coastline map, the terrain data cannot tell whether the path from "
 "${ 0 } is navigable. Load the coastline or check a nautical chart."
-msgstr ""
+msgstr "没有海岸线地图，地形数据无法判断 ${ 0 } 段路径是否可通航。请加载海岸线或查阅海图。"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid ""
 "Without a coastline map, the terrain data cannot tell whether this region "
 "is navigable. Load the coastline, or check a nautical chart."
-msgstr ""
+msgstr "没有海岸线地图，地形数据无法判断该区域是否可通航。请加载海岸线，或查阅海图。"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Without an SD card, the vehicle keeps the terrain only until it restarts."
-msgstr ""
+msgstr "没有 SD 卡时，设备仅在重启前保留地形数据。"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Working out the sight lines"
-msgstr ""
+msgstr "正在计算视线"
 
 #: src/libs/terrain/shallows-osm.ts
 msgid "Wreck"
-msgstr ""
+msgstr "沉船"
 
 #: src/components/MissionLibraryModal.vue
 msgid "Write the mission on the planner to a file"
-msgstr ""
+msgstr "将规划器中的任务写入文件"
 
 #: src/components/UpdateNotification.vue
 msgid "You are running the latest version of the application."
@@ -14862,7 +14905,7 @@ msgstr "您上一次视频录制仍在保存中。请等待其完成后再关闭
 msgid ""
 "Your own Terrarium-encoded elevation tiles, such as a survey of the "
 "operating area."
-msgstr ""
+msgstr "您自己的 Terrarium 编码高程瓦片，例如作业区域的测绘数据。"
 
 #: src/components/mini-widgets/VeryGenericIndicator.vue
 msgid "Your uploaded icons"
@@ -14957,7 +15000,7 @@ msgstr "会向其添加要素，"
 msgid ""
 "adds the measurements from a GeoJSON file to the measured terrain and keeps "
 "it in the mission library;"
-msgstr ""
+msgstr "将 GeoJSON 文件中的测量数据添加到实测地形，并保存在任务库中；"
 
 #: src/components/UserNameInputDialog.vue
 msgid "admin mode"
@@ -14970,7 +15013,7 @@ msgstr "在现有视图之后"
 #: src/components/terrain/TerrainTidePanel.vue
 #, javascript-format
 msgid "aground by ${ 0 } m"
-msgstr ""
+msgstr "搁浅 ${ 0 } m"
 
 #: src/views/ConfigurationGeneralView.vue
 msgid ""
@@ -15047,7 +15090,7 @@ msgstr "关闭"
 msgid ""
 "colored dots on those cells, from the lowest to the highest, while the "
 "terrain panel is open."
-msgstr ""
+msgstr "地形面板打开时，在这些单元格上显示从最低到最高的彩色圆点。"
 
 #: src/components/BaseStationConfigPanel.vue
 msgid ""
@@ -15091,7 +15134,7 @@ msgstr "当前设备"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "dashed line"
-msgstr ""
+msgstr "虚线"
 
 #: src/components/InputElementConfig.vue
 msgid "delete"
@@ -15099,7 +15142,7 @@ msgstr "删除"
 
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "depth unknown"
-msgstr ""
+msgstr "深度未知"
 
 #: src/libs/sensors/gnss.ts
 msgid "disconnected"
@@ -15115,6 +15158,8 @@ msgid ""
 "the\n"
 "terrain settings is taken as the sonar depth. Rovers are not recorded."
 msgstr ""
+"每次读数都会转换为设备下方的地面高度，经倾斜校正后按约 11 m 的单元格取平均。需要一个朝下的传感器。倾斜超过约 "
+"20°、被传感器标记为无效或超出量程的读数会被跳过。在船上，地形设置中的船舶吃水会作为声纳深度。不记录地面车辆的数据。"
 
 #: src/components/InputElementConfig.vue
 msgid "edit"
@@ -15130,7 +15175,7 @@ msgstr "连接失败"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "farthest distance an observer can still make out the vehicle."
-msgstr ""
+msgstr "观察者仍能辨认设备的最远距离。"
 
 #: src/components/BaseStationGnssSetupDialog.vue
 msgid "for GNSS data..."
@@ -15145,17 +15190,17 @@ msgstr "来自 ${ 0 }"
 msgid ""
 "height above the observers where the vehicle disappears into clouds. 0 "
 "means a clear sky."
-msgstr ""
+msgstr "设备在观察者上方没入云层的高度。0 表示晴空。"
 
 #: src/components/terrain/TerrainTideChart.vue
 #, javascript-format
 msgid "high tide of ${ 0 } at ${ 1 }"
-msgstr ""
+msgstr "${ 1 } 高潮 ${ 0 }"
 
 #: src/libs/terrain/mission-profile.ts
 #, javascript-format
 msgid "home to waypoint ${ 0 }"
-msgstr ""
+msgstr "起点到航点 ${ 0 }"
 
 #: src/components/vehicle-defaults/VehicleDefaultsAutoWizardIntroPanel.vue
 msgid "if you are happy with your current views group and joystick mapping."
@@ -15179,15 +15224,15 @@ msgstr "为 true，叠加层会保存在此计算机上。对于 GeoTIFF，请�
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid "it holds no measured points."
-msgstr ""
+msgstr "其中没有测量点。"
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid "it is not a GeoJSON file."
-msgstr ""
+msgstr "这不是 GeoJSON 文件。"
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid "its file is not on this computer yet. Connect to the vehicle and try again."
-msgstr ""
+msgstr "其文件尚未保存到此计算机。请连接设备后重试。"
 
 #: src/components/VehicleDiscoveryDialog.vue
 msgid "local network"
@@ -15204,7 +15249,7 @@ msgstr ""
 #: src/components/terrain/TerrainTideChart.vue
 #, javascript-format
 msgid "low tide of ${ 0 } at ${ 1 }"
-msgstr ""
+msgstr "${ 1 } 低潮 ${ 0 }"
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid ""
@@ -15222,7 +15267,7 @@ msgid ""
 "off the model is in this area, with the model's ground outlined in black "
 "along\n"
 "the whole profile."
-msgstr ""
+msgstr "实测单元格与模型之间的中位差，用于查看模型在该区域的偏差，并在整个剖面上以黑线勾勒模型的地面。"
 
 #: src/components/MavlinkDumpViewer.vue
 msgid "min:"
@@ -15230,11 +15275,11 @@ msgstr "最小："
 
 #: src/components/mission-planning/MissionEstimates.vue
 msgid "mission estimates panel"
-msgstr ""
+msgstr "任务估算面板"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "no downward rangefinder or sonar readings"
-msgstr ""
+msgstr "无朝下测距仪或声纳读数"
 
 #: src/components/VehicleDiscoveryDialog.vue
 msgid "no interfaces"
@@ -15242,7 +15287,7 @@ msgstr "无接口"
 
 #: src/components/terrain/TerrainTideChart.vue
 msgid "no turning point"
-msgstr ""
+msgstr "无转折点"
 
 #: src/libs/monaco-manager.ts
 msgid "no value yet"
@@ -15295,11 +15340,11 @@ msgstr "点"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "receiving readings"
-msgstr ""
+msgstr "正在接收读数"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "removes every measurement from this computer."
-msgstr ""
+msgstr "从此计算机中删除所有测量数据。"
 
 #: src/views/ConfigurationGeneralView.vue
 msgid "removes it. Overlays are saved on this computer unless"
@@ -15330,7 +15375,7 @@ msgstr "保存"
 msgid ""
 "saves the cells over this mission as GeoJSON, which opens in mapping "
 "software and can be loaded back here, or every cell as a spreadsheet;"
-msgstr ""
+msgstr "将此任务范围内的单元格保存为 GeoJSON（可在地图软件中打开，也可重新加载到此处），或将所有单元格保存为电子表格；"
 
 #: src/components/configuration/ActionLinkConfig.vue
 msgid "second"
@@ -15354,7 +15399,7 @@ msgstr "因此保存或删除该操作会停止它们。"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "solid black line"
-msgstr ""
+msgstr "黑色实线"
 
 #: src/views/ConfigurationGeneralView.vue
 msgid "starts with"
@@ -15362,11 +15407,11 @@ msgstr "以以下内容开头："
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "terrain panel"
-msgstr ""
+msgstr "地形面板"
 
 #: src/composables/terrain/useSafeAltitude.ts
 msgid "the mission changed while it was being checked, try again"
-msgstr ""
+msgstr "任务在检查期间发生了变化，请重试"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid ""
@@ -15380,22 +15425,25 @@ msgid ""
 "stretches out of everyone's sight\n"
 "are listed in Findings."
 msgstr ""
+"任务航线在观察者能看到处于规划高度的设备时显示为绿色，飞得太低而看不到时显示为橙色，任何高度都无人能看到时显示为红色。航线周围的地图中，设备即使在水面或"
+"地面也能被看到的区域保持透明，需要爬升才能被看到的区域逐渐变为橙色，无人能看到的区域为红色。指向某种颜色会在图表上标出对应路段。对于飞行器，所有人视线之"
+"外的路段会列在“检查结果”中。"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "the most detailed bathymetry published for each point"
-msgstr ""
+msgstr "每个点已发布的最详细水深数据"
 
 #: src/composables/terrain/useSafeAltitude.ts
 msgid "the terrain check is still running"
-msgstr ""
+msgstr "地形检查仍在进行中"
 
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 msgid "the terrain did not load in time"
-msgstr ""
+msgstr "地形未能及时加载"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "the terrain under the base station or an observer could not be read"
-msgstr ""
+msgstr "无法读取基站或观察者下方的地形"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid ""
@@ -15403,7 +15451,7 @@ msgid ""
 "or Cockpit is closed. Before take-off, upload the mission and wait until "
 "the\n"
 "status below says all the terrain it needs is loaded."
-msgstr ""
+msgstr "设备会保存收到的数据，并在链路中断或 Cockpit 关闭后继续使用。起飞前，请上传任务并等待下方状态显示所需地形已全部加载。"
 
 #: src/views/ConfigurationAlertsView.vue
 msgid "this computer's"
@@ -15471,7 +15519,7 @@ msgstr "未分配"
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid "under ${ 0 } m"
-msgstr ""
+msgstr "不足 ${ 0 } m"
 
 #: src/libs/map/measure.ts
 msgid "under a minute"
@@ -15479,7 +15527,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainTideChart.vue
 msgid "unknown"
-msgstr ""
+msgstr "未知"
 
 #: src/components/InputElementConfig.vue
 msgid "update"
@@ -15496,7 +15544,7 @@ msgstr "设备默认值"
 #: src/libs/terrain/mission-profile.ts
 #, javascript-format
 msgid "waypoint ${ 0 } to ${ 1 }"
-msgstr ""
+msgstr "航点 ${ 0 } 到 ${ 1 }"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid ""
@@ -15505,7 +15553,7 @@ msgid ""
 "vehicle.\n"
 "A dashed brown line on the profile then shows where the model would have "
 "put the ground."
-msgstr ""
+msgstr "凡是读数不少于 3 次的单元格，其高度会在剖面、检查结果、安全高度以及发送给设备的地形中取代模型数据。剖面上的棕色虚线则显示模型原本给出的地面位置。"
 
 #: src/components/MavlinkDumpViewer.vue
 msgid "window:"
@@ -15525,6 +15573,9 @@ msgid ""
 "otherwise, taking the highest ground in each spot so it errs on the safe "
 "side. Over water it sends the water surface, not the seabed."
 msgstr ""
+"开启“响应设备的地形请求”后，Cockpit "
+"会使用自身的地形模型（即地形设置中选择的数据源）进行响应，在优先使用测量数据的位置改用实测地形。它按设备请求的网格发送地面高度，除非设备另有设置，否则网"
+"格间距为 100 m，并取每处的最高地面，以确保偏于安全。在水面上，它发送的是水面高度而非海底。"
 
 #: src/views/ConfigurationGeneralView.vue
 msgid ""

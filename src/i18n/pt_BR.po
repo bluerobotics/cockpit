@@ -12,7 +12,7 @@ msgstr "Não foi possível importar \"${ 0 }\": ${ 1 }"
 #: src/composables/terrain/useTerrainLibrary.ts
 #, javascript-format
 msgid "\"${ 0 }\" deleted."
-msgstr ""
+msgstr "\"${ 0 }\" excluído."
 
 #: src/composables/useExtensionWebSocketOffers.ts
 #, javascript-format
@@ -32,7 +32,7 @@ msgstr "\"${ 0 }\" não é um arquivo GeoTIFF."
 #: src/composables/terrain/useTerrainLibrary.ts
 #, javascript-format
 msgid "\"${ 0 }\" is now drawn on the maps."
-msgstr ""
+msgstr "\"${ 0 }\" agora aparece nos mapas."
 
 #: src/composables/terrain/useTerrainLibrary.ts
 #, javascript-format
@@ -40,11 +40,13 @@ msgid ""
 "\"${ 0 }\" kept with ${ 1 } measured cells, and copied to the vehicle when "
 "it is online."
 msgstr ""
+"\"${ 0 }\" mantido com ${ 1 } células medidas, e copiado para o veículo "
+"quando ele estiver online."
 
 #: src/composables/terrain/useTerrainLibrary.ts
 #, javascript-format
 msgid "\"${ 0 }\" saved as ${ 1 }."
-msgstr ""
+msgstr "\"${ 0 }\" salvo como ${ 1 }."
 
 #: src/components/map/CustomTileProvidersManager.vue
 #, javascript-format
@@ -68,16 +70,19 @@ msgid ""
 "eye height above the ground. The base station, when placed, is always an "
 "observer."
 msgstr ""
+"\"Adicionar observador\", depois clique no mapa onde uma pessoa está. Olhos "
+"é a altura dos olhos dela acima do solo. A estação base, quando "
+"posicionada, é sempre um observador."
 
 #: src/composables/map/useMapCursorTerrain.ts
 #, javascript-format
 msgid "${ 0 } ${ 1 } above the ground"
-msgstr ""
+msgstr "${ 0 } ${ 1 } acima do solo"
 
 #: src/composables/map/useMapCursorTerrain.ts
 #, javascript-format
 msgid "${ 0 } ${ 1 } above the seabed"
-msgstr ""
+msgstr "${ 0 } ${ 1 } acima do fundo do mar"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 #, javascript-format
@@ -85,16 +90,18 @@ msgid ""
 "${ 0 } ${ 1 }: the brown fill is the measured ground and the ${ 2 } is "
 "where the model puts it.${ 3 }"
 msgstr ""
+"${ 0 } ${ 1 }: o preenchimento marrom é o solo medido e a ${ 2 } é onde o "
+"modelo o coloca.${ 3 }"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 #, javascript-format
 msgid "${ 0 } (Cockpit Standalone)"
-msgstr ""
+msgstr "${ 0 } (Cockpit Standalone)"
 
 #: src/composables/terrain/useTerrainLibrary.ts
 #, javascript-format
 msgid "${ 0 } (measured terrain)"
-msgstr ""
+msgstr "${ 0 } (terreno medido)"
 
 #: src/components/widgets/IFrame.vue
 #, javascript-format
@@ -113,7 +120,7 @@ msgstr ""
 #: src/components/terrain/TerrainProfileChart.vue
 #, javascript-format
 msgid "${ 0 } along"
-msgstr ""
+msgstr "${ 0 } percorridos"
 
 #: src/components/recipes/ReadRecipeDialog.vue
 #, javascript-format
@@ -128,17 +135,19 @@ msgstr ""
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 #, javascript-format
 msgid "${ 0 } camera targets aimed at the ground"
-msgstr ""
+msgstr "${ 0 } alvos de câmera apontados para o solo"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "${ 0 } cells measured, ${ 1 } with enough readings to trust."
 msgstr ""
+"${ 0 } células medidas, ${ 1 } com leituras suficientes para serem "
+"confiáveis."
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "${ 0 } cells over the mission"
-msgstr ""
+msgstr "${ 0 } células sobre a missão"
 
 #: src/components/VideoLibraryModal.vue
 #, javascript-format
@@ -221,7 +230,7 @@ msgstr "Contêiner flutuante ${ 0 }"
 #: src/composables/terrain/useTerrainDock.ts
 #, javascript-format
 msgid "${ 0 } from ${ 1 }."
-msgstr ""
+msgstr "${ 0 } de ${ 1 }."
 
 #: src/composables/secondaryVehicles.ts
 #, javascript-format
@@ -240,7 +249,7 @@ msgstr "${ 0 } em ${ 1 }"
 #: src/components/terrain/TerrainSettingsPanel.vue
 #, javascript-format
 msgid "${ 0 } information"
-msgstr ""
+msgstr "Informações sobre ${ 0 }"
 
 #: src/stores/terrain.ts
 #, javascript-format
@@ -248,6 +257,8 @@ msgid ""
 "${ 0 } is available in Cockpit Standalone, so Cockpit Lite reads Tilezen "
 "instead."
 msgstr ""
+"${ 0 } só está disponível no Cockpit Standalone, então o Cockpit Lite usa o "
+"Tilezen."
 
 #: src/components/MissionLibraryModal.vue
 #: src/components/terrain/TerrainLibrarySection.vue
@@ -276,27 +287,27 @@ msgstr ""
 #: src/components/terrain/TerrainPlanningDock.vue
 #, javascript-format
 msgid "${ 0 } itself"
-msgstr ""
+msgstr "o próprio ${ 0 }"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 #, javascript-format
 msgid "${ 0 } m above model"
-msgstr ""
+msgstr "${ 0 } m acima do modelo"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 #, javascript-format
 msgid "${ 0 } m below model"
-msgstr ""
+msgstr "${ 0 } m abaixo do modelo"
 
 #: src/components/terrain/TerrainTidePanel.vue
 #, javascript-format
 msgid "${ 0 } m under the keel"
-msgstr ""
+msgstr "${ 0 } m sob a quilha"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "${ 0 } m under the keel from ${ 1 }."
-msgstr ""
+msgstr "${ 0 } m sob a quilha de ${ 1 }."
 
 #: src/components/map/MapOverlaysDialog.vue
 #, javascript-format
@@ -314,31 +325,40 @@ msgid_plural ""
 "${ 0 } measured cells from \"${ 1 }\" added to the measured terrain, ${ 2 } "
 "features ignored."
 msgstr[0] ""
+"${ 0 } células medidas de \"${ 1 }\" adicionadas ao terreno medido, ${ 2 } "
+"feição ignorada."
+msgstr[1] ""
+"${ 0 } células medidas de \"${ 1 }\" adicionadas ao terreno medido, ${ 2 } "
+"feições ignoradas."
 
 #: src/composables/terrain/useTerrainLibrary.ts
 #, javascript-format
 msgid "${ 0 } measured cells from \"${ 1 }\" added to the measured terrain."
-msgstr ""
+msgstr "${ 0 } células medidas de \"${ 1 }\" adicionadas ao terreno medido."
 
 #: src/components/terrain/TerrainLibrarySection.vue
 #, javascript-format
 msgid "${ 0 } measured cells over the mission on the planner"
-msgstr ""
+msgstr "${ 0 } células medidas sobre a missão no planejador"
 
 #: src/composables/terrain/useTerrainLibrary.ts
 #, javascript-format
 msgid "${ 0 } measured cells saved as ${ 1 }."
-msgstr ""
+msgstr "${ 0 } células medidas salvas como ${ 1 }."
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "${ 0 } min ${ 1 } s into the mission, ${ 2 } m along, ${ 3 } m clearance."
 msgstr ""
+"${ 0 } min ${ 1 } s de missão, ${ 2 } m percorridos, ${ 3 } m de distância "
+"de segurança."
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "${ 0 } min ${ 1 } s into the mission, ${ 2 } m along, unknown clearance."
 msgstr ""
+"${ 0 } min ${ 1 } s de missão, ${ 2 } m percorridos, distância de segurança "
+"desconhecida."
 
 #: src/composables/map/useMissionFenceBreaches.ts
 #, javascript-format
@@ -356,7 +376,7 @@ msgstr[1] ""
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "${ 0 } of ${ 1 } checked waypoints have terrain on the vehicle."
-msgstr ""
+msgstr "${ 0 } de ${ 1 } waypoints verificados têm terreno no veículo."
 
 #: src/components/recipes/CreateRecipeDialog.vue
 #, javascript-format
@@ -374,11 +394,13 @@ msgid ""
 "${ 0 } of ${ 1 } terrain tiles stored for offline use, ${ 2 } could not be "
 "downloaded."
 msgstr ""
+"${ 0 } de ${ 1 } blocos de terreno armazenados para uso offline, ${ 2 } não "
+"puderam ser baixados."
 
 #: src/stores/terrain.ts
 #, javascript-format
 msgid "${ 0 } of ${ 1 } terrain tiles stored for offline use."
-msgstr ""
+msgstr "${ 0 } de ${ 1 } blocos de terreno armazenados para uso offline."
 
 #: src/views/ConfigurationAlertsView.vue
 #, javascript-format
@@ -450,23 +472,27 @@ msgstr ""
 #, javascript-format
 msgid "${ 0 } stretch still too close; see the findings."
 msgid_plural "${ 0 } stretches still too close; see the findings."
-msgstr[0] ""
+msgstr[0] "${ 0 } trecho ainda muito próximo; veja as ocorrências."
+msgstr[1] "${ 0 } trechos ainda muito próximos; veja as ocorrências."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "${ 0 } surfacing added, every ${ 1 } min."
 msgid_plural "${ 0 } surfacings added, every ${ 1 } min."
-msgstr[0] ""
+msgstr[0] "${ 0 } subida à superfície adicionada, a cada ${ 1 } min."
+msgstr[1] "${ 0 } subidas à superfície adicionadas, a cada ${ 1 } min."
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "${ 0 } terrain blocks sent, last asked ${ 1 } ago."
-msgstr ""
+msgstr "${ 0 } blocos de terreno enviados, última solicitação há ${ 1 }."
 
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 #, javascript-format
 msgid "${ 0 } terrain-following waypoints set above sea level"
 msgstr ""
+"${ 0 } waypoints de acompanhamento de terreno definidos acima do nível do "
+"mar"
 
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 #, javascript-format
@@ -474,38 +500,42 @@ msgid ""
 "${ 0 } terrain-following waypoints were sent as planned, as the terrain "
 "under them is unknown."
 msgstr ""
+"${ 0 } waypoints de acompanhamento de terreno foram enviados como "
+"planejados, pois o terreno sob eles é desconhecido."
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 #, javascript-format
 msgid "${ 0 } tiles, ${ 1 } MB"
-msgstr ""
+msgstr "${ 0 } blocos, ${ 1 } MB"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 #, javascript-format
 msgid "${ 0 } to ${ 1 } m"
-msgstr ""
+msgstr "${ 0 } a ${ 1 } m"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 #, javascript-format
 msgid "${ 0 } to ${ 1 } m deep"
-msgstr ""
+msgstr "${ 0 } a ${ 1 } m de profundidade"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 #, javascript-format
 msgid "${ 0 } to review"
 msgid_plural "${ 0 } to review"
-msgstr[0] ""
+msgstr[0] "${ 0 } para revisar"
+msgstr[1] "${ 0 } para revisar"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "${ 0 } trusted cells"
-msgstr ""
+msgstr "${ 0 } células confiáveis"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "${ 0 } turn added between ${ 1 } and ${ 2 } m."
 msgid_plural "${ 0 } turns added between ${ 1 } and ${ 2 } m."
-msgstr[0] ""
+msgstr[0] "${ 0 } inversão adicionada entre ${ 1 } e ${ 2 } m."
+msgstr[1] "${ 0 } inversões adicionadas entre ${ 1 } e ${ 2 } m."
 
 #: src/components/VideoLibraryModal.vue
 #, javascript-format
@@ -533,7 +563,8 @@ msgstr[1] "${ 0 } já estavam lá."
 #, javascript-format
 msgid "${ 0 } waypoint"
 msgid_plural "${ 0 } waypoints"
-msgstr[0] ""
+msgstr[0] "${ 0 } waypoint"
+msgstr[1] "${ 0 } waypoints"
 
 #: src/views/MissionPlanningView.vue
 #, javascript-format
@@ -546,24 +577,27 @@ msgstr[1] "${ 0 } waypoints violam a cerca virtual"
 #, javascript-format
 msgid "${ 0 } waypoint lowered to ${ 1 } m over the ground."
 msgid_plural "${ 0 } waypoints lowered to ${ 1 } m over the ground."
-msgstr[0] ""
+msgstr[0] "${ 0 } waypoint rebaixado para ${ 1 } m acima do solo."
+msgstr[1] "${ 0 } waypoints rebaixados para ${ 1 } m acima do solo."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "${ 0 } waypoint moved inside the safe depths."
 msgid_plural "${ 0 } waypoints moved inside the safe depths."
-msgstr[0] ""
+msgstr[0] "${ 0 } waypoint movido para dentro das profundidades seguras."
+msgstr[1] "${ 0 } waypoints movidos para dentro das profundidades seguras."
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "${ 0 } waypoint set ${ 1 } m over the ground, held on upload."
 msgid_plural "${ 0 } waypoints set ${ 1 } m over the ground, held on upload."
-msgstr[0] ""
+msgstr[0] "${ 0 } waypoint definido a ${ 1 } m acima do solo, mantido no envio."
+msgstr[1] "${ 0 } waypoints definidos a ${ 1 } m acima do solo, mantidos no envio."
 
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 #, javascript-format
 msgid "${ 0 } waypoints added to hold the height over the ground"
-msgstr ""
+msgstr "${ 0 } waypoints adicionados para manter a altura acima do solo"
 
 #: src/components/CameraReplacementDialog.vue
 #, javascript-format
@@ -605,11 +639,13 @@ msgstr ""
 #, javascript-format
 msgid "${ 0 }${ 1 }${ 2 } The sources are picked in Settings > Mission > Terrain."
 msgstr ""
+"${ 0 }${ 1 }${ 2 } As fontes são escolhidas em Configurações > Missão > "
+"Terreno."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "${ 0 }% grade from ${ 1 }."
-msgstr ""
+msgstr "${ 0 }% de inclinação de ${ 1 }."
 
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
@@ -617,6 +653,8 @@ msgid ""
 "${ 0 }% of the mission has a clear link. Worst from ${ 1 }, at ${ 2 }% of "
 "the space the signal needs."
 msgstr ""
+"${ 0 }% da missão tem um link livre. Pior de ${ 1 }, com ${ 2 }% do espaço "
+"de que o sinal precisa."
 
 #: src/composables/menuRouting.ts
 #, javascript-format
@@ -691,7 +729,7 @@ msgstr ". Atualize com"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "0 means a clear sky."
-msgstr ""
+msgstr "0 significa céu limpo."
 
 #: src/components/ArchitectureWarning.vue
 msgid "2x the memory usage"
@@ -708,7 +746,7 @@ msgstr ""
 
 #: src/views/ConfigurationMissionView.vue
 msgid "3D model with attitude and altitude (copters and boats)"
-msgstr ""
+msgstr "Modelo 3D com atitude e altitude (multirrotores e barcos)"
 
 #: src/components/MavlinkDumpViewer.vue
 msgid "@ cursor:"
@@ -758,6 +796,8 @@ msgid ""
 "A return home started from ${ 0 } would pass ${ 1 } into the terrain on the "
 "straight line home."
 msgstr ""
+"Um retorno para Home iniciado de ${ 0 } passaria ${ 1 } dentro do terreno "
+"na linha reta até a Home."
 
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
@@ -765,6 +805,8 @@ msgid ""
 "A return home started from ${ 0 } would pass only ${ 1 } over the terrain "
 "on the straight line home."
 msgstr ""
+"Um retorno para Home iniciado de ${ 0 } passaria apenas ${ 1 } acima do "
+"terreno na linha reta até a Home."
 
 #: src/components/widgets/DoItYourself.vue
 msgid ""
@@ -844,7 +886,7 @@ msgstr "Sobre as estimativas"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Above the seabed by at least"
-msgstr ""
+msgstr "Acima do leito marinho por pelo menos"
 
 #: src/components/ExternalFeaturesDiscoveryModal.vue
 msgid "Accept All"
@@ -988,7 +1030,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Add at least one waypoint to see the terrain under the mission."
-msgstr ""
+msgstr "Adicione pelo menos um waypoint para ver o terreno sob a missão."
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid "Add breach return point"
@@ -1048,7 +1090,7 @@ msgstr "Adicionar missão da biblioteca"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Add mission home"
-msgstr ""
+msgstr "Adicionar Home da missão"
 
 #: src/components/EditMenu.vue
 msgid "Add new container"
@@ -1060,7 +1102,7 @@ msgstr "Adicionar nova mensagem"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Add observer"
-msgstr ""
+msgstr "Adicionar observador"
 
 #: src/components/mission-planning/ContextMenu.vue
 #: src/components/widgets/Map.vue
@@ -1120,7 +1162,7 @@ msgstr "Adicionar waypoint aqui"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Add waypoints to the mission to reshape it from here."
-msgstr ""
+msgstr "Adicione waypoints à missão para remodelá-la daqui."
 
 #: src/views/ToolsMapView.vue
 msgid ""
@@ -1155,7 +1197,7 @@ msgstr "Adicionado(s) ${ 0 } ${ 1 } ao redor do alvo posicionado."
 #: src/composables/terrain/useTerrainDock.ts
 #, javascript-format
 msgid "Added on upload, ${ 0 } m above sea level"
-msgstr ""
+msgstr "Adicionado no envio, ${ 0 } m acima do nível do mar"
 
 #: src/views/ConfigurationJoystickView.vue
 msgid "Additional axes"
@@ -1191,6 +1233,11 @@ msgid ""
 "of the terrain settings above the\n"
 "seabed. Survey lines are left as they are."
 msgstr ""
+"Adiciona waypoints ao longo de cada trecho que alternam entre fundo e raso, "
+"um dente de serra que amostra a água de perto da superfície\n"
+"até perto do leito marinho. As inversões profundas param na distância de "
+"segurança mínima das configurações de terreno acima do\n"
+"leito marinho. As linhas de levantamento ficam como estão."
 
 #: src/components/widgets/Plotter.vue
 msgid ""
@@ -1226,11 +1273,11 @@ msgstr "Apontar para o veículo"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Aim regions of interest at the ground"
-msgstr ""
+msgstr "Apontar regiões de interesse para o solo"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 msgid "Aircraft"
-msgstr ""
+msgstr "Aeronave"
 
 #: src/views/ConfigurationAlertsView.vue
 msgid "Alert levels:"
@@ -1370,7 +1417,7 @@ msgstr "Listar também as vozes de fala padrão (${ 0 })"
 #: src/components/MissionLibraryModal.vue
 #, javascript-format
 msgid "Also save the measured terrain of this mission (${ 0 } cells)"
-msgstr ""
+msgstr "Salvar também o terreno medido desta missão (${ 0 } células)"
 
 #: src/components/recipes/RecipeDialog.vue
 #, javascript-format
@@ -1452,11 +1499,11 @@ msgstr ""
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Always keep a safe height"
-msgstr ""
+msgstr "Sempre manter uma altura segura"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Always keep a safe height information"
-msgstr ""
+msgstr "Informações sobre Sempre manter uma altura segura"
 
 #: src/components/DataPrivacyModal.vue
 msgid "Always shared"
@@ -1484,10 +1531,12 @@ msgid ""
 "An aircraft waypoint placed on the map below the minimum clearance over the "
 "terrain is raised to it."
 msgstr ""
+"Um waypoint de aeronave colocado no mapa abaixo da distância de segurança "
+"mínima sobre o terreno é elevado até ela."
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "An observer sees the vehicle here."
-msgstr ""
+msgstr "Um observador vê o veículo aqui."
 
 #: src/components/joysticks/JoystickCalibration.vue
 msgid ""
@@ -1510,7 +1559,8 @@ msgstr "E mais ${ 0 }, listados no painel de avisos de perigo."
 #, javascript-format
 msgid "And ${ 0 } more, listed in the terrain panel."
 msgid_plural "And ${ 0 } more, listed in the terrain panel."
-msgstr[0] ""
+msgstr[0] "E mais ${ 0 }, listados no painel de terreno."
+msgstr[1] "E mais ${ 0 }, listados no painel de terreno."
 
 #: src/components/mission-planning/HomePositionSettingHelp.vue
 msgid "Animated help"
@@ -1543,11 +1593,11 @@ msgstr ""
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "Answer terrain requests"
-msgstr ""
+msgstr "Responder às solicitações de terreno"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Answer the vehicle's terrain requests"
-msgstr ""
+msgstr "Responder às solicitações de terreno do veículo"
 
 #: src/components/BaseStationConfigPanel.vue
 msgid "Antenna"
@@ -1639,7 +1689,7 @@ msgstr "Aplicar sugestão de mapeamento de joystick"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Applying"
-msgstr ""
+msgstr "Aplicando"
 
 #: src/components/map/CustomTileProvidersManager.vue
 msgid ""
@@ -1667,6 +1717,12 @@ msgid ""
 "For that the vehicle needs its own map of ground heights, kept on its SD "
 "card. When it has none for an area, it asks the ground station for it."
 msgstr ""
+"Multirrotores e aviões ArduPilot podem voar a uma altura acima do solo: "
+"waypoints definidos como \"Relative to terrain\", retorno para Home sobre "
+"colinas e acompanhamento de terreno.\n"
+"Para isso o veículo precisa do seu próprio mapa de alturas do solo, "
+"guardado no cartão SD. Quando não tem um para uma área, ele o solicita à "
+"estação de solo."
 
 #: src/components/CameraGimbalControlButtons.vue
 msgid "ArduPilot only points its primary gimbal (gimbal 1) at home"
@@ -1766,6 +1822,13 @@ msgid ""
 "another height reference, and its terrain-relative heights are off by that "
 "much."
 msgstr ""
+"Pergunta ao veículo qual altura do solo ele tem sob até ${ 0 } dos "
+"waypoints da missão, um de cada vez, e compara com o\n"
+"modelo de terreno do Cockpit. Informa quantos têm terreno no veículo e a "
+"diferença mediana entre os dois. Alguns metros é normal entre modelos;\n"
+"uma diferença grande geralmente significa que o terreno do veículo está "
+"desatualizado ou usa outra referência de altura, e suas alturas relativas "
+"ao terreno estão erradas nessa mesma medida."
 
 #: src/views/ConfigurationJoystickView.vue
 msgid "Assign as Shift"
@@ -1784,6 +1847,15 @@ msgid ""
 "marks the\n"
 "waypoints the upload adds."
 msgstr ""
+"A cada envio, waypoints definidos como \"Relative to terrain\" são enviados "
+"como alturas acima do nível do mar, com waypoints adicionados onde o solo "
+"sobe ou desce, para que o\n"
+"veículo acompanhe o terreno na missão sem terreno próprio. As linhas retas "
+"entre eles passam no máximo a tolerância acima da altura pedida\n"
+"sobre o solo, nunca abaixo. A missão planejada mantém as alturas sobre o "
+"solo, enquanto o gráfico desenha tracejado o caminho enviado e o mapa marca "
+"os\n"
+"waypoints que o envio adiciona."
 
 #: src/views/MissionPlanningView.vue
 msgid "At its original location"
@@ -1807,11 +1879,11 @@ msgstr ""
 
 #: src/libs/terrain/bathymetry.ts
 msgid "AusBathyTopo"
-msgstr ""
+msgstr "AusBathyTopo"
 
 #: src/libs/terrain/bathymetry.ts
 msgid "AusBathyTopo (Australia)"
-msgstr ""
+msgstr "AusBathyTopo (Austrália)"
 
 #: src/components/widgets/IFrame.vue
 #: src/libs/terrain/bathymetry.ts
@@ -1821,7 +1893,7 @@ msgstr "Automático"
 #: src/components/terrain/TerrainPlanningDock.vue
 #, javascript-format
 msgid "Auto (${ 0 })"
-msgstr ""
+msgstr "Automático (${ 0 })"
 
 #: src/components/widgets/DoItYourself.vue
 msgid "Auto Save"
@@ -1869,7 +1941,7 @@ msgstr "Gatilhos automáticos"
 
 #: src/libs/terrain/bathymetry.ts
 msgid "Automatic, by area"
-msgstr ""
+msgstr "Automático, por área"
 
 #: src/components/widgets/URLVideoPlayer.vue
 msgid "Autoplay"
@@ -1976,6 +2048,8 @@ msgid ""
 "Bare ground, about 30 m per sample in most of the world, with coarse ocean "
 "depths of its own."
 msgstr ""
+"Solo exposto, cerca de 30 m por amostra na maior parte do mundo, com "
+"profundidades oceânicas próprias de baixa resolução."
 
 #: src/views/ConfigurationMissionView.vue
 msgid "Base color"
@@ -1997,7 +2071,7 @@ msgstr "Estação base"
 #: src/composables/map/useMapCursorTerrain.ts
 #, javascript-format
 msgid "Base station ${ 0 } of ${ 1 } tether"
-msgstr ""
+msgstr "Estação base a ${ 0 } de ${ 1 } de cabo"
 
 #: src/composables/baseStation/useBaseStation.ts
 #, javascript-format
@@ -2026,15 +2100,15 @@ msgstr "Batimetria"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Bathymetry source"
-msgstr ""
+msgstr "Fonte de batimetria"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Bathymetry source information"
-msgstr ""
+msgstr "Informações sobre fonte de batimetria"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Bathymetry source:"
-msgstr ""
+msgstr "Fonte de batimetria:"
 
 #: src/components/mini-widgets/BatteryIndicator.vue
 msgid "Battery Indicator Config"
@@ -2086,12 +2160,12 @@ msgstr "Antes"
 #: src/components/terrain/TerrainTideChart.vue
 #, javascript-format
 msgid "Best start ${ 0 }, tide ${ 1 }: ${ 2 }"
-msgstr ""
+msgstr "Melhor início ${ 0 }, maré ${ 1 }: ${ 2 }"
 
 #: src/components/terrain/TerrainTideChart.vue
 #, javascript-format
 msgid "Best start ${ 0 }: ${ 1 }"
-msgstr ""
+msgstr "Melhor início ${ 0 }: ${ 1 }"
 
 #: src/components/poi/PoiManager.vue
 msgid "Bike"
@@ -2165,6 +2239,8 @@ msgid ""
 "Boats, rovers and submarines do not use this terrain; with them the switch "
 "has no effect."
 msgstr ""
+"Barcos, rovers e submarinos não usam este terreno; com eles a chave não tem "
+"efeito."
 
 #: src/views/ConfigurationLogsView.vue
 msgid "Bold"
@@ -2177,7 +2253,7 @@ msgstr "Booleano"
 
 #: src/components/terrain/TerrainProfileChart.vue
 msgid "Bottom"
-msgstr ""
+msgstr "Fundo"
 
 #: src/components/EditMenu.vue
 msgid "Bottom Bar"
@@ -2241,6 +2317,11 @@ msgid ""
 "used everywhere and these controls are hidden, and what was recorded is "
 "kept."
 msgstr ""
+"Constrói um mapa do solo ou leito marinho real a partir do sonar ou "
+"telêmetro voltado para baixo do próprio veículo, guardado neste computador "
+"entre sessões. A chave ao lado\n"
+"deste título o desativa por completo: nada é gravado, o modelo é usado em "
+"todo lugar e estes controles ficam ocultos, e o que foi gravado é mantido."
 
 #: src/components/custom-widget-elements/Button.vue
 msgid "Button"
@@ -2283,11 +2364,11 @@ msgstr "Botões"
 
 #: src/libs/terrain/bathymetry.ts
 msgid "CHS NONNA"
-msgstr ""
+msgstr "CHS NONNA"
 
 #: src/libs/terrain/bathymetry.ts
 msgid "CHS NONNA (Canada)"
-msgstr ""
+msgstr "CHS NONNA (Canadá)"
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid "CLEAR CURRENT FENCE"
@@ -2299,7 +2380,7 @@ msgstr "LIMPAR MISSÃO ATUAL"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "CSV, every cell"
-msgstr ""
+msgstr "CSV, todas as células"
 
 #: src/components/joysticks/JoystickCalibration.vue
 msgid "Calibrate"
@@ -2356,6 +2437,10 @@ msgid ""
 "where surveyed and 100 m elsewhere. Depths are below chart datum, so they "
 "read shallower than at mean sea level."
 msgstr ""
+"Levantamentos do Serviço Hidrográfico Canadense em águas canadenses, 10 m "
+"por amostra onde há levantamento e 100 m nos demais lugares. As "
+"profundidades são abaixo do datum da carta, então parecem mais rasas do que "
+"no nível médio do mar."
 
 #: src/components/BaseStationConfigPanel.vue
 #: src/components/BaseStationGnssSetupDialog.vue
@@ -2438,7 +2523,7 @@ msgstr "Cancelar desenho do polígono"
 #: src/stores/terrain.ts
 #, javascript-format
 msgid "Cancelled: ${ 0 }"
-msgstr ""
+msgstr "Cancelado: ${ 0 }"
 
 #: src/components/MapCenterControl.vue
 msgid "Cannot center map on home (home position undefined)."
@@ -2503,7 +2588,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Cap the height above the ground at"
-msgstr ""
+msgstr "Limitar a altura acima do solo a"
 
 #: src/components/mini-widgets/SnapshotTool.vue
 msgid "Capture Cockpit work area (standalone-only feature)"
@@ -2555,6 +2640,8 @@ msgstr "Aba no centro à esquerda"
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid "Centered the map, but could not draw that dataset:"
 msgstr ""
+"O mapa foi centralizado, mas não foi possível desenhar esse conjunto de "
+"dados:"
 
 #: src/components/mini-widgets/ChangeAltitudeCommander.vue
 msgid "Change Alt"
@@ -2566,11 +2653,11 @@ msgstr "Mudar a cor conforme a tensão"
 
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "Change in the mission settings"
-msgstr ""
+msgstr "Alterar nas configurações da missão"
 
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "Change the draft and minimum under the keel in the mission settings"
-msgstr ""
+msgstr "Alterar o calado e o mínimo sob a quilha nas configurações da missão"
 
 #: src/components/widgets/DoItYourself.vue
 msgid "Changes are applied when you click Apply or press Cmd/Ctrl + Enter/S"
@@ -2580,11 +2667,11 @@ msgstr ""
 
 #: src/libs/terrain/shallows-osm.ts
 msgid "Charted feature"
-msgstr ""
+msgstr "Feição cartografada"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Check failed"
-msgstr ""
+msgstr "Falha na verificação"
 
 #: src/components/About.vue
 msgid "Check for updates"
@@ -2592,15 +2679,15 @@ msgstr "Verificar atualizações"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Check link"
-msgstr ""
+msgstr "Verificar link"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Check the terrain before upload"
-msgstr ""
+msgstr "Verificar o terreno antes do envio"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Check waypoints on the vehicle"
-msgstr ""
+msgstr "Verificar waypoints no veículo"
 
 #: src/components/BaseStationGnssSetupDialog.vue
 #: src/components/terrain/TerrainPlanningDock.vue
@@ -2613,15 +2700,15 @@ msgstr "Verificando atualizações"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Checking the link"
-msgstr ""
+msgstr "Verificando o link"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Checking the terrain..."
-msgstr ""
+msgstr "Verificando o terreno..."
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Checking the vehicle"
-msgstr ""
+msgstr "Verificando o veículo"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid ""
@@ -2629,6 +2716,9 @@ msgid ""
 "to confirm when anything is found. Boat and submarine findings stay in the "
 "terrain panel."
 msgstr ""
+"Verifica uma missão de aeronave contra o terreno antes de cada envio e pede "
+"confirmação quando encontra algo. As ocorrências de barcos e submarinos "
+"ficam no painel de terreno."
 
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
@@ -2638,6 +2728,10 @@ msgid ""
 "signal needs around that line. Buildings and trees are only seen by the "
 "surface model."
 msgstr ""
+"Verifica a linha reta da antena base (${ 0 } m de altura)\n"
+"até o veículo em ${ 1 } MHz, com a curvatura da Terra e o espaço de que o\n"
+"sinal precisa ao redor dessa linha. Prédios e árvores só são vistos pelo "
+"modelo de superfície."
 
 #: src/components/recipes/ReadRecipeDialog.vue
 msgid "Choose a recipe file to see what it holds."
@@ -2752,7 +2846,7 @@ msgstr "Limpar levantamento"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Clear the measured terrain?"
-msgstr ""
+msgstr "Limpar o terreno medido?"
 
 #: src/components/MapMeasureControl.vue
 msgid "Clear the measurements and flags"
@@ -2760,7 +2854,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Clear the stored terrain?"
-msgstr ""
+msgstr "Limpar o terreno armazenado?"
 
 #: src/components/mission-planning/ContextMenu.vue
 #: src/components/widgets/Map.vue
@@ -2782,13 +2876,15 @@ msgstr "Distância de segurança (m)"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Clearance above the terrain"
-msgstr ""
+msgstr "Distância de segurança acima do terreno"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid ""
 "Clearances the mission is checked against, before upload when that check is "
 "on."
 msgstr ""
+"Distâncias de segurança com que a missão é verificada, antes do envio "
+"quando essa verificação está ativa."
 
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
@@ -2796,6 +2892,8 @@ msgid ""
 "Clears the terrain by ${ 0 } from ${ 1 }, within the terrain model's ${ 2 } "
 "m error."
 msgstr ""
+"Passa ${ 0 } acima do terreno de ${ 1 }, dentro do erro de ${ 2 } m do "
+"modelo de terreno."
 
 #: src/components/blueos-cloud/BlueOsCloudLoginDialog.vue
 #: src/components/geofence/GeoFenceEditor.vue
@@ -2850,7 +2948,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Click the map"
-msgstr ""
+msgstr "Clique no mapa"
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid "Click the map to add vertices."
@@ -2864,7 +2962,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Click the map where the observer stands. Escape cancels."
-msgstr ""
+msgstr "Clique no mapa onde o observador está. Escape cancela."
 
 #: src/components/MapCenterControl.vue
 msgid "Click to center the map on the current mission."
@@ -2888,7 +2986,7 @@ msgstr "Clique para escolher um ponto no mapa, ou arraste até ele"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Climb over home to"
-msgstr ""
+msgstr "Subir sobre a Home até"
 
 #: src/components/widgets/CollapsibleContainer.vue
 msgid "Clone to another view"
@@ -2969,7 +3067,7 @@ msgstr "Fechar a criação de levantamento"
 #: src/components/DrawerPanel.vue
 #, javascript-format
 msgid "Close the ${ 0 }"
-msgstr ""
+msgstr "Fechar ${ 0 }"
 
 #: src/components/widgets/MiniMap.vue
 msgid "Close the MiniMap settings"
@@ -2989,11 +3087,11 @@ msgstr "Nuvem"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Cloud base above the observers"
-msgstr ""
+msgstr "Base das nuvens acima dos observadores"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Cloud base:"
-msgstr ""
+msgstr "Base das nuvens:"
 
 #: src/views/ConfigurationCloudView.vue
 msgid "Cloud configuration"
@@ -3149,10 +3247,15 @@ msgid ""
 "point. Terrain has to be enabled on the vehicle (its TERRAIN_ENABLE "
 "parameter) for it to ask at all."
 msgstr ""
+"O Cockpit nunca envia terreno por conta própria. O veículo pede a área ao "
+"redor de onde está e, quando uma missão é enviada, ao redor de cada "
+"waypoint e ponto\n"
+"de rally. O terreno precisa estar habilitado no veículo (parâmetro "
+"TERRAIN_ENABLE) para que ele faça qualquer pedido."
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "Cockpit now answers the vehicle's terrain requests."
-msgstr ""
+msgstr "O Cockpit agora responde às solicitações de terreno do veículo."
 
 #: src/composables/vehicleDefaults/useVehicleDefaultsAutoImportWizard.ts
 msgid ""
@@ -3226,7 +3329,7 @@ msgstr "Codec"
 
 #: src/components/mission-planning/MissionPlanningSidebar.vue
 msgid "Collapse the planning panel"
-msgstr ""
+msgstr "Recolher o painel de planejamento"
 
 #: src/components/mini-widgets/CameraGimbalControl.vue
 msgid "Collapsed, with the controls in a popup"
@@ -3257,7 +3360,7 @@ msgstr "Volte mais tarde ou prossiga com cuidado usando uma das opções a segui
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Come up for a position fix every"
-msgstr ""
+msgstr "Subir para obter posição a cada"
 
 #: src/components/mission-planning/CommandInputForm.vue
 msgid "Command"
@@ -3281,15 +3384,15 @@ msgstr "Comunicação"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Compare with the model"
-msgstr ""
+msgstr "Comparar com o modelo"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Compare with the model:"
-msgstr ""
+msgstr "Comparar com o modelo:"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Comparing"
-msgstr ""
+msgstr "Comparando"
 
 #: src/components/mini-widgets/EkfStateIndicator.vue
 msgid "Compass"
@@ -3415,7 +3518,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Connect a vehicle to check its terrain."
-msgstr ""
+msgstr "Conecte um veículo para verificar seu terreno."
 
 #: src/components/geofence/GeoFenceParametersPanel.vue
 msgid "Connect a vehicle to view its geofence parameters."
@@ -3537,11 +3640,11 @@ msgstr "Coordenadas desconhecidas"
 
 #: src/libs/terrain/sources.ts
 msgid "Copernicus"
-msgstr ""
+msgstr "Copernicus"
 
 #: src/libs/terrain/sources.ts
 msgid "Copernicus surface model"
-msgstr ""
+msgstr "Modelo de superfície Copernicus"
 
 #: src/views/ToolsDataLakeView.vue
 msgid "Copy ID"
@@ -3588,7 +3691,7 @@ msgstr "Não foi possível adicionar o veículo: ${ 0 }."
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "Could not apply \"${ 0 }\": ${ 1 }"
-msgstr ""
+msgstr "Não foi possível aplicar \"${ 0 }\": ${ 1 }"
 
 #: src/components/ExternalFeaturesDiscoveryModal.vue
 #, javascript-format
@@ -3611,32 +3714,32 @@ msgstr "Não foi possível verificar atualizações agora. Tente novamente em in
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
 msgid "Could not check the radio link: ${ 0 }"
-msgstr ""
+msgstr "Não foi possível verificar o link de rádio: ${ 0 }"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "Could not check the vehicle terrain: ${ 0 }"
-msgstr ""
+msgstr "Não foi possível verificar o terreno do veículo: ${ 0 }"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "Could not clear the stored measured terrain: ${ 0 }"
-msgstr ""
+msgstr "Não foi possível limpar o terreno medido armazenado: ${ 0 }"
 
 #: src/stores/terrain.ts
 #, javascript-format
 msgid "Could not clear the stored terrain: ${ 0 }"
-msgstr ""
+msgstr "Não foi possível limpar o terreno armazenado: ${ 0 }"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "Could not compare with the model: ${ 0 }"
-msgstr ""
+msgstr "Não foi possível comparar com o modelo: ${ 0 }"
 
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
 msgid "Could not compute the line of sight: ${ 0 }"
-msgstr ""
+msgstr "Não foi possível calcular a linha de visada: ${ 0 }"
 
 #: src/components/BaseStationGnssSetupDialog.vue
 #, javascript-format
@@ -3654,7 +3757,7 @@ msgstr "Não foi possível copiar o comando. Selecione-o e copie manualmente."
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid "Could not delete that dataset:"
-msgstr ""
+msgstr "Não foi possível excluir esse conjunto de dados:"
 
 #: src/components/VoiceRecordingsLibrary.vue
 #, javascript-format
@@ -3678,7 +3781,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Could not download the water map. Try again in a minute."
-msgstr ""
+msgstr "Não foi possível baixar o mapa de água. Tente novamente em um minuto."
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid "Could not expand fence storage"
@@ -3723,11 +3826,11 @@ msgstr ""
 #: src/composables/terrain/useSafeAltitude.ts
 #, javascript-format
 msgid "Could not keep a safe height: ${ 0 }"
-msgstr ""
+msgstr "Não foi possível manter uma altura segura: ${ 0 }"
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid "Could not keep the measured terrain:"
-msgstr ""
+msgstr "Não foi possível guardar o terreno medido:"
 
 #: src/components/VoiceRecordingsLibrary.vue
 #, javascript-format
@@ -3753,7 +3856,7 @@ msgstr "Não foi possível carregar o plano da cerca virtual deste arquivo."
 #: src/components/terrain/TerrainTidePanel.vue
 #, javascript-format
 msgid "Could not look up the tide stations: ${ 0 }"
-msgstr ""
+msgstr "Não foi possível consultar as estações de maré: ${ 0 }"
 
 #: src/composables/usePwaInstallation.ts
 msgid "Could not open app installation. Try installing from your browser menu."
@@ -3766,6 +3869,8 @@ msgid ""
 "Could not open the saved traveled distances. They will not be counted or "
 "saved."
 msgstr ""
+"Não foi possível abrir as distâncias percorridas salvas. Elas não serão "
+"contabilizadas nem salvas."
 
 #: src/stores/mission.ts
 msgid ""
@@ -3778,7 +3883,7 @@ msgstr ""
 #: src/composables/terrain/useSafeAltitude.ts
 #, javascript-format
 msgid "Could not raise the waypoints: ${ 0 }"
-msgstr ""
+msgstr "Não foi possível elevar os waypoints: ${ 0 }"
 
 #: src/components/BaseStationGnssSetupDialog.vue
 #: src/components/recipes/ReadRecipeDialog.vue
@@ -3789,11 +3894,11 @@ msgstr "Não foi possível ler ${ 0 }: ${ 1 }"
 #: src/composables/terrain/useShallowsNotes.ts
 #, javascript-format
 msgid "Could not read OpenStreetMap: ${ 0 }"
-msgstr ""
+msgstr "Não foi possível ler o OpenStreetMap: ${ 0 }"
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid "Could not read that file:"
-msgstr ""
+msgstr "Não foi possível ler esse arquivo:"
 
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 #, javascript-format
@@ -3801,16 +3906,18 @@ msgid ""
 "Could not read the terrain to prepare the upload, so the mission is sent as "
 "planned: ${ 0 }"
 msgstr ""
+"Não foi possível ler o terreno para preparar o envio, então a missão é "
+"enviada como planejada: ${ 0 }"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 #, javascript-format
 msgid "Could not read the terrain: ${ 0 }"
-msgstr ""
+msgstr "Não foi possível ler o terreno: ${ 0 }"
 
 #: src/components/terrain/TerrainTidePanel.vue
 #, javascript-format
 msgid "Could not read the tide: ${ 0 }"
-msgstr ""
+msgstr "Não foi possível ler a maré: ${ 0 }"
 
 #: src/components/VoiceRecordingsLibrary.vue
 #, javascript-format
@@ -3820,7 +3927,7 @@ msgstr ""
 #: src/components/terrain/TerrainPlanningDock.vue
 #, javascript-format
 msgid "Could not rebuild the terrain model: ${ 0 }"
-msgstr ""
+msgstr "Não foi possível reconstruir o modelo de terreno: ${ 0 }"
 
 #: src/stores/video.ts
 #, javascript-format
@@ -3833,15 +3940,17 @@ msgstr "Não foi possível remover as vozes baixadas."
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid "Could not save that dataset:"
-msgstr ""
+msgstr "Não foi possível salvar esse conjunto de dados:"
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid "Could not save the measured terrain:"
-msgstr ""
+msgstr "Não foi possível salvar o terreno medido:"
 
 #: src/stores/mission.ts
 msgid "Could not save the traveled distances. They may be lost when Cockpit closes."
 msgstr ""
+"Não foi possível salvar as distâncias percorridas. Elas podem ser perdidas "
+"quando o Cockpit for fechado."
 
 #: src/stores/mission.ts
 msgid ""
@@ -3866,7 +3975,7 @@ msgstr "Não foi possível definir a posição do veículo: ${ 0 }"
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid "Could not show that dataset on the map:"
-msgstr ""
+msgstr "Não foi possível mostrar esse conjunto de dados no mapa:"
 
 #: src/composables/map/useExternalMapOverlays.ts
 #, javascript-format
@@ -3894,7 +4003,7 @@ msgstr "Não foi possível iniciar: ${ 0 }"
 #: src/stores/terrain.ts
 #, javascript-format
 msgid "Could not store the terrain for offline use: ${ 0 }"
-msgstr ""
+msgstr "Não foi possível armazenar o terreno para uso offline: ${ 0 }"
 
 #: src/views/ConfigurationGeneralView.vue
 #, javascript-format
@@ -3932,7 +4041,7 @@ msgstr[1] ""
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid "Could not use that dataset as measured terrain:"
-msgstr ""
+msgstr "Não foi possível usar esse conjunto de dados como terreno medido:"
 
 #: src/components/UserNameInputDialog.vue
 msgid ""
@@ -4051,7 +4160,7 @@ msgstr "Limite crítico (V)"
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid "Crosses land from ${ 0 }."
-msgstr ""
+msgstr "Cruza terra a partir de ${ 0 }."
 
 #: src/views/MissionPlanningView.vue
 #, javascript-format
@@ -4065,7 +4174,7 @@ msgstr "Espaçamento da varredura cruzada (${ 0 })"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Cruise at a depth of"
-msgstr ""
+msgstr "Navegar a uma profundidade de"
 
 #: src/components/MissionLibraryModal.vue
 #: src/components/mission-planning/CruiseSpeedControl.vue
@@ -4137,7 +4246,7 @@ msgstr "Mensagens personalizadas"
 
 #: src/libs/terrain/sources.ts
 msgid "Custom Terrarium tiles"
-msgstr ""
+msgstr "Blocos Terrarium personalizados"
 
 #: src/views/ConfigurationGeneralView.vue
 msgid "Custom WebRTC Configuration"
@@ -4183,7 +4292,7 @@ msgstr ""
 
 #: src/libs/terrain/sources.ts
 msgid "Custom tiles"
-msgstr ""
+msgstr "Blocos personalizados"
 
 #: src/components/mission-planning/ContextMenu.vue
 msgid "Custom..."
@@ -4307,7 +4416,7 @@ msgstr "Diminuir zona morta de ${ 0 }"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Deepest"
-msgstr ""
+msgstr "Mais profundo"
 
 #: src/components/joysticks/AxisRangeWarningDialog.vue
 msgid "Default"
@@ -4464,7 +4573,7 @@ msgstr "Excluir ícone personalizado"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 msgid "Delete dataset"
-msgstr ""
+msgstr "Excluir conjunto de dados"
 
 #: src/components/sources/GnssDeviceDialog.vue
 msgid "Delete device"
@@ -4576,7 +4685,7 @@ msgstr "Profundidade"
 #: src/composables/map/useMapCursorTerrain.ts
 #, javascript-format
 msgid "Depth ${ 0 }"
-msgstr ""
+msgstr "Profundidade ${ 0 }"
 
 #: src/components/widgets/DepthHUD.vue
 msgid "Depth HUD config"
@@ -4591,6 +4700,8 @@ msgid ""
 "Depth model read wherever the land source reads sea level or below. "
 "Automatic picks the most detailed one published for each point."
 msgstr ""
+"Modelo de profundidade lido onde a fonte terrestre indica o nível do mar ou "
+"abaixo. Automático escolhe o mais detalhado publicado para cada ponto."
 
 #: src/components/DataLakeVariableDialog.vue
 #: src/components/InputElementConfig.vue
@@ -4652,6 +4763,9 @@ msgid ""
 "Difference between high and low tide. While no tide predictions are loaded, "
 "the profile outlines this band around the water level."
 msgstr ""
+"Diferença entre a maré alta e a maré baixa. Enquanto nenhuma previsão de "
+"maré estiver carregada, o perfil contorna essa faixa ao redor do nível da "
+"água."
 
 #: src/components/mission-planning/ScanDirectionDial.vue
 #: src/views/ConfigurationJoystickView.vue
@@ -4761,7 +4875,7 @@ msgstr "Distância entre linhas (${ 0 })"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Distance between turns"
-msgstr ""
+msgstr "Distância entre as inversões"
 
 #: src/components/widgets/MissionControlPanel.vue
 msgid "Distance traveled during the current mission, since waypoint 1"
@@ -4923,11 +5037,11 @@ msgstr "${ 0 } fragmentos baixados em ${ 1 } arquivo(s)"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Downloaded the water map along the mission."
-msgstr ""
+msgstr "Mapa de água ao longo da missão baixado."
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Downloading"
-msgstr ""
+msgstr "Baixando"
 
 #: src/composables/videoChunkManager.ts
 #, javascript-format
@@ -4948,7 +5062,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "Draft and minimum under the keel"
-msgstr ""
+msgstr "Calado e mínimo sob a quilha"
 
 #: src/views/MissionPlanningView.vue
 msgid "Draft mission loaded."
@@ -5096,11 +5210,11 @@ msgstr ""
 
 #: src/libs/terrain/bathymetry.ts
 msgid "EMODnet"
-msgstr ""
+msgstr "EMODnet"
 
 #: src/libs/terrain/bathymetry.ts
 msgid "EMODnet Bathymetry (Europe)"
-msgstr ""
+msgstr "EMODnet Bathymetry (Europa)"
 
 #: src/views/MissionPlanningView.vue
 msgid "END SIMPLE PATH"
@@ -5219,6 +5333,8 @@ msgstr "Instruções do editor"
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Elevation model used for every terrain check, the profile and the upload."
 msgstr ""
+"Modelo de elevação usado em todas as verificações de terreno, no perfil e "
+"no envio."
 
 #: src/components/mission-planning/ContextMenu.vue
 #: src/views/MissionPlanningView.vue
@@ -5438,30 +5554,32 @@ msgid ""
 "Every ground and bottom measurement recorded on this computer is removed. "
 "Export it first to keep a copy."
 msgstr ""
+"Todas as medições de solo e de fundo registradas neste computador são "
+"removidas. Exporte-as antes para manter uma cópia."
 
 #: src/composables/terrain/useSafeAltitude.ts
 msgid "Every waypoint already keeps a safe height."
-msgstr ""
+msgstr "Todos os waypoints já mantêm uma altura segura."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "Every waypoint moved down ${ 0 } m."
-msgstr ""
+msgstr "Todos os waypoints foram baixados ${ 0 } m."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "Every waypoint moved up ${ 0 } m."
-msgstr ""
+msgstr "Todos os waypoints foram elevados ${ 0 } m."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "Every waypoint set to ${ 0 } m above home."
-msgstr ""
+msgstr "Todos os waypoints definidos a ${ 0 } m acima do Home."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "Every waypoint set to ${ 0 } m deep."
-msgstr ""
+msgstr "Todos os waypoints definidos a ${ 0 } m de profundidade."
 
 #: src/components/ConsoleViewer.vue
 msgid "Excluding lines that match the filter"
@@ -5499,11 +5617,11 @@ msgstr "Expandir armazenamento"
 
 #: src/components/mission-planning/MissionPlanningSidebar.vue
 msgid "Expand the planning panel"
-msgstr ""
+msgstr "Expandir o painel de planejamento"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Expected tide range"
-msgstr ""
+msgstr "Amplitude de maré esperada"
 
 #: src/components/joysticks/JoystickCalibration.vue
 msgid "Exponential Calibration"
@@ -5542,7 +5660,7 @@ msgstr "Exportar `.plan` (missão + cerca virtual)"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 msgid "Export as GeoJSON"
-msgstr ""
+msgstr "Exportar como GeoJSON"
 
 #: src/components/widgets/DoItYourself.vue
 msgid "Export configuration"
@@ -5554,7 +5672,7 @@ msgstr "Exportar visualizações"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Exporting"
-msgstr ""
+msgstr "Exportando"
 
 #: src/components/TransformingFunctionDialog.vue
 msgid "Expression"
@@ -5591,12 +5709,12 @@ msgstr "Extraindo arquivo ZIP..."
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Eyes"
-msgstr ""
+msgstr "Olhos"
 
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
 msgid "Eyes ${ 0 } m, moves with the base station"
-msgstr ""
+msgstr "Olhos a ${ 0 } m, acompanha a estação base"
 
 #: src/components/UserNameInputDialog.vue
 #, javascript-format
@@ -5940,7 +6058,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Findings"
-msgstr ""
+msgstr "Ocorrências"
 
 #: src/components/geofence/GeoFenceDrawingActionButtons.vue
 msgid "Finish polygon fence"
@@ -6037,11 +6155,11 @@ msgstr "Espelhar verticalmente"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Flying without Cockpit:"
-msgstr ""
+msgstr "Voando sem o Cockpit:"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Follow the terrain contour over"
-msgstr ""
+msgstr "Seguir o contorno do terreno a"
 
 #: src/views/ConfigurationLogsView.vue
 #: src/views/ConfigurationUIView.vue
@@ -6107,6 +6225,11 @@ msgid ""
 "enabled (its TERRAIN_ENABLE parameter). Turn on \"Hold terrain height on "
 "upload\" in the Vehicle tab to need no terrain on the vehicle."
 msgstr ""
+"A partir de ${ 0 }, os waypoints estão definidos como \"Relative to "
+"terrain\", e o veículo ainda não recebeu terreno do Cockpit: ele só "
+"solicita com o terreno habilitado (seu parâmetro TERRAIN_ENABLE). Ative "
+"\"Manter altura sobre o terreno no envio\" na aba Veículo para não precisar "
+"de terreno no veículo."
 
 #: src/composables/terrain/useTerrainDock.ts
 #, javascript-format
@@ -6116,11 +6239,15 @@ msgid ""
 "\"Answer the vehicle's terrain requests\" or \"Hold terrain height on "
 "upload\" in the Vehicle tab."
 msgstr ""
+"A partir de ${ 0 }, os waypoints estão definidos como \"Relative to "
+"terrain\", então o veículo precisa de dados de terreno próprios para manter "
+"a altura sobre o solo. Ative \"Responder às solicitações de terreno do "
+"veículo\" ou \"Manter altura sobre o terreno no envio\" na aba Veículo."
 
 #: src/composables/map/useMapCursorTerrain.ts
 #, javascript-format
 msgid "From the vehicle ${ 0 } · ${ 1 }"
-msgstr ""
+msgstr "Do veículo ${ 0 } · ${ 1 }"
 
 #: src/components/VideoLibraryModal.vue
 msgid "Full Screen Picture"
@@ -6161,11 +6288,11 @@ msgstr "Mapeamento de funções importado com sucesso."
 
 #: src/libs/terrain/bathymetry.ts
 msgid "GEBCO"
-msgstr ""
+msgstr "GEBCO"
 
 #: src/libs/terrain/bathymetry.ts
 msgid "GEBCO 2024"
-msgstr ""
+msgstr "GEBCO 2024"
 
 #: src/views/MissionPlanningView.vue
 msgid "GENERATE WAYPOINTS"
@@ -6173,11 +6300,11 @@ msgstr "GERAR WAYPOINTS"
 
 #: src/libs/terrain/bathymetry.ts
 msgid "GMRT"
-msgstr ""
+msgstr "GMRT"
 
 #: src/libs/terrain/bathymetry.ts
 msgid "GMRT multibeam synthesis"
-msgstr ""
+msgstr "Síntese multifeixe GMRT"
 
 #: src/views/ToolsDataLakeView.vue
 msgid "GNSS receiver"
@@ -6262,7 +6389,7 @@ msgstr "Cerca virtual"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "GeoJSON, this mission's area"
-msgstr ""
+msgstr "GeoJSON, área desta missão"
 
 #: src/components/geofence/GeoFenceEnforcementControl.vue
 msgid "Geofence and hazard layers"
@@ -6325,18 +6452,20 @@ msgid ""
 "Geoscience Australia's model of the waters around Australia and its "
 "territories, 250 m per sample."
 msgstr ""
+"Modelo da Geoscience Australia das águas ao redor da Austrália e seus "
+"territórios, 250 m por amostra."
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Ghost run"
-msgstr ""
+msgstr "Execução simulada"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Ghost run information"
-msgstr ""
+msgstr "Informações sobre a execução simulada"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Ghost run position along the mission"
-msgstr ""
+msgstr "Posição da execução simulada ao longo da missão"
 
 #: src/components/CameraGimbalControlButtons.vue
 #, javascript-format
@@ -6353,13 +6482,16 @@ msgstr "Cor do vidro"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Glide over the seabed at"
-msgstr ""
+msgstr "Deslizar sobre o fundo do mar a"
 
 #: src/libs/terrain/bathymetry.ts
 msgid ""
 "Global ocean depths from grids 1 to 2 km apart at sea, so coastal waters "
 "often read as land or sea level."
 msgstr ""
+"Profundidades oceânicas globais a partir de grades com 1 a 2 km de "
+"espaçamento no mar, então águas costeiras costumam aparecer como terra ou "
+"nível do mar."
 
 #: src/components/GlobalOriginDialog.vue
 #, javascript-format
@@ -6410,11 +6542,11 @@ msgstr "Falha na solicitação de GoTo"
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid "Goes ${ 0 } into the terrain from ${ 1 }."
-msgstr ""
+msgstr "Entra ${ 0 } no terreno a partir de ${ 1 }."
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "Goes into the terrain"
-msgstr ""
+msgstr "Entra no terreno"
 
 #: src/components/BaseStationConfigPanel.vue
 msgid "Got it"
@@ -6422,7 +6554,7 @@ msgstr "Entendi"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Grade"
-msgstr ""
+msgstr "Inclinação"
 
 #: src/components/map/MapOverlaysDialog.vue
 msgid "Grayscale / RGB"
@@ -6431,22 +6563,22 @@ msgstr "Escala de cinza / RGB"
 #: src/components/terrain/TerrainLibrarySection.vue
 #: src/components/terrain/TerrainProfileChart.vue
 msgid "Ground"
-msgstr ""
+msgstr "Solo"
 
 #: src/composables/map/useMapCursorTerrain.ts
 #, javascript-format
 msgid "Ground ${ 0 } above home"
-msgstr ""
+msgstr "Solo ${ 0 } acima do Home"
 
 #: src/composables/map/useMapCursorTerrain.ts
 #, javascript-format
 msgid "Ground ${ 0 } above sea level"
-msgstr ""
+msgstr "Solo ${ 0 } acima do nível do mar"
 
 #: src/composables/map/useMapCursorTerrain.ts
 #, javascript-format
 msgid "Ground ${ 0 } below home"
-msgstr ""
+msgstr "Solo ${ 0 } abaixo do Home"
 
 #: src/libs/mission/library.ts
 msgid "Ground Rover"
@@ -6457,6 +6589,8 @@ msgid ""
 "Ground with trees and buildings, 30 m per sample worldwide; the sea reads "
 "as 0 m."
 msgstr ""
+"Solo com árvores e edifícios, 30 m por amostra no mundo todo; o mar aparece "
+"como 0 m."
 
 #: src/views/ConfigurationActionsView.vue
 msgid "HTTP Request Action"
@@ -6550,7 +6684,7 @@ msgstr "Intensidade do mapa de calor"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Height above home"
-msgstr ""
+msgstr "Altura acima do Home"
 
 #: src/components/MeasureProfilePanel.vue
 msgid "Height difference"
@@ -6561,15 +6695,18 @@ msgid ""
 "Height of the water above the terrain model sea level, for lakes, rivers or "
 "the tide at mission time. Loaded tide predictions are added to it."
 msgstr ""
+"Altura da água acima do nível do mar do modelo de terreno, para lagos, rios "
+"ou a maré no horário da missão. As previsões de maré carregadas são somadas "
+"a ela."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Height over the ground"
-msgstr ""
+msgstr "Altura sobre o solo"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Height over the seabed"
-msgstr ""
+msgstr "Altura sobre o fundo do mar"
 
 #: src/components/mission-planning/MissionPlacementToolbar.vue
 msgid "Height scale (%) — drag corners to resize, hold Shift for uniform"
@@ -6586,11 +6723,14 @@ msgid ""
 "Height the waypoints set relative to home are moved to, measured from the "
 "ground under each one. Waypoints set above sea level keep theirs."
 msgstr ""
+"Altura para a qual os waypoints definidos em relação ao Home são movidos, "
+"medida a partir do solo sob cada um. Waypoints definidos acima do nível do "
+"mar mantêm a sua."
 
 #: src/components/terrain/TerrainPlanningDock.vue
 #, javascript-format
 msgid "Heights on the chart come from ${ 0 }, and depths from ${ 1 }."
-msgstr ""
+msgstr "As alturas no gráfico vêm de ${ 0 }, e as profundidades de ${ 1 }."
 
 #: src/views/ConfigurationLogsView.vue
 msgid "Help"
@@ -6656,7 +6796,7 @@ msgstr "Ocultar ações da cerca"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 msgid "Hide from the map"
-msgstr ""
+msgstr "Ocultar do mapa"
 
 #: src/components/ExternalFeaturesDiscoveryModal.vue
 msgid "Hide ignored actions"
@@ -6684,7 +6824,7 @@ msgstr "Ocultar indicador de norte"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Hide the comparison"
-msgstr ""
+msgstr "Ocultar a comparação"
 
 #: src/components/widgets/MiniMap.vue
 msgid "Hide vehicle path"
@@ -6703,19 +6843,19 @@ msgstr "Alta"
 #: src/components/terrain/TerrainProfileChart.vue
 #, javascript-format
 msgid "High and low tide ±${ 0 } m"
-msgstr ""
+msgstr "Maré alta e baixa ±${ 0 } m"
 
 #: src/libs/hazards/sources.ts
 msgid "High ground"
-msgstr ""
+msgstr "Terreno elevado"
 
 #: src/components/hazards/HazardAdvisoryPanel.vue
 msgid "High ground above (m)"
-msgstr ""
+msgstr "Terreno elevado acima de (m)"
 
 #: src/components/hazards/HazardAdvisoryPanel.vue
 msgid "High ground setting"
-msgstr ""
+msgstr "Configuração de terreno elevado"
 
 #: src/components/BaseStationConfigPanel.vue
 msgid ""
@@ -6747,7 +6887,7 @@ msgstr "Vozes de alta qualidade removidas."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Highest over the ground"
-msgstr ""
+msgstr "Máximo sobre o solo"
 
 #: src/components/widgets/CompassHUD.vue
 msgid "Highlighted marker only"
@@ -6767,32 +6907,34 @@ msgstr ""
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "Hold terrain height"
-msgstr ""
+msgstr "Manter altura sobre o terreno"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Hold terrain height on upload"
-msgstr ""
+msgstr "Manter altura sobre o terreno no envio"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Hold terrain height on upload information"
-msgstr ""
+msgstr "Informações sobre manter altura sobre o terreno no envio"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Hold terrain height on upload:"
-msgstr ""
+msgstr "Manter altura sobre o terreno no envio:"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "Holding ${ 0 } m over the ground, with ${ 1 } waypoint added."
 msgid_plural "Holding ${ 0 } m over the ground, with ${ 1 } waypoints added."
-msgstr[0] ""
+msgstr[0] "Mantendo ${ 0 } m sobre o solo, com ${ 1 } waypoint adicionado."
+msgstr[1] "Mantendo ${ 0 } m sobre o solo, com ${ 1 } waypoints adicionados."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "Holding ${ 0 } m over the seabed, with ${ 1 } waypoint added."
 msgid_plural "Holding ${ 0 } m over the seabed, with ${ 1 } waypoints added."
-msgstr[0] ""
+msgstr[0] "Mantendo ${ 0 } m sobre o fundo do mar, com ${ 1 } waypoint adicionado."
+msgstr[1] "Mantendo ${ 0 } m sobre o fundo do mar, com ${ 1 } waypoints adicionados."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid ""
@@ -6803,6 +6945,11 @@ msgid ""
 "to drift from it. Heights end up fixed above sea level, so the vehicle "
 "needs no terrain data of its own."
 msgstr ""
+"Mantém uma única altura sobre o solo durante toda a missão. Cada waypoint é "
+"definido nessa altura sobre o solo abaixo dele, e waypoints são adicionados "
+"entre eles onde o solo sobe ou desce o bastante para que uma linha reta se "
+"afaste dele. As alturas ficam fixas acima do nível do mar, então o veículo "
+"não precisa de dados de terreno próprios."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid ""
@@ -6812,6 +6959,10 @@ msgid ""
 "it, so the vehicle needs no\n"
 "altimeter reading to follow it."
 msgstr ""
+"Mantém uma única altura sobre o fundo do mar durante toda a missão, sem "
+"nunca subir acima da superfície. Waypoints são adicionados onde o fundo do "
+"mar sobe ou desce o bastante para que uma linha reta se afaste dele, então "
+"o veículo não precisa de leitura de altímetro para segui-lo."
 
 #: src/components/mission-planning/WaypointConfigPanel.vue
 #: src/components/poi/PoiManager.vue
@@ -6836,7 +6987,7 @@ msgstr "Posição Home definida no veículo."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Horizontal distance between a deep turn and the next shallow one."
-msgstr ""
+msgstr "Distância horizontal entre uma inversão profunda e a próxima inversão rasa."
 
 #: src/components/poi/PoiManager.vue
 msgid "Hospital"
@@ -6847,6 +6998,9 @@ msgid ""
 "How deep the hull reaches below the waterline. Water under the keel is "
 "counted from there, and sonar depths are taken from that depth."
 msgstr ""
+"Quanto o casco desce abaixo da linha d'água. A água sob a quilha é contada "
+"a partir daí, e as profundidades do sonar são tomadas a partir dessa "
+"profundidade."
 
 #: src/views/ToolsLogsView.vue
 msgid "How each variable's column is named in the exported files."
@@ -6868,6 +7022,9 @@ msgid ""
 "smaller value adds more waypoints,\n"
 "so the vehicle follows the ground more closely."
 msgstr ""
+"Quanto acima dessa altura a linha entre dois waypoints pode passar. Um "
+"valor menor adiciona mais waypoints, então o veículo segue o solo mais de "
+"perto."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid ""
@@ -6875,6 +7032,9 @@ msgid ""
 "smaller value adds more waypoints,\n"
 "so the vehicle follows the seabed more closely."
 msgstr ""
+"Quanto acima dessa altura a linha entre dois waypoints pode passar. Um "
+"valor menor adiciona mais waypoints, então o veículo segue o fundo do mar "
+"mais de perto."
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 #: src/components/terrain/TerrainVehiclePanel.vue
@@ -6883,6 +7043,9 @@ msgid ""
 "waypoints may pass, never lower. A smaller tolerance adds more waypoints at "
 "upload."
 msgstr ""
+"Quanto acima da altura pedida sobre o terreno o caminho entre waypoints "
+"pode passar, nunca abaixo. Uma tolerância menor adiciona mais waypoints no "
+"envio."
 
 #: src/views/ToolsLogsView.vue
 msgid "How often selected variables are recorded."
@@ -7123,7 +7286,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Importing"
-msgstr ""
+msgstr "Importando"
 
 #: src/components/map/CustomTileProvidersManager.vue
 msgid "Importing…"
@@ -7146,7 +7309,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "In sight"
-msgstr ""
+msgstr "Visível"
 
 #: src/components/development/MAVLinkMessagesDumper.vue
 msgid "In-memory buffer"
@@ -7452,6 +7615,9 @@ msgid ""
 "waypoints\n"
 "whose ground is unknown at upload."
 msgstr ""
+"Funciona junto com \"Responder às solicitações de terreno do veículo\": "
+"isso ainda cobre o que o envio não consegue, como retornar ao Home sobre o "
+"terreno e waypoints cujo solo é desconhecido no envio."
 
 #: src/views/ConfigurationLogsView.vue
 msgid "Italic"
@@ -7476,7 +7642,7 @@ msgstr ""
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "Its terrain reads ${ 0 } m against Cockpit's."
-msgstr ""
+msgstr "Seu terreno marca ${ 0 } m em relação ao do Cockpit."
 
 #: src/components/configuration/HttpRequestActionConfig.vue
 msgid "JSON Body"
@@ -7584,7 +7750,7 @@ msgstr "Manter Home atual"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Keep inside safe depths"
-msgstr ""
+msgstr "Manter dentro de profundidades seguras"
 
 #: src/views/ConfigurationVideoView.vue
 msgid "Keep it ignored:"
@@ -7613,7 +7779,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Keep the terrain of the visible map for offline use"
-msgstr ""
+msgstr "Guardar o terreno do mapa visível para uso offline"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid ""
@@ -7621,6 +7787,9 @@ msgid ""
 "crosses is already kept as it is checked; this adds the area around it, so\n"
 "waypoints can still be moved with no internet connection."
 msgstr ""
+"Guardar o terreno do mapa visível para uso offline. O que a missão cruza já "
+"é guardado conforme é verificado; isto adiciona a área ao redor, para que "
+"os waypoints ainda possam ser movidos sem conexão com a internet."
 
 #: src/components/hazards/HazardExclusionDialog.vue
 #, javascript-format
@@ -7633,11 +7802,13 @@ msgid ""
 "Keeping each waypoint at its planned height, raised where needed to stay ${ "
 "0 } m over the terrain. ${ 1 }"
 msgstr ""
+"Mantendo cada waypoint na altura planejada, elevado onde necessário para "
+"ficar ${ 0 } m acima do terreno. ${ 1 }"
 
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid "Keeps ${ 0 } under the keel from ${ 1 }, under the ${ 2 } m minimum."
-msgstr ""
+msgstr "Mantém ${ 0 } sob a quilha a partir de ${ 1 }, abaixo do mínimo de ${ 2 } m."
 
 #: src/views/ConfigurationUIView.vue
 msgid ""
@@ -7652,17 +7823,17 @@ msgstr ""
 #: src/composables/terrain/useSafeAltitude.ts
 #, javascript-format
 msgid "Kept a safe height: lowered ${ 0 }."
-msgstr ""
+msgstr "Altura segura mantida: abaixou ${ 0 }."
 
 #: src/composables/terrain/useSafeAltitude.ts
 #, javascript-format
 msgid "Kept a safe height: raised ${ 0 } and lowered ${ 1 }."
-msgstr ""
+msgstr "Altura segura mantida: elevou ${ 0 } e abaixou ${ 1 }."
 
 #: src/composables/terrain/useSafeAltitude.ts
 #, javascript-format
 msgid "Kept a safe height: raised ${ 0 }."
-msgstr ""
+msgstr "Altura segura mantida: elevou ${ 0 }."
 
 #: src/components/custom-widget-elements/Label.vue
 msgid "Label"
@@ -7679,20 +7850,20 @@ msgstr "Falha na solicitação de pouso: ${ 0 }"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Land source"
-msgstr ""
+msgstr "Fonte terrestre"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Land source information"
-msgstr ""
+msgstr "Informações sobre a fonte terrestre"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Land source:"
-msgstr ""
+msgstr "Fonte terrestre:"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 #, javascript-format
 msgid "Land: ${ 0 } - Bathymetry: ${ 1 }"
-msgstr ""
+msgstr "Terra: ${ 0 } - Batimetria: ${ 1 }"
 
 #: src/views/ConfigurationUIView.vue
 msgid "Language"
@@ -7766,6 +7937,8 @@ msgid ""
 "Least water a boat keeps between its hull and the seabed. Less is listed in "
 "Findings."
 msgstr ""
+"Menor lâmina d'água que um barco mantém entre o casco e o fundo do mar. "
+"Menos que isso é listado em Ocorrências."
 
 #: src/views/MissionPlanningView.vue
 msgid "Leave empty to use the vehicle's own speed."
@@ -7814,7 +7987,7 @@ msgstr "Nível"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Level flight at"
-msgstr ""
+msgstr "Voo nivelado a"
 
 #: src/components/About.vue
 msgid "Licensed under AGPL-3.0-only or LicenseRef-Cockpit-Custom"
@@ -7830,7 +8003,7 @@ msgstr "Limitar amostras"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Limitations:"
-msgstr ""
+msgstr "Limitações:"
 
 #: src/views/ConfigurationMissionView.vue
 msgid ""
@@ -7858,7 +8031,7 @@ msgstr "Ângulo das linhas (graus)"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Link and sight"
-msgstr ""
+msgstr "Conexão e visada"
 
 #: src/views/ConfigurationActionsView.vue
 msgid "Linked Variables"
@@ -7874,6 +8047,8 @@ msgid ""
 "Lists the stretches where the ground along the path rises or falls more "
 "steeply than this grade."
 msgstr ""
+"Lista os trechos onde o solo ao longo do caminho sobe ou desce de forma "
+"mais íngreme que essa inclinação."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid ""
@@ -7883,6 +8058,11 @@ msgid ""
 "the minimum in the terrain settings.\n"
 "Both read the same terrain profile, so a stretch can show up in both."
 msgstr ""
+"Lista os trechos com menos água sob a quilha do que isso, após o calado da "
+"embarcação. Os avisos de possível água rasa em Ocorrências não seguem esse "
+"valor: eles sinalizam água abaixo do mínimo nas configurações de terreno. "
+"Ambos leem o mesmo perfil de terreno, então um trecho pode aparecer nos "
+"dois."
 
 #: src/views/ToolsMapView.vue
 msgid "Live"
@@ -7914,7 +8094,7 @@ msgstr "Carregar e plotar dump"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Load coastline"
-msgstr ""
+msgstr "Carregar litoral"
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid "Load fence from file (.cfp / .plan)"
@@ -7939,7 +8119,7 @@ msgstr "Carregando trechos de vídeo"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Loading data"
-msgstr ""
+msgstr "Carregando dados"
 
 #: src/components/widgets/Map.vue
 #: src/views/MissionPlanningView.vue
@@ -7976,6 +8156,8 @@ msgid ""
 "Long enough for the GPS to get a fix; a cold start can take a minute or "
 "more."
 msgstr ""
+"Tempo suficiente para o GPS obter um fix; uma partida a frio pode levar um "
+"minuto ou mais."
 
 #: src/components/VideoLibraryModal.vue
 msgid "Long press to select multiple videos."
@@ -8019,7 +8201,7 @@ msgstr "Longitude:"
 
 #: src/components/terrain/TerrainShallowsMarker.vue
 msgid "Looking for charted shoals in OpenStreetMap..."
-msgstr ""
+msgstr "Procurando baixios cartografados no OpenStreetMap..."
 
 #: src/components/UpdateNotification.vue
 msgid "Looking for new versions of the application..."
@@ -8027,7 +8209,7 @@ msgstr "Procurando novas versões do aplicativo..."
 
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "Looking for the tide stations near the mission..."
-msgstr ""
+msgstr "Procurando as estações de maré próximas à missão..."
 
 #: src/components/widgets/URLVideoPlayer.vue
 msgid "Loop"
@@ -8049,12 +8231,17 @@ msgid ""
 "Between waypoints, the path can still pass higher over valleys; those "
 "stretches are listed below."
 msgstr ""
+"Baixa os waypoints que ficam mais altos sobre o solo do que isso, como os "
+"120 m que muitos países permitem. Entre waypoints, o caminho ainda pode "
+"passar mais alto sobre vales; esses trechos são listados abaixo."
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid ""
 "Lowest height aircraft keep over the ground or the water, and submarines "
 "over the seabed. Passing lower is listed in Findings."
 msgstr ""
+"Altura mínima que aeronaves mantêm sobre o solo ou a água, e submarinos "
+"sobre o fundo do mar. Passar mais baixo é listado em Ocorrências."
 
 #: src/libs/menu-pages.ts
 msgid "MAVLink"
@@ -8122,6 +8309,9 @@ msgid ""
 "photo or a look around. Survey\n"
 "lines are left as they are. Set 0 to stop pausing."
 msgstr ""
+"Faz o veículo esperar em cada waypoint antes de seguir, para uma amostra, "
+"uma foto ou uma olhada ao redor. Linhas de levantamento são mantidas como "
+"estão. Defina 0 para parar de pausar."
 
 #: src/views/ConfigurationGeneralView.vue
 msgid "Manage Cockpit settings"
@@ -8161,7 +8351,7 @@ msgstr "Marcador de mapa"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Map colors:"
-msgstr ""
+msgstr "Cores do mapa:"
 
 #: src/views/ConfigurationJoystickView.vue
 msgid "Map function to button"
@@ -8254,7 +8444,7 @@ msgstr "Taxa máx. de atualização da posição do veículo:"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Max. zoom"
-msgstr ""
+msgstr "Zoom máx."
 
 #: src/components/widgets/Plotter.vue
 #, javascript-format
@@ -8304,24 +8494,24 @@ msgstr ""
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Measured"
-msgstr ""
+msgstr "Medido"
 
 #: src/libs/terrain/measured-terrain.ts
 #, javascript-format
 msgid "Measured depth ${ 0 } m, from ${ 1 } readings"
-msgstr ""
+msgstr "Profundidade medida ${ 0 } m, de ${ 1 } leituras"
 
 #: src/libs/terrain/measured-terrain.ts
 #, javascript-format
 msgid "Measured ground ${ 0 } m above sea level, from ${ 1 } readings"
-msgstr ""
+msgstr "Solo medido a ${ 0 } m acima do nível do mar, de ${ 1 } leituras"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid ""
 "Measured ground sits ${ 0 } m above the model, by the median of ${ 1 } "
 "cells."
-msgstr ""
+msgstr "O solo medido fica ${ 0 } m acima do modelo, pela mediana de ${ 1 } células."
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
@@ -8329,28 +8519,30 @@ msgid ""
 "Measured ground sits ${ 0 } m below the model, by the median of ${ 1 } "
 "cells."
 msgstr ""
+"O solo medido fica ${ 0 } m abaixo do modelo, pela mediana de ${ 1 } "
+"células."
 
 #: src/components/MissionLibraryModal.vue
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Measured terrain"
-msgstr ""
+msgstr "Terreno medido"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Measured terrain cleared."
-msgstr ""
+msgstr "Terreno medido apagado."
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Measured terrain information"
-msgstr ""
+msgstr "Informações sobre o terreno medido"
 
 #: src/components/MissionLibraryModal.vue
 msgid "Measured terrain is kept for this mission"
-msgstr ""
+msgstr "O terreno medido é mantido para esta missão"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "Measured terrain saved as ${ 0 }."
-msgstr ""
+msgstr "Terreno medido salvo como ${ 0 }."
 
 #: src/components/MapMeasureControl.vue
 #, javascript-format
@@ -8488,11 +8680,11 @@ msgstr "O tempo limite mínimo é ${ 0 } s."
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Minimums and water"
-msgstr ""
+msgstr "Mínimos e água"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Minimums:"
-msgstr ""
+msgstr "Mínimos:"
 
 #: src/components/MainMenu.vue
 #: src/components/mission-planning/MissionPlanningSidebar.vue
@@ -8564,7 +8756,7 @@ msgstr ""
 
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 msgid "Mission comes too close to the terrain"
-msgstr ""
+msgstr "A missão chega perto demais do terreno"
 
 #: src/components/mini-widgets/MissionIdentifier.vue
 #: src/views/ConfigurationMissionView.vue
@@ -8581,7 +8773,7 @@ msgstr "Painel de controle da missão adicionado a esta visualização"
 
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "Mission date"
-msgstr ""
+msgstr "Data da missão"
 
 #: src/components/MissionLibraryModal.vue
 msgid "Mission deleted from library."
@@ -8609,7 +8801,7 @@ msgstr "Estimativas da missão"
 
 #: src/components/mission-planning/MissionEstimates.vue
 msgid "Mission estimates settings"
-msgstr ""
+msgstr "Configurações das estimativas da missão"
 
 #: src/components/MissionLibraryModal.vue
 msgid "Mission exported."
@@ -8628,6 +8820,9 @@ msgid ""
 "Mission heights over the ground are sent as heights above sea level, so the "
 "mission needs no terrain on the vehicle; its own terrain covers the rest."
 msgstr ""
+"As alturas da missão sobre o solo são enviadas como alturas acima do nível "
+"do mar, então a missão não precisa de terreno no veículo; o terreno do "
+"próprio veículo cobre o resto."
 
 #: src/components/mission-planning/HomePositionSettingHelp.vue
 msgid "Mission home not set"
@@ -8666,7 +8861,7 @@ msgstr "Nome da missão"
 
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 msgid "Mission needs terrain on the vehicle"
-msgstr ""
+msgstr "A missão precisa de terreno no veículo"
 
 #: src/components/MissionLibraryModal.vue
 msgid "Mission saved to library."
@@ -8679,7 +8874,7 @@ msgstr "Configurações da missão"
 #: src/components/terrain/TerrainTidePanel.vue
 #, javascript-format
 msgid "Mission start on ${ 0 }"
-msgstr ""
+msgstr "Início da missão em ${ 0 }"
 
 #: src/components/MissionLibraryModal.vue
 msgid "Mission thumbnail"
@@ -8762,7 +8957,7 @@ msgstr "Mover Home"
 
 #: src/components/mission-planning/ContextMenu.vue
 msgid "Move mission home here"
-msgstr ""
+msgstr "Mover o Home da missão para cá"
 
 #: src/views/MissionPlanningView.vue
 msgid "Move the vehicle home?"
@@ -8774,6 +8969,8 @@ msgid ""
 "the mission and the altitude\n"
 "reference of each waypoint."
 msgstr ""
+"Move todos os waypoints para cima ou para baixo na mesma medida, mantendo a "
+"forma da missão e a referência de altitude de cada waypoint."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid ""
@@ -8781,6 +8978,9 @@ msgid ""
 "than the clearance, back inside\n"
 "both. Where the seabed is too shallow for both, the clearance wins."
 msgstr ""
+"Traz de volta para dentro dos dois limites os waypoints mais profundos que "
+"o limite ou mais próximos do fundo do mar que a distância de segurança. "
+"Onde o fundo é raso demais para ambos, prevalece a distância de segurança."
 
 #: src/components/VideoLibraryModal.vue
 msgid "Multi"
@@ -8829,7 +9029,7 @@ msgstr "Deve ser maior que 0"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Must climb to be seen"
-msgstr ""
+msgstr "Precisa subir para ser visto"
 
 #: src/components/widgets/URLVideoPlayer.vue
 msgid "Muted"
@@ -8837,17 +9037,20 @@ msgstr "Sem som"
 
 #: src/libs/terrain/bathymetry.ts
 msgid "NOAA"
-msgstr ""
+msgstr "NOAA"
 
 #: src/libs/terrain/bathymetry.ts
 msgid ""
 "NOAA coastal elevation models of the United States and its territories, "
 "down to a few meters per sample, with the 450 m ETOPO 2022 grid elsewhere."
 msgstr ""
+"Modelos de elevação costeira da NOAA para os Estados Unidos e seus "
+"territórios, com resolução de até poucos metros por amostra, e a grade "
+"ETOPO 2022 de 450 m no restante."
 
 #: src/libs/terrain/bathymetry.ts
 msgid "NOAA coastal models (United States)"
-msgstr ""
+msgstr "Modelos costeiros da NOAA (Estados Unidos)"
 
 #: src/components/BaseStationConfigPanel.vue
 #: src/components/BaseStationGnssSetupDialog.vue
@@ -8885,12 +9088,12 @@ msgstr "Navegação"
 
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "Nearest to the mission"
-msgstr ""
+msgstr "Mais próxima da missão"
 
 #: src/components/terrain/TerrainTidePanel.vue
 #, javascript-format
 msgid "Nearest: ${ 0 }"
-msgstr ""
+msgstr "Mais próxima: ${ 0 }"
 
 #: src/components/recipes/RecipeDialog.vue
 #, javascript-format
@@ -8910,11 +9113,11 @@ msgstr ""
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "Needs terrain on the vehicle"
-msgstr ""
+msgstr "Precisa de terreno no veículo"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Never seen"
-msgstr ""
+msgstr "Nunca visto"
 
 #: src/components/ExternalFeaturesDiscoveryModal.vue
 msgid "New Actions"
@@ -9103,7 +9306,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "No deeper than"
-msgstr ""
+msgstr "Não mais fundo que"
 
 #: src/components/vehicle-defaults/VehicleDefaultsJoystickMappingContent.vue
 #, javascript-format
@@ -9211,7 +9414,7 @@ msgstr "Nenhuma variável correspondente"
 #: src/components/terrain/TerrainLibrarySection.vue
 #, javascript-format
 msgid "No measurement falls within ${ 0 } m of the mission on the planner"
-msgstr ""
+msgstr "Nenhuma medição fica a menos de ${ 0 } m da missão no planejador"
 
 #: src/composables/terrain/useTerrainLibrary.ts
 #, javascript-format
@@ -9219,6 +9422,9 @@ msgid ""
 "No measurement the vehicle recorded falls within ${ 0 } m of this mission. "
 "Record along its path, or load a dataset from a file."
 msgstr ""
+"Nenhuma medição registrada pelo veículo fica a menos de ${ 0 } m desta "
+"missão. Registre ao longo do trajeto ou carregue um conjunto de dados de um "
+"arquivo."
 
 #: src/components/development/MAVLinkInspector.vue
 msgid "No messages found"
@@ -9252,11 +9458,11 @@ msgstr ""
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "No observer can see the vehicle"
-msgstr ""
+msgstr "Nenhum observador consegue ver o veículo"
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "No observer can see the vehicle here, at any height."
-msgstr ""
+msgstr "Nenhum observador consegue ver o veículo aqui, em nenhuma altura."
 
 #: src/views/ToolsLogsView.vue
 msgid "No old sessions to delete"
@@ -9345,11 +9551,11 @@ msgstr "Nenhum levantamento selecionado."
 
 #: src/composables/map/useMapCursorTerrain.ts
 msgid "No terrain data here"
-msgstr ""
+msgstr "Sem dados de terreno aqui"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 msgid "No terrain saved"
-msgstr ""
+msgstr "Nenhum terreno salvo"
 
 #: src/components/terrain/TerrainTidePanel.vue
 #, javascript-format
@@ -9357,6 +9563,8 @@ msgid ""
 "No tide station within ${ 0 } km of the mission. The water level is the "
 "offset set in the terrain settings."
 msgstr ""
+"Nenhuma estação de maré a menos de ${ 0 } km da missão. O nível da água é o "
+"deslocamento definido nas configurações de terreno."
 
 #: src/components/configuration/ActionLinkConfig.vue
 msgid "No time trigger"
@@ -9431,6 +9639,8 @@ msgid ""
 "No waypoint is set \"Relative to terrain\", so the upload sends the mission "
 "as planned."
 msgstr ""
+"Nenhum waypoint está definido como \"Relative to terrain\", então o envio "
+"manda a missão como planejada."
 
 #: src/views/ConfigurationMissionView.vue
 msgid "Noise intensity"
@@ -9450,7 +9660,7 @@ msgstr "Nenhum"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "None yet"
-msgstr ""
+msgstr "Nenhum ainda"
 
 #: src/components/MavlinkDumpViewer.vue
 msgid "Normalize per series"
@@ -9470,7 +9680,7 @@ msgstr "Agora não"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Not checked"
-msgstr ""
+msgstr "Não verificado"
 
 #: src/views/ConfigurationCloudView.vue
 msgid "Not connected"
@@ -9489,14 +9699,16 @@ msgid ""
 "Nothing along the mission comes closer to the terrain than the minimums in "
 "the terrain settings."
 msgstr ""
+"Nada ao longo da missão chega mais perto do terreno do que os mínimos das "
+"configurações de terreno."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Nothing in the mission needed to change."
-msgstr ""
+msgstr "Nada na missão precisou ser alterado."
 
 #: src/components/MissionLibraryModal.vue
 msgid "Nothing is planned on the map yet"
-msgstr ""
+msgstr "Nada foi planejado no mapa ainda"
 
 #: src/components/MapMeasureControl.vue
 msgid "Nothing measured to clear"
@@ -9505,7 +9717,7 @@ msgstr ""
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "Nothing measured within ${ 0 } m of the mission"
-msgstr ""
+msgstr "Nada medido a menos de ${ 0 } m da missão"
 
 #: src/views/MissionPlanningView.vue
 msgid "Nothing to undo."
@@ -9531,20 +9743,20 @@ msgstr "Torres do OSM"
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
 msgid "Observer ${ 0 }"
-msgstr ""
+msgstr "Observador ${ 0 }"
 
 #: src/composables/map/useTerrainMapOverlay.ts
 #, javascript-format
 msgid "Observer ${ 0 }, eyes ${ 1 } m above the ground"
-msgstr ""
+msgstr "Observador ${ 0 }, olhos a ${ 1 } m do solo"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Observers:"
-msgstr ""
+msgstr "Observadores:"
 
 #: src/libs/terrain/shallows-osm.ts
 msgid "Obstruction"
-msgstr ""
+msgstr "Obstrução"
 
 #: src/components/geofence/GeoFenceParametersPanel.vue
 msgid "Off"
@@ -9697,6 +9909,9 @@ msgid ""
 "custom tiles. The Copernicus model holds none, so the depth under water is "
 "unknown."
 msgstr ""
+"Apenas as profundidades que a própria fonte de terreno contém, como as dos "
+"seus blocos personalizados. O modelo Copernicus não contém nenhuma, então a "
+"profundidade sob a água é desconhecida."
 
 #: src/components/mini-widgets/ViewSelector.vue
 msgid ""
@@ -9710,7 +9925,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Only when asked:"
-msgstr ""
+msgstr "Só quando solicitado:"
 
 #: src/stores/video.ts
 msgid "Oops, looks like a video chunk could not be saved. Retrying..."
@@ -9775,7 +9990,7 @@ msgstr "Abrir pasta de capturas"
 #: src/components/DrawerPanel.vue
 #, javascript-format
 msgid "Open the ${ 0 }"
-msgstr ""
+msgstr "Abrir ${ 0 }"
 
 #: src/components/blueos-cloud/BlueOsCloudLoginDialog.vue
 msgid ""
@@ -9791,7 +10006,7 @@ msgstr "Abra o link, entre no BlueOS Cloud e confirme o código."
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Open the mission settings"
-msgstr ""
+msgstr "Abrir as configurações da missão"
 
 #: src/stores/video.ts
 msgid "Open video settings"
@@ -9861,6 +10076,8 @@ msgstr "Antenas do OpenCellID"
 #: src/components/terrain/TerrainShallowsMarker.vue
 msgid "OpenStreetMap charts no shoal, reef, rock or wreck here."
 msgstr ""
+"O OpenStreetMap não registra banco de areia, recife, rocha ou naufrágio "
+"aqui."
 
 #: src/components/BaseStationConfigPanel.vue
 msgid "Operator"
@@ -9896,6 +10113,10 @@ msgid ""
 "asks with its terrain enabled (the TERRAIN_ENABLE parameter), and has to "
 "finish loading before the upload."
 msgstr ""
+"Ou ative \"Responder às solicitações de terreno do veículo\" na aba Veículo "
+"do painel de terreno, para que o veículo carregue o terreno do Cockpit. Ele "
+"só solicita com o terreno ativado (o parâmetro TERRAIN_ENABLE) e precisa "
+"terminar de carregar antes do envio."
 
 #: src/views/ConfigurationGeneralView.vue
 msgid "Other vehicles (telemetry only)"
@@ -9924,7 +10145,7 @@ msgstr "Cor do contorno"
 
 #: src/components/terrain/TerrainProfileChart.vue
 msgid "Over water"
-msgstr ""
+msgstr "Sobre a água"
 
 #: src/views/ConfigurationLogsView.vue
 msgid "Overlay Options"
@@ -10015,6 +10236,8 @@ msgid ""
 "Part of the mission is outside the loaded coastline map, so shallow water "
 "cannot be told from land there."
 msgstr ""
+"Parte da missão está fora do mapa de litoral carregado, então ali não é "
+"possível distinguir águas rasas de terra."
 
 #: src/components/VehicleDiscoveryDialog.vue
 #, javascript-format
@@ -10025,10 +10248,12 @@ msgstr "Passagem ${ 0 }/${ 1 } em ${ 2 }ms"
 #, javascript-format
 msgid "Passes ${ 0 } over the terrain from ${ 1 }, under the ${ 2 } m minimum."
 msgstr ""
+"Passa a ${ 0 } sobre o terreno a partir de ${ 1 }, abaixo do mínimo de ${ 2 "
+"} m."
 
 #: src/components/terrain/TerrainProfileChart.vue
 msgid "Path sent on upload, with the waypoints it adds"
-msgstr ""
+msgstr "Trajeto enviado no upload, com os waypoints que ele adiciona"
 
 #: src/components/VoiceRecordingsLibrary.vue
 msgid "Pause"
@@ -10036,7 +10261,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Pause at every waypoint for"
-msgstr ""
+msgstr "Pausar em cada waypoint por"
 
 #: src/components/mini-widgets/MiniMissionControlPanel.vue
 #: src/components/widgets/MissionControlPanel.vue
@@ -10045,7 +10270,7 @@ msgstr "Pausar missão"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Pause the ghost run"
-msgstr ""
+msgstr "Pausar a execução simulada"
 
 #: src/components/ExternalFeaturesDiscoveryModal.vue
 msgid "Pending Extension Features"
@@ -10127,7 +10352,7 @@ msgstr "Posicionar ponto de interesse"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Place home on the map before reshaping the mission."
-msgstr ""
+msgstr "Posicione o Home no mapa antes de remodelar a missão."
 
 #: src/components/mission-planning/MissionPlacementToolbar.vue
 msgid "Place mission here"
@@ -10143,7 +10368,7 @@ msgstr "Posicionar ponto de interesse"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Place the base station on the map to check the radio link."
-msgstr ""
+msgstr "Posicione a estação base no mapa para verificar o link de rádio."
 
 #: src/views/ConfigurationGeneralView.vue
 msgid "Place these vehicles on the map"
@@ -10173,7 +10398,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Play the ghost run"
-msgstr ""
+msgstr "Reproduzir a execução simulada"
 
 #: src/components/VideoLibraryModal.vue
 msgid "Play video"
@@ -10233,7 +10458,7 @@ msgstr "Configuração do Plotter"
 
 #: src/components/terrain/TerrainTideChart.vue
 msgid "Point at the chart to read a start time"
-msgstr ""
+msgstr "Aponte para o gráfico para ler um horário de início"
 
 #: src/components/CameraGimbalControlButtons.vue
 msgid "Point gimbal at home"
@@ -10253,11 +10478,11 @@ msgstr "Ponto de interesse"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Point out slopes steeper than"
-msgstr ""
+msgstr "Apontar declives mais íngremes que"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Point out water shallower than"
-msgstr ""
+msgstr "Apontar águas mais rasas que"
 
 #: src/views/ToolsMapView.vue
 msgid "Points of Interest"
@@ -10294,12 +10519,12 @@ msgstr "Posicionamento"
 
 #: src/components/terrain/TerrainShallowsMarker.vue
 msgid "Possible shallow water"
-msgstr ""
+msgstr "Possíveis águas rasas"
 
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid "Possible shallow water from ${ 0 }. Check a nautical chart."
-msgstr ""
+msgstr "Possíveis águas rasas a partir de ${ 0 }. Consulte uma carta náutica."
 
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
@@ -10307,10 +10532,12 @@ msgid ""
 "Possible shallow water from ${ 0 }: the map shows water where the terrain "
 "model reads land. Check a nautical chart."
 msgstr ""
+"Possíveis águas rasas a partir de ${ 0 }: o mapa mostra água onde o modelo "
+"de terreno indica terra. Consulte uma carta náutica."
 
 #: src/components/terrain/TerrainProfileChart.vue
 msgid "Possible shallow water, depth unknown"
-msgstr ""
+msgstr "Possíveis águas rasas, profundidade desconhecida"
 
 #: src/components/MissionChecklist.vue
 msgid "Pre-arm checklist disabled. You can re-enable it in the mission settings."
@@ -10320,7 +10547,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Precision"
-msgstr ""
+msgstr "Precisão"
 
 #: src/components/terrain/TerrainTidePanel.vue
 #, javascript-format
@@ -10328,6 +10555,8 @@ msgid ""
 "Predicted tide at ${ 0 }, ${ 1 } km from the mission. Wind and pressure can "
 "move the real water by tens of centimeters."
 msgstr ""
+"Maré prevista em ${ 0 }, a ${ 1 } km da missão. Vento e pressão podem "
+"alterar o nível real da água em dezenas de centímetros."
 
 #: src/components/terrain/TerrainTidePanel.vue
 #, javascript-format
@@ -10335,18 +10564,20 @@ msgid ""
 "Predicted tide at ${ 0 }. Wind and pressure can move the real water by tens "
 "of centimeters."
 msgstr ""
+"Maré prevista em ${ 0 }. Vento e pressão podem alterar o nível real da água "
+"em dezenas de centímetros."
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Prefer measured terrain"
-msgstr ""
+msgstr "Preferir terreno medido"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Prefer measurements over the model where they exist"
-msgstr ""
+msgstr "Preferir medições ao modelo onde existirem"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Prefer measurements:"
-msgstr ""
+msgstr "Preferir medições:"
 
 #: src/components/CameraReplacementDialog.vue
 msgid "Preferred"
@@ -10380,6 +10611,11 @@ msgid ""
 "the time into the mission, the distance along it and the clearance under "
 "the vehicle at that point. Nothing is sent to the vehicle."
 msgstr ""
+"Pré-visualiza a missão: reproduza a ${ 0 } vezes a velocidade de cruzeiro "
+"planejada ou arraste o controle deslizante. Um marcador acompanha no perfil "
+"e no mapa, com o tempo decorrido da missão, a distância percorrida e a "
+"distância de segurança sob o veículo naquele ponto. Nada é enviado ao "
+"veículo."
 
 #: src/components/Tutorial.vue
 msgid "Previous"
@@ -10458,7 +10694,7 @@ msgstr "Processamento concluído!"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Profile the water column between"
-msgstr ""
+msgstr "Perfilar a coluna d'água entre"
 
 #: src/components/map/CustomTileProvidersManager.vue
 msgid "Provider name is required."
@@ -10470,6 +10706,9 @@ msgid ""
 "at home. Where the seabed rises\n"
 "above that depth, check the findings afterwards."
 msgstr ""
+"Coloca todos os waypoints, incluindo levantamentos, na mesma profundidade "
+"abaixo da superfície no Home. Onde o fundo do mar sobe acima dessa "
+"profundidade, confira os ocorrências depois."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid ""
@@ -10477,10 +10716,13 @@ msgid ""
 "the vehicle flies level. Ground\n"
 "that rises above home comes closer, so check the findings afterwards."
 msgstr ""
+"Coloca todos os waypoints, incluindo levantamentos, na mesma altura acima "
+"do Home, para que o veículo voe nivelado. O solo mais alto que o Home fica "
+"mais próximo, então confira os ocorrências depois."
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Quick actions"
-msgstr ""
+msgstr "Ações rápidas"
 
 #: src/components/joysticks/JoystickCalibration.vue
 msgid "RESET"
@@ -10508,15 +10750,15 @@ msgstr "Links de rádio e cabo"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Radio frequency"
-msgstr ""
+msgstr "Frequência de rádio"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Radio link check information"
-msgstr ""
+msgstr "Informações sobre a verificação do link de rádio"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Radio link from the base station"
-msgstr ""
+msgstr "Link de rádio a partir da estação base"
 
 #: src/components/BaseStationConfigPanel.vue
 msgid "Radio model"
@@ -10533,7 +10775,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Raise new waypoints clear of the terrain"
-msgstr ""
+msgstr "Elevar novos waypoints acima do terreno"
 
 #: src/components/terrain/TerrainSafeAltitude.vue
 #, javascript-format
@@ -10541,26 +10783,32 @@ msgid ""
 "Raise the waypoints so the whole mission keeps ${ 0 } m over the terrain: "
 "your ${ 1 } m safety margin plus the terrain model's ${ 2 } m error."
 msgstr ""
+"Eleve os waypoints para que toda a missão fique a ${ 0 } m sobre o terreno: "
+"sua margem de segurança de ${ 1 } m mais o erro de ${ 2 } m do modelo de "
+"terreno."
 
 #: src/components/terrain/TerrainSafeAltitude.vue
 msgid "Raise to a safe height"
-msgstr ""
+msgstr "Elevar a uma altura segura"
 
 #: src/composables/terrain/useSafeAltitude.ts
 #, javascript-format
 msgid "Raised ${ 0 } waypoint by up to ${ 1 } m."
 msgid_plural "Raised ${ 0 } waypoints by up to ${ 1 } m."
-msgstr[0] ""
+msgstr[0] "Elevado ${ 0 } waypoint em até ${ 1 } m."
+msgstr[1] "Elevados ${ 0 } waypoints em até ${ 1 } m."
 
 #: src/components/terrain/TerrainSafeAltitude.vue
 msgid "Raising the waypoints"
-msgstr ""
+msgstr "Elevando os waypoints"
 
 #: src/composables/terrain/useSafeAltitude.ts
 msgid ""
 "Raising the waypoints cannot clear what is left, which is all in the climb "
 "out of home."
 msgstr ""
+"Elevar os waypoints não resolve o que resta, que está todo na subida a "
+"partir do Home."
 
 #: src/components/BaseStationConfigPanel.vue
 #, javascript-format
@@ -10663,7 +10911,7 @@ msgstr "Alcançado"
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid "Reaches the coastline from ${ 0 }, onto land."
-msgstr ""
+msgstr "Alcança o litoral a partir de ${ 0 }, entrando em terra."
 
 #: src/components/recipes/ReadRecipeDialog.vue
 #, javascript-format
@@ -10710,15 +10958,15 @@ msgstr ""
 
 #: src/composables/map/useMapCursorTerrain.ts
 msgid "Reading the terrain…"
-msgstr ""
+msgstr "Lendo o terreno…"
 
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "Reading the tide..."
-msgstr ""
+msgstr "Lendo a maré..."
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Reading..."
-msgstr ""
+msgstr "Lendo..."
 
 #: src/components/BaseStationConfigPanel.vue
 msgid ""
@@ -10740,15 +10988,15 @@ msgstr "Reiniciar o piloto automático?"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Rebuild the terrain model"
-msgstr ""
+msgstr "Reconstruir o modelo de terreno"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Rebuilt the terrain model."
-msgstr ""
+msgstr "Modelo de terreno reconstruído."
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Recalculating heights..."
-msgstr ""
+msgstr "Recalculando alturas..."
 
 #: src/components/development/MAVLinkInspectorItem.vue
 #, javascript-format
@@ -10787,21 +11035,23 @@ msgstr "Gravar"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Record measured terrain"
-msgstr ""
+msgstr "Registrar terreno medido"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 msgid ""
 "Record the ground or bottom under the vehicle, then keep the measurements "
 "of a mission here, or import a GeoJSON file measured elsewhere."
 msgstr ""
+"Registre o solo ou o fundo sob o veículo e depois guarde aqui as medições "
+"de uma missão, ou importe um arquivo GeoJSON medido em outro lugar."
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Record the ground or seabed under the vehicle"
-msgstr ""
+msgstr "Registrar o solo ou o fundo do mar sob o veículo"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Record:"
-msgstr ""
+msgstr "Registrar:"
 
 #: src/stores/video.ts
 #, javascript-format
@@ -10856,7 +11106,7 @@ msgstr "Desempenho geral reduzido"
 
 #: src/libs/terrain/shallows-osm.ts
 msgid "Reef"
-msgstr ""
+msgstr "Recife"
 
 #: src/components/BaseStationGnssSetupDialog.vue
 msgid "Refresh"
@@ -10879,6 +11129,8 @@ msgid ""
 "Regions of interest left at zero altitude are sent at the ground height "
 "under them, so the camera points at the ground there."
 msgstr ""
+"Regiões de interesse deixadas com altitude zero são enviadas na altura do "
+"solo abaixo delas, para que a câmera aponte para o solo ali."
 
 #: src/components/configuration/JavascriptActionConfig.vue
 msgid "Register listeners and timers through"
@@ -10991,7 +11243,7 @@ msgstr "Remover provedor de mapa?"
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
 msgid "Remove observer ${ 0 }"
-msgstr ""
+msgstr "Remover observador ${ 0 }"
 
 #: src/components/map/MapOverlaysDialog.vue
 msgid "Remove overlay"
@@ -11013,7 +11265,7 @@ msgstr "Remover a estação base? Isso vai apagar a posição e a configuração
 
 #: src/composables/map/useMapCursorTerrain.ts
 msgid "Remove this flag"
-msgstr ""
+msgstr "Remover esta marcação"
 
 #: src/views/ConfigurationGeneralView.vue
 msgid "Remove vehicle"
@@ -11237,7 +11489,7 @@ msgstr "Recolher gimbal"
 #: src/components/terrain/TerrainPlanningDock.vue
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "Retry"
-msgstr ""
+msgstr "Tentar novamente"
 
 #: src/components/widgets/IFrame.vue
 msgid "Retrying..."
@@ -11257,6 +11509,8 @@ msgid ""
 "Reverses the order of the waypoints, so the vehicle runs the same path from "
 "its far end."
 msgstr ""
+"Inverte a ordem dos waypoints, para que o veículo percorra o mesmo trajeto "
+"a partir da outra ponta."
 
 #: src/components/joysticks/AxisDraftActions.vue
 msgid "Revert changes"
@@ -11270,11 +11524,11 @@ msgstr "Revisar"
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid "Rises above the water surface from ${ 0 }."
-msgstr ""
+msgstr "Sobe acima da superfície da água a partir de ${ 0 }."
 
 #: src/libs/terrain/shallows-osm.ts
 msgid "Rock"
-msgstr ""
+msgstr "Rocha"
 
 #: src/components/widgets/Attitude.vue
 #: src/components/widgets/VirtualHorizon.vue
@@ -11336,12 +11590,12 @@ msgstr "Executar o script em seu próprio escopo"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Run the mission backwards"
-msgstr ""
+msgstr "Executar a missão ao contrário"
 
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid "Runs aground from ${ 0 }, with the bottom ${ 1 } above the keel."
-msgstr ""
+msgstr "Encalha a partir de ${ 0 }, com o fundo ${ 1 } acima da quilha."
 
 #: src/views/MissionPlanningView.vue
 #, javascript-format
@@ -11354,6 +11608,9 @@ msgid ""
 "between samples, so it can miss masts and, on the bare-ground models, trees "
 "and buildings."
 msgstr ""
+"Amostrado do modelo de terreno escolhido nas configurações da missão, com "
+"cerca de 30 m entre amostras, então pode não captar mastros e, nos modelos "
+"de solo nu, árvores e edifícios."
 
 #: src/libs/sensors/gnss.ts
 msgid "Satellites in view"
@@ -11415,7 +11672,7 @@ msgstr "Salvar cerca virtual em arquivo"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 msgid "Save measured terrain"
-msgstr ""
+msgstr "Salvar terreno medido"
 
 #: src/components/MissionLibraryModal.vue
 #: src/components/mission-planning/ContextMenu.vue
@@ -11537,12 +11794,12 @@ msgstr "Escola"
 #: src/composables/map/useMapCursorTerrain.ts
 #, javascript-format
 msgid "Seabed ${ 0 } above home"
-msgstr ""
+msgstr "Fundo do mar ${ 0 } acima do Home"
 
 #: src/composables/map/useMapCursorTerrain.ts
 #, javascript-format
 msgid "Seabed ${ 0 } below home"
-msgstr ""
+msgstr "Fundo do mar ${ 0 } abaixo do Home"
 
 #: src/views/ConfigurationJoystickView.vue
 msgid "Search actions..."
@@ -11713,7 +11970,7 @@ msgstr ""
 #: src/components/terrain/TerrainProfileChart.vue
 #, javascript-format
 msgid "Select waypoint ${ 0 }"
-msgstr ""
+msgstr "Selecionar waypoint ${ 0 }"
 
 #: src/views/ConfigurationVideoView.vue
 msgid ""
@@ -11766,6 +12023,10 @@ msgid ""
 "draws. It only asks with terrain enabled (its TERRAIN_ENABLE parameter), "
 "and keeps what it gets for flying without Cockpit."
 msgstr ""
+"Envia ao veículo as alturas do solo do modelo de terreno do Cockpit sempre "
+"que ele solicitar, e o próprio veículo segue o terreno, ao longo da linha "
+"que o gráfico desenha. Ele só solicita com o terreno ativado (seu parâmetro "
+"TERRAIN_ENABLE) e guarda o que recebe para voar sem o Cockpit."
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid ""
@@ -11773,12 +12034,17 @@ msgid ""
 "waypoints where the ground changes, so vehicles without terrain data still "
 "follow it."
 msgstr ""
+"Envia waypoints definidos acima do terreno como alturas acima do nível do "
+"mar, adicionando waypoints onde o solo muda, para que veículos sem dados de "
+"terreno ainda o sigam."
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid ""
 "Sends waypoints set above the terrain as heights above sea level, so "
 "vehicles without terrain data still follow the ground."
 msgstr ""
+"Envia waypoints definidos acima do terreno como alturas acima do nível do "
+"mar, para que veículos sem dados de terreno ainda sigam o solo."
 
 #: src/views/ConfigurationUIView.vue
 msgid "Sensitivity"
@@ -11862,7 +12128,7 @@ msgstr "Definir Home da missão"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Set relative to terrain"
-msgstr ""
+msgstr "Definir relativo ao terreno"
 
 #: src/views/ConfigurationMAVLinkView.vue
 msgid "Set the interval for a new message"
@@ -11926,7 +12192,7 @@ msgstr "Tamanho da sombra"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Shallowest"
-msgstr ""
+msgstr "Mais raso"
 
 #: src/components/DataPrivacyModal.vue
 msgid "Share detailed hardware specifications"
@@ -11939,17 +12205,19 @@ msgstr "Dados compartilhados"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Shift every height by"
-msgstr ""
+msgstr "Deslocar todas as alturas em"
 
 #: src/libs/terrain/bathymetry.ts
 msgid ""
 "Ship multibeam surveys from around the world, about 100 m per sample where "
 "surveyed, over GEBCO everywhere else."
 msgstr ""
+"Levantamentos multifeixe de navios do mundo todo, com cerca de 100 m por "
+"amostra onde há levantamento, sobre o GEBCO no restante."
 
 #: src/libs/terrain/shallows-osm.ts
 msgid "Shoal"
-msgstr ""
+msgstr "Banco de areia"
 
 #: src/components/poi/PoiManager.vue
 msgid "Shopping"
@@ -12066,7 +12334,7 @@ msgstr "Mostrar sobreposições do mapa"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Show measured cells on the map"
-msgstr ""
+msgstr "Mostrar células medidas no mapa"
 
 #: src/components/widgets/MiniMap.vue
 msgid "Show mission"
@@ -12100,15 +12368,15 @@ msgstr "Mostrar ao iniciar"
 #: src/components/terrain/TerrainPlanningDock.vue
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Show on the map"
-msgstr ""
+msgstr "Mostrar no mapa"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 msgid "Show on the map and center it here"
-msgstr ""
+msgstr "Mostrar no mapa e centralizar aqui"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Show on the map:"
-msgstr ""
+msgstr "Mostrar no mapa:"
 
 #: src/components/widgets/Attitude.vue
 msgid "Show pitch lines"
@@ -12160,7 +12428,7 @@ msgstr "Mostrar aviso ao escolher uma ação da cerca que deixa o barco à deriv
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Show where the vehicle stays in sight"
-msgstr ""
+msgstr "Mostrar onde o veículo permanece visível"
 
 #: src/components/widgets/CompassHUD.vue
 msgid "Show yaw value"
@@ -12173,13 +12441,15 @@ msgstr "Mostrar:"
 #: src/composables/terrain/useTerrainLibrary.ts
 #, javascript-format
 msgid "Showing \"${ 0 }\" on the map."
-msgstr ""
+msgstr "Mostrando \"${ 0 }\" no mapa."
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid ""
 "Shows where people on the ground can still see the vehicle, with the "
 "terrain in the way."
 msgstr ""
+"Mostra onde as pessoas em solo ainda conseguem ver o veículo, considerando "
+"o terreno no caminho."
 
 #: src/views/ConfigurationCloudView.vue
 msgid "Sign in"
@@ -12338,12 +12608,12 @@ msgstr "Iniciar"
 #: src/components/terrain/TerrainTideChart.vue
 #, javascript-format
 msgid "Start ${ 0 }, tide ${ 1 }: ${ 2 }"
-msgstr ""
+msgstr "Início ${ 0 }, maré ${ 1 }: ${ 2 }"
 
 #: src/components/terrain/TerrainTideChart.vue
 #, javascript-format
 msgid "Start ${ 0 }: ${ 1 }"
-msgstr ""
+msgstr "Início ${ 0 }: ${ 1 }"
 
 #: src/components/mini-widgets/MiniMissionControlPanel.vue
 #: src/components/widgets/MissionControlPanel.vue
@@ -12418,6 +12688,9 @@ msgid ""
 "rising ground or obstacles. Applying it again changes the height of that "
 "same waypoint."
 msgstr ""
+"Inicia a missão com um waypoint logo acima do Home, para que o veículo suba "
+"antes de seguir sobre terreno em elevação ou obstáculos. Aplicar novamente "
+"altera a altura desse mesmo waypoint."
 
 #: src/components/configuration/ActionLinkConfig.vue
 msgid "Startup delay cannot be negative"
@@ -12481,6 +12754,12 @@ msgid ""
 "heights over the ground; the chart and the map preview the waypoints the "
 "upload adds."
 msgstr ""
+"Continua seguindo o terreno, sem precisar de dados de terreno no veículo: o "
+"envio adiciona waypoints onde o solo sobe ou desce, para que as linhas "
+"retas entre eles passem no máximo ${ 0 } m acima da altura sobre o solo, e "
+"manda todas as alturas acima do nível do mar. A missão planejada mantém "
+"suas alturas sobre o solo; o gráfico e o mapa pré-visualizam os waypoints "
+"que o envio adiciona."
 
 #: src/components/VehicleDiscoveryDialog.vue
 #: src/components/development/MAVLinkMessagesDumper.vue
@@ -12493,7 +12772,7 @@ msgstr "Parar gravação"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Stop storing terrain"
-msgstr ""
+msgstr "Parar de armazenar terreno"
 
 #: src/components/development/MAVLinkInspectorItem.vue
 msgid "Stop tracking this message"
@@ -12526,20 +12805,20 @@ msgstr "Dados de telemetria armazenados"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Stored terrain"
-msgstr ""
+msgstr "Terreno armazenado"
 
 #: src/stores/terrain.ts
 msgid "Stored terrain cleared."
-msgstr ""
+msgstr "Terreno armazenado apagado."
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Stored terrain information"
-msgstr ""
+msgstr "Informações sobre o terreno armazenado"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 #, javascript-format
 msgid "Storing terrain ${ 0 } / ${ 1 }"
-msgstr ""
+msgstr "Armazenando terreno ${ 0 } / ${ 1 }"
 
 #: src/components/VideoPlayerStatsForNerds.vue
 #: src/components/mini-widgets/MiniVideoRecorder.vue
@@ -12662,7 +12941,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainLibrarySection.vue
 msgid "Submersible"
-msgstr ""
+msgstr "Submersível"
 
 #: src/components/Tutorial.vue
 msgid ""
@@ -12788,47 +13067,53 @@ msgstr ""
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Terrain and mission profile"
-msgstr ""
+msgstr "Perfil do terreno e da missão"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Terrain following tolerance"
-msgstr ""
+msgstr "Tolerância de seguimento do terreno"
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid ""
 "Terrain height is now held on upload. The chart and the map show the "
 "waypoints it adds."
 msgstr ""
+"A altura sobre o terreno agora é mantida no envio. O gráfico e o mapa "
+"mostram os waypoints adicionados."
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid ""
 "Terrain kept for offline use is removed too, and has to be downloaded again "
 "before flying without a connection."
 msgstr ""
+"O terreno guardado para uso offline também é removido e precisa ser baixado "
+"novamente antes de voar sem conexão."
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Terrain on the vehicle"
-msgstr ""
+msgstr "Terreno no veículo"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Terrain on the vehicle information"
-msgstr ""
+msgstr "Informações sobre o terreno no veículo"
 
 #: src/components/terrain/TerrainProfileChart.vue
 msgid "Terrain profile of the mission"
-msgstr ""
+msgstr "Perfil do terreno da missão"
 
 #: src/components/terrain/TerrainProfileChart.vue
 #, javascript-format
 msgid "Terrain profile of the mission, smallest ${ 0 } ${ 1 } m"
-msgstr ""
+msgstr "Perfil do terreno da missão, menor ${ 0 } ${ 1 } m"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid ""
 "Terrain tiles kept on this computer. Keep an area for offline use from the "
 "terrain panel in mission planning."
 msgstr ""
+"Blocos de terreno guardados neste computador. Guarde uma área para uso "
+"offline pelo painel de terreno no planejamento de missão."
 
 #: src/components/MapMeasureControl.vue
 msgid "Terrain under the cursor, click the map to flag its height"
@@ -12836,7 +13121,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Terrarium-encoded PNG tiles, with {z}, {x} and {y} in the address."
-msgstr ""
+msgstr "Blocos PNG codificados em Terrarium, com {z}, {x} e {y} no endereço."
 
 #: src/components/configuration/JavascriptActionConfig.vue
 msgid "Test Action"
@@ -12875,6 +13160,8 @@ msgstr ""
 #, javascript-format
 msgid "That area needs ${ 0 } terrain tiles; zoom in to under ${ 1 }."
 msgstr ""
+"Essa área precisa de ${ 0 } blocos de terreno; aproxime até ficar abaixo de "
+"${ 1 }."
 
 #: src/composables/secondaryVehicles.ts
 msgid "That is the address of the main vehicle, which is already connected."
@@ -12887,7 +13174,7 @@ msgstr "Esse veículo já foi adicionado."
 #: src/components/terrain/TerrainPlanningDock.vue
 #, javascript-format
 msgid "The ${ 0 } outlines the model."
-msgstr ""
+msgstr "A ${ 0 } contorna o modelo."
 
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
@@ -12895,6 +13182,8 @@ msgid ""
 "The ${ 0 }% climb from ${ 1 } is steeper than the vehicle can follow at "
 "cruise speed."
 msgstr ""
+"A subida de ${ 0 }% no trecho ${ 1 } é mais íngreme do que o veículo "
+"consegue acompanhar na velocidade de cruzeiro."
 
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
@@ -12902,11 +13191,15 @@ msgid ""
 "The ${ 0 }% descent from ${ 1 } is steeper than the vehicle can follow at "
 "cruise speed."
 msgstr ""
+"A descida de ${ 0 }% no trecho ${ 1 } é mais íngreme do que o veículo "
+"consegue acompanhar na velocidade de cruzeiro."
 
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid "The ${ 0 }% grade from ${ 1 } slows the vehicle to ${ 2 } m/s."
 msgstr ""
+"A inclinação de ${ 0 }% no trecho ${ 1 } reduz a velocidade do veículo para "
+"${ 2 } m/s."
 
 #: src/components/Tutorial.vue
 msgid ""
@@ -12949,6 +13242,8 @@ msgid ""
 "The Copernicus surface model includes trees and buildings and needs Cockpit "
 "Standalone; Cockpit Lite uses Tilezen instead."
 msgstr ""
+"O modelo de superfície Copernicus inclui árvores e edifícios e requer o "
+"Cockpit Standalone; o Cockpit Lite usa o Tilezen no lugar."
 
 #: src/libs/terrain/bathymetry.ts
 msgid ""
@@ -12956,6 +13251,10 @@ msgid ""
 "Hydrographic Office surveys. Depths are below the lowest astronomical tide, "
 "so they read shallower than at mean sea level."
 msgstr ""
+"O modelo dos mares europeus, com cerca de 115 m por amostra, incluindo os "
+"levantamentos do UK Hydrographic Office. As profundidades são abaixo da "
+"menor maré astronômica, então parecem mais rasas do que no nível médio do "
+"mar."
 
 #: src/components/VideoLibraryModal.vue
 msgid ""
@@ -12967,7 +13266,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "The address needs {z}, {x} and {y}, and to start with http:// or https://."
-msgstr ""
+msgstr "O endereço precisa conter {z}, {x} e {y} e começar com http:// ou https://."
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid ""
@@ -12991,25 +13290,27 @@ msgstr ""
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "The blue strip along the bottom marks water, from OpenStreetMap."
-msgstr ""
+msgstr "A faixa azul na parte inferior marca a água, segundo o OpenStreetMap."
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "The bottom may be above the keel here. Check a nautical chart."
-msgstr ""
+msgstr "O fundo pode estar acima da quilha aqui. Consulte uma carta náutica."
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "The bottom may come close to the keel here. Check a nautical chart."
-msgstr ""
+msgstr "O fundo pode chegar perto da quilha aqui. Consulte uma carta náutica."
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "The bottom may come close to the surface here. Check a nautical chart."
-msgstr ""
+msgstr "O fundo pode chegar perto da superfície aqui. Consulte uma carta náutica."
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid ""
 "The coastline map shows water here, but the bottom may come close to the "
 "surface. Check a nautical chart."
 msgstr ""
+"O mapa do litoral mostra água aqui, mas o fundo pode chegar perto da "
+"superfície. Consulte uma carta náutica."
 
 #: src/components/map/CustomTileProvidersManager.vue
 msgid ""
@@ -13030,12 +13331,16 @@ msgstr ""
 #: src/stores/terrain.ts
 msgid "The custom tile address needs http(s) and the {z}, {x} and {y} placeholders."
 msgstr ""
+"O endereço de blocos personalizado precisa de http(s) e dos marcadores {z}, "
+"{x} e {y}."
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid ""
 "The dataset is removed from this computer and from the vehicle. "
 "Measurements already added to the measured terrain stay."
 msgstr ""
+"O conjunto de dados é removido deste computador e do veículo. As medições "
+"já adicionadas ao terreno medido permanecem."
 
 #: src/components/joysticks/JoystickCalibration.vue
 msgid ""
@@ -13055,7 +13360,7 @@ msgstr ""
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid "The depth is unknown along part of the path from ${ 0 }."
-msgstr ""
+msgstr "A profundidade é desconhecida em parte do trecho ${ 0 }."
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid ""
@@ -13086,12 +13391,16 @@ msgid ""
 "The global ocean model, about 450 m per sample. Coastal waters are often "
 "interpolated."
 msgstr ""
+"O modelo oceânico global, com cerca de 450 m por amostra. Águas costeiras "
+"costumam ser interpoladas."
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid ""
 "The grid is coarse: cliffs, buildings and trees narrower than its spacing "
 "are missed."
 msgstr ""
+"A grade é grosseira: penhascos, edifícios e árvores mais estreitos que o "
+"espaçamento dela não aparecem."
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
@@ -13102,6 +13411,11 @@ msgid_plural ""
 "The ground under ${ 0 } waypoints is unknown, so they still need terrain on "
 "the vehicle."
 msgstr[0] ""
+"O solo sob ${ 0 } waypoint é desconhecido, então ele ainda precisa de "
+"terreno no veículo."
+msgstr[1] ""
+"O solo sob ${ 0 } waypoints é desconhecido, então eles ainda precisam de "
+"terreno no veículo."
 
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 msgid ""
@@ -13138,7 +13452,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "The map shows where the vehicle can be seen."
-msgstr ""
+msgstr "O mapa mostra onde o veículo pode ser visto."
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid "The mission in it is kept and restored if you export it again."
@@ -13146,16 +13460,16 @@ msgstr "A missão contida nele é mantida e restaurada se você exportá-lo nova
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "The mission now runs backwards."
-msgstr ""
+msgstr "A missão agora é executada no sentido inverso."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "The mission starts with a climb to ${ 0 } m over home."
-msgstr ""
+msgstr "A missão começa com uma subida até ${ 0 } m acima do home."
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "The model has no heights where the vehicle measured."
-msgstr ""
+msgstr "O modelo não tem alturas onde o veículo mediu."
 
 #: src/libs/terrain/bathymetry.ts
 msgid ""
@@ -13163,6 +13477,9 @@ msgid ""
 "United States, EMODnet in Europe and AusBathyTopo around Australia, then "
 "GMRT, GEBCO and Tilezen anywhere else."
 msgstr ""
+"A fonte mais detalhada para cada área: CHS NONNA no Canadá, NOAA nos "
+"Estados Unidos, EMODnet na Europa e AusBathyTopo ao redor da Austrália, e "
+"depois GMRT, GEBCO e Tilezen no restante."
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid ""
@@ -13182,7 +13499,7 @@ msgstr "O vídeo processado aparecerá na aba \"Vídeos\""
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "The radio link stays clear of the terrain along the mission."
-msgstr ""
+msgstr "O link de rádio fica livre do terreno ao longo da missão."
 
 #: src/components/joysticks/AxisRangeWarningDialog.vue
 msgid "The range you typed for"
@@ -13217,6 +13534,10 @@ msgid ""
 "Findings. The antenna\n"
 "height and the vehicle mast come from the base station settings."
 msgstr ""
+"O resultado mostra quanto da missão mantém o link livre e onde o terreno "
+"chega mais perto. Os trechos em que o terreno ocupa mais de ${ 0 }% desse "
+"espaço são listados em Ocorrências. A altura da antena e o mastro do "
+"veículo vêm das configurações da estação base."
 
 #: src/components/widgets/DoItYourself.vue
 msgid ""
@@ -13253,31 +13574,33 @@ msgstr "O stream"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "The terrain between the base and the vehicle is unknown."
-msgstr ""
+msgstr "O terreno entre a base e o veículo é desconhecido."
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "The terrain blocks the radio link"
-msgstr ""
+msgstr "O terreno bloqueia o link de rádio"
 
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 msgid ""
 "The terrain check did not finish, so the mission was not checked against "
 "the terrain."
 msgstr ""
+"A verificação do terreno não terminou, então a missão não foi verificada em "
+"relação ao terreno."
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "The terrain crowds the radio link"
-msgstr ""
+msgstr "O terreno se aproxima demais do link de rádio"
 
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
 msgid "The terrain gets in the way of the radio link in ${ 0 } places."
-msgstr ""
+msgstr "O terreno atrapalha o link de rádio em ${ 0 } pontos."
 
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid "The terrain is unknown along part of the path from ${ 0 }."
-msgstr ""
+msgstr "O terreno é desconhecido em parte do trecho ${ 0 }."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
@@ -13286,31 +13609,36 @@ msgid_plural ""
 "The terrain under ${ 0 } waypoints could not be read, so they kept their "
 "height."
 msgstr[0] ""
+"Não foi possível ler o terreno sob ${ 0 } waypoint, então ele manteve a "
+"altura."
+msgstr[1] ""
+"Não foi possível ler o terreno sob ${ 0 } waypoints, então eles mantiveram "
+"a altura."
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "The terrain under the mission is checked once the mission has a home."
-msgstr ""
+msgstr "O terreno sob a missão é verificado assim que a missão tiver um home."
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "The terrain under the mission is checked once the mission has waypoints."
-msgstr ""
+msgstr "O terreno sob a missão é verificado assim que a missão tiver waypoints."
 
 #: src/libs/terrain/water-level.ts
 #, javascript-format
 msgid "The tide service answered HTTP ${ 0 }."
-msgstr ""
+msgstr "O serviço de marés respondeu HTTP ${ 0 }."
 
 #: src/libs/terrain/water-level.ts
 msgid "The tide service sent no predictions."
-msgstr ""
+msgstr "O serviço de marés não enviou previsões."
 
 #: src/libs/terrain/water-level.ts
 msgid "The tide service sent no station list."
-msgstr ""
+msgstr "O serviço de marés não enviou a lista de estações."
 
 #: src/libs/terrain/water-level.ts
 msgid "The tide service sent no usable predictions."
-msgstr ""
+msgstr "O serviço de marés não enviou previsões utilizáveis."
 
 #: src/components/widgets/MissionControlPanel.vue
 #, javascript-format
@@ -13336,6 +13664,11 @@ msgid_plural ""
 "The upload adds ${ 0 } waypoints to hold the height over the ground, dashed "
 "on the chart."
 msgstr[0] ""
+"O envio adiciona ${ 0 } waypoint para manter a altura sobre o solo, "
+"tracejado no gráfico."
+msgstr[1] ""
+"O envio adiciona ${ 0 } waypoints para manter a altura sobre o solo, "
+"tracejados no gráfico."
 
 #: src/components/UserNameInputDialog.vue
 msgid "The user can be set or changed later in the General menu."
@@ -13353,7 +13686,7 @@ msgstr ""
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "The vehicle flies too low for any observer to see it"
-msgstr ""
+msgstr "O veículo voa baixo demais para qualquer observador vê-lo"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
@@ -13361,11 +13694,15 @@ msgid ""
 "The vehicle has ${ 0 } terrain blocks, with ${ 1 } terrain blocks still to "
 "load."
 msgstr ""
+"O veículo tem ${ 0 } blocos de terreno, com ${ 1 } blocos de terreno ainda "
+"a carregar."
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "The vehicle has ${ 0 } terrain blocks, with all terrain it needs loaded."
 msgstr ""
+"O veículo tem ${ 0 } blocos de terreno, com todo o terreno necessário "
+"carregado."
 
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 #, javascript-format
@@ -13374,10 +13711,13 @@ msgid ""
 "checked waypoints set \"Relative to terrain\", so it can only hold their "
 "height over the ground with a rangefinder."
 msgstr ""
+"O veículo não tem terreno, ou não respondeu, sob ${ 0 } dos ${ 1 } "
+"waypoints verificados definidos como \"Relative to terrain\", então só "
+"consegue manter a altura sobre o solo deles com um telêmetro."
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "The vehicle has not asked for terrain this session."
-msgstr ""
+msgstr "O veículo não solicitou terreno nesta sessão."
 
 #: src/components/widgets/Map.vue
 msgid "The vehicle has not reported this home position"
@@ -13403,13 +13743,14 @@ msgstr ""
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
 msgid "The vehicle leaves every observer's sight in ${ 0 } places."
-msgstr ""
+msgstr "O veículo sai da vista de todos os observadores em ${ 0 } pontos."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "The vehicle no longer waits at ${ 0 } waypoint."
 msgid_plural "The vehicle no longer waits at ${ 0 } waypoints."
-msgstr[0] ""
+msgstr[0] "O veículo não espera mais em ${ 0 } waypoint."
+msgstr[1] "O veículo não espera mais em ${ 0 } waypoints."
 
 #: src/components/geofence/GeoFenceTooLargeDialog.vue
 #, javascript-format
@@ -13422,23 +13763,26 @@ msgstr ""
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "The vehicle stays in sight along the whole mission."
-msgstr ""
+msgstr "O veículo permanece à vista durante toda a missão."
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "The vehicle uses only the terrain on its own storage."
-msgstr ""
+msgstr "O veículo usa apenas o terreno do próprio armazenamento."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "The vehicle waits ${ 0 } s at ${ 1 } waypoint."
 msgid_plural "The vehicle waits ${ 0 } s at ${ 1 } waypoints."
-msgstr[0] ""
+msgstr[0] "O veículo espera ${ 0 } s em ${ 1 } waypoint."
+msgstr[1] "O veículo espera ${ 0 } s em ${ 1 } waypoints."
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid ""
 "The vehicle's terrain is only as good as the model it came from. \"Check "
 "waypoints on the vehicle\" compares the two."
 msgstr ""
+"O terreno do veículo é tão bom quanto o modelo de onde veio. \"Verificar "
+"waypoints no veículo\" compara os dois."
 
 #: src/views/ConfigurationVideoView.vue
 msgid ""
@@ -13472,6 +13816,8 @@ msgid ""
 "The water map could not be downloaded for part of the mission, so water is "
 "not marked on the chart there."
 msgstr ""
+"Não foi possível baixar o mapa de água para parte da missão, então a água "
+"não está marcada no gráfico nesse trecho."
 
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 msgid ""
@@ -13881,24 +14227,24 @@ msgstr ""
 
 #: src/libs/terrain/shallows-osm.ts
 msgid "Tidal flat"
-msgstr ""
+msgstr "Planície de maré"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Tide"
-msgstr ""
+msgstr "Maré"
 
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "Tide data credit"
-msgstr ""
+msgstr "Crédito dos dados de maré"
 
 #: src/components/terrain/TerrainTideChart.vue
 #, javascript-format
 msgid "Tide over the day: ${ 0 }. ${ 1 }."
-msgstr ""
+msgstr "Maré ao longo do dia: ${ 0 }. ${ 1 }."
 
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "Tide station"
-msgstr ""
+msgstr "Estação de maré"
 
 #: src/components/map/CustomTileProvidersManager.vue
 msgid ""
@@ -13924,20 +14270,20 @@ msgstr "A URL dos tiles deve conter os marcadores {z}, {x} e {y}."
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Tile address"
-msgstr ""
+msgstr "Endereço dos blocos"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Tile address information"
-msgstr ""
+msgstr "Informações sobre o endereço dos blocos"
 
 #: src/libs/terrain/bathymetry.ts
 #: src/libs/terrain/sources.ts
 msgid "Tilezen"
-msgstr ""
+msgstr "Tilezen"
 
 #: src/libs/terrain/sources.ts
 msgid "Tilezen terrain"
-msgstr ""
+msgstr "Terreno Tilezen"
 
 #: src/components/widgets/Plotter.vue
 msgid "Time Axis"
@@ -13945,11 +14291,11 @@ msgstr "Eixo de tempo"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Time at the surface"
-msgstr ""
+msgstr "Tempo na superfície"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Time between surfacings"
-msgstr ""
+msgstr "Tempo entre emersões"
 
 #: src/components/configuration/ActionLinkConfig.vue
 msgid "Time-based:"
@@ -14057,7 +14403,7 @@ msgstr "Intervalo de alternância (ms)"
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "Too low here for any observer to see the vehicle."
-msgstr ""
+msgstr "Baixo demais aqui para qualquer observador ver o veículo."
 
 #: src/components/WidgetBar.vue
 msgid "Too many widgets in this bar — some are being cropped or hidden."
@@ -14162,6 +14508,8 @@ msgid ""
 "Turn on \"Hold terrain height on upload\" to send their heights above sea "
 "level, which needs no terrain on the vehicle."
 msgstr ""
+"Ative \"Manter altura sobre o terreno no envio\" para enviar as alturas "
+"deles acima do nível do mar, o que dispensa terreno no veículo."
 
 #: src/components/CameraGimbalControlButtons.vue
 msgid "Turn on \"Send without detection\" in the widget settings to try anyway."
@@ -14193,7 +14541,7 @@ msgstr "Tipo"
 
 #: src/components/RotaryEncoderDial.vue
 msgid "Type a value"
-msgstr ""
+msgstr "Digite um valor"
 
 #: src/components/MissionChecklist.vue
 msgid "Type an item and press Enter"
@@ -14276,7 +14624,7 @@ msgstr "Fundo para tiles indisponíveis:"
 
 #: src/components/terrain/TerrainProfileChart.vue
 msgid "Under keel"
-msgstr ""
+msgstr "Sob a quilha"
 
 #: src/views/ConfigurationLogsView.vue
 msgid "Underline"
@@ -14290,6 +14638,10 @@ msgid ""
 "them comes from the time and the\n"
 "mission's cruise speed."
 msgstr ""
+"Debaixo d'água o veículo não tem GPS, então a posição pela qual navega "
+"deriva lentamente. Isto adiciona paradas na superfície ao longo do trajeto, "
+"onde ele pode obter uma nova posição. A distância entre elas vem do tempo e "
+"da velocidade de cruzeiro da missão."
 
 #: src/views/MissionPlanningView.vue
 msgid "Undo (Ctrl+Z / Cmd+Z)"
@@ -14416,11 +14768,11 @@ msgstr "Para cima"
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
 msgid "Up to ${ 0 } m over the ground from ${ 1 }."
-msgstr ""
+msgstr "Até ${ 0 } m acima do solo a partir de ${ 1 }."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Up, negative for down"
-msgstr ""
+msgstr "Para cima, negativo para baixo"
 
 #: src/components/map/CustomTileProvidersManager.vue
 #: src/components/mission-planning/CommandInputForm.vue
@@ -14507,7 +14859,7 @@ msgstr "Enviando missão ao veículo..."
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 #, javascript-format
 msgid "Uploading with ${ 0 }."
-msgstr ""
+msgstr "Enviando com ${ 0 }."
 
 #: src/components/BaseStationGnssSetupDialog.vue
 #, javascript-format
@@ -14534,7 +14886,7 @@ msgstr "Usar um dispositivo serial/USB"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 msgid "Use as measured terrain"
-msgstr ""
+msgstr "Usar como terreno medido"
 
 #: src/components/DataSourceSelect.vue
 msgid "Use custom data lake variable"
@@ -14550,7 +14902,7 @@ msgstr "Usar o último selecionado"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Use measured terrain"
-msgstr ""
+msgstr "Usar terreno medido"
 
 #: src/components/BaseStationConfigPanel.vue
 msgid "Use serial/USB device"
@@ -14939,7 +15291,7 @@ msgstr "Tipo de veículo"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Vehicle waypoint check information"
-msgstr ""
+msgstr "Informações sobre a verificação de waypoints no veículo"
 
 #: src/components/VehicleDiscoveryDialog.vue
 msgid "Vehicles found!"
@@ -14983,11 +15335,11 @@ msgstr "Indicador muito genérico"
 
 #: src/components/terrain/TerrainLibrarySection.vue
 msgid "Vessel"
-msgstr ""
+msgstr "Embarcação"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Vessel draft"
-msgstr ""
+msgstr "Calado da embarcação"
 
 #: src/libs/menu-pages.ts
 msgid "Video"
@@ -15183,19 +15535,19 @@ msgstr "Visual"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Visual line of sight"
-msgstr ""
+msgstr "Linha de visada visual"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Visual line of sight information"
-msgstr ""
+msgstr "Informações sobre a linha de visada visual"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Visual range"
-msgstr ""
+msgstr "Alcance visual"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Visual range:"
-msgstr ""
+msgstr "Alcance visual:"
 
 #: src/components/Tutorial.vue
 msgid ""
@@ -15247,7 +15599,7 @@ msgstr "O sistema de voz não está funcionando: nenhuma voz de fala encontrada.
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Wait"
-msgstr ""
+msgstr "Espera"
 
 #: src/components/mini-widgets/EkfStateIndicator.vue
 msgid "Waiting for EKF data..."
@@ -15259,7 +15611,7 @@ msgstr "Aguardando autorização..."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Waiting for the terrain check of the mission."
-msgstr ""
+msgstr "Aguardando a verificação do terreno da missão."
 
 #: src/views/ConfigurationGeneralView.vue
 msgid "Waiting for these vehicles to report their positions"
@@ -15330,16 +15682,16 @@ msgstr "Água"
 
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "Water level now"
-msgstr ""
+msgstr "Nível da água agora"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Water level offset"
-msgstr ""
+msgstr "Deslocamento do nível da água"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Water under the keel"
-msgstr ""
+msgstr "Água sob a quilha"
 
 #: src/components/mission-planning/ContextMenu.vue
 msgid "Waypoint"
@@ -15356,6 +15708,8 @@ msgstr ""
 #, javascript-format
 msgid "Waypoint ${ 0 } height, drag up or down or use the arrow keys"
 msgstr ""
+"Altura do waypoint ${ 0 }, arraste para cima ou para baixo ou use as setas "
+"do teclado"
 
 #: src/components/mission-planning/WaypointConfigPanel.vue
 msgid "Waypoint Commands"
@@ -15363,7 +15717,7 @@ msgstr "Comandos do waypoint"
 
 #: src/composables/terrain/useSafeAltitude.ts
 msgid "Waypoint altitudes restored."
-msgstr ""
+msgstr "Altitudes dos waypoints restauradas."
 
 #: src/components/mission-planning/WaypointConfigPanel.vue
 msgid "Waypoint parameters"
@@ -15372,7 +15726,7 @@ msgstr "Parâmetros do waypoint"
 #: src/composables/mission-planning/useNextWaypointAltitude.ts
 #, javascript-format
 msgid "Waypoint raised to ${ 0 } m, to keep it clear of the terrain."
-msgstr ""
+msgstr "Waypoint elevado para ${ 0 } m, para mantê-lo afastado do terreno."
 
 #: src/components/MissionLibraryModal.vue
 msgid "Waypoints"
@@ -15387,6 +15741,9 @@ msgid ""
 "Waypoints more than about 3 km apart can leave areas in between the vehicle "
 "has not asked for yet. It asks for them in flight, which needs the link."
 msgstr ""
+"Waypoints a mais de cerca de 3 km de distância podem deixar áreas entre "
+"eles que o veículo ainda não solicitou. Ele as solicita em voo, o que "
+"requer o link."
 
 #: src/components/CameraReplacementDialog.vue
 msgid ""
@@ -15424,11 +15781,11 @@ msgstr "Boas-vindas ao Cockpit!"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "What Cockpit sends:"
-msgstr ""
+msgstr "O que o Cockpit envia:"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "What it is for:"
-msgstr ""
+msgstr "Para que serve:"
 
 #: src/components/geofence/GeoFenceParametersPanel.vue
 msgid "What the vehicle does when it crosses the fence."
@@ -15494,6 +15851,8 @@ msgid ""
 "Where the vehicle measured the ground or seabed with enough readings, those "
 "measurements are used instead"
 msgstr ""
+"Onde o veículo mediu o solo ou o fundo do mar com leituras suficientes, "
+"essas medições são usadas no lugar"
 
 #: src/components/geofence/GeoFenceParametersPanel.vue
 msgid ""
@@ -15526,6 +15885,13 @@ msgid ""
 "waypoints the terrain no longer needs high come back down. Lasts until you "
 "leave mission planning."
 msgstr ""
+"Enquanto ativo, cada mudança na missão (mover, adicionar ou remover "
+"waypoints, remodelar ou girar um levantamento) a verifica novamente em "
+"relação ao terreno. Cada waypoint volta à altura em que você o planejou e "
+"só é elevado o necessário para que o trajeto e os retornos ao home "
+"mantenham a margem de segurança mais o erro do modelo de terreno, então "
+"waypoints que o terreno não exige mais tão altos voltam a descer. Dura até "
+"você sair do planejamento de missão."
 
 #: src/components/VehicleDiscoveryDialog.vue
 msgid "Wi-Fi"
@@ -15606,28 +15972,32 @@ msgid ""
 "Without a coastline map, the terrain data cannot tell whether the path from "
 "${ 0 } is navigable. Load the coastline or check a nautical chart."
 msgstr ""
+"Sem um mapa do litoral, os dados de terreno não conseguem dizer se o trecho "
+"${ 0 } é navegável. Carregue o litoral ou consulte uma carta náutica."
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid ""
 "Without a coastline map, the terrain data cannot tell whether this region "
 "is navigable. Load the coastline, or check a nautical chart."
 msgstr ""
+"Sem um mapa do litoral, os dados de terreno não conseguem dizer se esta "
+"região é navegável. Carregue o litoral ou consulte uma carta náutica."
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Without an SD card, the vehicle keeps the terrain only until it restarts."
-msgstr ""
+msgstr "Sem um cartão SD, o veículo mantém o terreno apenas até reiniciar."
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Working out the sight lines"
-msgstr ""
+msgstr "Calculando as linhas de visada"
 
 #: src/libs/terrain/shallows-osm.ts
 msgid "Wreck"
-msgstr ""
+msgstr "Naufrágio"
 
 #: src/components/MissionLibraryModal.vue
 msgid "Write the mission on the planner to a file"
-msgstr ""
+msgstr "Salvar a missão do planejador em um arquivo"
 
 #: src/components/UpdateNotification.vue
 msgid "You are running the latest version of the application."
@@ -15804,6 +16174,8 @@ msgid ""
 "Your own Terrarium-encoded elevation tiles, such as a survey of the "
 "operating area."
 msgstr ""
+"Seus próprios blocos de elevação codificados em Terrarium, como um "
+"levantamento da área de operação."
 
 #: src/components/mini-widgets/VeryGenericIndicator.vue
 msgid "Your uploaded icons"
@@ -15905,6 +16277,8 @@ msgid ""
 "adds the measurements from a GeoJSON file to the measured terrain and keeps "
 "it in the mission library;"
 msgstr ""
+"adiciona as medições de um arquivo GeoJSON ao terreno medido e o mantém na "
+"biblioteca de missões;"
 
 #: src/components/UserNameInputDialog.vue
 msgid "admin mode"
@@ -15917,7 +16291,7 @@ msgstr "depois das suas visualizações existentes"
 #: src/components/terrain/TerrainTidePanel.vue
 #, javascript-format
 msgid "aground by ${ 0 } m"
-msgstr ""
+msgstr "encalhado por ${ 0 } m"
 
 #: src/views/ConfigurationGeneralView.vue
 msgid ""
@@ -16002,6 +16376,8 @@ msgid ""
 "colored dots on those cells, from the lowest to the highest, while the "
 "terrain panel is open."
 msgstr ""
+"pontos coloridos nessas células, do mais baixo ao mais alto, enquanto o "
+"painel de terreno está aberto."
 
 #: src/components/BaseStationConfigPanel.vue
 msgid ""
@@ -16048,7 +16424,7 @@ msgstr "veículo atual"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "dashed line"
-msgstr ""
+msgstr "linha tracejada"
 
 #: src/components/InputElementConfig.vue
 msgid "delete"
@@ -16056,7 +16432,7 @@ msgstr "excluir"
 
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "depth unknown"
-msgstr ""
+msgstr "profundidade desconhecida"
 
 #: src/libs/sensors/gnss.ts
 msgid "disconnected"
@@ -16072,6 +16448,12 @@ msgid ""
 "the\n"
 "terrain settings is taken as the sonar depth. Rovers are not recorded."
 msgstr ""
+"cada leitura se torna uma altura do solo sob o veículo, corrigida pela "
+"inclinação e agrupada em médias por células de cerca de 11 m. Requer um "
+"sensor apontado para baixo. Leituras feitas com inclinação maior que cerca "
+"de 20°, marcadas como inválidas pelo sensor ou fora do alcance são "
+"ignoradas. Em barcos, o calado da embarcação das configurações de terreno é "
+"usado como profundidade do sonar. Rovers não são registrados."
 
 #: src/components/InputElementConfig.vue
 msgid "edit"
@@ -16087,7 +16469,7 @@ msgstr "falha ao conectar"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "farthest distance an observer can still make out the vehicle."
-msgstr ""
+msgstr "maior distância em que um observador ainda consegue distinguir o veículo."
 
 #: src/components/BaseStationGnssSetupDialog.vue
 msgid "for GNSS data..."
@@ -16103,16 +16485,18 @@ msgid ""
 "height above the observers where the vehicle disappears into clouds. 0 "
 "means a clear sky."
 msgstr ""
+"altura acima dos observadores em que o veículo desaparece nas nuvens. 0 "
+"significa céu limpo."
 
 #: src/components/terrain/TerrainTideChart.vue
 #, javascript-format
 msgid "high tide of ${ 0 } at ${ 1 }"
-msgstr ""
+msgstr "maré alta de ${ 0 } às ${ 1 }"
 
 #: src/libs/terrain/mission-profile.ts
 #, javascript-format
 msgid "home to waypoint ${ 0 }"
-msgstr ""
+msgstr "home ao waypoint ${ 0 }"
 
 #: src/components/vehicle-defaults/VehicleDefaultsAutoWizardIntroPanel.vue
 msgid "if you are happy with your current views group and joystick mapping."
@@ -16138,15 +16522,17 @@ msgstr "seja true. Para um GeoTIFF, envie"
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid "it holds no measured points."
-msgstr ""
+msgstr "ele não contém pontos medidos."
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid "it is not a GeoJSON file."
-msgstr ""
+msgstr "não é um arquivo GeoJSON."
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid "its file is not on this computer yet. Connect to the vehicle and try again."
 msgstr ""
+"o arquivo dele ainda não está neste computador. Conecte-se ao veículo e "
+"tente novamente."
 
 #: src/components/VehicleDiscoveryDialog.vue
 msgid "local network"
@@ -16163,7 +16549,7 @@ msgstr ""
 #: src/components/terrain/TerrainTideChart.vue
 #, javascript-format
 msgid "low tide of ${ 0 } at ${ 1 }"
-msgstr ""
+msgstr "maré baixa de ${ 0 } às ${ 1 }"
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid ""
@@ -16184,6 +16570,9 @@ msgid ""
 "along\n"
 "the whole profile."
 msgstr ""
+"diferença mediana entre as células medidas e o modelo, para ver o quanto o "
+"modelo erra nesta área, com o solo do modelo contornado em preto ao longo "
+"de todo o perfil."
 
 #: src/components/MavlinkDumpViewer.vue
 msgid "min:"
@@ -16191,11 +16580,11 @@ msgstr "mín.:"
 
 #: src/components/mission-planning/MissionEstimates.vue
 msgid "mission estimates panel"
-msgstr ""
+msgstr "painel de estimativas da missão"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "no downward rangefinder or sonar readings"
-msgstr ""
+msgstr "sem leituras de telêmetro ou sonar apontado para baixo"
 
 #: src/components/VehicleDiscoveryDialog.vue
 msgid "no interfaces"
@@ -16203,7 +16592,7 @@ msgstr "nenhuma interface"
 
 #: src/components/terrain/TerrainTideChart.vue
 msgid "no turning point"
-msgstr ""
+msgstr "sem ponto de inversão"
 
 #: src/libs/monaco-manager.ts
 msgid "no value yet"
@@ -16258,11 +16647,11 @@ msgstr "pontos"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "receiving readings"
-msgstr ""
+msgstr "recebendo leituras"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "removes every measurement from this computer."
-msgstr ""
+msgstr "remove todas as medições deste computador."
 
 #: src/views/ConfigurationGeneralView.vue
 msgid "removes it. Overlays are saved on this computer unless"
@@ -16294,6 +16683,9 @@ msgid ""
 "saves the cells over this mission as GeoJSON, which opens in mapping "
 "software and can be loaded back here, or every cell as a spreadsheet;"
 msgstr ""
+"salva as células desta missão como GeoJSON, que abre em softwares de "
+"mapeamento e pode ser carregado de volta aqui, ou todas as células como "
+"planilha;"
 
 #: src/components/configuration/ActionLinkConfig.vue
 msgid "second"
@@ -16317,7 +16709,7 @@ msgstr "para que salvar ou excluir a ação os interrompa."
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "solid black line"
-msgstr ""
+msgstr "linha preta contínua"
 
 #: src/views/ConfigurationGeneralView.vue
 msgid "starts with"
@@ -16325,11 +16717,11 @@ msgstr "começa com"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "terrain panel"
-msgstr ""
+msgstr "painel de terreno"
 
 #: src/composables/terrain/useSafeAltitude.ts
 msgid "the mission changed while it was being checked, try again"
-msgstr ""
+msgstr "a missão mudou durante a verificação, tente novamente"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid ""
@@ -16343,22 +16735,29 @@ msgid ""
 "stretches out of everyone's sight\n"
 "are listed in Findings."
 msgstr ""
+"a linha da missão fica verde onde um observador vê o veículo na altura "
+"planejada, laranja onde ele voa baixo demais para ser visto e vermelha onde "
+"nenhum observador consegue vê-lo em nenhuma altura. Ao redor, o mapa fica "
+"limpo onde o veículo é visto mesmo na superfície, passando a laranja "
+"conforme ele precisa subir para ser visto e a vermelho onde ninguém o vê. "
+"Apontar para uma cor marca esses trechos no gráfico. Para aeronaves, os "
+"trechos fora da vista de todos são listados em Ocorrências."
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "the most detailed bathymetry published for each point"
-msgstr ""
+msgstr "a batimetria mais detalhada publicada para cada ponto"
 
 #: src/composables/terrain/useSafeAltitude.ts
 msgid "the terrain check is still running"
-msgstr ""
+msgstr "a verificação do terreno ainda está em andamento"
 
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 msgid "the terrain did not load in time"
-msgstr ""
+msgstr "o terreno não carregou a tempo"
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "the terrain under the base station or an observer could not be read"
-msgstr ""
+msgstr "não foi possível ler o terreno sob a estação base ou um observador"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid ""
@@ -16367,6 +16766,9 @@ msgid ""
 "the\n"
 "status below says all the terrain it needs is loaded."
 msgstr ""
+"o veículo armazena o que recebe e continua usando quando o link cai ou o "
+"Cockpit é fechado. Antes da decolagem, envie a missão e aguarde até que o "
+"status abaixo indique que todo o terreno necessário está carregado."
 
 #: src/views/ConfigurationAlertsView.vue
 msgid "this computer's"
@@ -16439,7 +16841,7 @@ msgstr "não atribuído"
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid "under ${ 0 } m"
-msgstr ""
+msgstr "menos de ${ 0 } m"
 
 #: src/libs/map/measure.ts
 msgid "under a minute"
@@ -16447,7 +16849,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainTideChart.vue
 msgid "unknown"
-msgstr ""
+msgstr "desconhecido"
 
 #: src/components/InputElementConfig.vue
 msgid "update"
@@ -16464,7 +16866,7 @@ msgstr "padrão do veículo"
 #: src/libs/terrain/mission-profile.ts
 #, javascript-format
 msgid "waypoint ${ 0 } to ${ 1 }"
-msgstr ""
+msgstr "waypoint ${ 0 } ao ${ 1 }"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid ""
@@ -16474,6 +16876,10 @@ msgid ""
 "A dashed brown line on the profile then shows where the model would have "
 "put the ground."
 msgstr ""
+"onde uma célula tem pelo menos 3 leituras, a altura dela substitui o modelo "
+"no perfil, nas ocorrências, na altura segura e no terreno enviado ao "
+"veículo. Uma linha marrom tracejada no perfil mostra então onde o modelo "
+"teria colocado o solo."
 
 #: src/components/MavlinkDumpViewer.vue
 msgid "window:"
@@ -16493,6 +16899,13 @@ msgid ""
 "otherwise, taking the highest ground in each spot so it errs on the safe "
 "side. Over water it sends the water surface, not the seabed."
 msgstr ""
+"com \"Responder às solicitações de terreno do veículo\" ativado, o Cockpit "
+"responde a partir do próprio modelo de terreno, a fonte escolhida nas "
+"configurações de terreno, com o terreno medido no lugar onde as medições "
+"têm preferência. Ele envia alturas do solo na grade que o veículo solicita, "
+"a cada 100 m, a menos que o veículo esteja configurado de outra forma, "
+"usando o ponto mais alto de cada local para errar pelo lado seguro. Sobre a "
+"água, envia a superfície da água, não o fundo do mar."
 
 #: src/views/ConfigurationGeneralView.vue
 msgid ""
