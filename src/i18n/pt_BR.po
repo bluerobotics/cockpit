@@ -12790,6 +12790,10 @@ msgstr ""
 msgid "Terrain and mission profile"
 msgstr ""
 
+#: src/components/terrain/TerrainPlanningDock.vue
+msgid "Terrain data credits"
+msgstr "Créditos dos dados de terreno"
+
 #: src/components/terrain/TerrainSettingsPanel.vue
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Terrain following tolerance"

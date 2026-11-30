@@ -209,6 +209,15 @@
             </template>
           </v-tooltip>
           <span class="grow" />
+          <InfoPopover :text="t`Terrain data credits`" size="x-small">
+            <p class="font-bold mb-1">{{ t`Terrain data credits` }}</p>
+            <p v-for="(credit, index) in creditLines()" :key="index">
+              <template v-for="(part, partIndex) in credit" :key="partIndex">
+                <a v-if="part.href" :href="part.href" target="_blank" class="underline">{{ part.text }}</a>
+                <template v-else>{{ part.text }}</template>
+              </template>
+            </p>
+          </InfoPopover>
           <v-btn
             icon
             variant="text"
@@ -298,6 +307,7 @@ import { computed, ref, watch } from 'vue'
 
 import propellerLogo from '@/assets/blue-robotics-logo-white.svg'
 import DrawerPanel from '@/components/DrawerPanel.vue'
+import InfoPopover from '@/components/InfoPopover.vue'
 import LoadingText from '@/components/LoadingText.vue'
 import TerrainProfileChart from '@/components/terrain/TerrainProfileChart.vue'
 import TerrainQuickActionsPanel from '@/components/terrain/TerrainQuickActionsPanel.vue'
@@ -412,6 +422,25 @@ const sourceTagText = computed(() => {
 
 // The tooltip is plain text, so the credit's links are reduced to their text.
 const sourceCredit = (): string => terrainAttribution().replace(/<[^>]+>/g, '')
+
+// The popover keeps the credits' links, since some point at the source lists their licences require.
+const creditLines = (): {
+  /** Text shown for this part of the credit */
+  text: string
+  /** Link target, when this part of the credit is a link */
+  href?: string
+}[][] =>
+  terrainAttribution()
+    .split(/\. (?=\w+:)/)
+    .map((credit) =>
+      credit
+        .split(/(<a href="[^"]+">[^<]+<\/a>)/)
+        .filter(Boolean)
+        .map((part) => {
+          const link = part.match(/^<a href="([^"]+)">([^<]+)<\/a>$/)
+          return link ? { text: link[2], href: link[1] } : { text: part }
+        })
+    )
 
 // The chart and the list share one band: the findings tab splits it 60/40, the other tabs leave the list to its content.
 const PROFILE_BAND_PX = 380
