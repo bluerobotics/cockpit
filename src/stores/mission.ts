@@ -7,7 +7,7 @@ import { computed, reactive, ref, shallowRef, watch } from 'vue'
 import { defaultMapFallbackBaseColor, defaultMapFallbackNoiseIntensity } from '@/assets/defaults'
 import { useInteractionDialog } from '@/composables/interactionDialog'
 import { useBlueOsStorage } from '@/composables/settingsSyncer'
-import { openSnackbar } from '@/composables/snackbar'
+import { closeSnackbar, openSnackbar } from '@/composables/snackbar'
 import { useMissionThumbnails } from '@/composables/useMissionThumbnails'
 import { askForUsername } from '@/composables/usernamePrompDialog'
 import { MavType } from '@/libs/connection/m2r/messages/mavlink2rest-enum'
@@ -685,6 +685,10 @@ export const useMissionStore = defineStore('mission', () => {
   }
 
   let idLastConnectedVehicle: string | undefined = undefined
+  let usernameOfferId: number | undefined
+  watch(username, (newUsername) => {
+    if (newUsername && usernameOfferId !== undefined) closeSnackbar(usernameOfferId)
+  })
   watch(
     () => mainVehicleStore.currentlyConnectedVehicleId,
     async (newVehicleId) => {
@@ -708,7 +712,13 @@ export const useMissionStore = defineStore('mission', () => {
         idLastConnectedVehicle = newVehicleId
         if (!username.value && (idLastConnectedVehicle === undefined || vehicleChanged)) {
           // If no username is set and vehicle is connected, ask the user to enter one
-          await changeUsername()
+          if (usernameOfferId !== undefined) closeSnackbar(usernameOfferId)
+          usernameOfferId = openSnackbar({
+            message: t`No user is set, so your settings are not saved under your name.`,
+            variant: 'warning',
+            persistent: true,
+            action: { label: t`Choose user`, handler: changeUsername },
+          })
         }
       }
     },

@@ -1489,6 +1489,10 @@ msgid ""
 "unpredictable behavior."
 msgstr "另一个地面控制站已经在向该载具发送摇杆指令，同时使用多个摇杆可能导致不可预测的行为。"
 
+#: src/stores/controller.ts
+msgid "Another ground control station is sending joystick commands to this vehicle."
+msgstr ""
+
 #: src/composables/terrain/useTerrainDock.ts
 msgid "Answer terrain requests"
 msgstr "响应地形请求"
@@ -2645,6 +2649,10 @@ msgstr "全部选择"
 #: src/components/recipes/ReadRecipeDialog.vue
 msgid "Choose recipe file"
 msgstr "选择配置方案文件"
+
+#: src/stores/mission.ts
+msgid "Choose user"
+msgstr ""
 
 #: src/views/ConfigurationVideoView.vue
 msgid ""
@@ -4519,6 +4527,8 @@ msgid "Detailed hardware specifications"
 msgstr "详细硬件规格"
 
 #: src/components/ArchitectureWarning.vue
+#: src/stores/controller.ts
+#: src/stores/video.ts
 msgid "Details"
 msgstr "详情"
 
@@ -9167,6 +9177,10 @@ msgstr "任务 ${ 0 } km 范围内没有潮汐站。水位采用地形设置中�
 msgid "No time trigger"
 msgstr "无时间触发"
 
+#: src/stores/mission.ts
+msgid "No user is set, so your settings are not saved under your name."
+msgstr ""
+
 #: src/views/MissionPlanningView.vue
 msgid ""
 "No valid path could be generated. Try adjusting the angle or distance "
@@ -9247,6 +9261,10 @@ msgstr "非动态值。"
 #: src/libs/terrain/bathymetry.ts
 msgid "None"
 msgstr "无"
+
+#: src/stores/video.ts
+msgid "None of the allowed IPs are streaming video, so no video will be shown."
+msgstr ""
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "None yet"
@@ -14748,6 +14766,10 @@ msgstr "视频配置"
 #: src/views/ConfigurationGeneralView.vue
 msgid "Video connection (WebRTC)"
 msgstr "视频连接 (WebRTC)"
+
+#: src/stores/video.ts
+msgid "Video is coming from multiple IPs, which can make it stutter."
+msgstr ""
 
 #: src/views/ConfigurationVideoView.vue
 msgid "Video library options:"
