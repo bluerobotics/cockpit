@@ -25,7 +25,7 @@
           </v-btn>
         </template>
       </v-tooltip>
-      <v-btn v-if="closeButton" color="white" variant="text" :aria-label="t`Dismiss`" @click="closeSnackbar">
+      <v-btn v-if="closeButton" color="white" variant="text" :aria-label="t`Dismiss`" @click="dismissSnackbar">
         <v-icon>mdi-close</v-icon>
       </v-btn>
     </template>
@@ -104,6 +104,11 @@ const closeSnackbar = (): void => {
   visibility.value = false
   emits('update:showSnackbar', false)
   if (props.id !== undefined) removeSnackbar(props.id)
+}
+
+const dismissSnackbar = (): void => {
+  logUserAction(`Dismissed the snackbar '${props.message}'`)
+  closeSnackbar()
 }
 
 const triggerAction = (): void => {
