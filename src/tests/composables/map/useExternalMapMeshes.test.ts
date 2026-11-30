@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test, vi } from 'vitest'
-import { nextTick, reactive } from 'vue'
+import { effectScope, nextTick, reactive, ref } from 'vue'
 
-import { useExternalMapMeshes } from '@/composables/map/useExternalMapMeshes'
+import { useExternalMapMeshes, useExternalMapMeshSummaries } from '@/composables/map/useExternalMapMeshes'
 import { openSnackbar } from '@/composables/snackbar'
 import {
   type GenericWebSocketConnection,
@@ -671,5 +671,41 @@ describe('meshCount', () => {
     expect(meshCount.value).toBe(before + 1)
     send({ type: 'cockpit:removeMapMesh', id: 'count' })
     expect(meshCount.value).toBe(before)
+  })
+})
+
+describe('mesh summaries', () => {
+  test('follow the meshes only while shown, and stop once their scope ends', async () => {
+    // The store's own listeners, private, read as is rather than through a test-only API.
+    const listeners = (): number => Reflect.get(meshes, 'listeners').size
+    const before = listeners()
+    const shown = ref(false)
+    const scope = effectScope()
+    const summaries = scope.run(() => useExternalMapMeshSummaries(() => shown.value))
+    const summaryOf = (id: string): unknown => summaries?.value.find((summary) => summary.id === id)
+    send({ type: 'cockpit:setMapMesh', mesh: mesh('summary-scan') })
+    expect(listeners()).toBe(before)
+    expect(summaryOf('summary-scan')).toBeUndefined()
+
+    shown.value = true
+    await nextTick()
+    expect(listeners()).toBe(before + 1)
+    expect(summaryOf('summary-scan')).toEqual({
+      id: 'summary-scan',
+      name: 'Test',
+      usedQuads: 0,
+      capacity: 4,
+      reservedBytes: 1024 + 4 * 69,
+      owner: undefined,
+    })
+
+    shown.value = false
+    await nextTick()
+    expect(listeners()).toBe(before)
+    shown.value = true
+    await nextTick()
+    scope.stop()
+    expect(listeners()).toBe(before)
+    send({ type: 'cockpit:removeMapMesh', id: 'summary-scan' })
   })
 })

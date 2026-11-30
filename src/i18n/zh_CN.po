@@ -346,6 +346,12 @@ msgstr "已选择 ${ 0 }/${ 1 } 项"
 msgid "${ 0 } of ${ 1 } item(s) chosen."
 msgstr "已选择 ${ 0 }/${ 1 } 项。"
 
+#: src/components/map/MapOverlaysDialog.vue
+#, javascript-format
+msgid "${ 0 } of ${ 1 } quad used, ${ 2 } of memory reserved"
+msgid_plural "${ 0 } of ${ 1 } quads used, ${ 2 } of memory reserved"
+msgstr[0] ""
+
 #: src/stores/terrain.ts
 #, javascript-format
 msgid ""
@@ -2748,6 +2754,10 @@ msgstr "清除设备上的围栏"
 #: src/components/geofence/GeoFenceEditor.vue
 msgid "Clear local fence plan"
 msgstr "清除本地围栏计划"
+
+#: src/components/map/MapOverlaysDialog.vue
+msgid "Clear mesh"
+msgstr ""
 
 #: src/components/widgets/MissionControlPanel.vue
 msgid "Clear mission on map"
@@ -8059,6 +8069,10 @@ msgstr ""
 msgid "Map mesh memory limit set to ${ 0 } MiB. Existing meshes are kept."
 msgstr ""
 
+#: src/components/map/MapOverlaysDialog.vue
+msgid "Map meshes from external software"
+msgstr ""
+
 #: src/views/ConfigurationMissionView.vue
 msgid "Map options"
 msgstr "地图选项"
@@ -9085,6 +9099,12 @@ msgstr ""
 #: src/views/ConfigurationDevelopmentView.vue
 msgid "No logs could be read"
 msgstr "无法读取日志"
+
+#: src/components/map/MapOverlaysDialog.vue
+msgid ""
+"No map meshes received. Extensions and other software can send them to show "
+"live data on the map."
+msgstr ""
 
 #: src/components/widgets/Map.vue
 #: src/views/MissionPlanningView.vue
@@ -10866,6 +10886,10 @@ msgstr "将其从忽略列表中移除，这样它再次可用时会被自动映
 msgid "Remove map provider?"
 msgstr "移除地图提供商？"
 
+#: src/components/map/MapOverlaysDialog.vue
+msgid "Remove mesh"
+msgstr ""
+
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
 msgid "Remove observer ${ 0 }"
@@ -11606,6 +11630,10 @@ msgstr "即使设备未上报云台或相机，也向其发送命令"
 msgid "Send without detection"
 msgstr "无检测发送"
 
+#: src/components/map/MapOverlaysDialog.vue
+msgid "Sender unknown"
+msgstr ""
+
 #: src/stores/mainVehicle.ts
 msgid "Sending the new position to the vehicle..."
 msgstr "正在将新位置发送到设备..."
@@ -11659,8 +11687,23 @@ msgid "Sent at: ${ 0 }"
 msgstr "发送时间：${ 0 }"
 
 #: src/components/map/MapOverlaysDialog.vue
+#, javascript-format
+msgid "Sent by a page from ${ 0 }"
+msgstr ""
+
+#: src/components/map/MapOverlaysDialog.vue
 msgid "Sent by extensions and other software"
 msgstr "由扩展和其他软件发送"
+
+#: src/components/map/MapOverlaysDialog.vue
+#, javascript-format
+msgid "Sent by the IFrame widget \"${ 0 }\""
+msgstr ""
+
+#: src/components/map/MapOverlaysDialog.vue
+#, javascript-format
+msgid "Sent through the WebSocket connection ${ 0 }"
+msgstr ""
 
 #: src/components/sources/GnssDeviceDialog.vue
 msgid "Serial console"

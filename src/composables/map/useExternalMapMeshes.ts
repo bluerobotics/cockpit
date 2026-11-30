@@ -1,5 +1,6 @@
+import { useThrottleFn } from '@vueuse/core'
 import { t } from 'ttag'
-import { type ComputedRef, computed, ref, watch } from 'vue'
+import { type ComputedRef, type Ref, computed, onScopeDispose, ref, shallowRef, watch } from 'vue'
 
 import { openSnackbar } from '@/composables/snackbar'
 import { listenToGenericWebSocketConnections, listenToGenericWebSocketJsonMessages } from '@/libs/generic-websocket'
@@ -13,6 +14,7 @@ import {
   isExternalMapMeshCommand,
 } from '@/libs/map/external-map-mesh-api'
 import { MapMeshBudgetError } from '@/libs/map/external-map-mesh-budget'
+import { meshReservedBytes } from '@/libs/map/external-map-mesh-layout'
 import {
   type MapMeshOwner,
   type MapMeshWrittenSlots,
@@ -203,4 +205,68 @@ const createState = (): ExternalMapMeshesState => {
 export const useExternalMapMeshes = (): ExternalMapMeshesState => {
   if (!state) state = createState()
   return state
+}
+
+/**
+ * What the operator is shown of a map mesh
+ */
+export interface ExternalMapMeshSummary {
+  /**
+   * Id the sender gave the mesh
+   */
+  id: string
+  /**
+   * Name the sender gave the mesh
+   */
+  name: string
+  /**
+   * Slots written since the mesh was set or cleared
+   */
+  usedQuads: number
+  /**
+   * How many quads the mesh holds
+   */
+  capacity: number
+  /**
+   * Bytes the mesh reserves against the map mesh memory limit
+   */
+  reservedBytes: number
+  /**
+   * Sender that last set the mesh
+   */
+  owner?: MapMeshOwner
+}
+
+/**
+ * Summaries of the received map meshes, kept current only while `isActive` says they are shown, and at most twice a
+ * second, as senders write quads many times a second.
+ * @param {() => boolean} isActive - Whether the summaries are shown
+ * @returns {Readonly<Ref<ExternalMapMeshSummary[]>>} The summaries
+ */
+export const useExternalMapMeshSummaries = (isActive: () => boolean): Readonly<Ref<ExternalMapMeshSummary[]>> => {
+  const { meshes } = useExternalMapMeshes()
+  const summaries = shallowRef<ExternalMapMeshSummary[]>([])
+  const refresh = (): void => {
+    summaries.value = [...meshes.meshes.values()].map((mesh) => ({
+      id: mesh.id,
+      name: mesh.name,
+      usedQuads: mesh.highWater,
+      capacity: mesh.capacity,
+      reservedBytes: meshReservedBytes(mesh),
+      owner: mesh.owner,
+    }))
+  }
+  const throttledRefresh = useThrottleFn(refresh, 500, true)
+  let unsubscribe: (() => void) | undefined
+  watch(
+    isActive,
+    (active) => {
+      unsubscribe?.()
+      unsubscribe = active ? meshes.subscribe(throttledRefresh) : undefined
+      if (active) refresh()
+    },
+    { immediate: true }
+  )
+  onScopeDispose(() => unsubscribe?.())
+  return summaries
 }
