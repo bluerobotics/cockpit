@@ -316,13 +316,14 @@ export function getMapCapabilities(options?: MapMeshRequestOptions): Promise<Ext
  * command on it is refused with `code: 'owner'`, changing nothing. The mesh goes away with its owner: when its IFrame
  * widget loads another URL or leaves the views group, as when it or its view is deleted or another views group is
  * loaded, or when the operator removes its generic WebSocket connection. A widget that only unmounts, as when its view
- * is hidden, keeps its meshes, as does a connection that only drops. Once the mesh is removed, its id is free for the
- * next sender to set and own. On every connection await `getMapCapabilities`, then `setMapMesh`. To replace what it
- * shows, await `clearMapMesh` once that set resolves (regardless of your slot numbering), then replay the quads you
- * want shown, oldest first, in messages of at most 4096 quads, with an explicit `first` so every Cockpit ends up with
- * the same quads in the same slots. To resume instead, send every write and removal it missed. Write quads only once
- * the set resolves: a write to a mesh that does not exist, because its set was refused or Cockpit reloaded since, is
- * refused with `Mesh '<id>' does not exist.`
+ * is hidden, keeps its meshes, as does a connection that only drops. The operator can also clear or remove it from
+ * Cockpit's map overlays dialog. Once the mesh is removed, its id is free for the next sender to set and own. On every
+ * connection await `getMapCapabilities`, then `setMapMesh`. To replace what it shows, await `clearMapMesh` once that
+ * set resolves (regardless of your slot numbering), then replay the quads you want shown, oldest first, in messages of
+ * at most 4096 quads, with an explicit `first` so every Cockpit ends up with the same quads in the same slots. To
+ * resume instead, send every write and removal it missed. Write quads only once the set resolves: a write to a mesh
+ * that does not exist, because its set was refused, Cockpit reloaded since or the operator removed it, is refused with
+ * `Mesh '<id>' does not exist.`
  * @param {ExternalMapMesh} mesh - Id, name, capacity in quads, and the format and size of every quad's strip of texels.
  * An r8 mesh's texels index into its palette, 256 straight-alpha RGBA entries, an opaque gray ramp until given. An
  * entry of zero alpha draws nothing of its own, yet still covers older quads, pulling them toward transparent as
