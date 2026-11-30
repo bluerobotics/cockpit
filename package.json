@@ -215,6 +215,42 @@
         "NSMicrophoneUsageDescription": "Cockpit records voice notes from your microphone."
       }
     },
+    "dmg": {
+      "background": "build/dmg-background.tiff",
+      "icon": "build/dmg-volume.icns",
+      "window": {
+        "width": 660,
+        "height": 420
+      },
+      "iconSize": 112,
+      "contents": [
+        {
+          "x": 170,
+          "y": 236,
+          "type": "file"
+        },
+        {
+          "x": 490,
+          "y": 236,
+          "type": "link",
+          "path": "/Applications"
+        },
+        {
+          "x": 170,
+          "y": 900,
+          "type": "file",
+          "path": "build/dmg-background.tiff",
+          "name": ".background.tiff"
+        },
+        {
+          "x": 490,
+          "y": 900,
+          "type": "file",
+          "path": "build/dmg-volume.icns",
+          "name": ".VolumeIcon.icns"
+        }
+      ]
+    },
     "afterSign": "scripts/notarize.mjs",
     "win": {
       "target": "nsis",
