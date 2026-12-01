@@ -342,7 +342,7 @@ const vehicleIconStyleOptions: {
   { title: t`Vehicle picture`, value: 'picture' },
   { title: t`Vehicle picture with heading arrow`, value: 'picture-with-arrow' },
   { title: t`Arrow only`, value: 'arrow' },
-  { title: t`3D model with attitude and altitude (copters and boats)`, value: '3d-model' },
+  { title: t`3D model with attitude and altitude (copters, rovers and boats)`, value: '3d-model' },
 ]
 
 const mapTileProviderOptions = [

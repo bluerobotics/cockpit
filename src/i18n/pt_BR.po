@@ -779,8 +779,8 @@ msgid "3D ${ 0 }"
 msgstr "3D ${ 0 }"
 
 #: src/views/ConfigurationMissionView.vue
-msgid "3D model with attitude and altitude (copters and boats)"
-msgstr "Modelo 3D com atitude e altitude (multirrotores e barcos)"
+msgid "3D model with attitude and altitude (copters, rovers and boats)"
+msgstr "Modelo 3D com atitude e altitude (multirrotores, rovers e barcos)"
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "4K Cam Low-Light ROV Camera"
@@ -12093,6 +12093,10 @@ msgstr "Rotação (°)"
 msgid "Rotation degrees"
 msgstr "Graus de rotação"
 
+#: src/components/joysticks/VehicleMotionPreview.vue
+msgid "Rover"
+msgstr ""
+
 #: src/composables/map/useMapMeasure.ts
 #, javascript-format
 msgid "Ruler ${ 0 }"
@@ -14168,6 +14172,10 @@ msgstr ""
 "A fonte mais detalhada para cada área: CHS NONNA no Canadá, NOAA nos "
 "Estados Unidos, EMODnet na Europa e AusBathyTopo ao redor da Austrália, e "
 "depois GMRT, GEBCO e Tilezen no restante."
+
+#: src/components/joysticks/VehicleMotionPreview.vue
+msgid "The motion preview is available for submarines, boats, rovers and copters."
+msgstr ""
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid ""

@@ -693,8 +693,8 @@ msgid "3D ${ 0 }"
 msgstr ""
 
 #: src/views/ConfigurationMissionView.vue
-msgid "3D model with attitude and altitude (copters and boats)"
-msgstr "带姿态和高度的 3D 模型（多旋翼和船只）"
+msgid "3D model with attitude and altitude (copters, rovers and boats)"
+msgstr "带姿态和高度的 3D 模型（多旋翼、地面车和船只）"
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "4K Cam Low-Light ROV Camera"
@@ -11211,6 +11211,10 @@ msgstr "旋转（°）"
 msgid "Rotation degrees"
 msgstr "旋转角度"
 
+#: src/components/joysticks/VehicleMotionPreview.vue
+msgid "Rover"
+msgstr ""
+
 #: src/composables/map/useMapMeasure.ts
 #, javascript-format
 msgid "Ruler ${ 0 }"
@@ -13114,6 +13118,10 @@ msgid ""
 msgstr ""
 "为每个区域选用最详细的数据源：加拿大使用 CHS NONNA，美国使用 NOAA，欧洲使用 EMODnet，澳大利亚周边使用 "
 "AusBathyTopo，其他地区依次使用 GMRT、GEBCO 和 Tilezen。"
+
+#: src/components/joysticks/VehicleMotionPreview.vue
+msgid "The motion preview is available for submarines, boats, rovers and copters."
+msgstr ""
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid ""

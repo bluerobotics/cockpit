@@ -6,6 +6,7 @@ import planeMarkerImage from '@/assets/plane-marker.avif'
 import roverMarkerImage from '@/assets/rover-marker.avif'
 import blueBoatModelUrl from '@/assets/vehicles/models/blueboat.glb?url'
 import quadcopterModelUrl from '@/assets/vehicles/models/quadcopter.glb?url'
+import roverModelUrl from '@/assets/vehicles/models/rover.glb?url'
 import { MavType } from '@/libs/connection/m2r/messages/mavlink2rest-enum'
 import { getVehicleTypeFromMavType } from '@/libs/vehicle/ardupilot/common'
 import { Type as VehicleType } from '@/libs/vehicle/vehicle'
@@ -31,9 +32,10 @@ export const vehicleMarkerImageUrl = (vehicleType: MavType | undefined): string 
   return (vehicleClass && markerImageByVehicleType[vehicleClass]) ?? genericVehicleMarkerImage
 }
 
-// Only copters and boats are drawn as a 3D model on the map for now; every other vehicle keeps its picture.
+// Copters, rovers and boats are drawn as a 3D model on the map; every other vehicle keeps its picture.
 const modelUrlByVehicleType: Partial<Record<VehicleType, string>> = {
   [VehicleType.Copter]: quadcopterModelUrl,
+  [VehicleType.Rover]: roverModelUrl,
 }
 
 /**
@@ -42,7 +44,7 @@ const modelUrlByVehicleType: Partial<Record<VehicleType, string>> = {
  * @returns {string | undefined} The URL of the glTF model, or undefined when no model fits the vehicle.
  */
 export const vehicleModelUrl = (vehicleType: MavType | undefined): string | undefined => {
-  // Boats share the Rover class with ground rovers, which have no model, so they are told apart first.
+  // Boats share the Rover class with ground rovers, so they are told apart first.
   if (vehicleType === MavType.MAV_TYPE_SURFACE_BOAT) return blueBoatModelUrl
   const vehicleClass = vehicleType === undefined ? undefined : getVehicleTypeFromMavType(vehicleType)
   return vehicleClass && modelUrlByVehicleType[vehicleClass]
