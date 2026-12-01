@@ -5296,7 +5296,9 @@ const timeAgoSeenText = computed(() => {
   return lastBeat ? `${formatDistanceToNow(lastBeat ?? 0, { includeSeconds: true })} ago` : 'never'
 })
 
-const planningVehicleIconUrl = computed(() => vehicleMarkerImageUrl(vehicleStore.vehicleType))
+const planningVehicleIconUrl = computed(() =>
+  vehicleMarkerImageUrl(vehicleStore.vehicleType, vehicleStore.subFrameConfig)
+)
 
 const vehicleTooltipState = computed<VehicleTooltipState>(() => ({
   coordinates: vehiclePosition.value,
@@ -5313,7 +5315,7 @@ const vehicleMarker = useMapVehicleMarker(planningMap, {
   tooltipContent: () => vehicleTooltipContent(vehicleTooltipState.value, interfaceStore.displayUnitPreferences),
   headingInDegrees: () => vehicleHeading.value,
   iconAppearance: () => missionStore.vehicleIconAppearance,
-  modelUrl: () => vehicleModelUrl(vehicleStore.vehicleType),
+  modelUrl: () => vehicleModelUrl(vehicleStore.vehicleType, vehicleStore.subFrameConfig),
   isArmed: () => vehicleStore.isArmed,
   isAerial: () => isAerialVehicle(vehicleStore.vehicleType),
   tooltipClassName: 'vehicle-tooltip',
