@@ -212,7 +212,9 @@ jobs:
         run: .github/scripts/price-agent-run.sh "$EXECUTION_FILE" "$REVIEW_BUDGET_USD" 'PR review'
 
       # Sticky by the seq=1 marker, so a re-run of this workflow replaces its own comment rather
-      # than stacking another one. The token lives here and not in the agent step.
+      # than stacking another one. Later rounds are appended to that same comment, so once one has
+      # been, replacing it would erase them: the step refuses instead. The token lives here and not
+      # in the agent step.
       - name: Publish the review
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -234,9 +236,15 @@ jobs:
           # comment to overwrite by prefix alone lets a commenter choose which one this step edits.
           existing=$(gh api "repos/$REPO/issues/$PR_NUMBER/comments" --paginate \
             --jq '.[] | select(.user.login == "github-actions[bot]" and .user.type == "Bot"
-                               and (.body | startswith("<!-- claude-pr-review-bot:v1 seq=1 "))) | .id' | head -n 1)
+                               and (.body | startswith("<!-- claude-pr-review-bot:v1 seq=1 ")))
+                  | {id, rounds: ([.body | scan("(?m)^<!-- claude-pr-review-bot:v1 ")] | length)}' | head -n 1)
           if [ -n "$existing" ]; then
-            jq -Rs '{body: .}' < review.md | gh api --method PATCH "repos/$REPO/issues/comments/$existing" --input -
+            if [ "$(jq -r '.rounds' <<< "$existing")" -gt 1 ]; then
+              echo "::error::the review comment already holds later rounds; not replacing them with round 1"
+              exit 1
+            fi
+            jq -Rs '{body: .}' < review.md \
+              | gh api --method PATCH "repos/$REPO/issues/comments/$(jq -r '.id' <<< "$existing")" --input -
           else
             gh pr comment "$PR_NUMBER" --repo "$REPO" --body-file review.md
           fi

@@ -312,7 +312,10 @@ jobs:
           # No `|| :` here, unlike the optional views below: everything downstream reads this file
           # as fact, so an empty one from a 502 means "never reviewed" — a full re-review at seq 1
           # on a PR that has four. Failing the step is the honest outcome.
-          gh api "repos/$REPO/issues/$PR_NUMBER/comments" --paginate --jq '.[]' > all-comments.ndjson
+          # Every round lives in one comment; `split` hands everything below one object per round,
+          # with the newest round's `created_at` set to when it was appended.
+          gh api "repos/$REPO/issues/$PR_NUMBER/comments" --paginate --jq '.[]' \
+            | .github/scripts/review-rounds.sh split > all-comments.ndjson
 
           # SECURITY: a marker is a label anyone can type, not evidence of who wrote it. Both the
           # review chain and the banked resolutions are authority — one carries the findings, the
@@ -476,9 +479,9 @@ jobs:
             is the head at the previous review (empty when there was none, in which case the parts
             of the contract that depend on a previous review do not apply).
 
-            `review.md` is your only output. The workflow publishes it as a new comment; you do not
-            post anything yourself. The run counts for nothing unless `review.md` exists when you
-            finish. Never end it without writing that file.
+            `review.md` is your only output. The workflow appends it to the review comment as a new
+            round; you do not post anything yourself. The run counts for nothing unless `review.md`
+            exists when you finish. Never end it without writing that file.
         run: |
           printf '%s' "$SYSTEM_PROMPT" > "$RUNNER_TEMP/system-prompt.md"
           [ -s "$RUNNER_TEMP/system-prompt.md" ] || { echo "::error::the system prompt is empty"; exit 1; }
@@ -546,13 +549,14 @@ jobs:
           REVIEW_BUDGET_USD: '9.00'
         run: .github/scripts/price-agent-run.sh "$EXECUTION_FILE" "$REVIEW_BUDGET_USD" 'PR re-review'
 
-      # Always a new comment, never an update — the history of re-reviews is the point. The token
-      # lives here and not in the agent step.
+      # Appended to the review comment rather than replacing it — the history of re-reviews is the
+      # point. The token lives here and not in the agent step.
       - name: Publish the re-review
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ github.event.issue.number }}
           REPO: ${{ github.repository }}
+          COMMENT_ID: ${{ github.event.comment.id }}
         run: |
           set -euo pipefail
           [ -s review.md ] || { echo "::error::the agent produced no review"; exit 1; }
@@ -574,22 +578,47 @@ jobs:
           #
           # Only an answer stops the publish. A lookup that fails — rate limit, 502, a dropped page —
           # says nothing about whether a race happened, and the review in hand has already been paid
-          # for and exists nowhere but this workspace.
-          # Streamed and slurped, not `--paginate --jq '[...]'`: that filter runs per page, and the
-          # multi-line result made this test exit 2 — which `if` swallows, so the guard failed open.
-          if newest=$(gh api "repos/$REPO/issues/$PR_NUMBER/comments" --paginate --jq '.[]' \
-              | jq -s '[.[] | select(.user.login == "github-actions[bot]" and .user.type == "Bot"
-                                     and (.body | startswith("<!-- claude-pr-review-bot:v1")))]
-                       | map(.body | capture("seq=(?<n>[0-9]+)").n | tonumber) | max // 0'); then
+          # for and exists nowhere but this workspace: it goes out as a comment of its own, which
+          # every reader handles, since they take rounds from however many review comments there are.
+          # Streamed and slurped, not `--paginate --jq '[...]'`: that filter runs per page.
+          target=''
+          if gh api "repos/$REPO/issues/$PR_NUMBER/comments" --paginate --jq '.[]' > publish-comments.ndjson; then
+            newest=$(.github/scripts/review-rounds.sh latest < publish-comments.ndjson)
             if [ "$newest" -ge "$NEXT_SEQ" ]; then
               echo "::error::seq $newest was published while this run worked; expected $(( NEXT_SEQ - 1 )). Re-run /review."
               exit 1
             fi
+            # The review comment holding the newest round. Author-filtered like every other reader.
+            target=$(jq -rs '[.[] | select(.user.login == "github-actions[bot]" and .user.type == "Bot"
+                                         and (.body | startswith("<!-- claude-pr-review-bot:v1")))
+                              | {id, seq: ([.body | scan("(?m)^<!-- claude-pr-review-bot:v1 seq=([0-9]+)") | .[0] | tonumber] | max)}]
+                             | max_by(.seq) | .id // empty' publish-comments.ndjson)
           else
-            echo "::warning::could not check for a concurrent publish; publishing anyway"
+            echo "::warning::could not read the review comment; publishing this round as a new one"
           fi
 
-          gh pr comment "$PR_NUMBER" --repo "$REPO" --body-file review.md
+          # Appended to the review comment, so a PR carries one comment holding every round, each
+          # collapsed to its verdict line. `append` trims older rounds' detail blocks when the
+          # comment would pass GitHub's size limit, and exits 3 when even that is not enough — then
+          # this round starts a new comment, which later rounds append to.
+          code=0
+          if [ -n "$target" ]; then
+            jq -rs --argjson id "$target" '.[] | select(.id == $id) | .body' publish-comments.ndjson > review-comment.md
+            .github/scripts/review-rounds.sh append review-comment.md review.md > review-appended.md || code=$?
+          fi
+          if [ -n "$target" ] && [ "$code" = 0 ]; then
+            jq -Rs '{body: .}' < review-appended.md \
+              | gh api --method PATCH "repos/$REPO/issues/comments/$target" --input - > /dev/null
+          elif [ -z "$target" ] || [ "$code" = 3 ]; then
+            gh pr comment "$PR_NUMBER" --repo "$REPO" --body-file review.md
+          else
+            echo "::error::could not append the review to comment $target (exit $code)"
+            exit 1
+          fi
+
+          # An appended round notifies nobody, since GitHub notifies on new comments and not on edits.
+          # The reaction marks the request as answered where its author is looking.
+          gh api -X POST "repos/$REPO/issues/comments/$COMMENT_ID/reactions" -f content=rocket > /dev/null || true
 
           # A comment of its own per disputed finding and argument, so the choice can be made with one
           # reaction instead of a checkbox nothing could attribute. After the review and non-fatal: a

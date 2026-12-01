@@ -151,6 +151,9 @@ jobs:
       - name: Check the newest-review lookup
         run: .github/scripts/review-latest.sh --self-check
 
+      - name: Check the review round splitter and appender
+        run: .github/scripts/review-rounds.sh --self-check
+
       - name: Check the review decision tally
         run: .github/scripts/review-decisions.sh --self-check
 
