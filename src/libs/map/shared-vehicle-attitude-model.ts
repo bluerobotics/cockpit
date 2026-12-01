@@ -1,7 +1,7 @@
 import type { VehicleAttitudeRenderer } from '@/libs/map/vehicle-attitude-model'
 
-// The canvas overhangs the 64 px marker by 10% so the model reads a little larger than the vehicle pictures.
-const vehicleAttitudeModelSizePx = 64 * 1.1
+// The canvas overhangs the 64 px marker by 26.5% so the model reads larger than the vehicle pictures.
+const vehicleAttitudeModelSizePx = 64 * 1.265
 
 /**
  * A model loaded for every canvas showing it, so several maps share one download and one WebGL context.
