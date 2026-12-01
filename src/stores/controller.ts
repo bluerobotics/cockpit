@@ -10,6 +10,8 @@ import { useInteractionDialog } from '@/composables/interactionDialog'
 import { useBlueOsStorage } from '@/composables/settingsSyncer'
 import { openActionErrorSnackbar, openSnackbar } from '@/composables/snackbar'
 import { checkForOtherManualControlSources } from '@/libs/blueos'
+import { MavType } from '@/libs/connection/m2r/messages/mavlink2rest-enum'
+import { type VehicleFamilyMappingsRecord, mappingForVehicleFamily } from '@/libs/joystick/default-mappings'
 import {
   joystickCalibrationOptionsKey,
   joystickManager,
@@ -26,8 +28,9 @@ import {
 import { updateDataLakeFromJoystick } from '@/libs/joystick/protocols/data-lake'
 import { modifierKeyActions, otherAvailableActions } from '@/libs/joystick/protocols/other'
 import { settingsManager } from '@/libs/settings-management'
-import { isElectron, isEqual } from '@/libs/utils'
-import { isMappingBlank } from '@/migration/default-profile-importer'
+import { isElectron, isEqual, toPlain } from '@/libs/utils'
+import { getVehicleTypeFromMavType } from '@/libs/vehicle/ardupilot/common'
+import { cloneMapping, isMappingBlank } from '@/migration/default-profile-importer'
 import { legacyProtocolMappingsKey, migrateLegacyJoystickMapping } from '@/migration/profile-migrations'
 import {
   type GamepadToCockpitStdMapping,
@@ -109,6 +112,38 @@ export const useControllerStore = defineStore('controller', () => {
     enableForwarding.value = value
     updateForwardingPrevention()
   }
+  // The vehicle family the mapping in use was made for, and the mappings of the other families flown under these settings
+  // (a SITL changing frame, one BlueOS moved between vehicles), so switching family switches mapping and keeps its edits.
+  // Kept in one setting with the vehicle it was recorded on, so a vehicle whose settings lack it, or started from another
+  // vehicle's copy, never pairs that vehicle's family with this one's mapping.
+  const vehicleFamilyMappings = useBlueOsStorage<VehicleFamilyMappingsRecord | null>(
+    'cockpit-joystick-functions-mapping-vehicle-family',
+    null
+  )
+
+  /**
+   * Makes the mapping in use the one for a vehicle type's family, putting the current one away under its own family.
+   * @param {MavType} vehicleType - The vehicle type now connected
+   * @returns {boolean} Whether the mapping in use changed
+   */
+  const followVehicleType = (vehicleType: MavType): boolean => {
+    const family = getVehicleTypeFromMavType(vehicleType)
+    if (family === undefined) return false
+    const vehicleId = settingsManager.currentVehicleId
+    const stored = vehicleFamilyMappings.value ? toPlain(toRaw(vehicleFamilyMappings.value)) : null
+    const recorded = stored?.vehicleId === vehicleId ? stored : undefined
+    const { mapping, others, switched } = mappingForVehicleFamily(
+      cloneMapping(protocolMapping.value),
+      recorded?.family,
+      family,
+      recorded?.others ?? {}
+    )
+    const record: VehicleFamilyMappingsRecord = { vehicleId, family, others }
+    if (!isEqual(record, stored)) vehicleFamilyMappings.value = record
+    if (switched) protocolMapping.value = mapping
+    return switched
+  }
+
   const holdLastInputWhenWindowHidden = useBlueOsStorage('cockpit-hold-last-joystick-input-when-window-hidden', false)
   const autoAssignVehicleButtonFunctions = useBlueOsStorage('cockpit-auto-assign-vehicle-button-functions', true)
 
@@ -650,6 +685,7 @@ export const useControllerStore = defineStore('controller', () => {
     autoAssignVehicleButtonFunctions,
     joysticks,
     protocolMapping,
+    followVehicleType,
     cockpitStdMappings,
     availableAxesActions,
     availableButtonActions,

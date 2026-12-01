@@ -1408,6 +1408,7 @@ export const useMainVehicleStore = defineStore('main-vehicle', () => {
     firmwareType,
     vehicleType,
     subFrameConfig,
+    vehicleSettingsSynced,
     lastConnectedVehicleType,
     altitude,
     attitude,
