@@ -26,7 +26,12 @@ const propellerWindDownMs = 2000
 // Half the joystick preview's rate: at marker size the spin reads the same, for half the renders over an armed flight.
 const spinFrameIntervalMs = 1000 / 15
 
+// Below these the wheels are left still, so GPS and gyro noise on a parked rover does not keep them creeping.
+const minDrivingSpeed = 0.1
+const minTurningRate = (3 * Math.PI) / 180
+
 let attitude = { roll: 0, pitch: 0 }
+let motion = { speed: 0, yawRate: 0 }
 let armed = false
 let disarmedAt: number | undefined
 let frame: number | undefined
@@ -40,27 +45,42 @@ const propellerSpeedFactor = (now: number): number => {
 }
 
 const hasPropellers = (): boolean => [...pool.values()].some(({ renderer }) => renderer?.hasPropellers)
+const hasWheels = (): boolean => [...pool.values()].some(({ renderer }) => renderer?.hasWheels)
 
-// While the propellers turn the models keep being drawn, but only into markers on screen: an armed flight with every
-// marker panned away or behind another view costs no renders.
+// Wheels only roll under power: a disarmed rover being carried or towed reports a speed too.
+const isDriving = (): boolean => armed && (motion.speed !== 0 || motion.yawRate !== 0) && hasWheels()
+
+// While the propellers or wheels turn the models keep being drawn, but only into markers on screen: an armed flight
+// with every marker panned away or behind another view costs no renders.
 const drawAll = (now: number): void => {
   frame = undefined
   const speedFactor = propellerSpeedFactor(now)
-  const spinning = speedFactor > 0 && hasPropellers() && visibleCanvases.size > 0
-  if (spinning && lastSpin !== undefined && now - lastSpin < spinFrameIntervalMs) {
+  if (speedFactor === 0) disarmedAt = undefined
+  // With no marker on screen there is nothing to draw into, and the next drawn frame starts the motion afresh.
+  if (visibleCanvases.size === 0) {
+    lastSpin = undefined
+    return
+  }
+  const spinning = speedFactor > 0 && hasPropellers()
+  const driving = isDriving()
+  const moving = spinning || driving
+  if (moving && lastSpin !== undefined && now - lastSpin < spinFrameIntervalMs) {
     frame = requestAnimationFrame(drawAll)
     return
   }
-  const spinSeconds = spinning && lastSpin !== undefined ? ((now - lastSpin) / 1000) * speedFactor : 0
-  lastSpin = spinning ? now : undefined
-  if (speedFactor === 0) disarmedAt = undefined
+  // A stopped propeller has a speed factor of 0, so the spin needs no guard of its own.
+  const elapsedSeconds = lastSpin === undefined ? 0 : (now - lastSpin) / 1000
+  const spinSeconds = elapsedSeconds * speedFactor
+  const drivenSeconds = driving ? elapsedSeconds : 0
+  lastSpin = moving ? now : undefined
   pool.forEach(({ renderer, canvases }) => {
     const targets = [...canvases.keys()].filter((canvas) => visibleCanvases.has(canvas))
     if (targets.length === 0 || renderer === undefined) return
-    renderer.draw(attitude.roll, attitude.pitch, targets, spinSeconds)
+    const { roll, pitch } = attitude
+    renderer.draw(roll, pitch, targets, spinSeconds, motion.speed * drivenSeconds, motion.yawRate * drivenSeconds)
     targets.forEach((canvas) => (canvas.dataset.drawn = ''))
   })
-  if (spinning) frame = requestAnimationFrame(drawAll)
+  if (moving) frame = requestAnimationFrame(drawAll)
 }
 
 const scheduleDraw = (): void => {
@@ -107,6 +127,22 @@ export const setVehicleModelAttitude = (roll: number, pitch: number): void => {
   if (!changed) return
   attitude = { roll, pitch }
   scheduleDraw()
+}
+
+/**
+ * Sets how the vehicle is moving over the ground, which rolls the wheels of every model that has them while it is
+ * armed: both sides together for the speed, and against each other for the turn.
+ * @param {number} speed - Ground speed in metres per second.
+ * @param {number} yawRate - Turn rate in radians per second, positive to the right.
+ */
+export const setVehicleModelMotion = (speed: number, yawRate: number): void => {
+  // ponytail: ground speed carries no sign, so a rover reversing shows its wheels rolling forward; read the body-frame
+  // velocity instead if that ever matters.
+  motion = {
+    speed: Math.abs(speed) < minDrivingSpeed ? 0 : speed,
+    yawRate: Math.abs(yawRate) < minTurningRate ? 0 : yawRate,
+  }
+  if (isDriving()) scheduleDraw()
 }
 
 /**
@@ -166,5 +202,6 @@ export const attachVehicleModel = (
     lastSpin = undefined
     armed = false
     disarmedAt = undefined
+    motion = { speed: 0, yawRate: 0 }
   }
 }
