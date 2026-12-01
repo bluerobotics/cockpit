@@ -18,12 +18,13 @@ jobs:
   # The `if:` below is a cheap first pass, and it stays deliberately loose: an expression cannot
   # see past the first line of a body, so anchoring the command here rejected `/review` followed
   # by a newline — silently, since an unscheduled job posts nothing at all. `command` below is the
-  # real answer, read off the first line by a script that is unit-checked, and `/reviewing this now`
-  # stops there having spent only this job. There is no `author_association` filter: a leftover
+  # real answer, read by a script that is unit-checked — off the first line, or off a
+  # `/review round N` or `/allow-extra-reviews` line the comment gained, by creation or by an edit —
+  # and `/reviewing this now` stops there having spent only this job. There is no `author_association` filter: a leftover
   # `/review` is the same for every non-writer, org member or not. The permission lookup is the
   # real decision for `/resolve` and `/allow-extra-reviews` (write only). A `/review` from someone
-  # without write spends a leftover on this PR (they start with one). The leftover is a comment
-  # this job posts, same as a resolution, so it outlives the run. The gate lives in its own job on
+  # without write spends a leftover on this PR (they start with one). The leftover is recorded in
+  # the PR's quota comment, which this job keeps, so it outlives the run. The gate lives in its own job on
   # purpose: the job that runs the model reads an untrusted diff and an untrusted comments file,
   # and the gate that decides who may command this pipeline must not sit beside them. Only
   # `.github/scripts` is checked out here, and without credentials. The endpoint asks an
@@ -33,8 +34,8 @@ jobs:
   # as data and never a shell.
   #
   # This job is also where a `/resolve` is made durable, and where leftover `/review` spends and
-  # grants are banked. It records those as comments of its own and does not run the model: a
-  # `/review` later picks a resolution up. The acknowledging reaction lives here so a command
+  # grants are banked: a resolution as a comment of its own, spends, refusals and grants as records
+  # in the one quota comment. It does not run the model: a `/review` later picks a resolution up. The acknowledging reaction lives here so a command
   # waiting behind a 25-minute re-review still gets an immediate reply.
   authorize:
     name: Authorize
@@ -44,15 +45,18 @@ jobs:
       github.event.issue.state == 'open' &&
       (startsWith(github.event.comment.body, '/review') ||
        startsWith(github.event.comment.body, '/resolve') ||
-       startsWith(github.event.comment.body, '/allow-extra-reviews') ||
+       contains(github.event.comment.body, '/allow-extra-reviews') ||
        contains(github.event.comment.body, '/review round ')) &&
       github.event.comment.user.type != 'Bot'
-    # Leftover spend is a read-then-write of the comment ledger. Two `/review`s in flight would both
-    # see one left and both spend it. Queueing makes the second read what the first posted.
-    # Grants and `/resolve` are append-only, so they must not sit in that one-pending slot. Anything
-    # that is not a leftover `/review` gets its own group keyed on the comment id.
+    # Spends, refusals and grants all rewrite the one quota comment, a read-then-write: two writers
+    # in flight would each drop the other's record, and two `/review`s would both see one left.
+    # Queueing every command that can write it makes each read what the previous one wrote. Such a
+    # command is told apart by text alone, so a follow-up edit that adds no line queues too.
+    # ponytail: the group keeps one pending entry, so a third such command inside one gate run (a
+    # few seconds) drops the pending one, which then gets no `+1`; a per-PR lock if that happens.
+    # `/resolve` writes nothing shared and gets a group of its own.
     concurrency:
-      group: ${{ (startsWith(github.event.comment.body, '/review') || contains(github.event.comment.body, '/review round ')) && format('claude-pr-authorize-quota-{0}', github.event.issue.number) || format('claude-pr-authorize-once-{0}', github.event.comment.id) }}
+      group: ${{ (startsWith(github.event.comment.body, '/review') || contains(github.event.comment.body, '/review round ') || contains(github.event.comment.body, '/allow-extra-reviews')) && format('claude-pr-authorize-quota-{0}', github.event.issue.number) || format('claude-pr-authorize-once-{0}', github.event.comment.id) }}
       cancel-in-progress: false
     permissions:
       contents: write
@@ -90,13 +94,12 @@ jobs:
       # Fails closed for `/resolve` and `/allow-extra-reviews`: anything other than a definite
       # admin/write answer is a refusal. `/review` is the exception — a leftover on this PR is
       # enough. Write-required refusals get a `-1` on the command, not a comment: a comment
-      # there is how a stranger turns `/resolve` into unbounded watcher mail. Leftover spends,
-      # an exhausted leftover (once, as a notice so the consume's "0 left" does not hide it;
-      # later ones get a `-1`),
-      # and a failed permission lookup still comment, because those are the cases a real
+      # there is how a stranger turns `/resolve` into unbounded watcher mail. Spends, grants and
+      # an exhausted leftover are recorded in the quota comment, the last also with a `-1` on the
+      # request. A failed permission lookup still comments, because that is the case a real
       # contributor would otherwise see as the bot ignoring them.
-      # An exhausted leftover is not a failure: the notice is the answer, and the job succeeds with
-      # `command=none` so the model does not run.
+      # An exhausted leftover is not a failure: the quota comment is the answer, and the job
+      # succeeds with `command=none` so the model does not run.
       - name: Authorize the command
         id: gate
         if: steps.command.outputs.command != 'none'
@@ -110,7 +113,11 @@ jobs:
           COMMENT_AUTHOR: ${{ github.event.comment.user.login }}
           COMMENT_URL: ${{ github.event.comment.html_url }}
           COMMENT_ID: ${{ github.event.comment.id }}
+          COMMENT_UPDATED_AT: ${{ github.event.comment.updated_at }}
+          COMMENT_BODY_BEFORE: ${{ github.event.changes.body.from }}
+          COMMENT_ACTION: ${{ github.event.action }}
           ROUND: ${{ steps.command.outputs.round }}
+          GRANT: ${{ steps.command.outputs.grant }}
         run: |
           set -euo pipefail
           command="/$PARSED"
@@ -146,6 +153,37 @@ jobs:
               || echo "::warning::could not post the notice"
           }
 
+          # Adds one record to the PR's one quota comment, creating it on the first, and rewrites the
+          # count and history shown there. Every writer runs in the quota concurrency group, so the
+          # writes never overlap. The ref names this comment edit, so a re-run of the same event adds
+          # nothing, and the loop re-reads after writing to confirm the record landed.
+          REF="$COMMENT_ID@$COMMENT_UPDATED_AT"
+          record_quota() {
+            local op=$1 n=$2 attempt id start
+            for attempt in 1 2 3 4; do
+              gh api "repos/$REPO/issues/$PR_NUMBER/comments" --paginate --jq '.[]' > quota-comments.ndjson \
+                || return 1
+              if .github/scripts/review-quota.sh has "$REF" < quota-comments.ndjson; then
+                return 0
+              fi
+              [ "$attempt" -lt 4 ] || return 1
+              id=$(jq -rs '[.[] | select(.user.login == "github-actions[bot]" and .user.type == "Bot"
+                                         and (.body | startswith("<!-- claude-pr-review-quota:v1")))]
+                           | last | .id // empty' quota-comments.ndjson)
+              # Older PRs hold one quota comment per record; the history continues from what they left.
+              start=$(jq -c --arg id "$id" 'select((.id | tostring) != $id)' quota-comments.ndjson \
+                | .github/scripts/review-quota.sh remaining)
+              jq -rs --arg id "$id" '.[] | select((.id | tostring) == $id) | .body' quota-comments.ndjson \
+                | .github/scripts/review-quota.sh append "$op" "$n" "$ACTOR" "$REF" "$start" > quota.md
+              if [ -n "$id" ]; then
+                jq -Rs '{body: .}' < quota.md \
+                  | gh api --method PATCH "repos/$REPO/issues/comments/$id" --input - > /dev/null || return 1
+              else
+                gh pr comment "$PR_NUMBER" --repo "$REPO" --body-file quota.md > /dev/null || return 1
+              fi
+            done
+          }
+
           # A `/review round N` line answers round N, so it asks for a review only while N is the
           # newest round. An older one is a line left over from an earlier follow-up, and saying
           # nothing about it is right: the author did not ask for anything this time.
@@ -154,30 +192,34 @@ jobs:
             latest=$(.github/scripts/review-rounds.sh latest < all-comments.ndjson)
             if [ "$ROUND" != "$latest" ]; then
               echo "/review round $ROUND does not answer the latest round ($latest); ignoring it."
-              echo "command=none" >> "$GITHUB_OUTPUT"
-              exit 0
+              # A grant added in the same edit still counts, on its own.
+              if [ "$GRANT" != yes ]; then
+                echo "command=none" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+              PARSED=allow-extra-reviews
+              command=/allow-extra-reviews
+              GRANT=''
             fi
           fi
 
           case "$level" in
             admin | write)
-              if [ "$PARSED" = allow-extra-reviews ]; then
-                .github/scripts/review-command.sh grant.json
+              # A grant alone, or riding along a review or a resolution in the same comment: banked
+              # first, so a review asked for in the same breath already sees it.
+              if [ "$PARSED" = allow-extra-reviews ] || [ "$GRANT" = yes ]; then
+                .github/scripts/review-command.sh --grant grant.json
                 if [ "$(jq -r '.valid' grant.json)" != true ]; then
                   printf 'Could not read a count from that `/allow-extra-reviews`. Use `/allow-extra-reviews` or `/allow-extra-reviews N`.\n' \
                     | post_notice
-                  echo "command=none" >> "$GITHUB_OUTPUT"
-                  exit 0
+                  if [ "$PARSED" = allow-extra-reviews ]; then
+                    echo "command=none" >> "$GITHUB_OUTPUT"
+                    exit 0
+                  fi
+                else
+                  record_quota grant "$(jq -r '.n' grant.json)" \
+                    || { echo "::error::could not record the grant"; exit 1; }
                 fi
-                n=$(jq -r '.n' grant.json)
-                fetch_comments
-                after=$(( $(leftover) + n ))
-                {
-                  .github/scripts/review-quota.sh record grant "$n"
-                  printf 'Granted %s extra. This PR has %s left.\n' "$n" "$after"
-                } > grant.md
-                gh pr comment "$PR_NUMBER" --repo "$REPO" --body-file grant.md \
-                  || { echo "::error::could not record the grant"; exit 1; }
               fi
               echo "command=$PARSED" >> "$GITHUB_OUTPUT"
               ;;
@@ -195,52 +237,41 @@ jobs:
               fi
               fetch_comments
               left=$(leftover)
+              # Refused requests go in the quota comment's history next to the spends, and the request
+              # gets a `-1`; the comment already says how to get more.
               if [ "$left" -le 0 ]; then
-                if ! jq -se '[.[] | select(.user.login == "github-actions[bot]" and .user.type == "Bot"
-                      and (.body | startswith("<!-- claude-pr-review-notice:v1"))
-                      and (.body | contains("This PR has 0 left")))] | length > 0' \
-                    all-comments.ndjson >/dev/null; then
-                  {
-                    printf 'This PR has 0 left. '
-                    printf 'A maintainer can comment `/allow-extra-reviews` to grant more (default 3).\n'
-                  } | post_notice
-                else
-                  gh api -X POST "repos/$REPO/issues/comments/$COMMENT_ID/reactions" -f content='-1' || true
-                fi
+                record_quota refuse 0 || echo "::warning::could not record the refusal"
+                echo "refused=true" >> "$GITHUB_OUTPUT"
                 echo "command=none" >> "$GITHUB_OUTPUT"
                 exit 0
               fi
-              after=$(( left - 1 ))
               # ponytail: leftover is banked here before rereview; a queued rereview GitHub
               # drops (one pending slot) burns it. Refund the consume if that starts happening.
-              {
-                .github/scripts/review-quota.sh record consume
-                printf 'This PR has %s left. ' "$after"
-                printf 'A maintainer can comment `/allow-extra-reviews` to grant more (default 3).\n'
-              } > consume.md
-              gh pr comment "$PR_NUMBER" --repo "$REPO" --body-file consume.md \
+              record_quota consume 0 \
                 || { echo "::error::could not record the leftover spend"; exit 1; }
               echo "command=review" >> "$GITHUB_OUTPUT"
               ;;
           esac
 
+      # `+1` for an accepted command, `-1` for a leftover `/review` refused because none are left.
       - name: Acknowledge the command
-        if: steps.gate.conclusion == 'success' && steps.gate.outputs.command != 'none'
+        if: steps.gate.conclusion == 'success' && (steps.gate.outputs.command != 'none' || steps.gate.outputs.refused == 'true')
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
           COMMENT_ID: ${{ github.event.comment.id }}
+          REACTION: ${{ steps.gate.outputs.refused == 'true' && '-1' || '+1' }}
         run: |
           set -euo pipefail
           # A follow-up comment asks again by being edited, and a reaction can be held only once, so
-          # the bot's `+1` and `rocket` from the round before are taken off first: the `+1` then marks
+          # the bot's reactions from the round before are taken off first: the new one then marks
           # this request, and the `rocket` comes back only once this round is published.
           gh api "repos/$REPO/issues/comments/$COMMENT_ID/reactions" --paginate \
-            --jq '.[] | select(.user.login == "github-actions[bot]" and (.content == "+1" or .content == "rocket")) | .id' \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.content == "+1" or .content == "-1" or .content == "rocket")) | .id' \
             | while read -r id; do
                 gh api -X DELETE "repos/$REPO/issues/comments/$COMMENT_ID/reactions/$id" || true
               done || true
-          gh api -X POST "repos/$REPO/issues/comments/$COMMENT_ID/reactions" -f content='+1' || true
+          gh api -X POST "repos/$REPO/issues/comments/$COMMENT_ID/reactions" -f content="$REACTION" || true
 
       # Write access is proven at this point, which is the whole authority a resolution carries. The
       # record is a comment rather than a run artifact so it outlives this workflow: the next
