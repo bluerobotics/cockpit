@@ -22,6 +22,7 @@ import {
   propellersOf,
   rollWheels,
   roomEnvironment,
+  tetherNodeName,
   wheelsOf,
 } from '@/libs/vehicle/vehicle-model'
 
@@ -119,6 +120,9 @@ export const createVehicleAttitudeRenderer = async (
   const model = await loadModel(modelUrl)
   prepareMaterials(model)
   adjustMaterialsForMap(model)
+  // The tether trails past the frame the marker is sized to, so it would be cut off at the marker's edge.
+  const tether = model.getObjectByName(tetherNodeName)
+  if (tether) tether.visible = false
 
   const bounds = bodyBounds(model)
   model.position.sub(bounds.getCenter(new Vector3()))

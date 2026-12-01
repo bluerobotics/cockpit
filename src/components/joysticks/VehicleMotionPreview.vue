@@ -17,6 +17,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 import blueBoatModelUrl from '@/assets/vehicles/models/blueboat.glb?url'
 import blueRovModelUrl from '@/assets/vehicles/models/bluerov2.glb?url'
+import blueRovHeavyModelUrl from '@/assets/vehicles/models/bluerov2-heavy.glb?url'
 import quadcopterModelUrl from '@/assets/vehicles/models/quadcopter.glb?url'
 import roverModelUrl from '@/assets/vehicles/models/rover.glb?url'
 import { type VehicleMotion, vehicleMotionsOf } from '@/libs/joystick/stick-modes'
@@ -32,6 +33,10 @@ const props = defineProps<{
    * Whether a rover-class vehicle is a surface boat, which shares the class with ground rovers.
    */
   surfaceBoat?: boolean
+  /**
+   * Whether a sub is the six-thruster BlueROV2, which is otherwise shown as the BlueROV2 Heavy.
+   */
+  standardBlueRov?: boolean
 }>()
 
 /**
@@ -49,11 +54,12 @@ interface PreviewVehicle {
 }
 
 const previewVehicles: Partial<Record<VehicleType, PreviewVehicle>> = {
-  [VehicleType.Sub]: { name: 'BlueROV2', model: blueRovModelUrl },
+  [VehicleType.Sub]: { name: 'BlueROV2 Heavy', model: blueRovHeavyModelUrl },
   [VehicleType.Rover]: { name: t`Rover`, model: roverModelUrl },
   [VehicleType.Copter]: { name: 'UAV', model: quadcopterModelUrl },
 }
 const blueBoat: PreviewVehicle = { name: 'BlueBoat', model: blueBoatModelUrl }
+const blueRov: PreviewVehicle = { name: 'BlueROV2', model: blueRovModelUrl }
 
 const host = ref<HTMLElement>()
 const status = ref<'loading' | 'ready' | 'failed'>('loading')
@@ -63,6 +69,7 @@ let loadCount = 0
 const vehicle = computed(() => {
   if (props.vehicleType === undefined) return undefined
   if (props.vehicleType === VehicleType.Rover && props.surfaceBoat) return blueBoat
+  if (props.vehicleType === VehicleType.Sub && props.standardBlueRov) return blueRov
   return previewVehicles[props.vehicleType]
 })
 

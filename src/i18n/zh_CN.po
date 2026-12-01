@@ -693,8 +693,8 @@ msgid "3D ${ 0 }"
 msgstr ""
 
 #: src/views/ConfigurationMissionView.vue
-msgid "3D model with attitude and altitude (copters, rovers and boats)"
-msgstr "带姿态和高度的 3D 模型（多旋翼、地面车和船只）"
+msgid "3D model with attitude and altitude (subs, copters, rovers and boats)"
+msgstr "带姿态和高度的 3D 模型（潜水器、多旋翼、地面车和船只）"
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "4K Cam Low-Light ROV Camera"

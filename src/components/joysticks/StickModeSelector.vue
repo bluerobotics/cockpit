@@ -91,6 +91,7 @@
             class="my-4 flex-1"
             :vehicle-type="previewVehicleType"
             :surface-boat="isSurfaceBoat"
+            :standard-blue-rov="isStandardBlueRov(vehicleStore.subFrameConfig)"
           />
         </div>
 
@@ -142,6 +143,7 @@ import {
   vehicleMotionName,
 } from '@/libs/joystick/stick-modes'
 import { Type as VehicleType } from '@/libs/vehicle/vehicle'
+import { isStandardBlueRov } from '@/libs/vehicle/vehicle-marker'
 import { cloneMapping } from '@/migration/default-profile-importer'
 import { useAppInterfaceStore } from '@/stores/appInterface'
 import { useControllerStore } from '@/stores/controller'
