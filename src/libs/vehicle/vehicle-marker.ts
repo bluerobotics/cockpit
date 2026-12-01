@@ -8,6 +8,7 @@ import roverMarkerImage from '@/assets/rover-marker.avif'
 import blueBoatModelUrl from '@/assets/vehicles/models/blueboat.glb?url'
 import blueRovModelUrl from '@/assets/vehicles/models/bluerov2.glb?url'
 import blueRovHeavyModelUrl from '@/assets/vehicles/models/bluerov2-heavy.glb?url'
+import planeModelUrl from '@/assets/vehicles/models/plane.glb?url'
 import quadcopterModelUrl from '@/assets/vehicles/models/quadcopter.glb?url'
 import roverModelUrl from '@/assets/vehicles/models/rover.glb?url'
 import { MavType } from '@/libs/connection/m2r/messages/mavlink2rest-enum'
@@ -48,11 +49,12 @@ export const vehicleMarkerImageUrl = (vehicleType: MavType | undefined, subFrame
   return (vehicleClass && markerImageByVehicleType[vehicleClass]) ?? genericVehicleMarkerImage
 }
 
-// Subs, copters, rovers and boats are drawn as a 3D model on the map; every other vehicle keeps its picture.
+// Subs, copters, planes, rovers and boats are drawn as a 3D model on the map; every other vehicle keeps its picture.
 const modelUrlByVehicleType: Partial<Record<VehicleType, string>> = {
   [VehicleType.Sub]: blueRovHeavyModelUrl,
   [VehicleType.Copter]: quadcopterModelUrl,
   [VehicleType.Rover]: roverModelUrl,
+  [VehicleType.Plane]: planeModelUrl,
 }
 
 /**
@@ -68,6 +70,16 @@ export const vehicleModelUrl = (vehicleType: MavType | undefined, subFrame?: num
   if (vehicleClass === VehicleType.Sub && isStandardBlueRov(subFrame)) return blueRovModelUrl
   return vehicleClass && modelUrlByVehicleType[vehicleClass]
 }
+
+// A plane is mostly wing, which leaves its body slight at the size the other models are drawn at.
+const modelScaleByUrl: Record<string, number> = { [planeModelUrl]: 1.3 }
+
+/**
+ * How much larger than the standard marker size a 3D model is drawn on the map.
+ * @param {string} modelUrl - URL of the vehicle's glTF model.
+ * @returns {number} The scale factor, 1 for the standard size.
+ */
+export const vehicleModelScale = (modelUrl: string): number => modelScaleByUrl[modelUrl] ?? 1
 
 /**
  * Whether a vehicle type flies.
