@@ -27,7 +27,7 @@ export const disposeObject = (root: Object3D): void => {
   })
 }
 
-const enclosureOpacity = 0.35
+const enclosureOpacity = 0.18
 
 /**
  * Draws every part of a model solid except the acrylic of the enclosure and the light lenses, which read as see-through.
