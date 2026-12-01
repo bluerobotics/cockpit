@@ -1,3 +1,4 @@
+import { t } from 'ttag'
 import { v4 as uuid4 } from 'uuid'
 import { toRaw } from 'vue'
 
@@ -83,6 +84,7 @@ export const vehicleTypeName = (vehicleType: MavType): string => {
     [MavType.MAV_TYPE_SUBMARINE]: 'Submarine / ROV',
     [MavType.MAV_TYPE_SURFACE_BOAT]: 'Boat',
     [MavType.MAV_TYPE_QUADROTOR]: 'Aerial (MAV)',
+    [MavType.MAV_TYPE_GROUND_ROVER]: t`Ground rover`,
   }
   return names[vehicleType] ?? vehicleType
 }
