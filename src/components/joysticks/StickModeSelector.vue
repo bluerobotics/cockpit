@@ -86,7 +86,12 @@
             </p>
           </div>
 
-          <VehicleMotionPreview ref="motionPreview" class="my-4 flex-1" :vehicle-type="previewVehicleType" />
+          <VehicleMotionPreview
+            ref="motionPreview"
+            class="my-4 flex-1"
+            :vehicle-type="previewVehicleType"
+            :surface-boat="isSurfaceBoat"
+          />
         </div>
 
         <v-divider class="mx-10" />
@@ -124,6 +129,7 @@ import GlassModal from '@/components/GlassModal.vue'
 import StickDiagram from '@/components/joysticks/StickDiagram.vue'
 import VehicleMotionPreview from '@/components/joysticks/VehicleMotionPreview.vue'
 import { openSnackbar } from '@/composables/snackbar'
+import { MavType } from '@/libs/connection/m2r/messages/mavlink2rest-enum'
 import {
   type StickMode,
   detectStickMode,
@@ -163,6 +169,7 @@ const previewVehicleType = computed(() => {
   const type = vehicleType.value ?? VehicleType.Sub
   return [VehicleType.Sub, VehicleType.Rover, VehicleType.Copter].includes(type) ? type : undefined
 })
+const isSurfaceBoat = computed(() => vehicleStore.vehicleType === MavType.MAV_TYPE_SURFACE_BOAT)
 const motionPreview = ref<InstanceType<typeof VehicleMotionPreview>>()
 
 const isVisible = computed({

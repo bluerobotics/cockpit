@@ -51,10 +51,20 @@ const rightAxis = new Vector3(-1, 0, 0)
 
 const fieldOfViewDegrees = 35
 
-// At marker size the quadcopter's blue shell washes out against map imagery, and its black parts reflect the studio
+// At marker size a vehicle's blue shell washes out against map imagery, and its black parts reflect the studio
 // lighting enough to read as grey, so the marker darkens the shell and propellers and draws the black parts matte.
 const darkenedMaterials: Record<string, number> = { 'blue shell': 0.8, 'propeller grey': 0.3 }
-const matteBlackMaterials = new Set(['black hdpe', 'camera housing', 'carbon fiber', 'motor top', 'propeller grey'])
+const matteBlackMaterials = new Set([
+  'black anodized',
+  'black hdpe',
+  'black plastic',
+  'blackmetal',
+  'camera housing',
+  'carbon fiber',
+  'motor top',
+  'propeller grey',
+  'tire rubber',
+])
 
 const adjustMaterialsForMap = (model: Object3D): void => {
   const materials = new Set<Material>()
