@@ -28,6 +28,8 @@ export const disposeObject = (root: Object3D): void => {
 }
 
 const enclosureOpacity = 0.18
+// A plane's canopy is tinted well darker than an enclosure, so its bubble reads against the fuselage.
+const canopyOpacity = 0.44
 
 /**
  * Draws every part of a model solid except the acrylic of the enclosure and the light lenses, which read as see-through.
@@ -36,9 +38,11 @@ const enclosureOpacity = 0.18
 export const prepareMaterials = (model: Object3D): void => {
   model.traverse((object) => {
     materialsOf(object).forEach((material) => {
-      const acrylic = material.name.toLowerCase().includes('acrilic')
+      const name = material.name.toLowerCase()
+      const acrylic = name.includes('acrilic')
+      const clearOpacity = name.includes('canopy') ? canopyOpacity : enclosureOpacity
       material.transparent = acrylic
-      material.opacity = acrylic ? enclosureOpacity : 1
+      material.opacity = acrylic ? clearOpacity : 1
       material.depthWrite = !acrylic
     })
   })

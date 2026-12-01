@@ -100,12 +100,12 @@ const observeVisibility = (canvas: HTMLCanvasElement): void => {
 
 const failCanvases = (entry: PooledModel): void => [...entry.canvases.values()].forEach((onFailure) => onFailure())
 
-const load = async (modelUrl: string, entry: PooledModel): Promise<void> => {
+const load = async (modelUrl: string, entry: PooledModel, sizePx: number): Promise<void> => {
   try {
     const { createVehicleAttitudeRenderer } = await import('@/libs/map/vehicle-attitude-model')
     // A lost context is usually transient (a GPU reset, too many contexts), so unlike a failed load it is not
     // remembered, and the next map mount tries a fresh renderer.
-    const renderer = await createVehicleAttitudeRenderer(modelUrl, renderSizePx, () => failCanvases(entry))
+    const renderer = await createVehicleAttitudeRenderer(modelUrl, sizePx, () => failCanvases(entry))
     if (pool.get(modelUrl) !== entry) return renderer.dispose()
     entry.renderer = renderer
     scheduleDraw()
@@ -162,25 +162,30 @@ export const setVehicleModelArmed = (isArmed: boolean): void => {
  * @param {HTMLCanvasElement} canvas - Canvas to draw into; its pixel size is set here.
  * @param {string} modelUrl - URL of the vehicle's glTF model.
  * @param {() => void} onFailure - Called if the model cannot be drawn, so the caller can show something else.
+ * @param {number} scale - How much larger than the standard marker size the model is drawn, the same for every
+ * canvas showing that model.
  * @returns {() => void} Stops drawing into the canvas, releasing the model once no canvas shows it.
  */
 export const attachVehicleModel = (
   canvas: HTMLCanvasElement,
   modelUrl: string,
-  onFailure: () => void
+  onFailure: () => void,
+  scale = 1
 ): (() => void) => {
   if (failedModelUrls.has(modelUrl)) {
     onFailure()
     return () => undefined
   }
-  canvas.width = renderSizePx
-  canvas.height = renderSizePx
+  const sizePx = Math.round(renderSizePx * scale)
+  canvas.width = sizePx
+  canvas.height = sizePx
+  canvas.style.scale = String(scale)
 
   let entry = pool.get(modelUrl)
   if (entry === undefined) {
     entry = { canvases: new Map() }
     pool.set(modelUrl, entry)
-    load(modelUrl, entry)
+    load(modelUrl, entry, sizePx)
   }
   entry.canvases.set(canvas, onFailure)
   observeVisibility(canvas)
@@ -192,6 +197,7 @@ export const attachVehicleModel = (
     visibilityObserver?.unobserve(canvas)
     visibleCanvases.delete(canvas)
     delete canvas.dataset.drawn
+    canvas.style.scale = ''
     if (attached.canvases.size > 0) return
     attached.renderer?.dispose()
     if (pool.get(modelUrl) === attached) pool.delete(modelUrl)

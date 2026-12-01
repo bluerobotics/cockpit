@@ -12,7 +12,7 @@ import {
   setVehicleModelAttitude,
   setVehicleModelMotion,
 } from '@/libs/map/shared-vehicle-attitude-model'
-import { vehicleIconAttributes } from '@/libs/vehicle/vehicle-marker'
+import { vehicleIconAttributes, vehicleModelScale } from '@/libs/vehicle/vehicle-marker'
 import type { VehicleIconAppearance } from '@/types/mission'
 
 const VEHICLE_ICON_SIZE_PX = 64
@@ -153,10 +153,11 @@ export const useMapVehicleMarker = (
     const canvas = marker.value?.getElement()?.querySelector<HTMLCanvasElement>('.vehicle-attitude-model')
     const modelUrl = options.modelUrl()
     if (canvas && modelUrl !== undefined && showsModel()) {
-      detachModel = attachVehicleModel(canvas, modelUrl, () => {
+      const onFailure = (): void => {
         modelFailed = true
         updateModel()
-      })
+      }
+      detachModel = attachVehicleModel(canvas, modelUrl, onFailure, vehicleModelScale(modelUrl))
       setVehicleModelAttitude(radians(roll.value), radians(pitch.value))
       setVehicleModelArmed(options.isArmed() ?? false)
       setVehicleModelMotion(groundSpeedOf(), radians(yawRate.value))
