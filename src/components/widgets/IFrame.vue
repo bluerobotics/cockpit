@@ -312,7 +312,9 @@ const getInternalState = (): Record<string, any> => {
 
 const iframe_loaded = ref(false)
 const inputURL = ref(widget.value.options.source)
-const vehicleAddressFromDataLake = ref<string>('')
+// Read before the URL is watched, so mounting does not count as a change of URL.
+const initialVehicleAddress = getDataLakeVariableData('vehicle-address')
+const vehicleAddressFromDataLake = ref(typeof initialVehicleAddress === 'string' ? initialVehicleAddress : '')
 const lastUsedURL = ref<Record<string, string>>({
   usingVehicleAddressAsBase: '',
   notUsingVehicleAddressAsBase: '',
@@ -760,12 +762,6 @@ onBeforeMount((): void => {
     widget.value.size.height = collapsedHeaderHeightPx / windowHeight.value
   } else if (widget.value.options.isCollapsible) {
     lockedExpandDirection.value = computeDirectionFromPosition()
-  }
-
-  // Get initial vehicle address from data lake
-  const vehicleAddressData = getDataLakeVariableData('vehicle-address')
-  if (typeof vehicleAddressData === 'string') {
-    vehicleAddressFromDataLake.value = vehicleAddressData
   }
 
   // Listen to vehicle address changes
