@@ -10303,6 +10303,7 @@ msgid "Plan a mission and use “Save current mission” to add it to your libra
 msgstr "规划一个任务并使用“保存当前任务”将其添加到您的库中。"
 
 #: src/components/joysticks/VehicleMotionPreview.vue
+#: src/migration/default-profile-importer.ts
 msgid "Plane"
 msgstr ""
 
@@ -14855,6 +14856,10 @@ msgstr "用户名必须是小写。"
 #: src/components/VehicleDiscoveryDialog.vue
 msgid "VPN / overlay network"
 msgstr "VPN / 覆盖网络"
+
+#: src/migration/default-profile-importer.ts
+msgid "VTOL plane"
+msgstr ""
 
 #: src/components/configuration/CockpitSettingsManager.vue
 #: src/views/ToolsDataLakeView.vue

@@ -11133,6 +11133,7 @@ msgstr ""
 "biblioteca."
 
 #: src/components/joysticks/VehicleMotionPreview.vue
+#: src/migration/default-profile-importer.ts
 msgid "Plane"
 msgstr ""
 
@@ -16169,6 +16170,10 @@ msgstr "O nome de usuário deve estar em letras minúsculas."
 #: src/components/VehicleDiscoveryDialog.vue
 msgid "VPN / overlay network"
 msgstr "VPN / rede overlay"
+
+#: src/migration/default-profile-importer.ts
+msgid "VTOL plane"
+msgstr ""
 
 #: src/components/configuration/CockpitSettingsManager.vue
 #: src/views/ToolsDataLakeView.vue
