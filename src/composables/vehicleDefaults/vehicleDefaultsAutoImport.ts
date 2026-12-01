@@ -1,5 +1,5 @@
 import { t } from 'ttag'
-import { type Ref, onUnmounted } from 'vue'
+import { type Ref, onUnmounted, watch } from 'vue'
 
 import { useBlueOsStorage } from '@/composables/settingsSyncer'
 import { closeSnackbar, openSnackbar } from '@/composables/snackbar'
@@ -7,6 +7,7 @@ import {
   buildFreshViewsGroupFromDefault,
   buildReplacementMapping,
   evaluateDefaults,
+  vehicleTypeName,
 } from '@/migration/default-profile-importer'
 import { useAppInterfaceStore } from '@/stores/appInterface'
 import { useControllerStore } from '@/stores/controller'
@@ -41,8 +42,24 @@ export const useVehicleDefaultsAutoImport = (): void => {
   const defaultsHandled = useVehicleDefaultsHandledFlag()
   let offerId: number | undefined
 
+  // The mapping follows the vehicle type only once this vehicle's settings are read, or it would put away a mapping
+  // that is about to be replaced by the vehicle's own.
+  const followVehicleType = (): void => {
+    const vehicleType = mainVehicleStore.vehicleType
+    if (!mainVehicleStore.vehicleSettingsSynced || vehicleType === undefined) return
+    if (!controllerStore.followVehicleType(vehicleType)) return
+    const name = vehicleTypeName(vehicleType)
+    const vehicleName = name === vehicleType ? t`this vehicle` : name
+    openSnackbar({
+      message: t`Switched to the joystick mapping for ${vehicleName}.`,
+      variant: 'info',
+      duration: 5000,
+    })
+  }
+
   const handleSyncComplete = (): void => {
     try {
+      followVehicleType()
       if (defaultsHandled.value) return
 
       const vehicleType = mainVehicleStore.vehicleType
@@ -96,6 +113,9 @@ export const useVehicleDefaultsAutoImport = (): void => {
       console.error('Failed to evaluate vehicle defaults after sync.', error)
     }
   }
+
+  // A SITL changing frame, or a vehicle swapped behind the same BlueOS, reports a new type without a new sync.
+  watch(() => mainVehicleStore.vehicleType, followVehicleType)
 
   window.addEventListener('vehicle-sync-complete', handleSyncComplete)
   onUnmounted(() => {

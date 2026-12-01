@@ -12611,6 +12611,11 @@ msgstr "切换到飞行模式"
 msgid "Switch to Mission Planning mode"
 msgstr "切换到任务规划模式"
 
+#: src/composables/vehicleDefaults/vehicleDefaultsAutoImport.ts
+#, javascript-format
+msgid "Switched to the joystick mapping for ${ 0 }."
+msgstr ""
+
 #: src/views/ConfigurationUIView.vue
 msgid "System"
 msgstr "系统"
@@ -16114,6 +16119,7 @@ msgstr "此计算机的"
 
 #: src/components/vehicle-defaults/VehicleDefaultsJoystickMappingContent.vue
 #: src/components/vehicle-defaults/VehicleDefaultsViewsGroupContent.vue
+#: src/composables/vehicleDefaults/vehicleDefaultsAutoImport.ts
 msgid "this vehicle"
 msgstr "此设备"
 

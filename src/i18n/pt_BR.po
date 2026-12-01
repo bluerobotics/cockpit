@@ -13491,6 +13491,11 @@ msgstr "Mudar para o modo de voo"
 msgid "Switch to Mission Planning mode"
 msgstr "Mudar para o modo de planejamento de missão"
 
+#: src/composables/vehicleDefaults/vehicleDefaultsAutoImport.ts
+#, javascript-format
+msgid "Switched to the joystick mapping for ${ 0 }."
+msgstr ""
+
 #: src/views/ConfigurationUIView.vue
 msgid "System"
 msgstr "Sistema"
@@ -17431,6 +17436,7 @@ msgstr "deste computador"
 
 #: src/components/vehicle-defaults/VehicleDefaultsJoystickMappingContent.vue
 #: src/components/vehicle-defaults/VehicleDefaultsViewsGroupContent.vue
+#: src/composables/vehicleDefaults/vehicleDefaultsAutoImport.ts
 msgid "this vehicle"
 msgstr "este veículo"
 

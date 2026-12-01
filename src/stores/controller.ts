@@ -10,6 +10,8 @@ import { useInteractionDialog } from '@/composables/interactionDialog'
 import { useBlueOsStorage } from '@/composables/settingsSyncer'
 import { openActionErrorSnackbar, openSnackbar } from '@/composables/snackbar'
 import { checkForOtherManualControlSources } from '@/libs/blueos'
+import { MavType } from '@/libs/connection/m2r/messages/mavlink2rest-enum'
+import { type VehicleTypeMappings, mappingForVehicleType } from '@/libs/joystick/default-mappings'
 import {
   joystickCalibrationOptionsKey,
   joystickManager,
@@ -22,8 +24,8 @@ import { CockpitActionsFunction, executeActionCallback } from '@/libs/joystick/p
 import { updateDataLakeFromJoystick } from '@/libs/joystick/protocols/data-lake'
 import { modifierKeyActions, otherAvailableActions } from '@/libs/joystick/protocols/other'
 import { settingsManager } from '@/libs/settings-management'
-import { isElectron, isEqual } from '@/libs/utils'
-import { isMappingBlank } from '@/migration/default-profile-importer'
+import { isElectron, isEqual, toPlain } from '@/libs/utils'
+import { cloneMapping, isMappingBlank } from '@/migration/default-profile-importer'
 import { legacyProtocolMappingsKey, migrateLegacyJoystickMapping } from '@/migration/profile-migrations'
 import {
   type GamepadToCockpitStdMapping,
@@ -90,6 +92,36 @@ export const useControllerStore = defineStore('controller', () => {
     enableForwarding.value = value
     updateForwardingPrevention()
   }
+  // The vehicle type the mapping in use was made for, and the mappings of the other types flown under these settings (a
+  // SITL changing frame, one BlueOS moved between vehicles), so switching type switches mapping and keeps each one's edits.
+  const protocolMappingVehicleType = useBlueOsStorage<MavType | null>(
+    'cockpit-joystick-functions-mapping-vehicle-type',
+    null
+  )
+  const otherVehicleTypesMappings = useBlueOsStorage<VehicleTypeMappings>(
+    'cockpit-joystick-functions-mappings-by-vehicle-type',
+    {}
+  )
+
+  /**
+   * Makes the mapping in use the one for a vehicle type, putting the current one away under the type it was made for.
+   * @param {MavType} vehicleType - The vehicle type now connected
+   * @returns {boolean} Whether the mapping in use changed
+   */
+  const followVehicleType = (vehicleType: MavType): boolean => {
+    const storedOthers = toPlain(toRaw(otherVehicleTypesMappings.value))
+    const { mapping, others, switched } = mappingForVehicleType(
+      cloneMapping(protocolMapping.value),
+      protocolMappingVehicleType.value ?? undefined,
+      vehicleType,
+      storedOthers
+    )
+    if (protocolMappingVehicleType.value !== vehicleType) protocolMappingVehicleType.value = vehicleType
+    if (!isEqual(others, storedOthers)) otherVehicleTypesMappings.value = others
+    if (switched) protocolMapping.value = mapping
+    return switched
+  }
+
   const holdLastInputWhenWindowHidden = useBlueOsStorage('cockpit-hold-last-joystick-input-when-window-hidden', false)
   const autoAssignVehicleButtonFunctions = useBlueOsStorage('cockpit-auto-assign-vehicle-button-functions', true)
 
@@ -614,6 +646,7 @@ export const useControllerStore = defineStore('controller', () => {
     autoAssignVehicleButtonFunctions,
     joysticks,
     protocolMapping,
+    followVehicleType,
     cockpitStdMappings,
     availableAxesActions,
     availableButtonActions,
