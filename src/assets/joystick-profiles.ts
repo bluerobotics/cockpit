@@ -20,6 +20,8 @@ export const defaultMavMappingHash = 'dd654387-18fc-4674-89a6-4dc4d0bc8240'
 export const defaultProtocolMappingVehicleCorrespondency = {
   [MavType.MAV_TYPE_SUBMARINE]: defaultRovMappingHash,
   [MavType.MAV_TYPE_SURFACE_BOAT]: defaultBoatMappingHash,
+  // ArduRover reads the controller the same way whether it drives a boat or a ground rover.
+  [MavType.MAV_TYPE_GROUND_ROVER]: defaultBoatMappingHash,
   [MavType.MAV_TYPE_QUADROTOR]: defaultMavMappingHash,
 }
 

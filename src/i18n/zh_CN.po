@@ -6329,6 +6329,10 @@ msgstr "地面低于起点 ${ 0 }"
 msgid "Ground Rover"
 msgstr "地面漫游车"
 
+#: src/migration/default-profile-importer.ts
+msgid "Ground rover"
+msgstr "地面漫游车"
+
 #: src/libs/terrain/sources.ts
 msgid ""
 "Ground with trees and buildings, 30 m per sample worldwide; the sea reads "

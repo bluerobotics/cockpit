@@ -6780,6 +6780,10 @@ msgstr "Solo ${ 0 } abaixo do Home"
 msgid "Ground Rover"
 msgstr "Rover terrestre"
 
+#: src/migration/default-profile-importer.ts
+msgid "Ground rover"
+msgstr "Rover terrestre"
+
 #: src/libs/terrain/sources.ts
 msgid ""
 "Ground with trees and buildings, 30 m per sample worldwide; the sea reads "
