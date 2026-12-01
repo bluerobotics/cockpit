@@ -1,10 +1,8 @@
 import {
   type Material,
-  type Mesh,
   type MeshStandardMaterial,
   type Object3D,
   AmbientLight,
-  Box3,
   DirectionalLight,
   Group,
   PerspectiveCamera,
@@ -54,11 +52,9 @@ const rightAxis = new Vector3(-1, 0, 0)
 const fieldOfViewDegrees = 35
 
 // At marker size the quadcopter's blue shell washes out against map imagery, and its black parts reflect the studio
-// lighting enough to read as grey, so the marker darkens the shell and propellers and draws the black parts matte. Its
-// camera is left out, since from above it stretches the nose into a bottle neck.
+// lighting enough to read as grey, so the marker darkens the shell and propellers and draws the black parts matte.
 const darkenedMaterials: Record<string, number> = { 'blue shell': 0.8, 'propeller grey': 0.3 }
-const matteBlackMaterials = new Set(['black hdpe', 'carbon fiber', 'motor top', 'propeller grey'])
-const hiddenMaterials = new Set(['camera housing', 'camera lens'])
+const matteBlackMaterials = new Set(['black hdpe', 'camera housing', 'carbon fiber', 'motor top', 'propeller grey'])
 
 const adjustMaterialsForMap = (model: Object3D): void => {
   const materials = new Set<Material>()
@@ -68,30 +64,6 @@ const adjustMaterialsForMap = (model: Object3D): void => {
     const factor = darkenedMaterials[material.name]
     if (factor !== undefined) standard.color?.multiplyScalar(factor)
     if (matteBlackMaterials.has(material.name)) Object.assign(standard, { envMapIntensity: 0, roughness: 1 })
-    if (hiddenMaterials.has(material.name)) material.visible = false
-  })
-}
-
-// The quadcopter's GPS puck, mast and mount share materials with the frame, so they are cut out by where they sit:
-// on the centreline, behind the end of the body.
-const quadcopterNodeName = 'Quadcopter'
-const gpsAntennaBounds = new Box3(new Vector3(-0.025, 0.02, -0.175), new Vector3(0.025, 0.1, -0.1))
-
-const removeGpsAntenna = (model: Object3D): void => {
-  const vertex = new Vector3()
-  model.getObjectByName(quadcopterNodeName)?.traverse((object) => {
-    const geometry = (object as Partial<Mesh>).geometry
-    const index = geometry?.index
-    if (!geometry || !index) return
-    const position = geometry.getAttribute('position')
-    const inAntenna = (corner: number): boolean =>
-      gpsAntennaBounds.containsPoint(vertex.fromBufferAttribute(position, index.getX(corner)))
-    const kept: number[] = []
-    for (let corner = 0; corner < index.count; corner += 3) {
-      if (inAntenna(corner) && inAntenna(corner + 1) && inAntenna(corner + 2)) continue
-      kept.push(index.getX(corner), index.getX(corner + 1), index.getX(corner + 2))
-    }
-    if (kept.length < index.count) geometry.setIndex(kept)
   })
 }
 
@@ -122,7 +94,6 @@ export const createVehicleAttitudeRenderer = async (
   const model = await loadModel(modelUrl)
   prepareMaterials(model)
   adjustMaterialsForMap(model)
-  removeGpsAntenna(model)
 
   const bounds = bodyBounds(model)
   model.position.sub(bounds.getCenter(new Vector3()))
