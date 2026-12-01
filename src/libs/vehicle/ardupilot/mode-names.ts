@@ -96,6 +96,7 @@ export const defaultFlightModeNames: FlightModeNames = {
     QACRO: 'Q-Acro',
     THERMAL: 'Thermal',
     LOITER_ALT_QLAND: 'Loiter to Q-Land',
+    AUTOLAND: 'Autoland',
   },
 }
 
