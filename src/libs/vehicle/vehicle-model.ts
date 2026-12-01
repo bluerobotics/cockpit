@@ -45,7 +45,7 @@ export const prepareMaterials = (model: Object3D): void => {
 }
 
 // The BlueROV2 tether trails well behind the frame, so it is left out of the body the motions are scaled by.
-const tetherNodeName = 'BezierCurve012'
+export const tetherNodeName = 'BezierCurve012'
 
 /**
  * Bounds of a model's body, leaving the tether out.

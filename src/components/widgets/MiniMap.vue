@@ -314,7 +314,7 @@ const mapCenter = computed<WaypointCoordinates>(() => trackedPosition.value ?? [
 // show its heading against a north-up map. The north indicator does the inverse.
 const vehicleRotation = computed(() => (effectiveHeadingUp.value ? 0 : trackedHeading.value))
 const northRotation = computed(() => (effectiveHeadingUp.value ? -trackedHeading.value : 0))
-const vehicleImageUrl = computed(() => vehicleMarkerImageUrl(vehicleStore.vehicleType))
+const vehicleImageUrl = computed(() => vehicleMarkerImageUrl(vehicleStore.vehicleType, vehicleStore.subFrameConfig))
 const vehicleIconAttrs = computed(() => vehicleIconAttributes(missionStore.vehicleIconAppearance))
 
 // The built-in base maps plus every provider configured under Settings > Sources. Custom ones are selected by

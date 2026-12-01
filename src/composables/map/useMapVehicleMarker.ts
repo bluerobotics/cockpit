@@ -227,6 +227,15 @@ export const useMapVehicleMarker = (
 
   watch(() => options.iconAppearance(), applyIconAppearance, { deep: true })
 
+  // A sub's picture follows its frame, which can arrive after the marker was created.
+  watch(
+    () => options.iconUrl(),
+    (url) => {
+      const image = marker.value?.getElement()?.querySelector('img')
+      if (image) image.src = url
+    }
+  )
+
   watch([() => options.iconAppearance().style, () => options.modelUrl()], () => {
     modelFailed = false
     updateModel()
