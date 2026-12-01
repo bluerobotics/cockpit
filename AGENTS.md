@@ -216,6 +216,8 @@ When a `.plan.md` file is attached and the user asks you to implement the plan:
 
 ## Reacting to PR review comments
 
+To work through the review rounds of a PR the way the maintainers do — fixups, follow-up comment, asking the review bot for the next round — follow `.agents/skills/pr-review-catchup/SKILL.md`. It runs from any clone, a fork's included.
+
 When the user gives you a PR or review URL and asks you to address it:
 - Read the PR diff and the review with `gh`. Do not trust the review unconditionally — verify each point against the actual code.
 - For each point, decide `accept`, `reject`, or `needs-discussion`, and tell the user which.
