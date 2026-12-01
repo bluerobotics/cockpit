@@ -85,6 +85,10 @@ export const vehicleTypeName = (vehicleType: MavType): string => {
     [MavType.MAV_TYPE_SURFACE_BOAT]: 'Boat',
     [MavType.MAV_TYPE_QUADROTOR]: 'Aerial (MAV)',
     [MavType.MAV_TYPE_GROUND_ROVER]: t`Ground rover`,
+    [MavType.MAV_TYPE_FIXED_WING]: t`Plane`,
+    [MavType.MAV_TYPE_VTOL_TILTROTOR]: t`VTOL plane`,
+    [MavType.MAV_TYPE_VTOL_QUADROTOR]: t`VTOL plane`,
+    [MavType.MAV_TYPE_VTOL_DUOROTOR]: t`VTOL plane`,
   }
   return names[vehicleType] ?? vehicleType
 }

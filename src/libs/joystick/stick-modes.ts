@@ -2,6 +2,7 @@ import {
   cockpitStandardToProtocols,
   defaultBoatMappingHash,
   defaultMavMappingHash,
+  defaultPlaneMappingHash,
   defaultRovMappingHash,
 } from '@/assets/joystick-profiles'
 import { otherAvailableActions } from '@/libs/joystick/protocols/other'
@@ -60,6 +61,7 @@ const defaultProfileHashes: Partial<Record<VehicleType, string>> = {
   [VehicleType.Sub]: defaultRovMappingHash,
   [VehicleType.Copter]: defaultMavMappingHash,
   [VehicleType.Rover]: defaultBoatMappingHash,
+  [VehicleType.Plane]: defaultPlaneMappingHash,
 }
 
 // Span to fall back to with no vehicle to read one from. A sub and a drone take MANUAL_CONTROL.z as 0 to 1000 with 500

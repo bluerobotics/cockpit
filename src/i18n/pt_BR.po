@@ -10741,6 +10741,10 @@ msgstr ""
 "Planeje uma missão e use “Salvar missão atual” para adicioná-la à sua "
 "biblioteca."
 
+#: src/migration/default-profile-importer.ts
+msgid "Plane"
+msgstr ""
+
 #: src/components/sources/GnssDeviceDialog.vue
 msgid "Planned ID:"
 msgstr "ID planejado:"
@@ -15599,6 +15603,10 @@ msgstr "O nome de usuário deve estar em letras minúsculas."
 #: src/components/VehicleDiscoveryDialog.vue
 msgid "VPN / overlay network"
 msgstr "VPN / rede overlay"
+
+#: src/migration/default-profile-importer.ts
+msgid "VTOL plane"
+msgstr ""
 
 #: src/components/configuration/CockpitSettingsManager.vue
 #: src/views/ToolsDataLakeView.vue
