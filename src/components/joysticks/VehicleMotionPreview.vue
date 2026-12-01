@@ -18,6 +18,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import blueBoatModelUrl from '@/assets/vehicles/models/blueboat.glb?url'
 import blueRovModelUrl from '@/assets/vehicles/models/bluerov2.glb?url'
 import blueRovHeavyModelUrl from '@/assets/vehicles/models/bluerov2-heavy.glb?url'
+import planeModelUrl from '@/assets/vehicles/models/plane.glb?url'
 import quadcopterModelUrl from '@/assets/vehicles/models/quadcopter.glb?url'
 import roverModelUrl from '@/assets/vehicles/models/rover.glb?url'
 import { type VehicleMotion, vehicleMotionsOf } from '@/libs/joystick/stick-modes'
@@ -37,6 +38,10 @@ const props = defineProps<{
    * Whether a sub is the six-thruster BlueROV2, which is otherwise shown as the BlueROV2 Heavy.
    */
   standardBlueRov?: boolean
+  /**
+   * Where the throttle stick stands, from 0 to 1, for a vehicle whose propeller follows it.
+   */
+  throttle?: number
 }>()
 
 /**
@@ -57,6 +62,7 @@ const previewVehicles: Partial<Record<VehicleType, PreviewVehicle>> = {
   [VehicleType.Sub]: { name: 'BlueROV2 Heavy', model: blueRovHeavyModelUrl },
   [VehicleType.Rover]: { name: t`Rover`, model: roverModelUrl },
   [VehicleType.Copter]: { name: 'UAV', model: quadcopterModelUrl },
+  [VehicleType.Plane]: { name: t`Plane`, model: planeModelUrl },
 }
 const blueBoat: PreviewVehicle = { name: 'BlueBoat', model: blueBoatModelUrl }
 const blueRov: PreviewVehicle = { name: 'BlueROV2', model: blueRovModelUrl }
@@ -74,7 +80,8 @@ const vehicle = computed(() => {
 })
 
 const message = computed(() => {
-  if (vehicle.value === undefined) return t`The motion preview is available for submarines, boats, rovers and copters.`
+  if (vehicle.value === undefined)
+    return t`The motion preview is available for submarines, boats, rovers, copters and planes.`
   if (status.value === 'loading') return 'Loading the vehicle...'
   if (status.value === 'failed') return 'The vehicle could not be drawn on this device.'
   return undefined
@@ -93,6 +100,7 @@ const load = async (): Promise<void> => {
     const created = await createVehicleMotionPreview(host.value, target.model, vehicleMotionsOf(props.vehicleType))
     if (attempt !== loadCount) return created.dispose()
     preview = created
+    preview.setThrottle(props.throttle ?? 0.5)
     status.value = 'ready'
   } catch (error) {
     if (attempt !== loadCount) return
@@ -102,6 +110,10 @@ const load = async (): Promise<void> => {
 }
 
 watch(vehicle, load)
+watch(
+  () => props.throttle,
+  (level) => preview?.setThrottle(level ?? 0.5)
+)
 onMounted(load)
 
 onBeforeUnmount(() => {

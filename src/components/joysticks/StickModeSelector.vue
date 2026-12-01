@@ -92,6 +92,7 @@
             :vehicle-type="previewVehicleType"
             :surface-boat="isSurfaceBoat"
             :standard-blue-rov="isStandardBlueRov(vehicleStore.subFrameConfig)"
+            :throttle="throttleLevel"
           />
         </div>
 
@@ -169,7 +170,7 @@ const labelledVehicleType = computed(() => (showVehicleMotions.value ? vehicleTy
 // Offline there is no vehicle to read the motions from, so the preview stands in a sub, the vehicle most operators fly.
 const previewVehicleType = computed(() => {
   const type = vehicleType.value ?? VehicleType.Sub
-  return [VehicleType.Sub, VehicleType.Rover, VehicleType.Copter].includes(type) ? type : undefined
+  return [VehicleType.Sub, VehicleType.Rover, VehicleType.Copter, VehicleType.Plane].includes(type) ? type : undefined
 })
 const isSurfaceBoat = computed(() => vehicleStore.vehicleType === MavType.MAV_TYPE_SURFACE_BOAT)
 const motionPreview = ref<InstanceType<typeof VehicleMotionPreview>>()
@@ -217,6 +218,16 @@ const liveAxes = computed(
   () => modeOptions.value.find((option) => option.mode === selectedMode.value)?.axes ?? currentAxes.value
 )
 
+// The throttle is followed all the way along its travel, not played as a motion: bottom of the range is closed.
+const throttleLevel = computed(() => {
+  const slot = stickAxes
+    .flatMap((stick) => [stick.horizontal, stick.vertical])
+    .find((axis) => vehicleMotion(liveAxes.value[axis]?.action, previewVehicleType.value) === 'throttle')
+  const axis = slot === undefined ? undefined : liveAxes.value[slot]
+  if (slot === undefined || axis === undefined) return undefined
+  return (1 + axisDeflections.value[slot] * Math.sign(axis.max - axis.min)) / 2
+})
+
 const playMotion = (axis: JoystickAxisActionCorrespondency[number], deflection: number): void => {
   const motion = vehicleMotion(axis.action, previewVehicleType.value)
   if (motion !== undefined) motionPreview.value?.play(motion, motionDirection(axis, deflection))
@@ -245,7 +256,8 @@ watch(
         if (Math.abs(deflection) < stickPushThreshold || pushedAxes.has(slot)) return
         pushedAxes.add(slot)
         const axis = liveAxes.value[slot]
-        if (axis !== undefined) playMotion(axis, deflection)
+        if (axis === undefined || vehicleMotion(axis.action, previewVehicleType.value) === 'throttle') return
+        playMotion(axis, deflection)
       })
   }
 )

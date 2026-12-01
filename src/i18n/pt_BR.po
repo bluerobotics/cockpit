@@ -10838,6 +10838,10 @@ msgstr "Sonar de varredura Ping360"
 msgid "Pirate mode"
 msgstr "Modo pirata"
 
+#: src/libs/joystick/stick-modes.ts
+msgid "Pitch down/up"
+msgstr ""
+
 #: src/components/widgets/Attitude.vue
 #: src/components/widgets/VirtualHorizon.vue
 msgid "Pitch source"
@@ -10885,6 +10889,10 @@ msgid "Plan a mission and use “Save current mission” to add it to your libra
 msgstr ""
 "Planeje uma missão e use “Salvar missão atual” para adicioná-la à sua "
 "biblioteca."
+
+#: src/components/joysticks/VehicleMotionPreview.vue
+msgid "Plane"
+msgstr ""
 
 #: src/components/sources/GnssDeviceDialog.vue
 msgid "Planned ID:"
@@ -12056,6 +12064,10 @@ msgstr "Sobe acima da superfície da água a partir de ${ 0 }."
 #: src/libs/terrain/shallows-osm.ts
 msgid "Rock"
 msgstr "Rocha"
+
+#: src/libs/joystick/stick-modes.ts
+msgid "Roll left/right"
+msgstr ""
 
 #: src/components/widgets/Attitude.vue
 #: src/components/widgets/VirtualHorizon.vue
@@ -14178,7 +14190,9 @@ msgstr ""
 "depois GMRT, GEBCO e Tilezen no restante."
 
 #: src/components/joysticks/VehicleMotionPreview.vue
-msgid "The motion preview is available for submarines, boats, rovers and copters."
+msgid ""
+"The motion preview is available for submarines, boats, rovers, copters and "
+"planes."
 msgstr ""
 
 #: src/components/geofence/GeoFenceEditor.vue
@@ -14989,6 +15003,10 @@ msgid ""
 msgstr ""
 "Isso vai substituir a missão atual pela última enviada ao veículo. "
 "Continuar?"
+
+#: src/libs/joystick/stick-modes.ts
+msgid "Throttle"
+msgstr ""
 
 #: src/libs/terrain/shallows-osm.ts
 msgid "Tidal flat"

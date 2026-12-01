@@ -173,3 +173,38 @@ export const propellersOf = (model: Object3D): Propeller[] => {
   })
   return propellers
 }
+
+/**
+ * A hinged control surface of a plane.
+ */
+export interface ControlSurface {
+  /**
+   * Node holding the surface, with its origin on the hinge line and its X axis along it. Turning it about X swings
+   * the trailing edge up, or to the right for a rudder.
+   */
+  node: Object3D
+  /**
+   * Which control the surface belongs to.
+   */
+  kind: 'aileron' | 'elevator' | 'rudder'
+  /**
+   * 1 for a surface on the left side of the vehicle, -1 for one on the right, 0 for one on the centreline.
+   */
+  side: number
+}
+
+/**
+ * Finds the control surfaces of a model, which marks them with nodes named `aileron-left`, `aileron-right`,
+ * `elevator-left`, `elevator-right` and `rudder`.
+ * @param {Object3D} model - Loaded vehicle model.
+ * @returns {ControlSurface[]} Its control surfaces, empty when it has none.
+ */
+export const controlSurfacesOf = (model: Object3D): ControlSurface[] => {
+  const surfaces: ControlSurface[] = []
+  model.traverse((node) => {
+    const [, kind, side] = /^(aileron|elevator|rudder)(?:-(left|right))?$/.exec(node.name) ?? []
+    if (kind === undefined) return
+    surfaces.push({ node, kind: kind as ControlSurface['kind'], side: side === 'left' ? 1 : side === 'right' ? -1 : 0 })
+  })
+  return surfaces
+}
