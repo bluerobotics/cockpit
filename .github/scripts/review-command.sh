@@ -7,10 +7,17 @@
 # The ids are taken only from the leading run of them: a reason is free text and routinely cites
 # another finding ("same reasoning as 6.3"), which a scan of the whole line would silently close.
 #
-# Reads COMMENT_BODY, COMMENT_AUTHOR and COMMENT_URL from the environment rather than taking the body
-# as an argument, so a comment can never reach a shell as code.
+# A `/review round N` line anywhere in the body is also a `/review`, for the author who keeps all their
+# follow-ups in one comment and edits it each round: N is the round they answered, and the gate runs
+# the review only while N is still the latest one. On an edit (COMMENT_ACTION=edited) that line is the
+# only command read, and only when the edit added it (COMMENT_BODY_BEFORE is the body it replaced) —
+# fixing a typo in a comment must not re-run a review or re-issue a `/resolve`.
 #
-# Usage: review-command.sh --command          # prints `command=review|resolve|allow-extra-reviews|none`
+# Reads COMMENT_BODY, COMMENT_BODY_BEFORE, COMMENT_ACTION, COMMENT_AUTHOR and COMMENT_URL from the
+# environment rather than taking the body as an argument, so a comment can never reach a shell as code.
+#
+# Usage: review-command.sh --command          # prints `command=review|resolve|allow-extra-reviews|none`,
+#                                             # then `round=N` (empty unless a round line asked for it)
 #        review-command.sh <output-file>      # writes the /resolve or /allow-extra-reviews payload, or `{}`
 #        review-command.sh --self-check
 
@@ -52,7 +59,19 @@ parse_grant() {
   '
 }
 
+# The highest round named by a `/review round N` line in $1 and not in $2, or empty.
+round_of() {
+  jq -nr --arg now "${1-}" --arg before "${2-}" '
+    def rounds: [splits("\r?\n") | capture("^/review round (?<n>[0-9]+)\\s*$").n | tonumber];
+    ($before | rounds) as $old
+    | [($now | rounds)[] | select(. as $n | $old | index($n) | not)] | max // ""'
+}
+
 command_of() {
+  if [ "${COMMENT_ACTION-}" = edited ]; then
+    echo none
+    return
+  fi
   case $(first_line_of "${1-}") in
     '/review' | '/review '*) echo review ;;
     '/resolve' | '/resolve '*) echo resolve ;;
@@ -69,12 +88,26 @@ self_check() {
 
   check_command() {
     local body=$1 expected=$2 got
-    got=$(COMMENT_BODY=$body "$0" --command)
+    got=$(COMMENT_BODY=$body "$0" --command | head -1)
     if [ "$got" = "command=$expected" ]; then
       echo "  ok    [command] ${body//$'\n'/\\n}"
     else
       echo "  FAIL  [command] ${body//$'\n'/\\n}"
       echo "        expected command=$expected, got $got"
+      failures=$((failures + 1))
+    fi
+  }
+
+  # Expected is the command, then the round when there is one: `review 7`, `none`.
+  check_round() {
+    local action=$1 before=$2 body=$3 expected=$4 got
+    got=$(COMMENT_ACTION=$action COMMENT_BODY_BEFORE=$before COMMENT_BODY=$body "$0" --command \
+      | sed 's/^[a-z]*=//' | paste -sd' ' - | sed 's/ $//')
+    if [ "$got" = "$expected" ]; then
+      echo "  ok    [round]   $action ${body//$'\n'/\\n}"
+    else
+      echo "  FAIL  [round]   $action ${body//$'\n'/\\n}"
+      echo "        expected $expected, got $got"
       failures=$((failures + 1))
     fi
   }
@@ -126,6 +159,20 @@ self_check() {
   check_command 'just a normal comment' none
   check_command '' none
 
+  # The single-comment follow-up: the round line is the command, wherever it sits.
+  check_round created '' $'<details>\n<summary>Follow-up</summary>\n\n/review round 1\n</details>' 'review 1'
+  check_round created '' $'notes\n/review round 3   ' 'review 3'
+  check_round created '' $'notes\n/review round three' 'none'
+  check_round created '' $'notes\n  /review round 3' 'none'
+  check_round created '' $'/review\n/review round 2' 'review 2'
+  check_round edited $'r1\n/review round 1' $'r1\n/review round 1\n\nr2\n/review round 2' 'review 2'
+  check_round edited $'r1\r\n/review round 1' $'r1\r\n/review round 1\r\n\r\nr2\r\n/review round 2' 'review 2'
+  check_round edited '' $'r1\n/review round 1' 'none'
+  # An edit that adds no round line is no command at all — not even when line 1 is one.
+  check_round edited $'r1\n/review round 1' $'r1 fixed typo\n/review round 1' 'none'
+  check_round edited '/review' $'/review\nmore context' 'none'
+  check_round edited '/resolve 1.1 ok' '/resolve 1.1 ok, and 1.2' 'none'
+
   check_resolve '/resolve 1.1 accepted the scoping argument' \
     '{"ids":["1.1"],"reason":"accepted the scoping argument"}'
   check_resolve '/resolve 6.1, 6.3 both deliberate' \
@@ -165,7 +212,22 @@ case "${1:-}" in
     self_check
     ;;
   --command)
-    echo "command=$(command_of "${COMMENT_BODY-}")"
+    # GitHub never stores an empty body, so an edit without the one it replaced is an event that
+    # lost it; diffing against nothing would replay every command line the comment holds.
+    if [ "${COMMENT_ACTION-}" = edited ] && [ -z "${COMMENT_BODY_BEFORE-}" ]; then
+      echo "command=none"
+      echo "round="
+      exit 0
+    fi
+    command=$(command_of "${COMMENT_BODY-}")
+    round=$(round_of "${COMMENT_BODY-}" "${COMMENT_BODY_BEFORE-}")
+    if [ -n "$round" ] && [ "$command" != resolve ] && [ "$command" != allow-extra-reviews ]; then
+      command=review
+    else
+      round=''
+    fi
+    echo "command=$command"
+    echo "round=$round"
     ;;
   '')
     echo 'usage: review-command.sh --command | <output-file> | --self-check' >&2
