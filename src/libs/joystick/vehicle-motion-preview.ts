@@ -23,7 +23,9 @@ import {
   materialsOf,
   prepareMaterials,
   propellersOf,
+  rollWheels,
   roomEnvironment,
+  wheelsOf,
 } from '@/libs/vehicle/vehicle-model'
 
 /**
@@ -217,6 +219,9 @@ export const createVehicleMotionPreview = async (
 
   // Propellers keep turning while the vehicle rests, so a model that has them keeps being drawn.
   const propellers = propellersOf(model)
+  // Wheels roll by however far the pose moved since the last frame, so they turn back as the vehicle returns to rest.
+  const wheels = wheelsOf(model)
+  let wheelPose = { surge: 0, yaw: 0 }
 
   const tick = (now: number): void => {
     animations = animations.filter((animation) => now - animation.start < motionDurationMs)
@@ -232,6 +237,9 @@ export const createVehicleMotionPreview = async (
       offsets[motion] = (offsets[motion] ?? 0) + direction * pulse
     })
     poseMatrix(size, offsets).decompose(pivot.position, pivot.quaternion, pivot.scale)
+    const pose = { surge: size.z * offsetOf(offsets, 'surge'), yaw: rotationAmplitude * offsetOf(offsets, 'yaw') }
+    rollWheels(wheels, pose.surge - wheelPose.surge, pose.yaw - wheelPose.yaw)
+    wheelPose = pose
     const elapsedSeconds = lastTick === undefined ? 0 : (now - lastTick) / 1000
     const speed = idlePropellerSpeed * (animations.length > 0 ? commandedPropellerSpeedFactor : 1)
     propellers.forEach(({ node, spin }) => node.rotateY(spin * speed * elapsedSeconds))

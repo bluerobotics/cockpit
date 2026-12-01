@@ -20,7 +20,9 @@ import {
   materialsOf,
   prepareMaterials,
   propellersOf,
+  rollWheels,
   roomEnvironment,
+  wheelsOf,
 } from '@/libs/vehicle/vehicle-model'
 
 /**
@@ -33,12 +35,25 @@ export interface VehicleAttitudeRenderer {
    * @param {number} pitch - Pitch in radians, positive with the nose up.
    * @param {Iterable<HTMLCanvasElement>} targets - Canvases the frame is copied into, scaled to their size.
    * @param {number} spinSeconds - Time the propellers turn for since the last frame, 0 to leave them still.
+   * @param {number} forward - Distance driven forward since the last frame, in metres, which rolls the wheels.
+   * @param {number} turnRight - Angle turned to the right since the last frame, in radians.
    */
-  draw: (roll: number, pitch: number, targets: Iterable<HTMLCanvasElement>, spinSeconds: number) => void
+  draw: (
+    roll: number,
+    pitch: number,
+    targets: Iterable<HTMLCanvasElement>,
+    spinSeconds: number,
+    forward: number,
+    turnRight: number
+  ) => void
   /**
    * Whether the model has propellers to spin.
    */
   hasPropellers: boolean
+  /**
+   * Whether the model has wheels to roll.
+   */
+  hasWheels: boolean
   /**
    * Releases the renderer and every GPU resource the vehicle holds.
    */
@@ -111,6 +126,7 @@ export const createVehicleAttitudeRenderer = async (
   const radius = size.length() / 2
 
   const propellers = propellersOf(model)
+  const wheels = wheelsOf(model)
   const pivot = new Group().add(model)
   // Lit mostly from above, so a tilted vehicle shows a bright side rising towards the camera and a darker one sinking.
   const sun = new DirectionalLight(0xffffff, 2)
@@ -137,8 +153,10 @@ export const createVehicleAttitudeRenderer = async (
 
   return {
     hasPropellers: propellers.length > 0,
-    draw: (roll, pitch, targets, spinSeconds) => {
+    hasWheels: wheels.length > 0,
+    draw: (roll, pitch, targets, spinSeconds, forward, turnRight) => {
       propellers.forEach(({ node, spin }) => node.rotateY(spin * idlePropellerSpeed * spinSeconds))
+      rollWheels(wheels, forward, turnRight)
       pivot.quaternion.copy(attitudeQuaternion(roll, pitch))
       renderer.render(scene, camera)
       for (const target of targets) {

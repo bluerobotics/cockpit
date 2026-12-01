@@ -1,4 +1,4 @@
-import { type Material, type Object3D, type WebGLRenderer, Box3, Mesh, PMREMGenerator, Texture } from 'three'
+import { type Material, type Object3D, type WebGLRenderer, Box3, Mesh, PMREMGenerator, Texture, Vector3 } from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import dracoWasmUrl from 'three/examples/jsm/libs/draco/gltf/draco_decoder.wasm?url'
 import dracoWrapperUrl from 'three/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js?url'
@@ -90,6 +90,55 @@ export const roomEnvironment = (renderer: WebGLRenderer): Texture => {
   room.dispose()
   pmrem.dispose()
   return texture
+}
+
+/**
+ * A wheel of the model, rolling about its axle.
+ */
+export interface Wheel {
+  /**
+   * Node holding the wheel, with its origin on the hub and its X axis along the axle.
+   */
+  node: Object3D
+  /**
+   * 1 for a wheel on the left side of the vehicle, -1 for one on the right.
+   */
+  side: number
+  /**
+   * Rolling radius, in model units.
+   */
+  radius: number
+  /**
+   * Distance from the centreline to the wheel, in model units.
+   */
+  halfTrack: number
+}
+
+/**
+ * Finds the wheels of a model, which marks them with nodes named `wheel-left-*` or `wheel-right-*`.
+ * @param {Object3D} model - Loaded vehicle model.
+ * @returns {Wheel[]} Its wheels, empty when it has none.
+ */
+export const wheelsOf = (model: Object3D): Wheel[] => {
+  const wheels: Wheel[] = []
+  model.traverse((node) => {
+    const side = /^wheel-(left|right)-/.exec(node.name)?.[1]
+    if (side === undefined) return
+    const radius = new Box3().setFromObject(node).getSize(new Vector3()).y / 2
+    wheels.push({ node, side: side === 'left' ? 1 : -1, radius, halfTrack: Math.abs(node.position.x) })
+  })
+  return wheels
+}
+
+/**
+ * Rolls the wheels of a differential-drive vehicle by a movement: both sides together to go forward, and against each
+ * other to turn, the inner side running backwards.
+ * @param {Wheel[]} wheels - Wheels to roll.
+ * @param {number} forward - Distance moved forward, in model units.
+ * @param {number} turnRight - Angle turned to the right, in radians.
+ */
+export const rollWheels = (wheels: Wheel[], forward: number, turnRight: number): void => {
+  wheels.forEach(({ node, side, radius, halfTrack }) => node.rotateX((forward + side * turnRight * halfTrack) / radius))
 }
 
 /**
