@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=utf-8\n"
 "Language: pt_BR\n"
+"Content-Type: text/plain; charset=utf-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: src/components/map/CustomTileProvidersManager.vue
@@ -107,6 +107,8 @@ msgstr "${ 0 } (terreno medido)"
 #, javascript-format
 msgid "${ 0 } Pick another one or \"${ 1 }\" in the survey sensor settings."
 msgstr ""
+"${ 0 } Escolha outro ou \"${ 1 }\" nas configurações dos sensores de "
+"levantamento."
 
 #: src/components/widgets/IFrame.vue
 #, javascript-format
@@ -135,7 +137,7 @@ msgstr "${ 0 } já existem aqui e serão substituídos."
 #: src/composables/map/useMapMeasure.ts
 #, javascript-format
 msgid "${ 0 } at ${ 1 }"
-msgstr ""
+msgstr "${ 0 } a ${ 1 }"
 
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 #, javascript-format
@@ -462,7 +464,8 @@ msgstr "${ 0 } satélites"
 #, javascript-format
 msgid "${ 0 } selected"
 msgid_plural "${ 0 } selected"
-msgstr[0] ""
+msgstr[0] "${ 0 } selecionado"
+msgstr[1] "${ 0 } selecionados"
 
 #: src/components/recipes/RecipeDialog.vue
 #, javascript-format
@@ -516,7 +519,7 @@ msgstr "${ 0 } blocos, ${ 1 } MB"
 #: src/components/terrain/TerrainSurveyPanel.vue
 #, javascript-format
 msgid "${ 0 } to ${ 1 } cm per pixel, flying ${ 2 } to ${ 3 } m over the ground."
-msgstr ""
+msgstr "${ 0 } a ${ 1 } cm por pixel, voando de ${ 2 } a ${ 3 } m sobre o solo."
 
 #: src/components/terrain/TerrainLibrarySection.vue
 #, javascript-format
@@ -670,22 +673,22 @@ msgstr ""
 #: src/components/terrain/TerrainSurveyPanel.vue
 #, javascript-format
 msgid "${ 0 }, ${ 1 } m range, ${ 2 }% overlap"
-msgstr ""
+msgstr "${ 0 }, alcance de ${ 1 } m, ${ 2 }% de sobreposição"
 
 #: src/components/terrain/TerrainSurveyPanel.vue
 #, javascript-format
 msgid "${ 0 }, lines ${ 1 } m apart"
-msgstr ""
+msgstr "${ 0 }, linhas a ${ 1 } m de distância"
 
 #: src/components/terrain/TerrainSurveyPanel.vue
 #, javascript-format
 msgid "${ 0 }, spaced for the sensor"
-msgstr ""
+msgstr "${ 0 }, espaçados para o sensor"
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 #, javascript-format
 msgid "${ 0 }: no mount."
-msgstr ""
+msgstr "${ 0 }: sem montagem."
 
 #: src/composables/menuRouting.ts
 #, javascript-format
@@ -773,7 +776,7 @@ msgstr "Inicialização do aplicativo 3-4x mais lenta"
 #: src/composables/map/useMapMeasure.ts
 #, javascript-format
 msgid "3D ${ 0 }"
-msgstr ""
+msgstr "3D ${ 0 }"
 
 #: src/views/ConfigurationMissionView.vue
 msgid "3D model with attitude and altitude (copters and boats)"
@@ -781,7 +784,7 @@ msgstr "Modelo 3D com atitude e altitude (multirrotores e barcos)"
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "4K Cam Low-Light ROV Camera"
-msgstr ""
+msgstr "4K Cam Low-Light ROV Camera"
 
 #: src/components/MavlinkDumpViewer.vue
 msgid "@ cursor:"
@@ -857,6 +860,9 @@ msgid ""
 "arguments, and its top-level names stay local, so inline handlers in the "
 "HTML cannot call its functions"
 msgstr ""
+"Um script executado em seu próprio escopo recebe root (o body da página) e "
+"cockpit como argumentos, e seus nomes de nível superior ficam locais, então "
+"os handlers inline do HTML não conseguem chamar as funções dele"
 
 #: src/components/blueos-cloud/BlueOsCloudLoginDialog.vue
 msgid "A short verification code will be displayed."
@@ -891,6 +897,8 @@ msgid ""
 "A voice recording is ongoing. Stop it before closing Cockpit, so it is "
 "saved in full."
 msgstr ""
+"Há uma gravação de voz em andamento. Pare-a antes de fechar o Cockpit para "
+"que ela seja salva por completo."
 
 #: src/components/mission-planning/WaypointConfigPanel.vue
 msgid "A waypoint must keep a MAV_CMD_NAV_WAYPOINT command"
@@ -902,6 +910,10 @@ msgid ""
 "the user may change, and can register callbacks only for actions it added. "
 "Refused requests are reported in a notification"
 msgstr ""
+"Um widget só pode alterar e excluir as próprias variáveis do data lake e as "
+"que o usuário pode alterar, e só pode registrar callbacks para as ações que "
+"ele mesmo adicionou. Solicitações recusadas são informadas em uma "
+"notificação"
 
 #: src/components/configuration/McpSettings.vue
 msgid "AI agent access"
@@ -1182,6 +1194,8 @@ msgid ""
 "Add the voice recorder mini-widget to a view and press its microphone "
 "button."
 msgstr ""
+"Adicione o mini-widget de gravador de voz a uma visualização e pressione o "
+"botão de microfone dele."
 
 #: src/views/ConfigurationDiyWidgetsView.vue
 msgid "Add to the current view"
@@ -1641,6 +1655,8 @@ msgstr ""
 #: src/stores/controller.ts
 msgid "Another ground control station is sending joystick commands to this vehicle."
 msgstr ""
+"Outra estação de controle em solo está enviando comandos de joystick para "
+"este veículo."
 
 #: src/composables/terrain/useTerrainDock.ts
 msgid "Answer terrain requests"
@@ -1816,10 +1832,12 @@ msgstr "Área"
 #: src/components/MapMeasureControl.vue
 msgid "Area and perimeter: click corners, then the check mark to keep it"
 msgstr ""
+"Área e perímetro: clique nos cantos e depois na marca de verificação para "
+"mantê-los"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Area too large"
-msgstr ""
+msgstr "Área grande demais"
 
 #: src/views/ConfigurationUIView.vue
 msgid "Areas under 1 nmi²"
@@ -1891,7 +1909,7 @@ msgstr "Atribuir como Shift"
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "Assumed depth"
-msgstr ""
+msgstr "Profundidade presumida"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid ""
@@ -1934,7 +1952,7 @@ msgstr "Atribuição (opcional)"
 
 #: src/components/VideoLibraryModal.vue
 msgid "Audio"
-msgstr ""
+msgstr "Áudio"
 
 #: src/libs/terrain/bathymetry.ts
 msgid "AusBathyTopo"
@@ -2070,7 +2088,7 @@ msgstr "Mapeamento de eixos"
 
 #: src/components/MapMeasureControl.vue
 msgid "Axolotl pink"
-msgstr ""
+msgstr "Rosa axolote"
 
 #: src/components/BaseStationGnssSetupDialog.vue
 #: src/components/MainMenu.vue
@@ -2120,7 +2138,7 @@ msgstr "Cor base"
 
 #: src/components/map/MapLayerSelector.vue
 msgid "Base map"
-msgstr ""
+msgstr "Mapa base"
 
 #: src/components/BaseStationConfigPanel.vue
 #: src/components/BaseStationContextPopup.vue
@@ -2210,7 +2228,7 @@ msgstr "Cuidado ao excluir usuários do veículo - este processo não pode ser d
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "Beam across the track"
-msgstr ""
+msgstr "Feixe transversal ao trajeto"
 
 #: src/components/BaseStationConfigPanel.vue
 msgid "Beamwidth (°)"
@@ -2253,7 +2271,7 @@ msgstr "Taxa de bits"
 
 #: src/components/MapMeasureControl.vue
 msgid "Blue"
-msgstr ""
+msgstr "Azul"
 
 #: src/components/BaseStationConfigPanel.vue
 msgid "BlueBoat antenna mast information"
@@ -2467,11 +2485,11 @@ msgstr "Câmera"
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "Camera Tilt System at its 63° down limit"
-msgstr ""
+msgstr "Camera Tilt System no limite de 63° para baixo"
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "Camera Tilt System, tilted straight down"
-msgstr ""
+msgstr "Camera Tilt System, inclinado direto para baixo"
 
 #: src/components/mini-widgets/CameraGimbalControl.vue
 #, javascript-format
@@ -2489,11 +2507,11 @@ msgstr "Controles da câmera e gimbal"
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "Camera focal length"
-msgstr ""
+msgstr "Distância focal da câmera"
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "Camera sensor width"
-msgstr ""
+msgstr "Largura do sensor da câmera"
 
 #: src/components/CameraReplacementDialog.vue
 msgid "Camera stream change detected"
@@ -2504,6 +2522,8 @@ msgid ""
 "Camera used to judge photo survey resolution and overlap, and that marine "
 "surveys can be re-spaced for."
 msgstr ""
+"Câmera usada para avaliar a resolução e a sobreposição de levantamentos "
+"fotográficos, e para a qual os levantamentos marinhos podem ser reespaçados."
 
 #: src/components/widgets/Attitude.vue
 msgid "Camera vertical FOV"
@@ -2673,7 +2693,7 @@ msgstr "Não é possível iniciar a gravação."
 
 #: src/composables/useVoiceRecorder.ts
 msgid "Cannot start voice recording"
-msgstr ""
+msgstr "Não é possível iniciar a gravação de voz"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Cap the height above the ground at"
@@ -2738,23 +2758,23 @@ msgstr ""
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "Cerulean Omniscan 450 FS"
-msgstr ""
+msgstr "Cerulean Omniscan 450 FS"
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "Cerulean Omniscan 450 SS, pair"
-msgstr ""
+msgstr "Cerulean Omniscan 450 SS, par"
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "Cerulean Omniscan 450 SS, port only"
-msgstr ""
+msgstr "Cerulean Omniscan 450 SS, somente bombordo"
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "Cerulean Omniscan 450 SS, starboard only"
-msgstr ""
+msgstr "Cerulean Omniscan 450 SS, somente boreste"
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "Cerulean Surveyor 240-16 multibeam"
-msgstr ""
+msgstr "Cerulean Surveyor 240-16 multifeixe"
 
 #: src/components/mini-widgets/ChangeAltitudeCommander.vue
 msgid "Change Alt"
@@ -2784,7 +2804,7 @@ msgstr "Feição cartografada"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Check anyway"
-msgstr ""
+msgstr "Verificar mesmo assim"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Check failed"
@@ -2839,7 +2859,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainSurveyPanel.vue
 msgid "Checks each survey of the mission against the terrain under it."
-msgstr ""
+msgstr "Verifica cada levantamento da missão em relação ao terreno sob ele."
 
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
@@ -2876,7 +2896,7 @@ msgstr "Escolher arquivo de receita"
 
 #: src/stores/mission.ts
 msgid "Choose user"
-msgstr ""
+msgstr "Escolher usuário"
 
 #: src/views/ConfigurationVideoView.vue
 msgid ""
@@ -2975,7 +2995,7 @@ msgstr "Limpar o terreno medido?"
 
 #: src/components/MapMeasureControl.vue
 msgid "Clear the measurements and flags"
-msgstr ""
+msgstr "Limpar as medições e as marcações"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Clear the stored terrain?"
@@ -3200,7 +3220,7 @@ msgstr "Fechar as configurações do minimapa"
 
 #: src/components/MeasureProfilePanel.vue
 msgid "Close the profile"
-msgstr ""
+msgstr "Fechar o perfil"
 
 #: src/composables/go2rtc.ts
 msgid "Closed"
@@ -3716,7 +3736,7 @@ msgstr "Console"
 
 #: src/components/terrain/TerrainSurveyPanel.vue
 msgid "Constant image scale:"
-msgstr ""
+msgstr "Escala de imagem constante:"
 
 #: src/components/widgets/IFrame.vue
 msgid "Container name"
@@ -3811,6 +3831,8 @@ msgid ""
 "Could not access the microphone. Check that one is connected and Cockpit "
 "may use it. (${ 0 })"
 msgstr ""
+"Não foi possível acessar o microfone. Verifique se há um microfone "
+"conectado e se o Cockpit tem permissão para usá-lo. (${ 0 })"
 
 #: src/composables/secondaryVehicles.ts
 #, javascript-format
@@ -3869,6 +3891,8 @@ msgstr "Não foi possível comparar com o modelo: ${ 0 }"
 #, javascript-format
 msgid "Could not compensate the survey, so its sensor compensation is off. ${ 0 }"
 msgstr ""
+"Não foi possível compensar o levantamento, então a compensação de sensor "
+"dele está desativada. ${ 0 }"
 
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
@@ -3896,7 +3920,7 @@ msgstr "Não foi possível excluir esse conjunto de dados:"
 #: src/components/VoiceRecordingsLibrary.vue
 #, javascript-format
 msgid "Could not delete the voice recordings. ${ 0 }"
-msgstr ""
+msgstr "Não foi possível excluir as gravações de voz. ${ 0 }"
 
 #: src/components/sources/GnssDeviceDialog.vue
 msgid "Could not detect a baud rate with valid GNSS data."
@@ -3911,7 +3935,7 @@ msgstr ""
 #: src/components/VoiceRecordingsLibrary.vue
 #, javascript-format
 msgid "Could not download the voice recordings. ${ 0 }"
-msgstr ""
+msgstr "Não foi possível baixar as gravações de voz. ${ 0 }"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Could not download the water map. Try again in a minute."
@@ -3943,12 +3967,12 @@ msgstr "Não foi possível encontrar o elemento com o hash informado."
 
 #: src/components/VoiceRecordingsLibrary.vue
 msgid "Could not find the selected voice recordings."
-msgstr ""
+msgstr "Não foi possível encontrar as gravações de voz selecionadas."
 
 #: src/components/VoiceRecordingsLibrary.vue
 #, javascript-format
 msgid "Could not find the voice recording \"${ 0 }\"."
-msgstr ""
+msgstr "Não foi possível encontrar a gravação de voz \"${ 0 }\"."
 
 #: src/composables/videoChunkManager.ts
 #, javascript-format
@@ -3969,7 +3993,7 @@ msgstr "Não foi possível guardar o terreno medido:"
 #: src/components/VoiceRecordingsLibrary.vue
 #, javascript-format
 msgid "Could not list the voice recordings. ${ 0 }"
-msgstr ""
+msgstr "Não foi possível listar as gravações de voz. ${ 0 }"
 
 #: src/components/mini-widgets/MiniVideoRecorder.vue
 #, javascript-format
@@ -4022,7 +4046,7 @@ msgstr "Não foi possível elevar os waypoints: ${ 0 }"
 #: src/components/terrain/TerrainSurveyPanel.vue
 #, javascript-format
 msgid "Could not re-space survey ${ 0 }. ${ 1 }"
-msgstr ""
+msgstr "Não foi possível reespaçar o levantamento ${ 0 }. ${ 1 }"
 
 #: src/components/BaseStationGnssSetupDialog.vue
 #: src/components/recipes/ReadRecipeDialog.vue
@@ -4061,7 +4085,7 @@ msgstr "Não foi possível ler a maré: ${ 0 }"
 #: src/components/VoiceRecordingsLibrary.vue
 #, javascript-format
 msgid "Could not read the voice recording. ${ 0 }"
-msgstr ""
+msgstr "Não foi possível ler a gravação de voz. ${ 0 }"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 #, javascript-format
@@ -4205,7 +4229,7 @@ msgstr "Ações de cobertura"
 #: src/composables/terrain/useSurveyCompensation.ts
 #, javascript-format
 msgid "Covering it with the ${ 0 } from this height takes too many lines. ${ 1 }"
-msgstr ""
+msgstr "Cobrir a área com ${ 0 } a partir desta altura exige linhas demais. ${ 1 }"
 
 #: src/components/configuration/HttpRequestActionConfig.vue
 #: src/components/configuration/JavascriptActionConfig.vue
@@ -4318,7 +4342,7 @@ msgstr "Espaçamento da varredura cruzada (${ 0 })"
 
 #: src/composables/terrain/useSurveyCompensation.ts
 msgid "Crosshatch surveys cannot be re-spaced for a sensor."
-msgstr ""
+msgstr "Levantamentos em cruzamento não podem ser reespaçados para um sensor."
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Cruise at a depth of"
@@ -4411,7 +4435,7 @@ msgstr "Opções do widget personalizado"
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 #: src/libs/terrain/survey-sensors.ts
 msgid "Custom camera"
-msgstr ""
+msgstr "Câmera personalizada"
 
 #: src/components/BaseStationConfigPanel.vue
 msgid "Custom coverage tile URL"
@@ -4420,7 +4444,7 @@ msgstr "URL personalizada dos tiles de cobertura"
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 #: src/libs/terrain/survey-sensors.ts
 msgid "Custom echo sounder"
-msgstr ""
+msgstr "Ecobatímetro personalizado"
 
 #: src/components/mini-widgets/VeryGenericIndicator.vue
 msgid "Custom icons"
@@ -4484,7 +4508,7 @@ msgstr "BAIXAR MISSÃO DO VEÍCULO"
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "DWE exploreHD camera"
-msgstr ""
+msgstr "Câmera DWE exploreHD"
 
 #: src/components/BaseStationGnssSetupDialog.vue
 msgid "Data"
@@ -4695,7 +4719,8 @@ msgstr[1] "Excluir ${ 0 } vídeos?"
 #, javascript-format
 msgid "Delete ${ 0 } voice recording?"
 msgid_plural "Delete ${ 0 } voice recordings?"
-msgstr[0] ""
+msgstr[0] "Excluir ${ 0 } gravação de voz?"
+msgstr[1] "Excluir ${ 0 } gravações de voz?"
 
 #: src/composables/videoChunkManager.ts
 msgid "Delete All"
@@ -4804,7 +4829,7 @@ msgstr "Excluir as vozes de maior qualidade baixadas e liberar o espaço em disc
 
 #: src/composables/map/useMapMeasure.ts
 msgid "Delete this point"
-msgstr ""
+msgstr "Excluir este ponto"
 
 #: src/components/VideoLibraryModal.vue
 msgid "Delete video"
@@ -4874,6 +4899,8 @@ msgid ""
 "Depth used where no bathymetry is available under the survey. Leave at 0 to "
 "rely on the bathymetry only."
 msgstr ""
+"Profundidade usada onde não há batimetria disponível sob o levantamento. "
+"Deixe em 0 para usar apenas a batimetria."
 
 #: src/components/DataLakeVariableDialog.vue
 #: src/components/InputElementConfig.vue
@@ -5004,7 +5031,7 @@ msgstr "Descartar cerca virtual poligonal"
 
 #: src/composables/map/useMapMeasure.ts
 msgid "Discard the measurement"
-msgstr ""
+msgstr "Descartar a medição"
 
 #: src/components/sources/GnssDeviceDialog.vue
 msgid "Disconnect"
@@ -5041,6 +5068,8 @@ msgstr "Distância"
 #: src/components/MapMeasureControl.vue
 msgid "Distance and bearing: click points, then the check mark to keep it"
 msgstr ""
+"Distância e azimute: clique nos pontos e depois na marca de verificação "
+"para mantê-los"
 
 #: src/views/MissionPlanningView.vue
 #, javascript-format
@@ -5053,13 +5082,15 @@ msgstr "Distância entre as inversões"
 
 #: src/components/widgets/MissionControlPanel.vue
 msgid "Distance traveled during the current mission, since waypoint 1"
-msgstr ""
+msgstr "Distância percorrida durante a missão atual, desde o waypoint 1"
 
 #: src/components/widgets/MissionControlPanel.vue
 msgid ""
 "Distances are counted once the vehicle reports its identity, which needs "
 "BlueOS running on the vehicle"
 msgstr ""
+"As distâncias passam a ser contabilizadas quando o veículo informa sua "
+"identidade, o que requer o BlueOS em execução no veículo"
 
 #: src/views/ConfigurationUIView.vue
 msgid "Distances under 1 nmi"
@@ -5280,6 +5311,8 @@ msgid ""
 "Draw a survey to judge its photo quality over the terrain, or to re-space "
 "its lines for the depth."
 msgstr ""
+"Desenhe um levantamento para avaliar a qualidade das fotos sobre o terreno "
+"ou para reespaçar as linhas dele conforme a profundidade."
 
 #: src/components/poi/PoiManager.vue
 msgid "Drone"
@@ -5426,15 +5459,15 @@ msgstr ""
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "Echo sounder"
-msgstr ""
+msgstr "Ecobatímetro"
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "Echo sounders"
-msgstr ""
+msgstr "Ecobatímetros"
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "Echo sounders:"
-msgstr ""
+msgstr "Ecobatímetros:"
 
 #: src/components/widgets/MiniMap.vue
 msgid "Edge fade"
@@ -6176,7 +6209,7 @@ msgstr "Falha ao gravar ${ 0 }: ${ 1 }"
 #: src/composables/map/useMapTetherReach.ts
 #, javascript-format
 msgid "Farthest point ${ 0 } of ${ 1 } tether"
-msgstr ""
+msgstr "Ponto mais distante a ${ 0 } de ${ 1 } de cabo"
 
 #: src/libs/units.ts
 msgid "Feet"
@@ -6276,6 +6309,8 @@ msgstr "Finalizar cerca virtual poligonal"
 #: src/components/MapMeasureControl.vue
 msgid "Finish the path, survey or fence being drawn first"
 msgstr ""
+"Conclua primeiro o trajeto, o levantamento ou a cerca virtual que está "
+"sendo desenhado"
 
 #: src/components/vehicle-defaults/VehicleDefaultsAutoImportModal.vue
 msgid "Finish the walkthrough first"
@@ -6404,6 +6439,9 @@ msgid ""
 "terrain\" and turn on \"Hold terrain height on upload\" in the terrain "
 "settings."
 msgstr ""
+"Para manter a escala de imagem constante, defina a altitude deste "
+"levantamento como \"Relative to terrain\" e ative \"Manter altura sobre o "
+"terreno no envio\" nas configurações de terreno."
 
 #: src/components/OtherControlStationWarningDialog.vue
 msgid "Force forwarding"
@@ -6415,7 +6453,7 @@ msgstr "Forçar repasse do joystick?"
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "Forward"
-msgstr ""
+msgstr "Para a frente"
 
 #: src/components/VehicleDiscoveryDialog.vue
 #, javascript-format
@@ -6546,7 +6584,7 @@ msgstr "Ganho (dBi)"
 
 #: src/components/MapMeasureControl.vue
 msgid "Garibaldi orange"
-msgstr ""
+msgstr "Laranja garibaldi"
 
 #: src/components/poi/PoiManager.vue
 msgid "Gas Station"
@@ -6912,7 +6950,7 @@ msgstr "Altura acima do Home"
 
 #: src/components/MeasureProfilePanel.vue
 msgid "Height difference"
-msgstr ""
+msgstr "Diferença de altura"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid ""
@@ -7263,6 +7301,8 @@ msgstr ""
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "How far the camera sees through the water, for boat and submarine surveys."
 msgstr ""
+"Até onde a câmera enxerga através da água, para levantamentos com barco e "
+"submarino."
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 #: src/components/terrain/TerrainVehiclePanel.vue
@@ -7293,7 +7333,7 @@ msgstr "Como as colunas das variáveis são rotuladas nos arquivos CSV e JSON."
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "Hull mounting holes on the starboard keel, looking down"
-msgstr ""
+msgstr "Furos de fixação do casco na quilha de boreste, apontando para baixo"
 
 #: src/components/poi/PoiManager.vue
 msgid "ID"
@@ -7444,19 +7484,19 @@ msgstr "URL da imagem"
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "Image width"
-msgstr ""
+msgstr "Largura da imagem"
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "Imaging sensor"
-msgstr ""
+msgstr "Sensor de imagem"
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "Imaging sensors"
-msgstr ""
+msgstr "Sensores de imagem"
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "Imaging sensors:"
-msgstr ""
+msgstr "Sensores de imagem:"
 
 #: src/views/ConfigurationUIView.vue
 msgid "Imperial"
@@ -7573,11 +7613,11 @@ msgstr "Buffer em memória (ao vivo)"
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "Included adjustable bracket, looking down"
-msgstr ""
+msgstr "Suporte ajustável incluso, apontando para baixo"
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "Included bracket under the frame, looking down"
-msgstr ""
+msgstr "Suporte incluso sob a estrutura, apontando para baixo"
 
 #: src/components/ConsoleViewer.vue
 msgid "Including lines that match the filter"
@@ -7823,7 +7863,7 @@ msgstr "Ele ultrapassa os limites padrão do veículo."
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "It is made for the BlueBoat and the BlueROV2."
-msgstr ""
+msgstr "Ele foi feito para o BlueBoat e o BlueROV2."
 
 #: src/stores/video.ts
 msgid ""
@@ -7873,6 +7913,8 @@ msgid ""
 "It takes about half a minute per turn, so it maps from a hover rather than "
 "along survey lines."
 msgstr ""
+"Leva cerca de meio minuto por volta, então ele mapeia parado no mesmo "
+"ponto, e não ao longo de linhas de levantamento."
 
 #: src/components/About.vue
 msgid "It was created by Blue Robotics and is entirely open-source."
@@ -7912,6 +7954,8 @@ msgstr ""
 #: src/composables/terrain/useSurveyCompensation.ts
 msgid "Its sensor is no longer set in the survey sensor settings."
 msgstr ""
+"O sensor dele não está mais definido nas configurações dos sensores de "
+"levantamento."
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
@@ -7923,6 +7967,8 @@ msgid ""
 "Its thin beam builds an image as the ROV turns, so it covers no strip along "
 "a survey line."
 msgstr ""
+"Seu feixe estreito forma uma imagem conforme o ROV gira, então ele não "
+"cobre nenhuma faixa ao longo de uma linha de levantamento."
 
 #: src/components/configuration/HttpRequestActionConfig.vue
 msgid "JSON Body"
@@ -8051,11 +8097,11 @@ msgstr "Continuar revisando"
 
 #: src/composables/map/useMapMeasure.ts
 msgid "Keep the measurement on the map"
-msgstr ""
+msgstr "Manter a medição no mapa"
 
 #: src/composables/map/useMapMeasure.ts
 msgid "Keep the ruler"
-msgstr ""
+msgstr "Manter a régua"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Keep the terrain of the visible map for offline use"
@@ -8324,7 +8370,7 @@ msgstr "Ângulo das linhas (graus)"
 #: src/components/terrain/TerrainSurveyPanel.vue
 #, javascript-format
 msgid "Lines spaced for ${ 0 }% side overlap."
-msgstr ""
+msgstr "Linhas espaçadas para ${ 0 }% sobreposição lateral."
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Link and sight"
@@ -8510,7 +8556,7 @@ msgstr "Procurando as estações de maré próximas à missão..."
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "Looks"
-msgstr ""
+msgstr "Aponta para"
 
 #: src/components/widgets/URLVideoPlayer.vue
 msgid "Loop"
@@ -8527,7 +8573,7 @@ msgstr "Limite baixo (V)"
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "Low-Light HD USB Camera"
-msgstr ""
+msgstr "Low-Light HD USB Camera"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid ""
@@ -8664,7 +8710,7 @@ msgstr "Mapear função para o botão"
 
 #: src/components/map/MapLayerSelector.vue
 msgid "Map layers"
-msgstr ""
+msgstr "Camadas do mapa"
 
 #: src/views/ConfigurationMissionView.vue
 msgid "Map options"
@@ -8702,7 +8748,7 @@ msgstr "Mapeamento \"${ 0 }\" restaurado."
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "MarineSitu C3 stereo camera"
-msgstr ""
+msgstr "Câmera estéreo MarineSitu C3"
 
 #: src/components/mission-planning/MissionEstimates.vue
 msgid "Mass added to the vehicle besides batteries and hull."
@@ -8795,11 +8841,11 @@ msgstr ""
 
 #: src/composables/map/useMapMeasure.ts
 msgid "Measure the area"
-msgstr ""
+msgstr "Medir a área"
 
 #: src/composables/map/useMapMeasure.ts
 msgid "Measure the enclosed area?"
-msgstr ""
+msgstr "Medir a área delimitada?"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Measured"
@@ -8856,11 +8902,11 @@ msgstr "Terreno medido salvo como ${ 0 }."
 #: src/components/MapMeasureControl.vue
 #, javascript-format
 msgid "Measurement colors: ${ 0 }"
-msgstr ""
+msgstr "Cores das medições: ${ 0 }"
 
 #: src/components/MapMeasureControl.vue
 msgid "Measurements"
-msgstr ""
+msgstr "Medições"
 
 #: src/components/BaseStationConfigPanel.vue
 msgid "Med"
@@ -8950,6 +8996,8 @@ msgid ""
 "Microphone access needs the Standalone app, or Cockpit opened over HTTPS or "
 "localhost."
 msgstr ""
+"O acesso ao microfone requer o aplicativo Standalone, ou o Cockpit aberto "
+"via HTTPS ou localhost."
 
 #: src/libs/units.ts
 msgid "Miles per hour"
@@ -9233,7 +9281,7 @@ msgstr "A missão não foi verificada contra os dados de perigo"
 #: src/components/widgets/MissionControlPanel.vue
 #: src/composables/map/useVehicleHistoryOverlay.ts
 msgid "Mission:"
-msgstr ""
+msgstr "Missão:"
 
 #: src/components/MissionLibraryModal.vue
 msgid "Missions"
@@ -9262,7 +9310,7 @@ msgstr "Nomes dos modos"
 
 #: src/components/MapMeasureControl.vue
 msgid "Moray green"
-msgstr ""
+msgstr "Verde moreia"
 
 #: src/components/InfoPopover.vue
 msgid "More information"
@@ -9715,6 +9763,10 @@ msgid ""
 "Settings > Mission > Terrain, or, for a boat or submarine, pick an echo "
 "sounder and set an assumed depth under Survey sensors."
 msgstr ""
+"Não há solo nem profundidade conhecidos sob o levantamento. Verifique as "
+"fontes de terreno em Configurações > Missão > Terreno ou, para um barco ou "
+"submarino, escolha um ecobatímetro e defina uma profundidade presumida em "
+"Sensores de levantamento."
 
 #: src/components/development/MAVLinkInspectorItem.vue
 msgid "No incoming messages"
@@ -9736,7 +9788,7 @@ msgstr "Nenhuma sugestão de mapeamento de joystick disponível."
 
 #: src/composables/terrain/useSurveyCompensation.ts
 msgid "No line fits inside the survey area."
-msgstr ""
+msgstr "Nenhuma linha cabe dentro da área do levantamento."
 
 #: src/views/ConfigurationDevelopmentView.vue
 msgid "No logs could be read"
@@ -9917,6 +9969,8 @@ msgstr "Sem gatilho de tempo"
 #: src/stores/mission.ts
 msgid "No user is set, so your settings are not saved under your name."
 msgstr ""
+"Nenhum usuário está definido, então suas configurações não são salvas em "
+"seu nome."
 
 #: src/views/MissionPlanningView.vue
 msgid ""
@@ -9980,7 +10034,7 @@ msgstr "Nenhuma visualização visível além da atual."
 
 #: src/components/VoiceRecordingsLibrary.vue
 msgid "No voice recordings yet"
-msgstr ""
+msgstr "Nenhuma gravação de voz ainda"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid ""
@@ -10010,6 +10064,8 @@ msgstr "Nenhum"
 #: src/stores/video.ts
 msgid "None of the allowed IPs are streaming video, so no video will be shown."
 msgstr ""
+"Nenhum dos IPs permitidos está transmitindo vídeo, então nenhum vídeo será "
+"exibido."
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "None yet"
@@ -10065,7 +10121,7 @@ msgstr "Nada foi planejado no mapa ainda"
 
 #: src/components/MapMeasureControl.vue
 msgid "Nothing measured to clear"
-msgstr ""
+msgstr "Nada medido para limpar"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
@@ -10130,17 +10186,21 @@ msgstr "Offline"
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "Offset to starboard"
-msgstr ""
+msgstr "Deslocamento para boreste"
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "Omniscan 450 FS bracket, looking forward and tilted 20° down"
 msgstr ""
+"Suporte do Omniscan 450 FS, apontando para a frente e inclinado 20° para "
+"baixo"
 
 #: src/libs/terrain/survey-sensors.ts
 msgid ""
 "Omniscan 450 SS Integration Kit, on the outside of the hull and tilted 20° "
 "down"
 msgstr ""
+"Omniscan 450 SS Integration Kit, na parte externa do casco e inclinado 20° "
+"para baixo"
 
 #: src/components/geofence/GeoFenceParametersPanel.vue
 msgid "On"
@@ -10175,6 +10235,10 @@ msgid ""
 "off the\n"
 "survey path by its mount and view."
 msgstr ""
+"Em levantamentos com a compensação de sensor ativada, a área roxa no mapa é "
+"o que cada sensor provavelmente cobre. A linha tracejada dela é para onde o "
+"sensor aponta, afastada do\n"
+"trajeto do levantamento pela montagem e pelo campo de visão dele."
 
 #: src/composables/vehicleDefaults/useVehicleDefaultsAutoImportWizard.ts
 msgid ""
@@ -10393,11 +10457,11 @@ msgstr "Abrir pasta de vídeos"
 
 #: src/components/mini-widgets/VoiceRecorder.vue
 msgid "Open voice recordings"
-msgstr ""
+msgstr "Abrir gravações de voz"
 
 #: src/components/VoiceRecordingsLibrary.vue
 msgid "Open voice recordings folder"
-msgstr ""
+msgstr "Abrir pasta de gravações de voz"
 
 #: src/components/BaseStationConfigPanel.vue
 msgid "OpenCellID API information"
@@ -10528,7 +10592,7 @@ msgstr "Opções de sobreposição"
 
 #: src/components/map/MapLayerSelector.vue
 msgid "Overlays"
-msgstr ""
+msgstr "Sobreposições"
 
 #: src/components/widgets/Map.vue
 msgid "POI Manager (map widget) is not available."
@@ -10623,6 +10687,8 @@ msgid ""
 "Part of this survey reaches the ground, so its photo quality cannot be "
 "judged. Raise it or set it to \"Relative to terrain\"."
 msgstr ""
+"Parte deste levantamento chega ao solo, então a qualidade das fotos dele "
+"não pode ser avaliada. Eleve-o ou defina como \"Relative to terrain\"."
 
 #: src/components/VehicleDiscoveryDialog.vue
 #, javascript-format
@@ -10642,7 +10708,7 @@ msgstr "Trajeto enviado no upload, com os waypoints que ele adiciona"
 
 #: src/components/VoiceRecordingsLibrary.vue
 msgid "Pause"
-msgstr ""
+msgstr "Pausar"
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Pause at every waypoint for"
@@ -10687,7 +10753,7 @@ msgstr "Aviso de desempenho"
 #: src/composables/map/useMapMeasure.ts
 #, javascript-format
 msgid "Perimeter ${ 0 }"
-msgstr ""
+msgstr "Perímetro ${ 0 }"
 
 #: src/components/DataLakeVariableDialog.vue
 msgid "Persist variable between boots"
@@ -10695,11 +10761,11 @@ msgstr "Manter a variável entre inicializações"
 
 #: src/components/terrain/TerrainSurveyPanel.vue
 msgid "Photo quality:"
-msgstr ""
+msgstr "Qualidade das fotos:"
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "Photo side overlap"
-msgstr ""
+msgstr "Sobreposição lateral das fotos"
 
 #: src/components/BaseStationConfigPanel.vue
 msgid "Pick a point on the map to fetch coverage"
@@ -10708,18 +10774,25 @@ msgstr "Escolha um ponto no mapa para buscar a cobertura"
 #: src/components/mission-planning/ContextMenu.vue
 msgid "Pick a survey sensor in the survey sensor settings to space the lines for it"
 msgstr ""
+"Escolha um sensor de levantamento nas configurações dos sensores de "
+"levantamento para espaçar as linhas para ele"
 
 #: src/components/terrain/TerrainSurveyPanel.vue
 msgid ""
 "Pick an echo sounder or an imaging sensor in the survey sensor settings to "
 "re-space this survey for the depth."
 msgstr ""
+"Escolha um ecobatímetro ou um sensor de imagem nas configurações dos "
+"sensores de levantamento para reespaçar este levantamento conforme a "
+"profundidade."
 
 #: src/components/terrain/TerrainSurveyPanel.vue
 msgid ""
 "Pick an imaging sensor in the survey sensor settings to judge this survey's "
 "photo quality."
 msgstr ""
+"Escolha um sensor de imagem nas configurações dos sensores de levantamento "
+"para avaliar a qualidade das fotos deste levantamento."
 
 #: src/components/BaseStationConfigPanel.vue
 msgid "Pick coverage color"
@@ -10747,15 +10820,15 @@ msgstr "Píer"
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "Ping Integration Kit, inside the starboard hull, looking down"
-msgstr ""
+msgstr "Ping Integration Kit, dentro do casco de boreste, apontando para baixo"
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "Ping2 echosounder"
-msgstr ""
+msgstr "Ecobatímetro Ping2"
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "Ping360 scanning sonar"
-msgstr ""
+msgstr "Sonar de varredura Ping360"
 
 #: src/views/ConfigurationGeneralView.vue
 msgid "Pirate mode"
@@ -10768,7 +10841,7 @@ msgstr "Fonte de arfagem"
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "Pivoting bracket on the bottom panel, looking down"
-msgstr ""
+msgstr "Suporte giratório no painel inferior, apontando para baixo"
 
 #: src/components/poi/PoiManager.vue
 #: src/components/widgets/Map.vue
@@ -10819,7 +10892,7 @@ msgstr "Planejando para"
 
 #: src/components/VoiceRecordingsLibrary.vue
 msgid "Play"
-msgstr ""
+msgstr "Reproduzir"
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Play the ghost run"
@@ -10831,7 +10904,7 @@ msgstr "Reproduzir vídeo"
 
 #: src/components/VoiceRecordingsLibrary.vue
 msgid "Playback position"
-msgstr ""
+msgstr "Posição da reprodução"
 
 #: src/components/vehicle-defaults/VehicleDefaultsAutoImportModal.vue
 msgid "Please complete or ignore all steps before closing."
@@ -11192,11 +11265,11 @@ msgstr "Modelo do rádio"
 #: src/components/MeasureProfilePanel.vue
 #, javascript-format
 msgid "Radio signal likely lost, about ${ 0 } dBm"
-msgstr ""
+msgstr "Sinal de rádio provavelmente perdido, cerca de ${ 0 } dBm"
 
 #: src/components/MeasureProfilePanel.vue
 msgid "Radio signal unknown, no terrain data"
-msgstr ""
+msgstr "Sinal de rádio desconhecido, sem dados de terreno"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Raise new waypoints clear of the terrain"
@@ -11242,7 +11315,7 @@ msgstr "Alcance (${ 0 })"
 
 #: src/components/MapMeasureControl.vue
 msgid "Range and bearing from the vehicle to home and the next waypoint"
-msgstr ""
+msgstr "Alcance e azimute do veículo até o Home e o próximo waypoint"
 
 #: src/components/joysticks/AxisDraftActions.vue
 #, javascript-format
@@ -11331,23 +11404,23 @@ msgstr "Voar novamente a 90° (quadriculado)"
 
 #: src/components/terrain/TerrainSurveyPanel.vue
 msgid "Re-space for depth"
-msgstr ""
+msgstr "Reespaçar para a profundidade"
 
 #: src/components/terrain/TerrainSurveyPanel.vue
 msgid "Re-space for depth:"
-msgstr ""
+msgstr "Reespaçar para a profundidade:"
 
 #: src/components/terrain/TerrainSurveyPanel.vue
 msgid "Re-space for terrain"
-msgstr ""
+msgstr "Reespaçar para o terreno"
 
 #: src/components/terrain/TerrainSurveyPanel.vue
 msgid "Re-space for terrain:"
-msgstr ""
+msgstr "Reespaçar para o terreno:"
 
 #: src/components/terrain/TerrainSurveyPanel.vue
 msgid "Re-spacing"
-msgstr ""
+msgstr "Reespaçando"
 
 #: src/components/widgets/CompassHUD.vue
 msgid "Reached"
@@ -11535,6 +11608,11 @@ msgstr "Gravação em andamento"
 msgid "Recovered ${ 0 } voice recording interrupted by Cockpit closing."
 msgid_plural "Recovered ${ 0 } voice recordings interrupted by Cockpit closing."
 msgstr[0] ""
+"${ 0 } gravação de voz interrompida pelo fechamento do Cockpit foi "
+"recuperada."
+msgstr[1] ""
+"${ 0 } gravações de voz interrompidas pelo fechamento do Cockpit foram "
+"recuperadas."
 
 #: src/components/mission-planning/ContextMenu.vue
 #: src/components/mission-planning/SurveyShapeControls.vue
@@ -11828,7 +11906,7 @@ msgstr "Redefinir intervalos para os padrões do Cockpit"
 #: src/components/widgets/MissionControlPanel.vue
 #: src/composables/map/useVehicleHistoryOverlay.ts
 msgid "Reset mission distance"
-msgstr ""
+msgstr "Redefinir distância da missão"
 
 #: src/components/configuration/FlightModeNamesConfig.vue
 msgid "Reset names to ArduPilot defaults"
@@ -11867,7 +11945,7 @@ msgstr "Volte ao último estado salvo usando o botão Redefinir"
 
 #: src/components/widgets/MissionControlPanel.vue
 msgid "Reset total distance"
-msgstr ""
+msgstr "Redefinir distância total"
 
 #: src/components/BaseStationConfigPanel.vue
 msgid "Reset visible data"
@@ -11983,6 +12061,8 @@ msgstr "Fonte de rolagem"
 #: src/libs/terrain/survey-sensors.ts
 msgid "Roof Rack with the included bracket, looking forward and tilted 5° down"
 msgstr ""
+"Roof Rack com o suporte incluso, apontando para a frente e inclinado 5° "
+"para baixo"
 
 #: src/views/MissionPlanningView.vue
 msgid "Rotate"
@@ -12016,7 +12096,7 @@ msgstr "Graus de rotação"
 #: src/composables/map/useMapMeasure.ts
 #, javascript-format
 msgid "Ruler ${ 0 }"
-msgstr ""
+msgstr "Régua ${ 0 }"
 
 #: src/composables/map/useMapMeasure.ts
 #, javascript-format
@@ -12024,6 +12104,8 @@ msgid ""
 "Ruler ${ 0 } ends where it started. Turn it into an area to read the area "
 "and perimeter it encloses."
 msgstr ""
+"A régua ${ 0 } termina onde começou. Transforme-a em uma área para ver a "
+"área e o perímetro que ela delimita."
 
 #: src/components/configuration/ActionLinkConfig.vue
 msgid "Run after"
@@ -12136,7 +12218,8 @@ msgstr "Salvar receita"
 #, javascript-format
 msgid "Save the ${ 0 } selected setting to a config file"
 msgid_plural "Save the ${ 0 } selected settings to a config file"
-msgstr[0] ""
+msgstr[0] "Salvar ${ 0 } configuração selecionada em um arquivo de configuração"
+msgstr[1] "Salvar ${ 0 } configurações selecionadas em um arquivo de configuração"
 
 #: src/views/ConfigurationVideoView.vue
 msgid ""
@@ -12202,7 +12285,7 @@ msgstr ""
 #: src/composables/useVoiceRecorder.ts
 #, javascript-format
 msgid "Saved voice recording \"${ 0 }\"."
-msgstr ""
+msgstr "Gravação de voz \"${ 0 }\" salva."
 
 #: src/composables/useOfflineTiles.ts
 #, javascript-format
@@ -12308,12 +12391,12 @@ msgstr "Ver atualização"
 #: src/components/VoiceRecordingsLibrary.vue
 #, javascript-format
 msgid "Select ${ 0 }"
-msgstr ""
+msgstr "Selecionar ${ 0 }"
 
 #: src/components/configuration/CockpitSettingsManager.vue
 #, javascript-format
 msgid "Select ${ 0 } for export"
-msgstr ""
+msgstr "Selecionar ${ 0 } para exportação"
 
 #: src/views/ConfigurationActionsView.vue
 msgid "Select Action Type"
@@ -12349,7 +12432,7 @@ msgstr "Selecionar todos os arquivos"
 
 #: src/components/configuration/CockpitSettingsManager.vue
 msgid "Select all shown settings for export"
-msgstr ""
+msgstr "Selecionar todas as configurações exibidas para exportação"
 
 #: src/components/VideoLibraryModal.vue
 msgid "Select and Process ZIP File(s)"
@@ -12501,19 +12584,19 @@ msgstr "Sensibilidade"
 
 #: src/components/mission-planning/ContextMenu.vue
 msgid "Sensor compensation does not cover crosshatch surveys"
-msgstr ""
+msgstr "A compensação de sensor não cobre levantamentos em cruzamento"
 
 #: src/components/terrain/TerrainSurveyPanel.vue
 msgid "Sensor compensation:"
-msgstr ""
+msgstr "Compensação de sensor:"
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "Sensor range"
-msgstr ""
+msgstr "Alcance do sensor"
 
 #: src/components/terrain/TerrainSurveyPanel.vue
 msgid "Sensors:"
-msgstr ""
+msgstr "Sensores:"
 
 #: src/components/development/MAVLinkInspectorItem.vue
 #, javascript-format
@@ -12690,7 +12773,7 @@ msgstr "Compras"
 
 #: src/composables/map/useMapMeasure.ts
 msgid "Shore"
-msgstr ""
+msgstr "Costa"
 
 #: src/views/ToolsLogsView.vue
 msgid "Short variable ID"
@@ -12865,7 +12948,7 @@ msgstr "Mostrar tela de abertura ao iniciar"
 
 #: src/composables/map/useMapMeasure.ts
 msgid "Show the terrain along the ruler"
-msgstr ""
+msgstr "Mostrar o terreno ao longo da régua"
 
 #: src/components/widgets/Plotter.vue
 msgid "Show title"
@@ -12918,12 +13001,12 @@ msgstr ""
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "Side of the frame, scanning around the ROV"
-msgstr ""
+msgstr "Lateral da estrutura, varrendo ao redor do ROV"
 
 #: src/components/terrain/TerrainSurveyPanel.vue
 #, javascript-format
 msgid "Side overlap drops to ${ 0 }% (target ${ 1 }%)."
-msgstr ""
+msgstr "A sobreposição lateral cai para ${ 0 }% (meta de ${ 1 }%)."
 
 #: src/views/ConfigurationCloudView.vue
 msgid "Sign in"
@@ -12991,7 +13074,7 @@ msgstr "Deslize para confirmar"
 
 #: src/components/terrain/TerrainSurveyPanel.vue
 msgid "Slopes:"
-msgstr ""
+msgstr "Declives:"
 
 #: src/components/mini-widgets/SnapshotTool.vue
 msgid "Snapshot all available sources"
@@ -13047,14 +13130,16 @@ msgid ""
 "Sonar that marine surveys can be re-spaced for, fitted with the bracket "
 "sold for the BlueBoat or the BlueROV2."
 msgstr ""
+"Sonar para o qual os levantamentos marinhos podem ser reespaçados, "
+"instalado com o suporte vendido para o BlueBoat ou o BlueROV2."
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "Sonoptix ECHO, 400 kHz"
-msgstr ""
+msgstr "Sonoptix ECHO, 400 kHz"
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "Sonoptix ECHO, 700 kHz"
-msgstr ""
+msgstr "Sonoptix ECHO, 700 kHz"
 
 #: src/components/CameraReplacementDialog.vue
 #: src/components/VideoPlayerStatsForNerds.vue
@@ -13077,11 +13162,13 @@ msgid ""
 "Space the lines so the ${ 0 } leaves no gap, turning them along the slope "
 "where it changes the spacing"
 msgstr ""
+"Espaçar as linhas para que ${ 0 } não deixe lacunas, girando-as ao longo do "
+"declive onde ele altera o espaçamento"
 
 #: src/components/mission-planning/ContextMenu.vue
 #, javascript-format
 msgid "Spacing the lines for the ${ 0 }"
-msgstr ""
+msgstr "Espaçando as linhas para ${ 0 }"
 
 #: src/components/configuration/HttpRequestActionConfig.vue
 msgid ""
@@ -13099,6 +13186,8 @@ msgstr "Velocidade"
 #: src/composables/terrain/useSurveyCompensation.ts
 msgid "Split the area into smaller surveys or pick a sensor with a wider view."
 msgstr ""
+"Divida a área em levantamentos menores ou escolha um sensor com visão mais "
+"ampla."
 
 #: src/libs/units.ts
 msgid "Square feet"
@@ -13170,7 +13259,7 @@ msgstr "Iniciar tour"
 
 #: src/components/mini-widgets/VoiceRecorder.vue
 msgid "Start voice recording"
-msgstr ""
+msgstr "Iniciar gravação de voz"
 
 #: src/stores/video.ts
 #, javascript-format
@@ -13257,7 +13346,7 @@ msgstr "Desvio padrão: ${ 0 }"
 
 #: src/components/MeasureProfilePanel.vue
 msgid "Steepest ground"
-msgstr ""
+msgstr "Terreno mais íngreme"
 
 #: src/components/vehicle-defaults/VehicleDefaultsAutoImportModal.vue
 #, javascript-format
@@ -13293,7 +13382,7 @@ msgstr "Parar gravação"
 #: src/components/mission-planning/ContextMenu.vue
 #, javascript-format
 msgid "Stop spacing the lines for the ${ 0 }"
-msgstr ""
+msgstr "Parar de espaçar as linhas para ${ 0 }"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Stop storing terrain"
@@ -13305,7 +13394,7 @@ msgstr "Parar de acompanhar esta mensagem"
 
 #: src/components/mini-widgets/VoiceRecorder.vue
 msgid "Stop voice recording"
-msgstr ""
+msgstr "Parar gravação de voz"
 
 #: src/stores/video.ts
 #, javascript-format
@@ -13450,7 +13539,7 @@ msgstr "String"
 #: src/components/MeasureProfilePanel.vue
 #, javascript-format
 msgid "Strong radio signal, about ${ 0 } dBm"
-msgstr ""
+msgstr "Sinal de rádio forte, cerca de ${ 0 } dBm"
 
 #: src/libs/mission/library.ts
 msgid "Submarine"
@@ -13489,12 +13578,12 @@ msgstr "Barco de superfície"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Survey"
-msgstr ""
+msgstr "Levantamento"
 
 #: src/components/terrain/TerrainSurveyPanel.vue
 #, javascript-format
 msgid "Survey ${ 0 }"
-msgstr ""
+msgstr "Levantamento ${ 0 }"
 
 #: src/components/terrain/TerrainSurveyPanel.vue
 #, javascript-format
@@ -13502,11 +13591,13 @@ msgid ""
 "Survey ${ 0 } re-spaced to ${ 1 } lines with the ${ 2 }, turned along the "
 "slope."
 msgstr ""
+"Levantamento ${ 0 } reespaçado para ${ 1 } linhas com ${ 2 }, girado ao "
+"longo do declive."
 
 #: src/components/terrain/TerrainSurveyPanel.vue
 #, javascript-format
 msgid "Survey ${ 0 } re-spaced to ${ 1 } lines with the ${ 2 }."
-msgstr ""
+msgstr "Levantamento ${ 0 } reespaçado para ${ 1 } linhas com ${ 2 }."
 
 #: src/components/mission-planning/SurveyVertexList.vue
 msgid "Survey Polygon Vertices"
@@ -13518,11 +13609,13 @@ msgid ""
 "Survey compensated for the ${ 0 }, ${ 1 } lines covering the area, turned "
 "along the slope."
 msgstr ""
+"Levantamento compensado para ${ 0 }, com ${ 1 } linhas cobrindo a área, "
+"girado ao longo do declive."
 
 #: src/composables/terrain/useSurveyCompensation.ts
 #, javascript-format
 msgid "Survey compensated for the ${ 0 }, ${ 1 } lines covering the area."
-msgstr ""
+msgstr "Levantamento compensado para ${ 0 }, com ${ 1 } linhas cobrindo a área."
 
 #: src/views/MissionPlanningView.vue
 msgid "Survey deleted."
@@ -13537,14 +13630,16 @@ msgid ""
 "Survey lines are spaced for the echo sounder described below, on any "
 "vehicle."
 msgstr ""
+"As linhas do levantamento são espaçadas para o ecobatímetro descrito "
+"abaixo, em qualquer veículo."
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "Survey sensors"
-msgstr ""
+msgstr "Sensores de levantamento"
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "Surveyor Integration Kit, on the starboard hull, looking down"
-msgstr ""
+msgstr "Surveyor Integration Kit, no casco de boreste, apontando para baixo"
 
 #: src/components/MissionLibraryModal.vue
 #: src/components/terrain/TerrainSurveyPanel.vue
@@ -13553,7 +13648,7 @@ msgstr "Levantamentos"
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "Swath overlap"
-msgstr ""
+msgstr "Sobreposição de faixa"
 
 #: src/views/MissionPlanningView.vue
 msgid "Switch to Flight Mode"
@@ -13640,7 +13735,7 @@ msgstr "Terreno"
 #: src/components/MeasureProfilePanel.vue
 #, javascript-format
 msgid "Terrain along ruler ${ 0 }"
-msgstr ""
+msgstr "Terreno ao longo da régua ${ 0 }"
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid "Terrain and mission profile"
@@ -13698,7 +13793,7 @@ msgstr ""
 
 #: src/components/MapMeasureControl.vue
 msgid "Terrain under the cursor, click the map to flag its height"
-msgstr ""
+msgstr "Terreno sob o cursor, clique no mapa para marcar a altura dele"
 
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Terrarium-encoded PNG tiles, with {z}, {x} and {y} in the address."
@@ -13723,11 +13818,11 @@ msgstr "Cabo"
 #: src/composables/map/useMapTetherReach.ts
 #, javascript-format
 msgid "Tether ${ 0 } of ${ 1 } (${ 2 }%)"
-msgstr ""
+msgstr "Cabo ${ 0 } de ${ 1 } (${ 2 }%)"
 
 #: src/components/MapMeasureControl.vue
 msgid "Tether reach from the base station, counting depth"
-msgstr ""
+msgstr "Alcance do cabo a partir da estação base, contando a profundidade"
 
 #: src/components/Tutorial.vue
 msgid ""
@@ -13890,6 +13985,8 @@ msgid ""
 "The camera described below, on any vehicle. Underwater, it is taken to look "
 "through a flat port."
 msgstr ""
+"A câmera descrita abaixo, em qualquer veículo. Debaixo d'água, considera-se "
+"que ela olha através de um visor plano."
 
 #: src/components/terrain/TerrainPlanningDock.vue
 msgid ""
@@ -14015,7 +14112,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainSurveyPanel.vue
 msgid "The height over the ground along this survey is not known yet."
-msgstr ""
+msgstr "A altura sobre o solo ao longo deste levantamento ainda não é conhecida."
 
 #: src/composables/useOffCenterAxisWarning.ts
 #, javascript-format
@@ -14097,6 +14194,8 @@ msgid ""
 "The range set on the sonar, capped at the sonar's maximum. Picking a sonar "
 "sets it to its rated range."
 msgstr ""
+"O alcance definido no sonar, limitado ao máximo do sonar. Escolher um sonar "
+"o define com o alcance nominal dele."
 
 #: src/components/joysticks/AxisRangeWarningDialog.vue
 msgid "The range you typed for"
@@ -14120,7 +14219,7 @@ msgstr ""
 
 #: src/libs/audio-recording.ts
 msgid "The recording has no audio data."
-msgstr ""
+msgstr "A gravação não tem dados de áudio."
 
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
@@ -14142,6 +14241,9 @@ msgid ""
 "data-lake and action functions as before, answering reads synchronously "
 "with the latest values Cockpit has sent to the frame"
 msgstr ""
+"O script acessa o Cockpit pelo objeto cockpit, com as mesmas funções de "
+"data lake e de ações de antes, que respondem às leituras de forma síncrona "
+"com os valores mais recentes que o Cockpit enviou ao frame"
 
 #: src/views/ConfigurationGeneralView.vue
 #, javascript-format
@@ -14171,15 +14273,15 @@ msgstr "O stream"
 
 #: src/composables/terrain/useSurveyCompensation.ts
 msgid "The survey changed while it was being re-spaced."
-msgstr ""
+msgstr "O levantamento mudou enquanto era reespaçado."
 
 #: src/composables/terrain/useSurveyCompensation.ts
 msgid "The survey has no lines to re-space."
-msgstr ""
+msgstr "O levantamento não tem linhas para reespaçar."
 
 #: src/composables/terrain/useSurveyCompensation.ts
 msgid "The survey is no longer in the mission."
-msgstr ""
+msgstr "O levantamento não está mais na missão."
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "The terrain between the base and the vehicle is unknown."
@@ -14255,6 +14357,8 @@ msgid ""
 "The total distance traveled by this vehicle (${ 0 }) will be discarded and "
 "start counting from zero. This cannot be undone."
 msgstr ""
+"A distância total percorrida por este veículo (${ 0 }) será descartada e a "
+"contagem recomeçará do zero. Isso não pode ser desfeito."
 
 #: src/components/UpdateNotification.vue
 msgid ""
@@ -14452,6 +14556,9 @@ msgid ""
 "There are no survey checks for this vehicle type; they cover aircraft photo "
 "surveys and boat or submarine bottom surveys."
 msgstr ""
+"Não há verificações de levantamento para este tipo de veículo; elas cobrem "
+"levantamentos fotográficos com aeronaves e levantamentos de fundo com "
+"barcos ou submarinos."
 
 #: src/components/ExternalFeaturesDiscoveryModal.vue
 msgid ""
@@ -14466,7 +14573,7 @@ msgstr ""
 #: src/libs/terrain/survey-sensors.ts
 #, javascript-format
 msgid "There is no ${ 0 } mount for it."
-msgstr ""
+msgstr "Não há montagem disponível para ${ 0 }."
 
 #: src/components/geofence/GeoFenceTooLargeDialog.vue
 #, javascript-format
@@ -14697,6 +14804,9 @@ msgid ""
 "downloads. It usually has a misplaced point, such as a home far from the "
 "waypoints; move it or narrow the mission."
 msgstr ""
+"Esta missão abrange uma área muito grande, que exige cerca de ${ 0 } "
+"downloads de terreno. Geralmente há um ponto fora do lugar, como um Home "
+"longe dos waypoints; mova-o ou reduza a missão."
 
 #: src/components/terrain/TerrainPlanningDock.vue
 #, javascript-format
@@ -14707,6 +14817,11 @@ msgid ""
 "as a home far from the waypoints. Move it or narrow the mission, or check "
 "it anyway."
 msgstr ""
+"Esta missão abrange uma área muito grande: verificá-la exige cerca de ${ 0 "
+"} downloads de terreno, e o Cockpit baixa apenas alguns por vez, então pode "
+"levar muitos minutos. Uma missão tão grande geralmente tem um ponto fora do "
+"lugar, como um Home longe dos waypoints. Mova-o ou reduza a missão, ou "
+"verifique mesmo assim."
 
 #: src/components/Tutorial.vue
 msgid ""
@@ -14925,7 +15040,7 @@ msgstr "Terreno Tilezen"
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "Tilt below the horizon"
-msgstr ""
+msgstr "Inclinação abaixo do horizonte"
 
 #: src/components/widgets/Plotter.vue
 msgid "Time Axis"
@@ -14995,7 +15110,7 @@ msgstr "Para colocar nas barras superior e inferior"
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "To both sides"
-msgstr ""
+msgstr "Para os dois lados"
 
 #: src/components/joysticks/JoystickCalibration.vue
 msgid ""
@@ -15023,7 +15138,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "To port"
-msgstr ""
+msgstr "Para bombordo"
 
 #: src/stores/video.ts
 msgid ""
@@ -15049,7 +15164,7 @@ msgstr ""
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "To starboard"
-msgstr ""
+msgstr "Para boreste"
 
 #: src/components/mini-widgets/BatteryIndicator.vue
 msgid "Toggle Interval (ms)"
@@ -15083,7 +15198,7 @@ msgstr ""
 
 #: src/components/widgets/MissionControlPanel.vue
 msgid "Total distance the vehicle has traveled"
-msgstr ""
+msgstr "Distância total percorrida pelo veículo"
 
 #: src/views/ConfigurationLogsView.vue
 msgid "Total stored entries:"
@@ -15096,7 +15211,7 @@ msgstr "Cobertura total do levantamento"
 
 #: src/components/widgets/MissionControlPanel.vue
 msgid "Total traveled distance reset"
-msgstr ""
+msgstr "Distância total percorrida redefinida"
 
 #: src/components/VideoLibraryModal.vue
 #: src/components/mini-widgets/MiniMissionControlPanel.vue
@@ -15925,7 +16040,7 @@ msgstr "Imagem do veículo com seta de direção"
 
 #: src/components/MapMeasureControl.vue
 msgid "Vehicle position unknown"
-msgstr ""
+msgstr "Posição do veículo desconhecida"
 
 #: src/components/widgets/Map.vue
 msgid "Vehicle position updated."
@@ -15981,7 +16096,7 @@ msgstr "Intervalo vertical"
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "Vertical beam"
-msgstr ""
+msgstr "Feixe vertical"
 
 #: src/components/mini-widgets/VeryGenericIndicator.vue
 msgid "Very Generic Indicator"
@@ -16033,7 +16148,7 @@ msgstr "Conexão de vídeo (WebRTC)"
 
 #: src/stores/video.ts
 msgid "Video is coming from multiple IPs, which can make it stutter."
-msgstr ""
+msgstr "O vídeo está vindo de vários IPs, o que pode causar travamentos."
 
 #: src/views/ConfigurationVideoView.vue
 msgid "Video library options:"
@@ -16231,19 +16346,19 @@ msgstr "Alertas por voz:"
 
 #: src/composables/useVoiceRecorder.ts
 msgid "Voice recording not saved"
-msgstr ""
+msgstr "Gravação de voz não salva"
 
 #: src/composables/useVoiceRecorder.ts
 msgid "Voice recording started."
-msgstr ""
+msgstr "Gravação de voz iniciada."
 
 #: src/components/VoiceRecordingsLibrary.vue
 msgid "Voice recordings deleted."
-msgstr ""
+msgstr "Gravações de voz excluídas."
 
 #: src/components/VoiceRecordingsLibrary.vue
 msgid "Voice recordings downloaded."
-msgstr ""
+msgstr "Gravações de voz baixadas."
 
 #: src/views/ConfigurationAlertsView.vue
 msgid "Voice set. Raise the alerts volume to hear it."
@@ -16361,7 +16476,7 @@ msgstr "Água sob a quilha"
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "Water visibility"
-msgstr ""
+msgstr "Visibilidade na água"
 
 #: src/components/mission-planning/ContextMenu.vue
 msgid "Waypoint"
@@ -16372,7 +16487,7 @@ msgstr "Waypoint"
 #: src/composables/map/useMapVehicleRange.ts
 #, javascript-format
 msgid "Waypoint ${ 0 }"
-msgstr ""
+msgstr "Waypoint ${ 0 }"
 
 #: src/components/terrain/TerrainProfileChart.vue
 #, javascript-format
@@ -16439,7 +16554,7 @@ msgstr ""
 #: src/components/MeasureProfilePanel.vue
 #, javascript-format
 msgid "Weak radio signal, about ${ 0 } dBm"
-msgstr ""
+msgstr "Sinal de rádio fraco, cerca de ${ 0 } dBm"
 
 #: src/views/ConfigurationGeneralView.vue
 msgid "WebSocket address"
@@ -16802,6 +16917,10 @@ msgid ""
 "reach the rest of Cockpit's interface. Applying the code again, or removing "
 "the widget, stops everything it started"
 msgstr ""
+"Seu código é executado isolado em seu próprio frame, com sua própria "
+"página, então não consegue acessar o restante da interface do Cockpit. "
+"Aplicar o código novamente, ou remover o widget, interrompe tudo o que ele "
+"iniciou"
 
 #: src/components/vehicle-defaults/VehicleDefaultsJoystickMappingContent.vue
 #, javascript-format
@@ -16900,17 +17019,17 @@ msgstr "um ponto de interesse"
 #: src/libs/map/measure.ts
 #, javascript-format
 msgid "about ${ 0 } h"
-msgstr ""
+msgstr "cerca de ${ 0 } h"
 
 #: src/libs/map/measure.ts
 #, javascript-format
 msgid "about ${ 0 } h ${ 1 } min"
-msgstr ""
+msgstr "cerca de ${ 0 } h ${ 1 } min"
 
 #: src/libs/map/measure.ts
 #, javascript-format
 msgid "about ${ 0 } min"
-msgstr ""
+msgstr "cerca de ${ 0 } min"
 
 #: src/components/mission-planning/MissionEstimates.vue
 msgid "about the estimates"
@@ -17184,6 +17303,13 @@ msgid ""
 "overlap comes\n"
 "from the sensor settings."
 msgstr ""
+"detalhe da imagem em centímetros por pixel, a partir do sensor de imagem "
+"escolhido em Configurações > Missão > Sensores de levantamento e da altura "
+"sobre o solo ao longo das linhas.\n"
+"O terreno que sobe sob o levantamento deixa as imagens mais nítidas, mas "
+"estreita cada foto, então a sobreposição lateral entre linhas vizinhas "
+"diminui; a sobreposição desejada vem\n"
+"das configurações do sensor."
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid "in"
@@ -17226,6 +17352,10 @@ msgid ""
 "Requests with fetch reach only servers that accept other origins, as BlueOS "
 "does"
 msgstr ""
+"O localStorage guarda os itens separadamente para cada widget, neste "
+"computador; o sessionStorage dura até o widget ser recarregado; indexedDB e "
+"cookies não estão disponíveis. Requisições com fetch só alcançam servidores "
+"que aceitam outras origens, como o BlueOS"
 
 #: src/components/terrain/TerrainTideChart.vue
 #, javascript-format
@@ -17327,6 +17457,8 @@ msgid ""
 "picked in Settings > Mission > Survey sensors, with how each one is mounted "
 "on the vehicle."
 msgstr ""
+"escolhidos em Configurações > Missão > Sensores de levantamento, com a "
+"forma como cada um é montado no veículo."
 
 #: src/views/ToolsLogsView.vue
 msgid "points"
@@ -17342,6 +17474,13 @@ msgid ""
 "later\n"
 "edits keep the angle you set."
 msgstr ""
+"reespaçar aqui, ou o botão de radar no menu radial do levantamento, ativa "
+"isso para o sensor: o levantamento é reespaçado automaticamente após cada "
+"edição e\n"
+"cada mudança nas configurações do sensor, e as faixas cobertas são "
+"desenhadas em roxo no mapa. Apenas esses dois comandos giram as linhas ao "
+"longo do declive; as\n"
+"edições seguintes mantêm o ângulo que você definiu."
 
 #: src/components/terrain/TerrainSurveyPanel.vue
 msgid ""
@@ -17351,6 +17490,11 @@ msgid ""
 "it. A strip narrows on the side where the slope rises and widens where it "
 "falls away."
 msgstr ""
+"o reespaçamento gira as linhas ao longo das curvas de nível do declive "
+"quando o solo ou o fundo muda de altura o suficiente na área, para que cada "
+"linha mantenha uma única altura sobre\n"
+"ele. Uma faixa estreita do lado em que o declive sobe e alarga onde ele "
+"desce."
 
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "receiving readings"
@@ -17371,6 +17515,10 @@ msgid ""
 "toward\n"
 "the aircraft. Undo brings the previous lines back."
 msgstr ""
+"substitui as linhas do levantamento por linhas espaçadas de modo que as "
+"fotos cubram toda a área com a sobreposição desejada sobre o solo real, "
+"mais próximas onde ele sobe em direção à\n"
+"aeronave. Desfazer traz de volta as linhas anteriores."
 
 #: src/components/terrain/TerrainSurveyPanel.vue
 msgid ""
@@ -17379,6 +17527,11 @@ msgid ""
 "sensor's overlap. Deeper water gives a wider strip and fewer lines. Undo "
 "brings the previous lines back."
 msgstr ""
+"substitui as linhas do levantamento por linhas espaçadas de modo que a "
+"faixa que o sensor enxerga no fundo cubra toda a área na profundidade ao "
+"longo de cada linha, com a\n"
+"sobreposição do sensor. Águas mais profundas dão uma faixa mais larga e "
+"menos linhas. Desfazer traz de volta as linhas anteriores."
 
 #: src/components/EditMenu.vue
 #: src/components/InputElementConfig.vue
@@ -17433,6 +17586,10 @@ msgid ""
 "detail,\n"
 "all along it."
 msgstr ""
+"definir o levantamento como \"Relative to terrain\" e ativar \"Manter "
+"altura sobre o terreno no envio\" mantém a mesma altura sobre o solo e, "
+"portanto, o mesmo detalhe,\n"
+"ao longo de todo ele."
 
 #: src/components/configuration/JavascriptActionConfig.vue
 msgid "so saving or deleting the action stops them."
@@ -17576,7 +17733,7 @@ msgstr "menos de ${ 0 } m"
 
 #: src/libs/map/measure.ts
 msgid "under a minute"
-msgstr ""
+msgstr "menos de um minuto"
 
 #: src/components/terrain/TerrainTideChart.vue
 msgid "unknown"
