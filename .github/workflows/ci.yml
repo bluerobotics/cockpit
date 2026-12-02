@@ -454,8 +454,32 @@ jobs:
           echo "INFO: Building macOS for Pull Request. Signing and notarization will be skipped."
           yarn ${{ matrix.deployCommand }}:pr
 
-      - name: Deploy (Windows / Linux)
-        if: matrix.os == 'ubuntu-24-arm' || matrix.os == 'ubuntu-latest' || matrix.os == 'windows-latest'
+      # Upstream must sign, so it fails without the secrets; a fork without them builds unsigned instead.
+      - name: Decide whether to sign the Windows build
+        id: windows-signing
+        if: matrix.os == 'windows-latest'
+        shell: bash
+        env:
+          SIGN: ${{ github.event_name != 'pull_request' && (github.repository == 'bluerobotics/cockpit' || secrets.AZURE_CLIENT_SECRET != '') }}
+        run: echo "sign=$SIGN" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy (Windows - Release Build)
+        if: matrix.os == 'windows-latest' && steps.windows-signing.outputs.sign == 'true'
+        # Read by Azure Artifact Signing, which signs the installer and every executable it ships.
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+        run: |
+          yarn ${{ matrix.deployCommand }}
+
+      - name: Deploy (Windows - Unsigned Build)
+        if: matrix.os == 'windows-latest' && steps.windows-signing.outputs.sign != 'true'
+        run: |
+          yarn ${{ matrix.deployCommand }}:pr
+
+      - name: Deploy (Linux)
+        if: matrix.os == 'ubuntu-24-arm' || matrix.os == 'ubuntu-latest'
         # No Apple specific env vars needed here as electron-builder ignores them on these platforms
         run: |
           yarn ${{ matrix.deployCommand }}
