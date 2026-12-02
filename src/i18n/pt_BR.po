@@ -3352,6 +3352,16 @@ msgstr ""
 "O Cockpit é uma estação de controle em solo multiplataforma, intuitiva e "
 "personalizável, para veículos remotos de todos os tipos."
 
+#: src/stores/video.ts
+#, javascript-format
+msgid ""
+"Cockpit is connected to the vehicle through its WiFi (${ 0 }). Connecting "
+"through the cabled network should give you better video quality and less "
+"delay."
+msgstr ""
+"O Cockpit está conectado ao veículo pelo WiFi dele (${ 0 }). Conectar pela "
+"rede cabeada deve dar melhor qualidade de vídeo e menos atraso."
+
 #: src/components/About.vue
 msgid "Cockpit lite"
 msgstr "Cockpit lite"

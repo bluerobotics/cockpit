@@ -1748,6 +1748,7 @@ export const useVideoStore = defineStore('video', () => {
       if (allowedIceIps.value.isEmpty() && availableIceIps.value.length >= 1) {
         // Try to select the IP automatically if it's a wired connection (based on BlueOS data).
         let currentlyOnWirelessConnection = false
+        let cabledRouteAvailable = false
         try {
           const ipsInfo = await getIpsInformationFromVehicle(globalAddress)
           const newAllowedIps: string[] = []
@@ -1758,6 +1759,7 @@ export const useVideoStore = defineStore('video', () => {
             if (globalAddress === ipInfo.ipv4Address && !isTethered) {
               currentlyOnWirelessConnection = true
             }
+            if (isTethered && isIceIp) cabledRouteAvailable = true
             if (!isTethered || alreadyAllowedIp || !isIceIp) return
             console.info(`Adding the wired address '${ipInfo.ipv4Address}' to the list of allowed ICE IPs.`)
             newAllowedIps.push(ipInfo.ipv4Address)
@@ -1772,6 +1774,14 @@ export const useVideoStore = defineStore('video', () => {
           }
         } catch (error) {
           console.error('Failed to get IP information from the vehicle:', error)
+        }
+
+        if (currentlyOnWirelessConnection && cabledRouteAvailable) {
+          openSnackbar({
+            message: t`Cockpit is connected to the vehicle through its WiFi (${globalAddress}). Connecting through the cabled network should give you better video quality and less delay.`,
+            variant: 'warning',
+            persistent: true,
+          })
         }
 
         // If the system was still not able to populate the allowed IPs list yet, warn the user.

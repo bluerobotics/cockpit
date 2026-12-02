@@ -3108,6 +3108,14 @@ msgid ""
 "station for remote vehicles of all types."
 msgstr "Cockpit 是一款直观且可定制的跨平台地面控制站，适用于所有类型的远程设备。"
 
+#: src/stores/video.ts
+#, javascript-format
+msgid ""
+"Cockpit is connected to the vehicle through its WiFi (${ 0 }). Connecting "
+"through the cabled network should give you better video quality and less "
+"delay."
+msgstr "Cockpit 正通过载具的 Wi-Fi（${ 0 }）与其连接。改用有线网络连接可以获得更好的视频质量和更低的延迟。"
+
 #: src/components/About.vue
 msgid "Cockpit lite"
 msgstr "Cockpit Lite"
