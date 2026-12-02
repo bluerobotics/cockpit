@@ -205,9 +205,9 @@
                       <v-radio
                         v-for="system in selectableUnitSystems"
                         :key="system"
-                        :label="system"
+                        :label="unitSystemPrettyName[system]"
                         :value="system"
-                        class="capitalize mr-6"
+                        class="mr-6"
                       />
                     </v-radio-group>
                     <span v-if="currentUnitSystem === UnitSystem.Custom" class="text-sm opacity-60">
@@ -315,6 +315,7 @@ import {
   unitPrettyName,
   UnitSystem,
   unitSystemFromPreferences,
+  unitSystemPrettyName,
   unitSystems,
 } from '@/libs/units'
 import { useAppInterfaceStore } from '@/stores/appInterface'
