@@ -1,33 +1,32 @@
 name: Claude PR Review
 
 on:
-  pull_request_target:
-    # `ready_for_review` as well as `opened`, because a PR opened as a draft is skipped by the
-    # guard below and would otherwise never get a full-PR review at all. A later `ready_for_review`
-    # on a PR that was already reviewed (ready → draft → ready) must not run again: the publish
-    # step overwrites the seq=1 comment in place and wipes the ledger a `/review` counts from.
-    # `synchronize` stays off: the `review-is-current` status already asks for a `/review` when
-    # the head moves, without paying for a run on every push.
-    types: [opened, ready_for_review]
+  # Started by `pr-updated.yml`, since `pull_request_target` is blocked by default on public repositories.
+  workflow_run:
+    workflows: [Pull request updated]
+    types: [completed]
 
 concurrency:
-  group: claude-pr-review-${{ github.event.pull_request.number }}
+  group: claude-pr-review-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
   cancel-in-progress: true
 
 jobs:
-  # Cheap: no model. Sparse-checkouts the lookup script. Exists so a draft cycle cannot pay
-  # for a second "first" review that replaces the real one. `opened` always proceeds;
-  # `ready_for_review` proceeds only when this workflow has never posted. A stale head is
-  # already a red `review-is-current` check, so this job does not also comment.
+  # Cheap: no model. Sparse-checkouts the lookup script. The trigger fires on every push too, so a
+  # PR opened while conflicting, which gets no `pull_request` run, is reviewed once it is fixed.
+  # This proceeds only when this workflow has never posted, so neither a push nor a draft cycle
+  # pays for a second "first" review that replaces the real one: the publish step overwrites the
+  # seq=1 comment in place and wipes the ledger a `/review` counts from. A stale head is already
+  # a red `review-is-current` check, so this job does not also comment.
   needed:
     name: First review needed
     runs-on: ubuntu-latest
-    if: ${{ !github.event.pull_request.draft }}
+    if: ${{ github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' }}
     permissions:
       contents: read
       pull-requests: read
     outputs:
       run: ${{ steps.check.outputs.run }}
+      pr_number: ${{ steps.check.outputs.pr_number }}
     steps:
       - name: Checkout the review lookup (trusted)
         uses: actions/checkout@v4
@@ -36,19 +35,23 @@ jobs:
           sparse-checkout: .github/scripts
           persist-credentials: false
 
-      - name: Skip ready_for_review when a review already exists
+      - name: Skip when a review already exists
         id: check
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          ACTION: ${{ github.event.action }}
+          HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
-          if [ "$ACTION" != ready_for_review ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
+          PR_NUMBER=$(.github/scripts/pr-from-workflow-run.sh "$REPO" "$HEAD_REPO" "$HEAD_BRANCH" "$HEAD_SHA")
+          if [ -z "$PR_NUMBER" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "No open, ready pull request is at ${HEAD_SHA:0:7} any more."
             exit 0
           fi
+          echo "pr_number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
           # Lookup failure must fail the step: a green skip here is a draft-opened PR
           # that never gets its only automated review, and nobody is told.
           reviewed=$(gh api "repos/$REPO/issues/$PR_NUMBER/comments" --paginate --jq '.[]' \
@@ -69,7 +72,7 @@ jobs:
     name: Claude PR Review
     needs: needed
     runs-on: ubuntu-latest
-    if: ${{ !github.event.pull_request.draft && needs.needed.outputs.run == 'true' }}
+    if: ${{ needs.needed.outputs.run == 'true' }}
     permissions:
       contents: read
       pull-requests: write
@@ -77,8 +80,8 @@ jobs:
       # Reads the complexity report artifact off this PR's CI run. Nothing here writes to Actions.
       actions: read
     steps:
-      # SECURITY: do not pass `ref:` here. `pull_request_target` checks out the
-      # base ref by default, which is trusted code. We must NEVER checkout the
+      # SECURITY: do not pass `ref:` here. `workflow_run` checks out the
+      # default branch by default, which is trusted code. We must NEVER checkout the
       # PR head ref, since the Anthropic API key is available to this job and
       # we do not want fork code to execute with access to it.
       - name: Checkout base ref (trusted)
@@ -93,7 +96,7 @@ jobs:
       - name: Fetch PR metadata and diff
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_NUMBER: ${{ needs.needed.outputs.pr_number }}
         run: |
           set -euo pipefail
           gh pr view "$PR_NUMBER" \
@@ -167,7 +170,7 @@ jobs:
         uses: anthropics/claude-code-base-action@52546c80b536daf02c27067b41e637b4e099c63f
         timeout-minutes: 35
         env:
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_NUMBER: ${{ needs.needed.outputs.pr_number }}
           REPO: ${{ github.repository }}
           HEAD_SHA: ${{ env.HEAD_SHA }}
         with:
@@ -187,10 +190,9 @@ jobs:
             Run the INITIAL automated review for this pull request.
 
             Repository: ${{ github.repository }}
-            PR number: ${{ github.event.pull_request.number }}
-            PR URL: ${{ github.event.pull_request.html_url }}
-            PR title: ${{ github.event.pull_request.title }}
-            PR author: ${{ github.event.pull_request.user.login }}
+            PR number: ${{ needs.needed.outputs.pr_number }}
+            PR URL: https://github.com/${{ github.repository }}/pull/${{ needs.needed.outputs.pr_number }}
+            PR title and author: in `pr.json`
             Head commit (HEAD_SHA): ${{ env.HEAD_SHA }}
 
             Follow the system instructions and `.github/claude-review/review-guidelines.md` exactly.
@@ -218,7 +220,7 @@ jobs:
       - name: Publish the review
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_NUMBER: ${{ needs.needed.outputs.pr_number }}
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
@@ -267,3 +269,26 @@ jobs:
             review.md
           if-no-files-found: ignore
           retention-days: 14
+
+  # Both jobs above report on the default branch, so without this a first review that failed would
+  # look on the PR exactly like one still running.
+  report-failure:
+    name: Report a failed first review
+    needs: [needed, review]
+    if: ${{ failure() }}
+    runs-on: ubuntu-latest
+    permissions:
+      statuses: write
+    steps:
+      - name: Mark the review as failed on the PR
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh api --method POST "repos/$REPO/statuses/$HEAD_SHA" \
+            -f state='failure' \
+            -f context='review-is-current' \
+            -f description='The automated review failed to run. Comment /review to retry.' \
+            -f target_url="$RUN_URL"

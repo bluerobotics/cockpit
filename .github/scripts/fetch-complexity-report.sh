@@ -3,7 +3,7 @@
 # Downloads the complexity report that the CI workflow measured for this PR head, so the reviewer
 # reads numbers instead of tallying `&&` and `case` by eye across a function it cannot lint.
 #
-# The two workflows are independent: the reviewer runs on `pull_request_target` and must never check
+# The two workflows are independent: the reviewer runs on `workflow_run` and must never check
 # out head code, while CI runs on `pull_request` and already builds it safely. So the report crosses
 # between runs as an artifact, and on a freshly opened PR both start together and this has to wait for
 # the CI job. On a `/review` re-review CI finished long ago and the first poll hits.
