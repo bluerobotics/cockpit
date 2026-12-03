@@ -52,7 +52,7 @@ import {
 import { videoChunkName, videoFilename, videoSubtitlesFilename, videoThumbnailFilename } from '@/utils/video'
 
 import { useAlertStore } from './alert'
-const { openSnackbar } = useSnackbar()
+const { openSnackbar, closeSnackbar } = useSnackbar()
 
 // How long a recording cut by a video outage waits for its stream before the stop is reported as final
 const secondsToWaitForStreamToResumeRecording = 120
@@ -457,6 +457,8 @@ export const useVideoStore = defineStore('video', () => {
 
   // If the allowed ICE IPs are updated, all WebRTC streams should be reconnected (not RTSP/go2rtc)
   watch([allowedIceIps, allowedIceProtocols], () => {
+    allowedIpsUnreachableWarned = false
+    withdrawAllowedIpsUnreachableWarning()
     Object.keys(activeStreams.value).forEach((streamName) => {
       if (getStreamProtocol(streamName) !== 'webrtc') return
       // The entry is dropped below without going through teardown, so a wait would outlive the stream it waits on
@@ -553,6 +555,14 @@ export const useVideoStore = defineStore('video', () => {
   let rtspUnsupportedWarned = false
   const unreceivableVideoWarned = new Set<string>()
   let unreceivableVideoDialogOpened = false
+  let allowedIpsUnreachableWarned = false
+  let allowedIpsUnreachableWarningId: number | undefined
+
+  const withdrawAllowedIpsUnreachableWarning = (): void => {
+    if (allowedIpsUnreachableWarningId === undefined) return
+    closeSnackbar(allowedIpsUnreachableWarningId)
+    allowedIpsUnreachableWarningId = undefined
+  }
 
   /**
    * Activates a stream by starting it and storing it's variables inside a common object.
@@ -651,6 +661,19 @@ export const useVideoStore = defineStore('video', () => {
       unreceivableVideoDialogOpened = true
       showDialog({ message, variant: 'error' })
     }
+
+    webRtcManager.onAllowedIpsUnreachable = (): void => {
+      if (allowedIpsUnreachableWarned) return
+      const offeredAllowedIps = webRtcManager.availableICEIPs.value.filter((ip) => allowedIceIps.value.includes(ip))
+      // None of them offered at all is the blocked-IPs warning's case
+      if (offeredAllowedIps.isEmpty()) return
+      allowedIpsUnreachableWarned = true
+      allowedIpsUnreachableWarningId = offerVideoStreamingWarning(
+        t`Video could not connect through the allowed IPs.`,
+        () => issueAllowedIpsUnreachableWarning(offeredAllowedIps)
+      )
+    }
+    webRtcManager.onConnected = withdrawAllowedIpsUnreachableWarning
 
     const { mediaStream, connected } = webRtcManager.startStream(
       stream,
@@ -1669,6 +1692,21 @@ export const useVideoStore = defineStore('video', () => {
     })
   }
 
+  const issueAllowedIpsUnreachableWarning = (offeredAllowedIps: string[]): void => {
+    const allowedIps = offeredAllowedIps.join(', ')
+    showDialog({
+      maxWidth: 600,
+      title: t`Video is not reachable through the allowed IPs`,
+      message: [
+        t`The vehicle is streaming video on the allowed IPs (${allowedIps}), but Cockpit could not connect to any of them from this computer. This will lead to no video being streamed.`,
+        t`This can happen if you changed your network or the IP of your vehicle.`,
+        t`To solve this problem, please open the video settings and select a different IP from the list, one this computer can reach, or check the network route to the IPs above.`,
+      ],
+      variant: 'warning',
+      actions: videoStreamingWarningActions,
+    })
+  }
+
   const issueNoIpSelectedWarning = (): void => {
     showDialog({
       maxWidth: 600,
@@ -1682,8 +1720,13 @@ export const useVideoStore = defineStore('video', () => {
     })
   }
 
-  const offerVideoStreamingWarning = (message: string, showDetails: () => void): void => {
-    openSnackbar({ message, variant: 'warning', persistent: true, action: { label: t`Details`, handler: showDetails } })
+  const offerVideoStreamingWarning = (message: string, showDetails: () => void): number => {
+    return openSnackbar({
+      message,
+      variant: 'warning',
+      persistent: true,
+      action: { label: t`Details`, handler: showDetails },
+    })
   }
 
   if (enableAutoIceIpFetch.value) {
