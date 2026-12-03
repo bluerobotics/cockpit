@@ -4650,6 +4650,10 @@ msgstr "上锁设备并继续"
 msgid "Disarmed"
 msgstr "已上锁"
 
+#: src/composables/vehicleDefaults/vehicleDefaultsAutoImport.ts
+msgid "Discard edits"
+msgstr ""
+
 #: src/components/geofence/GeoFenceDrawingActionButtons.vue
 msgid "Discard polygon fence"
 msgstr "放弃多边形围栏"
@@ -5380,6 +5384,10 @@ msgstr "所有航点已设为高于起点 ${ 0 } m。"
 #, javascript-format
 msgid "Every waypoint set to ${ 0 } m deep."
 msgstr "所有航点已设为深度 ${ 0 } m。"
+
+#: src/views/WidgetsView.vue
+msgid "Example layout. Your vehicle's layout loads when it connects."
+msgstr ""
 
 #: src/components/ConsoleViewer.vue
 msgid "Excluding lines that match the filter"
@@ -14413,6 +14421,10 @@ msgstr "使用上次选择"
 msgid "Use measured terrain"
 msgstr "使用实测地形"
 
+#: src/composables/vehicleDefaults/vehicleDefaultsAutoImport.ts
+msgid "Use my edits"
+msgstr ""
+
 #: src/components/BaseStationConfigPanel.vue
 msgid "Use serial/USB device"
 msgstr "使用串口/USB 设备"
@@ -14428,6 +14440,10 @@ msgstr "使用 HTML、CSS 和 JS 编辑器创建您的自定义小部件"
 #: src/components/mini-widgets/VeryGenericIndicator.vue
 msgid "Use the variable's own unit"
 msgstr "使用变量自身的单位"
+
+#: src/composables/vehicleDefaults/vehicleDefaultsAutoImport.ts
+msgid "Use the views you edited before connecting?"
+msgstr ""
 
 #: src/components/geofence/GeoFenceParametersPanel.vue
 msgid "Use this action"
@@ -15486,9 +15502,20 @@ msgstr "无法删除当前用户。"
 msgid "You cannot hide the current view."
 msgstr "您无法隐藏当前视图。"
 
+#: src/composables/vehicleDefaults/vehicleDefaultsAutoImport.ts
+msgid ""
+"You changed the example views before this computer first connected to a "
+"vehicle. Use them for this vehicle, replacing its current views, or discard "
+"them."
+msgstr ""
+
 #: src/views/WidgetsView.vue
 msgid "You currently have no widgets!"
 msgstr "您当前没有小部件！"
+
+#: src/composables/vehicleDefaults/vehicleDefaultsAutoImport.ts
+msgid "You edited the example views before connecting. Use them for this vehicle?"
+msgstr ""
 
 #: src/stores/video.ts
 msgid ""
