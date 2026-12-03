@@ -29,7 +29,7 @@ import {
 } from '@/libs/live-video-processor'
 import { datalogger } from '@/libs/sensors-logging'
 import { StreamActivationBackoff } from '@/libs/stream-activation-backoff'
-import { isElectron, isEqual, sanitizeFilenameComponent, sleep } from '@/libs/utils'
+import { isElectron, isEqual, isValidIpv4Address, sanitizeFilenameComponent, sleep } from '@/libs/utils'
 import { telemetryOverlayWindowCandidates } from '@/libs/video-telemetry'
 import { tempVideoStorage, videoStorage } from '@/libs/videoStorage'
 import type { Stream } from '@/libs/webrtc/signalling_protocol'
@@ -38,6 +38,7 @@ import { useMainVehicleStore } from '@/stores/mainVehicle'
 import { useMissionStore } from '@/stores/mission'
 import { Alert, AlertLevel } from '@/types/alert'
 import { SubMenuComponentName } from '@/types/general'
+import { cockpitLastConnectedVehicleKey, fallbackVehicleId } from '@/types/settings-management'
 import {
   type DownloadProgressCallback,
   type Go2RTCStreamInfo,
@@ -87,7 +88,22 @@ export const useVideoStore = defineStore('video', () => {
 
   const streamsCorrespondency = useBlueOsStorage<VideoStreamCorrespondency[]>('cockpit-streams-correspondency', [])
   const persistedIgnoredStreamExternalIds = useBlueOsStorage<string[]>('cockpit-ignored-stream-external-ids', [])
-  const allowedIceIps = useBlueOsStorage<string[]>('cockpit-allowed-stream-ips', [])
+  // Kept per vehicle, since the routes that reach each one differ, with the last connected one used until it is known
+  const allowedIceIpsPerVehicle = useStorage<Record<string, string[]>>('cockpit-allowed-stream-ips-per-vehicle', {})
+  const lastConnectedVehicleId = localStorage.getItem(cockpitLastConnectedVehicleKey) || fallbackVehicleId
+  const allowedIceIpsVehicleId = computed(() => mainVehicleStore.currentlyConnectedVehicleId ?? lastConnectedVehicleId)
+  const allowedIceIps = computed<string[]>({
+    get: () => allowedIceIpsPerVehicle.value[allowedIceIpsVehicleId.value] ?? [],
+    set: (ips) => {
+      allowedIceIpsPerVehicle.value = { ...allowedIceIpsPerVehicle.value, [allowedIceIpsVehicleId.value]: ips }
+    },
+  })
+  // The address Cockpit reached the vehicle through, tried only when none of the allowed IPs connects
+  // ponytail: a hostname address cannot match a candidate, so it gets no fallback; resolving it would need the vehicle
+  // to report which of its interfaces carries that name.
+  const fallbackIceIps = computed(() =>
+    isValidIpv4Address(mainVehicleStore.globalAddress) ? [mainVehicleStore.globalAddress] : []
+  )
   const enableAutoIceIpFetch = useBlueOsStorage('cockpit-enable-auto-ice-ip-fetch', true)
   const allowedIceProtocols = useBlueOsStorage<string[]>('cockpit-allowed-stream-protocols', [])
   const jitterBufferTarget = useBlueOsStorage<number>('cockpit-jitter-buffer-target', 0)
@@ -553,6 +569,7 @@ export const useVideoStore = defineStore('video', () => {
   let rtspUnsupportedWarned = false
   const unreceivableVideoWarned = new Set<string>()
   let unreceivableVideoDialogOpened = false
+  let iceFallbackWarned = false
 
   /**
    * Activates a stream by starting it and storing it's variables inside a common object.
@@ -652,11 +669,25 @@ export const useVideoStore = defineStore('video', () => {
       showDialog({ message, variant: 'error' })
     }
 
+    webRtcManager.onFallbackUsed = (ips: string[]): void => {
+      // Every stream and reconnection falls back the same way, so the operator is told once
+      if (iceFallbackWarned) return
+      iceFallbackWarned = true
+      const addresses = ips.join(', ')
+      openSnackbar({
+        message: t`Video could not connect through the allowed IP addresses, so it is using ${addresses}, the address Cockpit is connected to. Check the allowed IP addresses in the video settings.`,
+        variant: 'warning',
+        persistent: true,
+        action: { label: t`Open video settings`, handler: openVideoSettings },
+      })
+    }
+
     const { mediaStream, connected } = webRtcManager.startStream(
       stream,
       allowedIceIps,
       allowedIceProtocols,
-      jitterBufferTarget
+      jitterBufferTarget,
+      fallbackIceIps
     )
     activeStreams.value[streamName] = {
       // @ts-ignore: This is actually not reactive
@@ -1693,11 +1724,15 @@ export const useVideoStore = defineStore('video', () => {
     const iceIpCheckInterval = setInterval(async (): Promise<void> => {
       // Pass if there are no available IPs yet
       if (availableIceIps.value.isEmpty()) return
+      // Pass until the vehicle is identified, so the routes are kept under its own id
+      if (mainVehicleStore.currentlyConnectedVehicleId === undefined) return
 
       if (!allowedIceIps.value.isEmpty()) {
         // If the user has selected IPs, but none of them are available, warn about it, since no video will be streamed.
         // Otherwise, if IPs are selected and available, clear the check routine.
-        const availableSelectedIps = availableIceIps.value.filter((ip) => allowedIceIps.value.includes(ip))
+        const availableSelectedIps = availableIceIps.value.filter(
+          (ip) => allowedIceIps.value.includes(ip) || fallbackIceIps.value.includes(ip)
+        )
         if (availableSelectedIps.isEmpty() && !selectedIpNotAvailableWarningIssued) {
           offerVideoStreamingWarning(
             t`None of the allowed IPs are streaming video, so no video will be shown.`,
@@ -1713,6 +1748,7 @@ export const useVideoStore = defineStore('video', () => {
       if (allowedIceIps.value.isEmpty() && availableIceIps.value.length >= 1) {
         // Try to select the IP automatically if it's a wired connection (based on BlueOS data).
         let currentlyOnWirelessConnection = false
+        let cabledRouteAvailable = false
         try {
           const ipsInfo = await getIpsInformationFromVehicle(globalAddress)
           const newAllowedIps: string[] = []
@@ -1723,6 +1759,7 @@ export const useVideoStore = defineStore('video', () => {
             if (globalAddress === ipInfo.ipv4Address && !isTethered) {
               currentlyOnWirelessConnection = true
             }
+            if (isTethered && isIceIp) cabledRouteAvailable = true
             if (!isTethered || alreadyAllowedIp || !isIceIp) return
             console.info(`Adding the wired address '${ipInfo.ipv4Address}' to the list of allowed ICE IPs.`)
             newAllowedIps.push(ipInfo.ipv4Address)
@@ -1737,6 +1774,14 @@ export const useVideoStore = defineStore('video', () => {
           }
         } catch (error) {
           console.error('Failed to get IP information from the vehicle:', error)
+        }
+
+        if (currentlyOnWirelessConnection && cabledRouteAvailable) {
+          openSnackbar({
+            message: t`Cockpit is connected to the vehicle through its WiFi (${globalAddress}). Connecting through the cabled network should give you better video quality and less delay.`,
+            variant: 'warning',
+            persistent: true,
+          })
         }
 
         // If the system was still not able to populate the allowed IPs list yet, warn the user.
@@ -1985,6 +2030,7 @@ export const useVideoStore = defineStore('video', () => {
   return {
     availableIceIps,
     allowedIceIps,
+    fallbackIceIps,
     enableAutoIceIpFetch,
     allowedIceProtocols,
     jitterBufferTarget,

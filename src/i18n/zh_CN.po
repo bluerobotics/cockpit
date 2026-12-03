@@ -3108,6 +3108,14 @@ msgid ""
 "station for remote vehicles of all types."
 msgstr "Cockpit 是一款直观且可定制的跨平台地面控制站，适用于所有类型的远程设备。"
 
+#: src/stores/video.ts
+#, javascript-format
+msgid ""
+"Cockpit is connected to the vehicle through its WiFi (${ 0 }). Connecting "
+"through the cabled network should give you better video quality and less "
+"delay."
+msgstr "Cockpit 正通过载具的 Wi-Fi（${ 0 }）与其连接。改用有线网络连接可以获得更好的视频质量和更低的延迟。"
+
 #: src/components/About.vue
 msgid "Cockpit lite"
 msgstr "Cockpit Lite"
@@ -11586,10 +11594,11 @@ msgid ""
 "For best performance it is recommended to only use the most reliable "
 "interfaces - e.g. avoid wireless interfaces if there is a tethered/wired "
 "interface available. If no value is specified, all available routes are "
-"allowed."
+"allowed. This list is kept on this computer for each vehicle, and not "
+"synced with the vehicle."
 msgstr ""
 "选择允许连接的 IP 地址以进行 WebRTC 视频流传输。为获得最佳性能，建议仅使用最可靠的接口 - "
-"例如，如果有有线接口可用，请避免使用无线接口。如果未指定值，则允许所有可用路由。"
+"例如，如果有有线接口可用，请避免使用无线接口。如果未指定值，则允许所有可用路由。此列表按载具保存在本计算机上，不会与载具同步。"
 
 #: src/components/terrain/TerrainProfileChart.vue
 #, javascript-format
@@ -14868,6 +14877,14 @@ msgid "Video connection (WebRTC)"
 msgstr "视频连接 (WebRTC)"
 
 #: src/stores/video.ts
+#, javascript-format
+msgid ""
+"Video could not connect through the allowed IP addresses, so it is using ${ "
+"0 }, the address Cockpit is connected to. Check the allowed IP addresses in "
+"the video settings."
+msgstr "视频无法通过允许的 IP 地址连接，因此正在使用 Cockpit 所连接的地址 ${ 0 }。请在视频设置中检查允许的 IP 地址。"
+
+#: src/stores/video.ts
 msgid "Video is coming from multiple IPs, which can make it stutter."
 msgstr ""
 
@@ -16423,3 +16440,13 @@ msgstr "——以按该单位制读取，而不是设备发送的原始值。较
 
 #~ msgid "Import file"
 #~ msgstr "导入文件"
+
+#~ msgid ""
+#~ "Select the IP addresses to allow connecting to for WebRTC video streaming. "
+#~ "For best performance it is recommended to only use the most reliable "
+#~ "interfaces - e.g. avoid wireless interfaces if there is a tethered/wired "
+#~ "interface available. If no value is specified, all available routes are "
+#~ "allowed."
+#~ msgstr ""
+#~ "选择允许连接的 IP 地址以进行 WebRTC 视频流传输。为获得最佳性能，建议仅使用最可靠的接口 - "
+#~ "例如，如果有有线接口可用，请避免使用无线接口。如果未指定值，则允许所有可用路由。"
