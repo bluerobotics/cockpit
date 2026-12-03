@@ -3,6 +3,10 @@
     <div class="grid grid-cols-2 gap-x-4 gap-y-1">
       <span class="opacity-70">{{ t`Water level now` }}</span>
       <span class="text-right">{{ terrainStore.waterLevelNowM().toFixed(2) }} m</span>
+      <template v-if="plannedLevelText">
+        <span class="opacity-70">{{ t`Water level for the checks` }}</span>
+        <span class="text-right">{{ plannedLevelText }}</span>
+      </template>
       <span class="opacity-70">{{ t`Draft and minimum under the keel` }}</span>
       <span class="flex items-center justify-end gap-x-1">
         <v-btn
@@ -45,6 +49,13 @@
         :max="format(addDays(Date.now(), MAX_TIDE_DAYS_AHEAD), 'yyyy-MM-dd')"
         @update:model-value="onSelectDay"
       />
+      <InputField
+        :model-value="tide.startTime.value"
+        type="time"
+        :label="t`Start time`"
+        size="extra-compact"
+        @update:model-value="onSelectTime"
+      />
     </div>
 
     <p v-if="problem" class="flex items-center gap-x-2 text-[#FF8A80]">
@@ -59,11 +70,12 @@
     </p>
 
     <TerrainTideChart
-      v-if="dayPredictions.length > 1"
-      :predictions="dayPredictions"
+      v-if="dock.dayTide.value.length > 1"
+      :predictions="dock.dayTide.value"
       :day-start-ms="tide.dayStartMs.value"
       :starts="chartStarts"
-      :best-ms="bestStart?.departureMs ?? null"
+      :best-ms="dock.bestDeparture.value?.departureMs ?? null"
+      :start-ms="tide.startMs.value"
       :heading="t`Mission start on ${missionDayLabel}`"
     />
     <p v-else-if="terrainStore.loadingTide" class="opacity-70">{{ t`Reading the tide...` }}</p>
@@ -82,17 +94,11 @@ import { goToMenuPage } from '@/composables/menuRouting'
 import { MAX_TIDE_DAYS_AHEAD, TIDE_STATION_RADIUS_KM } from '@/composables/terrain/useMissionTide'
 import { useTerrainDock } from '@/composables/terrain/useTerrainDock'
 import { legLengthM } from '@/libs/terrain/mission-profile'
-import { type DepartureClearance, type TideChartStart, departureClearances } from '@/libs/terrain/water-level'
-import { useMissionStore } from '@/stores/mission'
+import { type TideChartStart } from '@/libs/terrain/water-level'
 import { useTerrainStore } from '@/stores/terrain'
 import { SubMenuComponentName } from '@/types/general'
 
-// A boat's typical mission speed, used when the mission does not set one.
-const FALLBACK_SPEED_MS = 1.5
-const DAY_MS = 24 * 60 * 60 * 1000
-
 const terrainStore = useTerrainStore()
-const missionStore = useMissionStore()
 const dock = useTerrainDock()
 const tide = dock.tide
 
@@ -134,30 +140,15 @@ const stationNote = computed(() => {
     : t`Predicted tide at ${station.name}, ${km} km from the mission. Wind and pressure can move the real water by tens of centimeters.`
 })
 
-const dayPredictions = computed(() => {
-  const fromMs = tide.dayStartMs.value
-  const { waterLevelOffsetM } = terrainStore.settings
-  // A start late in the day still needs the tide until the mission ends, the next day.
-  return terrainStore.tidePredictions
-    .filter(({ timeMs }) => timeMs >= fromMs && timeMs <= fromMs + 2 * DAY_MS)
-    .map((point) => ({ ...point, levelM: point.levelM + waterLevelOffsetM }))
-})
-
-const starts = computed<DepartureClearance[]>(() => {
-  const samples = dock.terrain.analysis.value?.profile.samples ?? []
-  const speed = missionStore.plannedCruiseSpeed ?? missionStore.defaultCruiseSpeed ?? FALLBACK_SPEED_MS
-  const fromMs = tide.dayStartMs.value
-  return departureClearances(samples, dayPredictions.value, speed, terrainStore.settings.vesselDraftM).filter(
-    ({ departureMs }) => departureMs >= fromMs && departureMs < fromMs + DAY_MS
-  )
-})
-
-const bestStart = computed(() => {
-  const now = Date.now()
-  return starts.value.reduce<DepartureClearance | undefined>((best, start) => {
-    if (start.departureMs < now || start.minUnderKeelM === null) return best
-    return !best || start.minUnderKeelM > (best.minUnderKeelM ?? -Infinity) ? start : best
-  }, undefined)
+const plannedLevelText = computed(() => {
+  const levelM = terrainStore.plannedWaterLevelM
+  if (levelM === null) return ''
+  const level = levelM.toFixed(2)
+  const timed = tide.startMs.value !== null
+  if (['surface', 'underwater'].includes(dock.terrain.vehicleClass.value)) {
+    return timed ? t`${level} m, the lowest during the mission` : t`${level} m, the lowest of the day`
+  }
+  return timed ? t`${level} m, the highest during the mission` : t`${level} m, the highest of the day`
 })
 
 const startColor = (underKeelM: number | null): string => {
@@ -173,7 +164,7 @@ const startText = (underKeelM: number | null): string => {
 }
 
 const chartStarts = computed<TideChartStart[]>(() =>
-  starts.value.map(({ departureMs, minUnderKeelM }) => ({
+  dock.departures.value.map(({ departureMs, minUnderKeelM }) => ({
     timeMs: departureMs,
     color: startColor(minUnderKeelM),
     text: startText(minUnderKeelM),
@@ -198,6 +189,11 @@ const onSelectDay = (text: string | null): void => {
   if (!Number.isFinite(day.getTime())) return
   logUserAction(`Set the tide mission date to ${text}`)
   tide.dayStartMs.value = Math.min(Math.max(day.getTime(), startOfDay(Date.now()).getTime()), lastMs)
+}
+
+const onSelectTime = (text: string | null): void => {
+  logUserAction(text ? `Set the tide mission start time to ${text}` : 'Cleared the tide mission start time')
+  tide.startTime.value = text ?? ''
 }
 
 const onRetry = (): void => {

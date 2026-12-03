@@ -264,6 +264,14 @@ export const useTerrainStore = defineStore('terrain', () => {
    */
   const waterLevelNowM = (): number =>
     settings.value.waterLevelOffsetM + (waterLevelAt(tidePredictions.value, Date.now()) ?? 0)
+  // Set by the terrain dock while a mission start time or a later day is planned, and never persisted.
+  const plannedWaterLevelM = ref<number | null>(null)
+  /**
+   * Water surface height the mission is planned for: the most cautious one over the planned mission while a start time
+   * or a later day is set, otherwise the one now.
+   * @returns {number} Meters above the terrain model's sea level.
+   */
+  const planningWaterLevelM = (): number => plannedWaterLevelM.value ?? waterLevelNowM()
   const vehicleLink = useTerrainVehicleLink(settings)
   // Serving is passive: the vehicle holds Cockpit's terrain only once it has asked for some and received it.
   const servesVehicleTerrain = computed(
@@ -323,5 +331,7 @@ export const useTerrainStore = defineStore('terrain', () => {
     tideError,
     loadTide,
     waterLevelNowM,
+    plannedWaterLevelM,
+    planningWaterLevelM,
   }
 })

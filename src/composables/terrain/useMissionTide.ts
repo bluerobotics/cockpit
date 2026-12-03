@@ -1,5 +1,5 @@
 import { watchDebounced } from '@vueuse/core'
-import { startOfDay } from 'date-fns'
+import { parse, startOfDay } from 'date-fns'
 import { type ComputedRef, type Ref, computed, ref, shallowRef, watch } from 'vue'
 
 import type { TerrainVehicleClass } from '@/libs/terrain/mission-profile'
@@ -40,6 +40,14 @@ export interface UseMissionTideReturn {
    */
   dayStartMs: Ref<number>
   /**
+   * Mission start time on the mission day, as `HH:mm`, or empty when none is set.
+   */
+  startTime: Ref<string>
+  /**
+   * Mission start, in milliseconds since the epoch, or null when no start time is set.
+   */
+  startMs: ComputedRef<number | null>
+  /**
    * Looks up the stations and reads the tide again.
    */
   retry: () => void
@@ -76,6 +84,8 @@ export const useMissionTide = (
   const findingStations = ref(false)
   const stationsError = ref<string | null>(null)
   const dayStartMs = ref(startOfDay(Date.now()).getTime())
+  const startTime = ref('')
+  const startMs = computed(() => (startTime.value ? parse(startTime.value, 'HH:mm', dayStartMs.value).getTime() : null))
 
   const center = computed<WaypointCoordinates | null>(() => {
     const all = positions()
@@ -149,5 +159,5 @@ export const useMissionTide = (
     loadTide(true)
   }
 
-  return { used, stations, findingStations, stationsError, automatic, station, dayStartMs, retry }
+  return { used, stations, findingStations, stationsError, automatic, station, dayStartMs, startTime, startMs, retry }
 }

@@ -280,6 +280,39 @@ export const waterLevelAt = (predictions: WaterLevelPoint[], timeMs: number): nu
 }
 
 /**
+ * Water levels reached over a stretch of time.
+ */
+export interface WaterLevelRange {
+  /**
+   * Lowest level, in meters.
+   */
+  lowestM: number
+  /**
+   * Highest level, in meters.
+   */
+  highestM: number
+}
+
+/**
+ * Lowest and highest water level between two moments.
+ * @param {WaterLevelPoint[]} predictions Predictions in time order.
+ * @param {number} fromMs First moment.
+ * @param {number} toMs Last moment.
+ * @returns {WaterLevelRange | null} The levels, or null when the predictions do not reach both moments.
+ */
+export const waterLevelRange = (
+  predictions: WaterLevelPoint[],
+  fromMs: number,
+  toMs: number
+): WaterLevelRange | null => {
+  const atFrom = waterLevelAt(predictions, fromMs)
+  const atTo = waterLevelAt(predictions, toMs)
+  if (atFrom === null || atTo === null) return null
+  const levels = predictions.filter(({ timeMs }) => timeMs > fromMs && timeMs < toMs).map(({ levelM }) => levelM)
+  return { lowestM: Math.min(atFrom, atTo, ...levels), highestM: Math.max(atFrom, atTo, ...levels) }
+}
+
+/**
  * Smallest water under the keel along a route for a range of departure times, reading the tide at
  * the moment the vessel reaches each point rather than at departure.
  * @param {TerrainProfileSample[]} samples Route stations.
