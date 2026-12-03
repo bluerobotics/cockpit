@@ -3,7 +3,7 @@
     <template #help-icon> </template>
     <template #title>{{ t`Video configuration` }}</template>
     <template #content>
-      <div class="flex-col h-full ml-[1vw] w-[920px] max-h-[85vh] overflow-y-auto pr-3">
+      <div class="flex-col h-full ml-[1vw] w-[950px] max-h-[85vh] overflow-y-auto pr-3">
         <ExpansiblePanel no-top-divider :is-expanded="!interfaceStore.isOnPhoneScreen">
           <template #title>{{ t`Streams mapping` }}</template>
           <template #info>
