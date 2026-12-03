@@ -83,6 +83,8 @@ export interface TideExtreme extends WaterLevelPoint {
 }
 
 const FETCH_TIMEOUT_MS = 15000
+// Well above any station's prediction interval and well below the day or more between two loaded windows.
+const MAX_PREDICTION_GAP_MS = 12 * 60 * 60 * 1000
 const TIDE_API_URL = 'https://api.openwaters.io/tides'
 
 /**
@@ -259,7 +261,7 @@ export const tideExtremes = (predictions: WaterLevelPoint[], fromMs: number, toM
  * Water level at a moment, interpolated between predictions.
  * @param {WaterLevelPoint[]} predictions Predictions in time order.
  * @param {number} timeMs Moment to read.
- * @returns {number | null} The level, or null outside the predictions.
+ * @returns {number | null} The level, or null outside the predictions or between two windows of them.
  */
 export const waterLevelAt = (predictions: WaterLevelPoint[], timeMs: number): number | null => {
   if (predictions.length === 0 || timeMs < predictions[0].timeMs || timeMs > predictions.at(-1)!.timeMs) return null
@@ -273,6 +275,7 @@ export const waterLevelAt = (predictions: WaterLevelPoint[], timeMs: number): nu
   const before = predictions[low]
   const after = predictions[high]
   const span = after.timeMs - before.timeMs
+  if (span > MAX_PREDICTION_GAP_MS) return null
   return span === 0 ? before.levelM : before.levelM + ((after.levelM - before.levelM) * (timeMs - before.timeMs)) / span
 }
 

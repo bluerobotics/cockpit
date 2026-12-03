@@ -48,14 +48,14 @@ export interface UseMissionTideReturn {
 /** Radius the nearest station is looked for in. */
 export const TIDE_STATION_RADIUS_KM = 150
 /** Days ahead the mission day can be set to. */
-export const MAX_TIDE_DAYS_AHEAD = 30
+export const MAX_TIDE_DAYS_AHEAD = 365
 const DAY_MS = 24 * 60 * 60 * 1000
 // About 2 km, so dragging a waypoint does not look the stations up again.
 const CENTER_STEP_DEG = 0.02
 
 /**
  * Picks the tide station for a mission, the nearest one unless the settings name another, and keeps its tide loaded
- * from today until two days past the mission day.
+ * for the next three days and for the mission day and the two after it.
  * @param {Ref<boolean>} open Whether the terrain dock is open.
  * @param {Ref<TerrainVehicleClass>} vehicleClass Kind of vehicle the mission is for.
  * @param {() => WaypointCoordinates[]} positions The mission's positions, home included.
@@ -127,12 +127,20 @@ export const useMissionTide = (
     // Without a station near, the automatic choice waits for the lookup before dropping the tide loaded before.
     if (!stationId.value && (findingStations.value || stationsError.value)) return
     const today = startOfDay(Date.now()).getTime()
-    const fromMs = Math.min(today, dayStartMs.value)
-    const toMs = Math.max(today + 3 * DAY_MS, dayStartMs.value + 2 * DAY_MS)
-    const key = `${stationId.value}|${fromMs}|${toMs}`
+    const nowEndMs = today + 3 * DAY_MS
+    const dayEndMs = dayStartMs.value + 2 * DAY_MS
+    // The days around now stay loaded, as the water level now reads them, without loading the weeks in between.
+    const windows: [number, number][] =
+      dayStartMs.value <= nowEndMs
+        ? [[today, Math.max(nowEndMs, dayEndMs)]]
+        : [
+            [today, nowEndMs],
+            [dayStartMs.value, dayEndMs],
+          ]
+    const key = `${stationId.value}|${windows.join('|')}`
     if (key === loadedKey && !force) return
     loadedKey = key
-    void terrainStore.loadTide(stationId.value, fromMs, toMs)
+    void terrainStore.loadTide(stationId.value, windows)
   }
   watch([active, stationId, dayStartMs, findingStations], () => loadTide())
 
