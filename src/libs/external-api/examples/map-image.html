@@ -1,0 +1,50 @@
+<!--
+This is a test page to show an image on Cockpit's maps with the external-api library's setMapMeshImage, in a widget
+to test, run "yarn build:lib" and "python -m http.server" in the cockpit root directory and create an iframe widget with the url
+http://localhost:8000/src/libs/external-api/examples/map-image.html
+The image is served from the same origin as this page, so it can be read without CORS
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>Map image test</h1>
+    <button id="showImage">Show image</button>
+    <button id="removeImage">Remove image</button>
+    <div id="statusDisplay"></div>
+
+    <script src="/dist/lib/cockpit-external-api.browser.js"></script>
+    <script>
+        const statusDisplay = document.getElementById('statusDisplay');
+        const bounds = { west: -48.56057, east: -48.55651, north: -27.59305, south: -27.59395 };
+
+        document.getElementById('showImage').onclick = async function() {
+          try {
+            const image = new Image();
+            image.src = '/src/assets/cockpit-logo.avif';
+            await image.decode();
+            await CockpitAPI.setMapMeshImage('example-map-image', 'Example image', image, bounds, { maxSide: 512 });
+            statusDisplay.innerText = 'Image shown';
+          } catch (error) {
+            statusDisplay.innerText = 'Failed: ' + error.message;
+          }
+        };
+        document.getElementById('removeImage').onclick = async function() {
+          try {
+            await CockpitAPI.removeMapMesh('example-map-image');
+            statusDisplay.innerText = 'Image removed';
+          } catch (error) {
+            statusDisplay.innerText = 'Failed: ' + error.message;
+          }
+        };
+    </script>
+</body>
+</html>

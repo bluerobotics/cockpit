@@ -3,8 +3,10 @@ import localforage from 'localforage'
 import { t } from 'ttag'
 import { type ComputedRef, computed, ref } from 'vue'
 
+import { useExternalMapMeshes } from '@/composables/map/useExternalMapMeshes'
 import { openSnackbar } from '@/composables/snackbar'
 import { listenToGenericWebSocketJsonMessages } from '@/libs/generic-websocket'
+import type { MapMeshOwner } from '@/libs/map/external-map-meshes'
 import {
   type ExternalMapOverlayCommand,
   type ExternalMapOverlayFeature,
@@ -71,9 +73,10 @@ export interface ExternalMapOverlaysState {
    */
   removeOverlay: (id: string) => void
   /**
-   * Applies a map overlay command from external software, ignoring any other message
+   * Applies a map overlay command from external software, ignoring any other message. A removal that falls through to
+   * a map mesh is refused unless `sender` may change that mesh.
    */
-  handleExternalMapOverlayMessage: (message: unknown) => void
+  handleExternalMapOverlayMessage: (message: unknown, sender?: MapMeshOwner) => void
 }
 
 // Saved on this computer only: a survey mesh is too large to sync through the vehicle, and a sender reaches
@@ -95,6 +98,7 @@ let state: ExternalMapOverlaysState | undefined
 
 const createState = (): ExternalMapOverlaysState => {
   const missionStore = useMissionStore()
+  const { meshes, handleExternalMapMeshMessage } = useExternalMapMeshes()
   const overlays = new Map<string, ReceivedMapOverlay>()
   // The overlays are plain objects, so a large mesh is not made deeply reactive; this counter is what changes.
   const changeCount = ref(0)
@@ -197,7 +201,7 @@ const createState = (): ExternalMapOverlaysState => {
     return overlay
   }
 
-  const applyCommand = (command: ExternalMapOverlayCommand): void => {
+  const applyCommand = (command: ExternalMapOverlayCommand, sender?: MapMeshOwner): void => {
     switch (command.type) {
       case 'cockpit:setMapOverlay': {
         const { id, name, live, geojson } = command.overlay
@@ -244,6 +248,11 @@ const createState = (): ExternalMapOverlaysState => {
           removeOverlay(command.id)
           return
         }
+        // Map meshes have ids of their own, so a mesh is removed only when no overlay has its id.
+        if (!sentGeoTiff(command.id) && meshes.meshes.has(command.id)) {
+          handleExternalMapMeshMessage({ type: 'cockpit:removeMapMesh', id: command.id }, undefined, sender)
+          return
+        }
         // Queued behind any download of the same overlay, so a removal is never overtaken by it.
         queueGeoTiffTask(
           () => removeGeoTiff(command.id),
@@ -252,7 +261,7 @@ const createState = (): ExternalMapOverlaysState => {
     }
   }
 
-  const handleExternalMapOverlayMessage = (message: unknown): void => {
+  const handleExternalMapOverlayMessage = (message: unknown, sender?: MapMeshOwner): void => {
     if (!isExternalMapOverlayCommand(message)) return
     const parsed = externalMapOverlayCommandSchema.safeParse(message)
     if (!parsed.success) {
@@ -265,12 +274,14 @@ const createState = (): ExternalMapOverlaysState => {
     }
     // Applied once the saved overlays are read, so finishing that read never undoes a newer command.
     storedOverlaysLoaded
-      .then(() => applyCommand(parsed.data))
+      .then(() => applyCommand(parsed.data, sender))
       .catch((error) => console.warn(`[ExternalMapOverlays] Ignoring command. ${messageFromError(error)}`))
   }
 
   // The singleton outlives every consumer, so this listener is never removed.
-  listenToGenericWebSocketJsonMessages(handleExternalMapOverlayMessage)
+  listenToGenericWebSocketJsonMessages((message, _reply, url) =>
+    handleExternalMapOverlayMessage(message, { kind: 'websocket', url })
+  )
 
   return {
     overlays: computed(() => {

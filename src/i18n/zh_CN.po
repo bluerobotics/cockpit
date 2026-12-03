@@ -346,6 +346,12 @@ msgstr "已选择 ${ 0 }/${ 1 } 项"
 msgid "${ 0 } of ${ 1 } item(s) chosen."
 msgstr "已选择 ${ 0 }/${ 1 } 项。"
 
+#: src/components/map/MapOverlaysDialog.vue
+#, javascript-format
+msgid "${ 0 } of ${ 1 } quad used, ${ 2 } of memory reserved"
+msgid_plural "${ 0 } of ${ 1 } quads used, ${ 2 } of memory reserved"
+msgstr[0] ""
+
 #: src/stores/terrain.ts
 #, javascript-format
 msgid ""
@@ -631,6 +637,12 @@ msgstr "（共 ${ 0 } 项）"
 msgid "(Drag card to add)"
 msgstr "(拖动卡片添加)"
 
+#: src/views/ConfigurationGeneralView.vue
+msgid ""
+"(an integer, or a string of 1 to 256 characters) is answered on the same "
+"connection, in order, with a"
+msgstr ""
+
 #: src/components/configuration/HttpRequestActionConfig.vue
 msgid "(empty)"
 msgstr "（空）"
@@ -700,6 +712,20 @@ msgstr "带姿态和高度的 3D 模型（多旋翼和船只）"
 msgid "4K Cam Low-Light ROV Camera"
 msgstr ""
 
+#: src/views/ConfigurationGeneralView.vue
+msgid ""
+": the version (1), whether meshes are drawn (they need WebGL2), the limits "
+"and the formats. Meshes are kept in memory only: a reloaded Cockpit has "
+"none and a dropped connection keeps them, so set them again on every "
+"connection. Removing the connection here removes its meshes. A mesh "
+"reserves its whole capacity when set, and one past the map mesh memory "
+"limit below is refused with"
+msgstr ""
+
+#: src/views/ConfigurationGeneralView.vue
+msgid "; one with any other"
+msgstr ""
+
 #: src/components/MavlinkDumpViewer.vue
 msgid "@ cursor:"
 msgstr "@ 光标："
@@ -726,6 +752,10 @@ msgid ""
 "through the cabled network should give you better video quality and less "
 "delay."
 msgstr "大量数据正通过设备的 Wi-Fi 连接传输。改用有线网络连接可以获得更好的视频质量和更低的延迟。"
+
+#: src/views/ConfigurationGeneralView.vue
+msgid "A mesh command with a"
+msgstr ""
 
 #: src/components/UpdateNotification.vue
 msgid ""
@@ -2446,6 +2476,11 @@ msgstr "无法将地图居中到设备（设备位置未定义）。"
 msgid "Cannot delete the current active session"
 msgstr "无法删除当前活动会话"
 
+#: src/composables/map/useExternalMapMeshLayers.ts
+#, javascript-format
+msgid "Cannot draw the map mesh \"${ 0 }\": ${ 1 }"
+msgstr ""
+
 #: src/composables/map/useMissionInsertion.ts
 msgid "Cannot insert mission: invalid segment."
 msgstr "无法插入任务：线段无效。"
@@ -2470,6 +2505,14 @@ msgstr "无法选择不可见的视图。"
 #: src/components/GlobalOriginDialog.vue
 msgid "Cannot set global origin. Vehicle does not appear to be online."
 msgstr "无法设置全局原点。设备似乎不在线。"
+
+#: src/composables/map/useExternalMapMeshes.ts
+#, javascript-format
+msgid ""
+"Cannot show the map mesh \"${ 0 }\": it needs ${ 1 } of memory, but only ${ "
+"2 } of the ${ 3 } map mesh memory limit is free. Raise the limit in the "
+"general configuration."
+msgstr ""
 
 #: src/components/widgets/Map.vue
 msgid "Cannot skip (vehicle offline or invalid WP)."
@@ -2739,6 +2782,10 @@ msgstr "清除设备上的围栏"
 #: src/components/geofence/GeoFenceEditor.vue
 msgid "Clear local fence plan"
 msgstr "清除本地围栏计划"
+
+#: src/components/map/MapOverlaysDialog.vue
+msgid "Clear mesh"
+msgstr ""
 
 #: src/components/widgets/MissionControlPanel.vue
 msgid "Clear mission on map"
@@ -5974,6 +6021,12 @@ msgid ""
 "settings."
 msgstr ""
 
+#: src/views/ConfigurationGeneralView.vue
+msgid ""
+"For georeferenced imagery sent many times a second, they can draw meshes of "
+"textured quads:"
+msgstr ""
+
 #: src/components/OtherControlStationWarningDialog.vue
 msgid "Force forwarding"
 msgstr "强制转发"
@@ -6527,6 +6580,10 @@ msgstr "隐藏已应用的操作"
 msgid "Hide applied mappings"
 msgstr "隐藏已应用的映射"
 
+#: src/components/map/MeshTransparencyRange.vue
+msgid "Hide below"
+msgstr ""
+
 #: src/components/sources/GnssDeviceDialog.vue
 msgid "Hide console"
 msgstr "隐藏控制台"
@@ -6554,6 +6611,10 @@ msgstr "隐藏已忽略的映射"
 #: src/components/widgets/MiniMap.vue
 msgid "Hide map overlays"
 msgstr "隐藏地图叠加层"
+
+#: src/components/widgets/MiniMap.vue
+msgid "Hide mesh layers"
+msgstr ""
 
 #: src/components/widgets/MiniMap.vue
 msgid "Hide mission"
@@ -8069,6 +8130,19 @@ msgstr "映射功能到按钮"
 msgid "Map layers"
 msgstr ""
 
+#: src/views/ConfigurationGeneralView.vue
+msgid "Map mesh memory limit"
+msgstr ""
+
+#: src/views/ConfigurationGeneralView.vue
+#, javascript-format
+msgid "Map mesh memory limit set to ${ 0 } MiB. Existing meshes are kept."
+msgstr ""
+
+#: src/components/map/MapOverlaysDialog.vue
+msgid "Map meshes from external software"
+msgstr ""
+
 #: src/views/ConfigurationMissionView.vue
 msgid "Map options"
 msgstr "地图选项"
@@ -8277,6 +8351,11 @@ msgstr "中阈值（V）"
 #: src/views/ConfigurationUIView.vue
 msgid "Menu"
 msgstr "菜单"
+
+#: src/components/widgets/Map.vue
+#: src/components/widgets/MiniMap.vue
+msgid "Mesh layers"
+msgstr ""
 
 #: src/views/ConfigurationMAVLinkView.vue
 msgid "Message"
@@ -8720,14 +8799,27 @@ msgstr "必须为有效数字"
 msgid "Must be a valid number."
 msgstr "必须为有效数字。"
 
+#: src/libs/map/external-map-mesh-budget.ts
+msgid "Must be a whole number of MiB."
+msgstr ""
+
 #: src/components/mini-widgets/SnapshotTool.vue
 #, javascript-format
 msgid "Must be at least ${ 0 } seconds."
 msgstr "必须至少为 ${ 0 } 秒。"
 
+#: src/libs/map/external-map-mesh-budget.ts
+#, javascript-format
+msgid "Must be at most ${ 0 } MiB."
+msgstr ""
+
 #: src/components/widgets/Plotter.vue
 msgid "Must be greater than 0"
 msgstr "必须大于 0"
+
+#: src/libs/map/external-map-mesh-budget.ts
+msgid "Must be more than zero."
+msgstr ""
 
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "Must climb to be seen"
@@ -9101,6 +9193,12 @@ msgstr ""
 #: src/views/ConfigurationDevelopmentView.vue
 msgid "No logs could be read"
 msgstr "无法读取日志"
+
+#: src/components/map/MapOverlaysDialog.vue
+msgid ""
+"No map meshes received. Extensions and other software can send them to show "
+"live data on the map."
+msgstr ""
 
 #: src/components/widgets/Map.vue
 #: src/views/MissionPlanningView.vue
@@ -9622,6 +9720,10 @@ msgstr "抱歉，似乎是某个视频分片无法保存。正在重试……"
 #: src/views/ConfigurationUIView.vue
 msgid "Opacity"
 msgstr "不透明度"
+
+#: src/components/map/MeshTransparencyRange.vue
+msgid "Opaque above"
+msgstr ""
 
 #: src/composables/appUpdater.ts
 msgid "Open"
@@ -10890,6 +10992,10 @@ msgstr "将其从忽略列表中移除，这样它再次可用时会被自动映
 msgid "Remove map provider?"
 msgstr "移除地图提供商？"
 
+#: src/components/map/MapOverlaysDialog.vue
+msgid "Remove mesh"
+msgstr ""
+
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
 msgid "Remove observer ${ 0 }"
@@ -11630,6 +11736,10 @@ msgstr "即使设备未上报云台或相机，也向其发送命令"
 msgid "Send without detection"
 msgstr "无检测发送"
 
+#: src/components/map/MapOverlaysDialog.vue
+msgid "Sender unknown"
+msgstr ""
+
 #: src/stores/mainVehicle.ts
 msgid "Sending the new position to the vehicle..."
 msgstr "正在将新位置发送到设备..."
@@ -11683,8 +11793,23 @@ msgid "Sent at: ${ 0 }"
 msgstr "发送时间：${ 0 }"
 
 #: src/components/map/MapOverlaysDialog.vue
+#, javascript-format
+msgid "Sent by a page from ${ 0 }"
+msgstr ""
+
+#: src/components/map/MapOverlaysDialog.vue
 msgid "Sent by extensions and other software"
 msgstr "由扩展和其他软件发送"
+
+#: src/components/map/MapOverlaysDialog.vue
+#, javascript-format
+msgid "Sent by the IFrame widget \"${ 0 }\""
+msgstr ""
+
+#: src/components/map/MapOverlaysDialog.vue
+#, javascript-format
+msgid "Sent through the WebSocket connection ${ 0 }"
+msgstr ""
 
 #: src/components/sources/GnssDeviceDialog.vue
 msgid "Serial console"
@@ -11949,6 +12074,10 @@ msgstr "显示地图叠加层"
 #: src/components/terrain/TerrainVehiclePanel.vue
 msgid "Show measured cells on the map"
 msgstr "在地图上显示实测单元格"
+
+#: src/components/widgets/MiniMap.vue
+msgid "Show mesh layers"
+msgstr ""
 
 #: src/components/widgets/MiniMap.vue
 msgid "Show mission"
@@ -12966,6 +13095,16 @@ msgstr "此处水底可能接近龙骨。请查阅海图。"
 msgid "The bottom may come close to the surface here. Check a nautical chart."
 msgstr "此处水底可能接近水面。请查阅海图。"
 
+#: src/composables/map/useExternalMapMeshLayers.ts
+msgid ""
+"The browser could not recover its graphics, so map meshes stay hidden. "
+"Reload Cockpit to show them."
+msgstr ""
+
+#: src/composables/map/useExternalMapMeshLayers.ts
+msgid "The browser reset its graphics, so map meshes are hidden until it recovers."
+msgstr ""
+
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid ""
 "The camera described below, on any vehicle. Underwater, it is taken to look "
@@ -13088,6 +13227,18 @@ msgstr "链接按钮可用于将操作链接到 Data Lake 变量，以便变量�
 #: src/components/terrain/TerrainSightPanel.vue
 msgid "The map shows where the vehicle can be seen."
 msgstr "地图显示可以看到设备的区域。"
+
+#: src/views/ConfigurationGeneralView.vue
+#, javascript-format
+msgid ""
+"The maximum memory that map meshes sent by external software may reserve, "
+"together, on this computer. A mesh reserves its whole capacity when it is "
+"created, and one that would go past this limit is refused. Drawn meshes "
+"take about as much again on the graphics card. Lowering the limit removes "
+"no mesh: it only refuses new or larger ones. The default, ${ 0 } MiB, holds "
+"16 meshes of 13.6 MiB each. This setting stays on this computer and is not "
+"synced with the vehicle."
+msgstr ""
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid "The mission in it is kept and restored if you export it again."
@@ -13532,6 +13683,12 @@ msgstr "这允许忽略每个摇杆中心附近的小幅不需要的移动。"
 #: src/components/map/CustomTileProvidersManager.vue
 msgid "This also deletes the archive stored on the vehicle, which cannot be undone."
 msgstr "这还会删除设备上保存的归档，且无法撤销。"
+
+#: src/composables/map/useExternalMapMeshLayers.ts
+msgid ""
+"This browser draws without graphics acceleration, so map meshes may slow "
+"Cockpit down. Try enabling hardware acceleration."
+msgstr ""
 
 #: src/components/widgets/VideoPlayer.vue
 msgid ""
@@ -14017,6 +14174,10 @@ msgid ""
 "Transforming functions, DIY widgets, and saving or running actions, which "
 "may command the vehicle"
 msgstr "转换函数、DIY 小部件，以及保存或运行操作，这些操作可能会控制设备"
+
+#: src/components/map/MeshTransparencyRange.vue
+msgid "Transparency"
+msgstr ""
 
 #: src/components/VideoPlayerStatsForNerds.vue
 msgid "Transport"
@@ -15693,6 +15854,7 @@ msgstr "允许 Cockpit 开放高级功能，例如设置 MAVLink 消息的频率
 
 #: src/components/configuration/JavascriptActionConfig.vue
 #: src/views/ConfigurationAlertsView.vue
+#: src/views/ConfigurationGeneralView.vue
 msgid "and"
 msgstr "和"
 
@@ -15806,6 +15968,13 @@ msgstr "当前设备"
 msgid "dashed line"
 msgstr "虚线"
 
+#: src/views/ConfigurationGeneralView.vue
+msgid ""
+"defines one (id, name, capacity, and the r8 or rgba8 format and size of "
+"every quad's strip of texels), keeping its quads when sent again with the "
+"same layout and emptying it otherwise;"
+msgstr ""
+
 #: src/components/InputElementConfig.vue
 msgid "delete"
 msgstr "删除"
@@ -15900,6 +16069,14 @@ msgid "in:"
 msgstr "输入："
 
 #: src/views/ConfigurationGeneralView.vue
+msgid "is answered with"
+msgstr ""
+
+#: src/views/ConfigurationGeneralView.vue
+msgid "is neither applied nor answered."
+msgstr ""
+
+#: src/views/ConfigurationGeneralView.vue
 msgid "is true. For a GeoTIFF, send"
 msgstr "为 true，叠加层会保存在此计算机上。对于 GeoTIFF，请发送"
 
@@ -15931,6 +16108,16 @@ msgstr ""
 #, javascript-format
 msgid "low tide of ${ 0 } at ${ 1 }"
 msgstr "${ 1 } 低潮 ${ 0 }"
+
+#: src/views/ConfigurationGeneralView.vue
+msgid ""
+"manage it. Arrays are the base64 of their little-endian bytes. Each map's "
+"transparency range hides low-alpha texels and draws high-alpha ones opaque, "
+"so give low alphas to faint readings and high alphas to whatever should "
+"always show. The fields, how quads are drawn and how to replay a mesh are "
+"documented on the matching helpers of the Cockpit widget API. Every sender "
+"shares the same ids, so prefix them with your software's name."
+msgstr ""
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid ""
@@ -16184,6 +16371,12 @@ msgid ""
 "status below says all the terrain it needs is loaded."
 msgstr "设备会保存收到的数据，并在链路中断或 Cockpit 关闭后继续使用。起飞前，请上传任务并等待下方状态显示所需地形已全部加载。"
 
+#: src/composables/map/useExternalMapMeshLayers.ts
+msgid ""
+"this browser or graphics driver does not support WebGL2. Try enabling "
+"hardware acceleration."
+msgstr ""
+
 #: src/views/ConfigurationAlertsView.vue
 msgid "this computer's"
 msgstr "此计算机的"
@@ -16313,6 +16506,10 @@ msgid ""
 "with its URL instead, and Cockpit downloads it once. Every sender shares "
 "the same ids, so prefix them with your software's name."
 msgstr "改为其 URL，Cockpit 会下载一次。所有发送方共用相同的 id，因此请为其加上您软件名称的前缀。"
+
+#: src/views/ConfigurationGeneralView.vue
+msgid "writes quads into its slots;"
+msgstr ""
 
 #: src/views/ConfigurationVideoView.vue
 msgid "you're trying to restore is not available anymore."
