@@ -6931,7 +6931,7 @@ msgstr ""
 msgid "Imaging sensors:"
 msgstr ""
 
-#: src/views/ConfigurationUIView.vue
+#: src/libs/units.ts
 msgid "Imperial"
 msgstr "英制"
 
@@ -8334,7 +8334,7 @@ msgstr "米"
 msgid "Meters per second"
 msgstr "米每秒"
 
-#: src/views/ConfigurationUIView.vue
+#: src/libs/units.ts
 msgid "Metric"
 msgstr "公制"
 
@@ -8777,7 +8777,7 @@ msgstr "名称为必填项"
 msgid "Name:"
 msgstr "名称："
 
-#: src/views/ConfigurationUIView.vue
+#: src/libs/units.ts
 msgid "Nautical"
 msgstr "航海制"
 
@@ -10512,6 +10512,7 @@ msgid "Ranges checked against the ${ 0 } defaults (last vehicle connected)"
 msgstr "已按 ${ 0 } 默认值检查范围（最后连接的设备）"
 
 #: src/components/VideoLibraryModal.vue
+#: src/views/ToolsDataLakeView.vue
 #: src/views/ToolsLogsView.vue
 msgid "Raw"
 msgstr "原始"
