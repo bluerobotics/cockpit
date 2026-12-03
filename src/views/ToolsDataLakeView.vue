@@ -52,7 +52,7 @@
                     size="x-small"
                     class="capitalize text-white text-xs px-2"
                   >
-                    {{ mode }}
+                    {{ viewModeNames[mode] }}
                   </v-btn>
                 </v-btn-toggle>
               </div>
@@ -238,7 +238,7 @@ import {
   TransformingFunction,
 } from '@/libs/actions/data-lake-transformations'
 import { dataLakeLogger } from '@/libs/data-lake-logging'
-import { type ConvertedValue, convertValue, UnitSystem, unitSystems } from '@/libs/units'
+import { type ConvertedValue, convertValue, UnitSystem, unitSystemPrettyName, unitSystems } from '@/libs/units'
 import { copyToClipboard } from '@/libs/utils'
 import {
   canUserChangeDataLakeVariable,
@@ -366,6 +366,12 @@ const parsedCurrentValue = (id: string): string => {
 }
 
 const viewModes = ['raw', UnitSystem.Metric, UnitSystem.Imperial] as const
+
+const viewModeNames: Record<(typeof viewModes)[number], string> = {
+  raw: t`Raw`,
+  [UnitSystem.Metric]: unitSystemPrettyName[UnitSystem.Metric],
+  [UnitSystem.Imperial]: unitSystemPrettyName[UnitSystem.Imperial],
+}
 
 const viewMode = ref<(typeof viewModes)[number]>('raw')
 
