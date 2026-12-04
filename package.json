@@ -22,6 +22,7 @@
     "dev": "vite --host",
     "dev:electron": "cross-env ELECTRON=true vite --host",
     "i18n:extract": "node scripts/extract-i18n.mjs",
+    "licenses:check": "node scripts/license-check.js",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --ignore-path .gitignore --max-warnings=0",
     "lint:fix": "eslint --fix . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --ignore-path .gitignore --max-warnings=0",
     "postinstall": "node scripts/download-ffmpeg.js && node scripts/download-go2rtc.js && node scripts/download-piper.js && node scripts/verify-sdl.js",
@@ -72,7 +73,6 @@
     "@types/sql.js": "^1.4.11",
     "@types/three": "^0.187.0",
     "@types/uuid": "^8.3.4",
-    "@types/webfontloader": "^1.0.0",
     "@types/yauzl": "^2.10.3",
     "@types/yazl": "^3.3.0",
     "@vitejs/plugin-vue": "5.0.4",
@@ -123,7 +123,7 @@
     "posthog-js": "^1.194.3",
     "prettier": "^2.5.1",
     "pretty-format": "^29.7.0",
-    "roboto-fontface": "*",
+    "roboto-fontface": "^0.10.0",
     "sass": "^1.38.0",
     "sass-loader": "^10.0.0",
     "semver": "^7.5.4",
@@ -152,7 +152,6 @@
     "vue3-slider": "^1.9.0",
     "vuetify": "3.7.0",
     "vuetify-loader": "^2.0.0-alpha.0",
-    "webfontloader": "^1.0.0",
     "webrtc-adapter": "^8.2.0",
     "zod": "^4.1.12"
   },
@@ -193,6 +192,18 @@
         "filter": [
           "**/*"
         ]
+      },
+      {
+        "from": "LICENSE.md",
+        "to": "LICENSE.md"
+      },
+      {
+        "from": "LICENSE-agplv3.md",
+        "to": "LICENSE-agplv3.md"
+      },
+      {
+        "from": "THIRD-PARTY-NOTICES.md",
+        "to": "THIRD-PARTY-NOTICES.md"
       }
     ],
     "appId": "org.bluerobotics.cockpit",
@@ -213,7 +224,17 @@
       "entitlementsInherit": "./src/assets/entitlements.mac.plist",
       "extendInfo": {
         "NSMicrophoneUsageDescription": "Cockpit records voice notes from your microphone."
-      }
+      },
+      "extraResources": [
+        {
+          "from": "node_modules/electron/dist/LICENSE",
+          "to": "LICENSE.electron.txt"
+        },
+        {
+          "from": "node_modules/electron/dist/LICENSES.chromium.html",
+          "to": "LICENSES.chromium.html"
+        }
+      ]
     },
     "afterSign": "scripts/notarize.mjs",
     "win": {
