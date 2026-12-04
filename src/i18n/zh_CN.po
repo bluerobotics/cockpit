@@ -704,6 +704,13 @@ msgstr ""
 msgid "@ cursor:"
 msgstr "@ 光标："
 
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid ""
+"A Cockpit action runs when its key is pressed or when it is released, as "
+"chosen beside it. Add the same key twice to run one action on press and "
+"another on release. Leaving the Cockpit window releases every key."
+msgstr ""
+
 #: src/components/poi/PoiManager.vue
 msgid "A POI's ID can't be changed after creation"
 msgstr "POI 的 ID 创建后不可更改"
@@ -769,6 +776,13 @@ msgstr ""
 #: src/components/blueos-cloud/BlueOsCloudLoginDialog.vue
 msgid "A short verification code will be displayed."
 msgstr "将显示一个短验证码。"
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid ""
+"A variable mapped to a key is 1 while the key is held and 0 once it is "
+"released. To move the vehicle, create a variable for the key and add it to "
+"an axis output's transforming function, like"
+msgstr ""
 
 #: src/components/DataLakeVariableDialog.vue
 msgid "A variable with this ID already exists"
@@ -1014,6 +1028,10 @@ msgstr "添加围栏："
 #: src/components/configuration/HttpRequestActionConfig.vue
 msgid "Add header"
 msgstr "添加请求头"
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "Add key"
+msgstr ""
 
 #: src/components/map/MapLayerSelector.vue
 msgid "Add map provider"
@@ -1901,6 +1919,13 @@ msgstr "轴输入已重新映射。"
 #: src/views/ConfigurationJoystickView.vue
 msgid "Axis mapping"
 msgstr "轴映射"
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid ""
+"Axis outputs reach the vehicle while manual control is enabled in the "
+"joystick mini-widget, with or without a joystick. Without one, the axes "
+"start centred, as a released stick would leave them."
+msgstr ""
 
 #: src/components/MapMeasureControl.vue
 msgid "Axolotl pink"
@@ -3137,9 +3162,11 @@ msgstr "Cockpit 现在会响应设备的地形请求。"
 msgid ""
 "Cockpit offers this walkthrough for this vehicle until you finish it. After "
 "that, it will not be offered again. You can still import defaults later "
-"from the Edit menu (views) or Joystick configuration (import button on the "
-"mapping toolbar)."
-msgstr "Cockpit 会为此设备提供本引导，直至您完成它。完成后将不再提供。您之后仍可从“编辑”菜单（视图）或摇杆配置（映射工具栏上的导入按钮）导入默认配置。"
+"from the Edit menu (views) or Controllers configuration (import button on "
+"the mapping toolbar)."
+msgstr ""
+"Cockpit "
+"会为此设备提供本引导，直至您完成它。完成后将不再提供。您之后仍可从“编辑”菜单（视图）或控制器配置（映射工具栏上的导入按钮）导入默认配置。"
 
 #: src/components/configuration/CockpitSettingsManager.vue
 msgid "Cockpit settings manager"
@@ -3348,8 +3375,9 @@ msgstr "将 Cockpit 连接到您的 BlueOS Cloud 账户，即可直接在此应�
 #: src/components/Tutorial.vue
 msgid ""
 "Connect a controller and move a joystick or press a button to see the "
-"current function mapping."
-msgstr "连接控制器并移动摇杆或按下按钮以查看当前的功能映射。"
+"current function mapping. Keyboard keys can also be mapped, on the Keyboard "
+"tab."
+msgstr "连接控制器并移动摇杆或按下按钮以查看当前的功能映射。也可以在“键盘”选项卡中映射键盘按键。"
 
 #: src/views/ConfigurationJoystickView.vue
 msgid "Connect a joystick to see its visual layout and live input."
@@ -3459,6 +3487,20 @@ msgstr "是否继续？"
 #: src/components/map/CustomTileProvidersManager.vue
 msgid "Contrast"
 msgstr "对比度"
+
+#: src/libs/menu-pages.ts
+msgid "Controllers"
+msgstr "控制器"
+
+#: src/components/Tutorial.vue
+msgid "Controllers Configuration"
+msgstr "控制器配置"
+
+#: src/components/vehicle-defaults/VehicleDefaultsAutoImportModal.vue
+#: src/components/vehicle-defaults/VehicleDefaultsAutoWizardDonePanel.vue
+#: src/views/ConfigurationJoystickView.vue
+msgid "Controllers configuration"
+msgstr "控制器配置"
 
 #: src/components/widgets/URLVideoPlayer.vue
 msgid "Controls"
@@ -7398,7 +7440,7 @@ msgid ""
 "custom code."
 msgstr "JavaScript 操作通过允许您编写自定义代码，为您提供完全的灵活性。"
 
-#: src/libs/menu-pages.ts
+#: src/views/ConfigurationJoystickView.vue
 #: src/views/ToolsDataLakeView.vue
 msgid "Joystick"
 msgstr "摇杆"
@@ -7407,27 +7449,9 @@ msgstr "摇杆"
 msgid "Joystick Calibration"
 msgstr "摇杆校准"
 
-#: src/components/Tutorial.vue
-msgid "Joystick Configuration"
-msgstr "摇杆配置"
-
 #: src/components/ExternalFeaturesDiscoveryModal.vue
 msgid "Joystick Mappings"
 msgstr "摇杆映射"
-
-#: src/components/mini-widgets/JoystickCommIndicator.vue
-msgid "Joystick commands enabled"
-msgstr "摇杆命令已启用"
-
-#: src/components/mini-widgets/JoystickCommIndicator.vue
-msgid "Joystick commands paused"
-msgstr "摇杆命令已暂停"
-
-#: src/components/vehicle-defaults/VehicleDefaultsAutoImportModal.vue
-#: src/components/vehicle-defaults/VehicleDefaultsAutoWizardDonePanel.vue
-#: src/views/ConfigurationJoystickView.vue
-msgid "Joystick configuration"
-msgstr "摇杆配置"
 
 #: src/components/mini-widgets/JoystickCommIndicator.vue
 msgid "Joystick connected"
@@ -7444,6 +7468,10 @@ msgstr "摇杆已连接但未启用"
 #: src/components/mini-widgets/JoystickCommIndicator.vue
 msgid "Joystick disconnected"
 msgstr "摇杆未连接"
+
+#: src/components/mini-widgets/JoystickCommIndicator.vue
+msgid "Joystick disconnected, keyboard commands enabled"
+msgstr "摇杆未连接，键盘命令已启用"
 
 #: src/components/OtherControlStationWarningDialog.vue
 msgid "Joystick forwarding enabled"
@@ -7550,6 +7578,35 @@ msgstr "已保持安全高度：升高了 ${ 0 }，降低了 ${ 1 }。"
 #, javascript-format
 msgid "Kept a safe height: raised ${ 0 }."
 msgstr "已保持安全高度：升高了 ${ 0 }。"
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "Key mappings"
+msgstr ""
+
+#: src/views/ConfigurationJoystickView.vue
+msgid "Keyboard"
+msgstr "键盘"
+
+#: src/App.vue
+msgid "Keyboard controls are paused while a control on the screen is selected."
+msgstr ""
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "Keys combined with Ctrl, Alt or Cmd cannot be mapped."
+msgstr ""
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid ""
+"Keys do nothing while you type in a field, while Ctrl, Alt or Cmd is held, "
+"or while this page is open. Space, Enter and the arrow keys are left to a "
+"focused button, slider or list."
+msgstr ""
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid ""
+"Keys work alongside the joystick, running Cockpit actions or setting "
+"data-lake variables."
+msgstr ""
 
 #: src/libs/units.ts
 msgid "Kilometers per hour"
@@ -8043,6 +8100,14 @@ msgstr "管理用户"
 #, javascript-format
 msgid "Manage users on: ${ 0 }"
 msgstr "管理以下位置的用户：${ 0 }"
+
+#: src/components/mini-widgets/JoystickCommIndicator.vue
+msgid "Manual control enabled"
+msgstr "手动控制已启用"
+
+#: src/components/mini-widgets/JoystickCommIndicator.vue
+msgid "Manual control paused"
+msgstr "手动控制已暂停"
 
 #: src/composables/videoChunkManager.ts
 msgid "Manual processing is only available in Cockpit standalone"
@@ -9094,6 +9159,10 @@ msgstr "未连接手柄。实时输入不可用，但您仍可配置映射、导
 msgid "No joystick mapping suggestions available."
 msgstr "没有可用的摇杆映射建议。"
 
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "No keys mapped yet."
+msgstr ""
+
 #: src/composables/terrain/useSurveyCompensation.ts
 msgid "No line fits inside the survey area."
 msgstr ""
@@ -9495,6 +9564,14 @@ msgstr ""
 #: src/components/geofence/GeoFenceParametersPanel.vue
 msgid "On a fence breach, the planned vehicle can be set to:"
 msgstr "围栏被突破时，可将设备的响应设置为："
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "On press"
+msgstr ""
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "On release"
+msgstr ""
 
 #: src/views/ConfigurationLogsView.vue
 msgid "On screen telemetry data"
@@ -10275,6 +10352,10 @@ msgstr "已从 BlueOS 获取首选的视频流路由。"
 msgid "Presets"
 msgstr "预设"
 
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "Press a key (Esc to cancel)"
+msgstr ""
+
 #: src/views/ConfigurationJoystickView.vue
 msgid "Press a key or move an axis"
 msgstr "按下按键或移动轴"
@@ -10886,6 +10967,10 @@ msgid ""
 "be mapped automatically."
 msgstr "将其从忽略列表中移除，这样它再次可用时会被自动映射。"
 
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "Remove key"
+msgstr ""
+
 #: src/components/map/CustomTileProvidersManager.vue
 msgid "Remove map provider?"
 msgstr "移除地图提供商？"
@@ -11126,6 +11211,10 @@ msgstr "已恢复 ${ 0 } 个被忽略的操作。"
 #, javascript-format
 msgid "Restored ${ 0 } ignored joystick mappings from ${ 1 }."
 msgstr "已从 ${ 1 } 恢复 ${ 0 } 个被忽略的摇杆映射。"
+
+#: src/App.vue
+msgid "Resume keyboard controls"
+msgstr ""
 
 #: src/components/CameraGimbalControlButtons.vue
 msgid "Retract gimbal"
@@ -12711,6 +12800,10 @@ msgstr "建议更新系统"
 #: src/components/BaseStationConfigPanel.vue
 msgid "TX power (mW)"
 msgstr "发射功率（mW）"
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid "Tab is kept for moving between controls, so it cannot be mapped."
+msgstr ""
 
 #: src/views/ConfigurationJoystickView.vue
 msgid "Table"
@@ -15395,6 +15488,12 @@ msgid ""
 "settings of this computer."
 msgstr "Windows 防火墙仍在阻止 Cockpit。请在此计算机的 Windows 防火墙设置中允许它。"
 
+#: src/components/mini-widgets/JoystickCommIndicator.vue
+msgid ""
+"With no joystick, the sticks are held centred and only the keys set up in "
+"the Controllers menu move the vehicle."
+msgstr ""
+
 #: src/libs/terrain/mission-terrain.ts
 #, javascript-format
 msgid ""
@@ -15850,6 +15949,12 @@ msgstr "观察者仍能辨认设备的最远距离。"
 #: src/components/BaseStationGnssSetupDialog.vue
 msgid "for GNSS data..."
 msgstr "以获取 GNSS 数据……"
+
+#: src/components/configuration/KeyboardMappingConfig.vue
+msgid ""
+"for a variable named \"forward-key\". Mapping a key to the joystick's own "
+"axis input instead makes the key and the stick overwrite each other."
+msgstr ""
 
 #: src/components/ExternalFeaturesDiscoveryModal.vue
 #, javascript-format
@@ -16423,3 +16528,27 @@ msgstr "——以按该单位制读取，而不是设备发送的原始值。较
 
 #~ msgid "Import file"
 #~ msgstr "导入文件"
+
+#~ msgid ""
+#~ "Connect a controller and move a joystick or press a button to see the "
+#~ "current function mapping."
+#~ msgstr "连接控制器并移动摇杆或按下按钮以查看当前的功能映射。"
+
+#~ msgid "Joystick Configuration"
+#~ msgstr "摇杆配置"
+
+#~ msgid "Joystick commands enabled"
+#~ msgstr "摇杆命令已启用"
+
+#~ msgid "Joystick commands paused"
+#~ msgstr "摇杆命令已暂停"
+
+#~ msgid ""
+#~ "Cockpit offers this walkthrough for this vehicle until you finish it. After "
+#~ "that, it will not be offered again. You can still import defaults later "
+#~ "from the Edit menu (views) or Joystick configuration (import button on the "
+#~ "mapping toolbar)."
+#~ msgstr "Cockpit 会为此设备提供本引导，直至您完成它。完成后将不再提供。您之后仍可从“编辑”菜单（视图）或摇杆配置（映射工具栏上的导入按钮）导入默认配置。"
+
+#~ msgid "Joystick configuration"
+#~ msgstr "摇杆配置"
