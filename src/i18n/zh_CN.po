@@ -8813,6 +8813,12 @@ msgstr "任务缩略图"
 msgid "Mission touches hazard areas"
 msgstr "任务触及危险区域"
 
+#: src/components/mini-widgets/MiniMissionControlPanel.vue
+#: src/components/widgets/MissionControlPanel.vue
+#: src/composables/map/useVehicleHistoryOverlay.ts
+msgid "Mission traveled:"
+msgstr "任务已行驶："
+
 #: src/views/MissionPlanningView.vue
 msgid "Mission upload failed"
 msgstr "任务上传失败"
@@ -8830,12 +8836,6 @@ msgstr "任务已上传，但设备未接受新的起始位置。请重新设置
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 msgid "Mission was not checked against hazard data"
 msgstr "任务未与危险区域数据进行核对"
-
-#: src/components/mini-widgets/MiniMissionControlPanel.vue
-#: src/components/widgets/MissionControlPanel.vue
-#: src/composables/map/useVehicleHistoryOverlay.ts
-msgid "Mission:"
-msgstr "任务："
 
 #: src/components/MissionLibraryModal.vue
 msgid "Missions"
@@ -16885,3 +16885,6 @@ msgstr "——以按该单位制读取，而不是设备发送的原始值。较
 
 #~ msgid "Joystick configuration"
 #~ msgstr "摇杆配置"
+
+#~ msgid "Mission:"
+#~ msgstr "任务："
