@@ -315,7 +315,7 @@
     <v-card :style="interfaceStore.globalGlassMenuStyles" class="text-white">
       <v-card-title class="text-lg font-semibold text-center">{{ t`Save mission to library` }}</v-card-title>
       <v-icon icon="mdi-close" class="absolute top-3 right-3 cursor-pointer" @click="showSaveDialog = false" />
-      <form @submit.prevent="confirmSaveMission">
+      <form @submit.prevent="onSaveFormSubmit">
         <v-card-text>
           <div class="flex flex-col gap-y-5">
             <div class="flex flex-col gap-y-1">
@@ -326,6 +326,15 @@
                 type="text"
                 class="rounded-md bg-[#FFFFFF11] border border-[#FFFFFF33] text-white text-sm px-3 py-2 focus:outline-none focus:border-[#FFFFFF77]"
               />
+              <div v-if="duplicateMission" class="flex items-center justify-between gap-2 mt-1.5 text-xs">
+                <span class="flex items-center gap-1 font-semibold text-orange-300">
+                  <v-icon size="16">mdi-alert-outline</v-icon>
+                  {{ duplicateWarning }}
+                </span>
+                <v-btn size="x-small" variant="flat" color="#FFFFFF22" class="normal-case" @click="useFreeMissionName">
+                  {{ t`Use "${freeMissionName}"` }}
+                </v-btn>
+              </div>
             </div>
             <div class="flex flex-col gap-y-1">
               <label for="save-mission-description" class="text-sm text-white/80">{{
@@ -352,9 +361,20 @@
           </div>
         </v-card-text>
         <v-card-actions>
-          <div class="flex justify-between gap-2 w-full pa-1 pt-2" style="border-top: 1px solid #ffffff0d">
+          <div
+            class="flex justify-between gap-2 w-full pa-1"
+            :class="duplicateMission ? '!pt-[13px]' : 'pt-2'"
+            style="border-top: 1px solid #ffffff0d"
+          >
             <v-btn type="button" variant="text" color="white" @click="showSaveDialog = false">{{ t`Cancel` }}</v-btn>
-            <v-btn type="submit" color="white" :disabled="!saveForm.name.trim()">{{ t`Save` }}</v-btn>
+            <v-btn
+              :type="duplicateMission ? 'button' : 'submit'"
+              :variant="duplicateMission ? 'flat' : undefined"
+              :color="duplicateMission ? '#C2410C' : 'white'"
+              :disabled="!saveForm.name.trim()"
+              @click="onOverwriteClick"
+              >{{ duplicateMission ? t`Overwrite` : t`Save` }}</v-btn
+            >
           </div>
         </v-card-actions>
       </form>
@@ -374,7 +394,14 @@ import { useSnackbar } from '@/composables/snackbar'
 import { useTerrainLibrary } from '@/composables/terrain/useTerrainLibrary'
 import { MavType } from '@/libs/connection/m2r/messages/mavlink2rest-enum'
 import { missionCruiseSpeed } from '@/libs/mission/cruise-speed'
-import { computeMissionLocation, isSavedMission, vehicleTypeLabel } from '@/libs/mission/library'
+import {
+  computeMissionLocation,
+  freeName,
+  isSavedMission,
+  nextFreeMissionName,
+  savedMissionsNamed,
+  vehicleTypeLabel,
+} from '@/libs/mission/library'
 import { formatValueWithUnit } from '@/libs/units'
 import { useAppInterfaceStore } from '@/stores/appInterface'
 import { useMissionStore } from '@/stores/mission'
@@ -433,9 +460,38 @@ const importInput = ref<HTMLInputElement | null>(null)
 const saveForm = ref({
   name: '',
   description: '',
-  id: undefined as string | undefined,
   withTerrain: false,
 })
+
+const sameNameMissions = computed(() => savedMissionsNamed(missionStore.savedMissions, saveForm.value.name))
+const duplicateMission = computed(() => sameNameMissions.value[0])
+const duplicateWarning = computed(() => {
+  const count = sameNameMissions.value.length
+  return count > 1
+    ? t`${count} missions have this name. Overwrite replaces the most recently updated one.`
+    : t`A mission with this name is already in the library.`
+})
+
+watch(
+  () => showSaveDialog.value && duplicateMission.value,
+  (mission, previous) => {
+    // A description the user typed is kept; an untouched prefill follows the matched mission.
+    const prefill = previous ? previous.description : ''
+    if (saveForm.value.description.trim() && saveForm.value.description !== prefill) return
+    saveForm.value.description = mission ? mission.description : ''
+  }
+)
+const freeMissionName = computed(() =>
+  nextFreeMissionName(
+    saveForm.value.name,
+    missionStore.savedMissions.map((mission) => mission.name)
+  )
+)
+
+const useFreeMissionName = (): void => {
+  saveForm.value.name = freeMissionName.value
+  logUserAction(`Chose the free mission name "${freeMissionName.value}" instead of a taken one`)
+}
 
 const sectionTitle = computed(() => (section.value === 'terrain' ? t`Measured terrain` : t`Mission Library`))
 
@@ -514,7 +570,6 @@ const openSaveDialog = (): void => {
   saveForm.value = {
     name: missionStore.missionName || `Mission ${format(new Date(), 'LLL dd, yyyy HH:mm')}`,
     description: '',
-    id: undefined,
     withTerrain: false,
   }
   terrainLibrary.refreshMissionCells()
@@ -536,24 +591,40 @@ onBeforeUnmount(() => {
   }
 })
 
+// Enter commits a plain save only; replacing a saved mission takes a click on the Overwrite button.
+const onSaveFormSubmit = (): void => {
+  if (!duplicateMission.value) confirmSaveMission()
+}
+
+const onOverwriteClick = (): void => {
+  if (duplicateMission.value) confirmSaveMission()
+}
+
 const confirmSaveMission = (): void => {
   if (!props.currentMissionSnapshot) return
   const trimmedName = saveForm.value.name.trim()
   if (!trimmedName) return
+  const overwritten = duplicateMission.value
   const saved = missionStore.saveMissionToLibrary({
     name: trimmedName,
     description: saveForm.value.description.trim(),
     mission: props.currentMissionSnapshot,
     vehicleType: props.effectiveVehicleType,
     estimates: props.currentMissionEstimates ? { ...props.currentMissionEstimates } : undefined,
-    id: saveForm.value.id,
+    id: overwritten?.id,
   })
   showSaveDialog.value = false
-  logUserAction(`Saved mission "${trimmedName}" to the library`)
-  openSnackbar({ variant: 'success', message: t`Mission saved to library.`, duration: 2500 })
+  if (overwritten) {
+    logUserAction(`Overwrote mission "${trimmedName}" in the library`)
+    openSnackbar({ variant: 'success', message: t`Mission updated in library.`, duration: 2500 })
+  } else {
+    logUserAction(`Saved mission "${trimmedName}" to the library`)
+    openSnackbar({ variant: 'success', message: t`Mission saved to library.`, duration: 2500 })
+  }
   // Kept as its own dataset linked to the mission, so deleting one never takes the other with it.
   if (saveForm.value.withTerrain) {
-    terrainLibrary.saveMissionTerrain(`${trimmedName} terrain`, saved.id).catch(() => undefined)
+    const terrainNames = terrainLibrary.datasets.value.map((dataset) => dataset.name)
+    terrainLibrary.saveMissionTerrain(freeName(`${trimmedName} terrain`, terrainNames), saved.id).catch(() => undefined)
   }
 }
 

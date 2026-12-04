@@ -380,6 +380,15 @@ msgstr[1] ""
 "${ 0 } waypoints da missão violam a cerca virtual. Eles estão marcados em "
 "vermelho no mapa."
 
+#: src/components/MissionLibraryModal.vue
+#, javascript-format
+msgid ""
+"${ 0 } missions have this name. Overwrite replaces the most recently "
+"updated one."
+msgstr ""
+"${ 0 } missões têm este nome. Sobrescrever substitui a atualizada mais "
+"recentemente."
+
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "${ 0 } of ${ 1 } checked waypoints have terrain on the vehicle."
@@ -814,6 +823,10 @@ msgid ""
 msgstr ""
 "Muitos dados estão passando pela conexão WiFi do veículo. Conectar pela "
 "rede cabeada deve dar melhor qualidade de vídeo e menos atraso."
+
+#: src/components/MissionLibraryModal.vue
+msgid "A mission with this name is already in the library."
+msgstr "Já existe uma missão com este nome na biblioteca."
 
 #: src/components/UpdateNotification.vue
 msgid ""
@@ -9257,6 +9270,10 @@ msgstr "Miniatura da missão"
 msgid "Mission touches hazard areas"
 msgstr "A missão passa por áreas de perigo"
 
+#: src/components/MissionLibraryModal.vue
+msgid "Mission updated in library."
+msgstr "Missão atualizada na biblioteca."
+
 #: src/views/MissionPlanningView.vue
 msgid "Mission upload failed"
 msgstr "Falha ao enviar a missão"
@@ -10587,6 +10604,10 @@ msgstr "Opções de sobreposição"
 #: src/components/map/MapLayerSelector.vue
 msgid "Overlays"
 msgstr "Sobreposições"
+
+#: src/components/MissionLibraryModal.vue
+msgid "Overwrite"
+msgstr "Sobrescrever"
 
 #: src/components/widgets/Map.vue
 msgid "POI Manager (map widget) is not available."
@@ -15631,6 +15652,7 @@ msgid "Uploading with ${ 0 }."
 msgstr "Enviando com ${ 0 }."
 
 #: src/components/BaseStationGnssSetupDialog.vue
+#: src/components/MissionLibraryModal.vue
 #, javascript-format
 msgid "Use \"${ 0 }\""
 msgstr "Usar \"${ 0 }\""

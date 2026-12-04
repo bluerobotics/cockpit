@@ -410,3 +410,45 @@ export const isSavedMission = (value: any): value is SavedMission => {
   }
   return true
 }
+
+const normalizedMissionName = (name: string): string => name.trim().toLowerCase()
+
+/**
+ * Saved missions whose name matches, ignoring case and surrounding spaces, most recently updated first.
+ * @param {SavedMission[]} missions - The saved missions to search.
+ * @param {string} name - The name to look for.
+ * @returns {SavedMission[]} The matching missions.
+ */
+export const savedMissionsNamed = (missions: SavedMission[], name: string): SavedMission[] => {
+  const wanted = normalizedMissionName(name)
+  if (!wanted) return []
+  return missions
+    .filter((mission) => normalizedMissionName(mission.name) === wanted)
+    .sort((a, b) => b.updatedAt - a.updatedAt)
+}
+
+/**
+ * First "<name> (n)" not already taken, counting on from an existing "(n)" suffix.
+ * @param {string} name - The name that is taken.
+ * @param {string[]} existingNames - Every name already in use.
+ * @returns {string} A free name.
+ */
+export const nextFreeMissionName = (name: string, existingNames: string[]): string => {
+  const taken = new Set(existingNames.map(normalizedMissionName))
+  const match = name.trim().match(/^(.*\S)\s+\((\d+)\)$/)
+  const base = match ? match[1] : name.trim()
+  let index = match ? Number(match[2]) + 1 : 2
+  while (taken.has(normalizedMissionName(`${base} (${index})`))) index++
+  return `${base} (${index})`
+}
+
+/**
+ * The name itself when no existing name takes it, otherwise the next free "<name> (n)".
+ * @param {string} name - The wanted name.
+ * @param {string[]} existingNames - Every name already in use.
+ * @returns {string} A free name.
+ */
+export const freeName = (name: string, existingNames: string[]): string =>
+  existingNames.some((existing) => normalizedMissionName(existing) === normalizedMissionName(name))
+    ? nextFreeMissionName(name, existingNames)
+    : name
