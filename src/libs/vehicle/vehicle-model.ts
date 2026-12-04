@@ -1,4 +1,4 @@
-import { type Material, type Object3D, type WebGLRenderer, Box3, Mesh, PMREMGenerator, Texture } from 'three'
+import { type Material, type Object3D, type WebGLRenderer, Box3, Mesh, PMREMGenerator, Texture, Vector3 } from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import dracoWasmUrl from 'three/examples/jsm/libs/draco/gltf/draco_decoder.wasm?url'
 import dracoWrapperUrl from 'three/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js?url'
@@ -27,7 +27,9 @@ export const disposeObject = (root: Object3D): void => {
   })
 }
 
-const enclosureOpacity = 0.35
+const enclosureOpacity = 0.18
+// A plane's canopy is tinted well darker than an enclosure, so its bubble reads against the fuselage.
+const canopyOpacity = 0.44
 
 /**
  * Draws every part of a model solid except the acrylic of the enclosure and the light lenses, which read as see-through.
@@ -36,16 +38,18 @@ const enclosureOpacity = 0.35
 export const prepareMaterials = (model: Object3D): void => {
   model.traverse((object) => {
     materialsOf(object).forEach((material) => {
-      const acrylic = material.name.toLowerCase().includes('acrilic')
+      const name = material.name.toLowerCase()
+      const acrylic = name.includes('acrilic')
+      const clearOpacity = name.includes('canopy') ? canopyOpacity : enclosureOpacity
       material.transparent = acrylic
-      material.opacity = acrylic ? enclosureOpacity : 1
+      material.opacity = acrylic ? clearOpacity : 1
       material.depthWrite = !acrylic
     })
   })
 }
 
 // The BlueROV2 tether trails well behind the frame, so it is left out of the body the motions are scaled by.
-const tetherNodeName = 'BezierCurve012'
+export const tetherNodeName = 'BezierCurve012'
 
 /**
  * Bounds of a model's body, leaving the tether out.
@@ -93,6 +97,55 @@ export const roomEnvironment = (renderer: WebGLRenderer): Texture => {
 }
 
 /**
+ * A wheel of the model, rolling about its axle.
+ */
+export interface Wheel {
+  /**
+   * Node holding the wheel, with its origin on the hub and its X axis along the axle.
+   */
+  node: Object3D
+  /**
+   * 1 for a wheel on the left side of the vehicle, -1 for one on the right.
+   */
+  side: number
+  /**
+   * Rolling radius, in model units.
+   */
+  radius: number
+  /**
+   * Distance from the centreline to the wheel, in model units.
+   */
+  halfTrack: number
+}
+
+/**
+ * Finds the wheels of a model, which marks them with nodes named `wheel-left-*` or `wheel-right-*`.
+ * @param {Object3D} model - Loaded vehicle model.
+ * @returns {Wheel[]} Its wheels, empty when it has none.
+ */
+export const wheelsOf = (model: Object3D): Wheel[] => {
+  const wheels: Wheel[] = []
+  model.traverse((node) => {
+    const side = /^wheel-(left|right)-/.exec(node.name)?.[1]
+    if (side === undefined) return
+    const radius = new Box3().setFromObject(node).getSize(new Vector3()).y / 2
+    wheels.push({ node, side: side === 'left' ? 1 : -1, radius, halfTrack: Math.abs(node.position.x) })
+  })
+  return wheels
+}
+
+/**
+ * Rolls the wheels of a differential-drive vehicle by a movement: both sides together to go forward, and against each
+ * other to turn, the inner side running backwards.
+ * @param {Wheel[]} wheels - Wheels to roll.
+ * @param {number} forward - Distance moved forward, in model units.
+ * @param {number} turnRight - Angle turned to the right, in radians.
+ */
+export const rollWheels = (wheels: Wheel[], forward: number, turnRight: number): void => {
+  wheels.forEach(({ node, side, radius, halfTrack }) => node.rotateX((forward + side * turnRight * halfTrack) / radius))
+}
+
+/**
  * A propeller of the model, turning about its hub.
  */
 export interface Propeller {
@@ -119,4 +172,39 @@ export const propellersOf = (model: Object3D): Propeller[] => {
     if (rotation !== undefined) propellers.push({ node, spin: rotation === 'ccw' ? 1 : -1 })
   })
   return propellers
+}
+
+/**
+ * A hinged control surface of a plane.
+ */
+export interface ControlSurface {
+  /**
+   * Node holding the surface, with its origin on the hinge line and its X axis along it. Turning it about X swings
+   * the trailing edge up, or to the right for a rudder.
+   */
+  node: Object3D
+  /**
+   * Which control the surface belongs to.
+   */
+  kind: 'aileron' | 'elevator' | 'rudder'
+  /**
+   * 1 for a surface on the left side of the vehicle, -1 for one on the right, 0 for one on the centreline.
+   */
+  side: number
+}
+
+/**
+ * Finds the control surfaces of a model, which marks them with nodes named `aileron-left`, `aileron-right`,
+ * `elevator-left`, `elevator-right` and `rudder`.
+ * @param {Object3D} model - Loaded vehicle model.
+ * @returns {ControlSurface[]} Its control surfaces, empty when it has none.
+ */
+export const controlSurfacesOf = (model: Object3D): ControlSurface[] => {
+  const surfaces: ControlSurface[] = []
+  model.traverse((node) => {
+    const [, kind, side] = /^(aileron|elevator|rudder)(?:-(left|right))?$/.exec(node.name) ?? []
+    if (kind === undefined) return
+    surfaces.push({ node, kind: kind as ControlSurface['kind'], side: side === 'left' ? 1 : side === 'right' ? -1 : 0 })
+  })
+  return surfaces
 }

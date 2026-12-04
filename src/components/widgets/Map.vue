@@ -1224,11 +1224,11 @@ watch([home, map], async () => {
 // Create marker for the vehicle
 const vehicleMarker = useMapVehicleMarker(map, {
   position: () => vehiclePosition.value,
-  iconUrl: () => vehicleMarkerImageUrl(vehicleStore.vehicleType),
+  iconUrl: () => vehicleMarkerImageUrl(vehicleStore.vehicleType, vehicleStore.subFrameConfig),
   tooltipContent: () => vehicleTooltipContent(vehicleTooltipState.value, interfaceStore.displayUnitPreferences),
   headingInDegrees: () => vehicleHeading.value,
   iconAppearance: () => missionStore.vehicleIconAppearance,
-  modelUrl: () => vehicleModelUrl(vehicleStore.vehicleType),
+  modelUrl: () => vehicleModelUrl(vehicleStore.vehicleType, vehicleStore.subFrameConfig),
   isArmed: () => vehicleStore.isArmed,
   isAerial: () => isAerialVehicle(vehicleStore.vehicleType),
   tooltipClassName: 'vehicle-tooltip',
