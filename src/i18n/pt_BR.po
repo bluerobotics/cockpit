@@ -367,6 +367,21 @@ msgstr ""
 "${ 0 } min ${ 1 } s de missão, ${ 2 } m percorridos, distância de segurança "
 "desconhecida."
 
+#: src/components/MissionLibraryModal.vue
+#, javascript-format
+msgid ""
+"${ 0 } mission has this name. Overwrite replaces the most recently updated "
+"one."
+msgid_plural ""
+"${ 0 } missions have this name. Overwrite replaces the most recently "
+"updated one."
+msgstr[0] ""
+"${ 0 } missão tem este nome. Sobrescrever substitui a atualizada mais "
+"recentemente."
+msgstr[1] ""
+"${ 0 } missões têm este nome. Sobrescrever substitui a atualizada mais "
+"recentemente."
+
 #: src/composables/map/useMissionFenceBreaches.ts
 #, javascript-format
 msgid "${ 0 } mission waypoint breaches the geofence. It is marked red on the map."
@@ -829,6 +844,10 @@ msgid ""
 msgstr ""
 "Muitos dados estão passando pela conexão WiFi do veículo. Conectar pela "
 "rede cabeada deve dar melhor qualidade de vídeo e menos atraso."
+
+#: src/components/MissionLibraryModal.vue
+msgid "A mission with this name is already in the library."
+msgstr "Já existe uma missão com este nome na biblioteca."
 
 #: src/components/UpdateNotification.vue
 msgid ""
@@ -8171,6 +8190,15 @@ msgstr ""
 "Seu centro está deslocado do padrão do veículo, então os motores podem "
 "girar com o stick em repouso."
 
+#: src/components/MissionLibraryModal.vue
+#, javascript-format
+msgid ""
+"Its measured terrain is replaced too, here and on the vehicle. Measured "
+"cells: ${ 0 } in the saved terrain, ${ 1 } in the new one."
+msgstr ""
+"O terreno medido dela também é substituído, aqui e no veículo. Células "
+"medidas: ${ 0 } no terreno salvo, ${ 1 } no novo."
+
 #: src/composables/terrain/useSurveyCompensation.ts
 msgid "Its sensor is no longer set in the survey sensor settings."
 msgstr ""
@@ -9512,6 +9540,10 @@ msgstr "A missão passa por áreas de perigo"
 #: src/composables/map/useVehicleHistoryOverlay.ts
 msgid "Mission traveled:"
 msgstr "Percorrido na missão:"
+
+#: src/components/MissionLibraryModal.vue
+msgid "Mission updated in library."
+msgstr "Missão atualizada na biblioteca."
 
 #: src/views/MissionPlanningView.vue
 msgid "Mission upload failed"
@@ -10876,6 +10908,14 @@ msgstr "Opções de sobreposição"
 msgid "Overlays"
 msgstr "Sobreposições"
 
+#: src/components/MissionLibraryModal.vue
+msgid "Overwrite"
+msgstr "Sobrescrever"
+
+#: src/components/MissionLibraryModal.vue
+msgid "Overwrite mission"
+msgstr "Sobrescrever missão"
+
 #: src/components/widgets/RovSideView.vue
 msgid "P"
 msgstr ""
@@ -12176,6 +12216,15 @@ msgstr "Repetidamente"
 #: src/components/vehicle-defaults/VehicleDefaultsViewsGroupContent.vue
 msgid "Replace"
 msgstr "Substituir"
+
+#: src/components/MissionLibraryModal.vue
+#, javascript-format
+msgid ""
+"Replace \"${ 0 }\" in your library with the mission on the planner? This "
+"cannot be undone."
+msgstr ""
+"Substituir \"${ 0 }\" na sua biblioteca pela missão do planejador? Isso não "
+"pode ser desfeito."
 
 #: src/components/vehicle-defaults/VehicleDefaultsReplaceConfirmationDialog.vue
 msgid "Replace existing configuration?"
@@ -16071,6 +16120,7 @@ msgid "Uploading with ${ 0 }."
 msgstr "Enviando com ${ 0 }."
 
 #: src/components/BaseStationGnssSetupDialog.vue
+#: src/components/MissionLibraryModal.vue
 #, javascript-format
 msgid "Use \"${ 0 }\""
 msgstr "Usar \"${ 0 }\""

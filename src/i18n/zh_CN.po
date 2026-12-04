@@ -323,6 +323,16 @@ msgstr "任务进行 ${ 0 } min ${ 1 } s，已行进 ${ 2 } m，间距 ${ 3 } m�
 msgid "${ 0 } min ${ 1 } s into the mission, ${ 2 } m along, unknown clearance."
 msgstr "任务进行 ${ 0 } min ${ 1 } s，已行进 ${ 2 } m，间距未知。"
 
+#: src/components/MissionLibraryModal.vue
+#, javascript-format
+msgid ""
+"${ 0 } mission has this name. Overwrite replaces the most recently updated "
+"one."
+msgid_plural ""
+"${ 0 } missions have this name. Overwrite replaces the most recently "
+"updated one."
+msgstr[0] "有 ${ 0 } 个任务使用此名称。覆盖将替换最近更新的那个。"
+
 #: src/composables/map/useMissionFenceBreaches.ts
 #, javascript-format
 msgid "${ 0 } mission waypoint breaches the geofence. It is marked red on the map."
@@ -735,6 +745,10 @@ msgid ""
 "through the cabled network should give you better video quality and less "
 "delay."
 msgstr "大量数据正通过设备的 Wi-Fi 连接传输。改用有线网络连接可以获得更好的视频质量和更低的延迟。"
+
+#: src/components/MissionLibraryModal.vue
+msgid "A mission with this name is already in the library."
+msgstr "库中已有同名任务。"
 
 #: src/components/UpdateNotification.vue
 msgid ""
@@ -7554,6 +7568,13 @@ msgid ""
 "the stick at rest."
 msgstr "其中点偏离设备默认值，因此摇杆静止时电机也可能转动。"
 
+#: src/components/MissionLibraryModal.vue
+#, javascript-format
+msgid ""
+"Its measured terrain is replaced too, here and on the vehicle. Measured "
+"cells: ${ 0 } in the saved terrain, ${ 1 } in the new one."
+msgstr "其实测地形也会被替换，包括本机和设备上的副本。实测单元数：已保存的地形 ${ 0 }，新地形 ${ 1 }。"
+
 #: src/composables/terrain/useSurveyCompensation.ts
 msgid "Its sensor is no longer set in the survey sensor settings."
 msgstr ""
@@ -8819,6 +8840,10 @@ msgstr "任务触及危险区域"
 msgid "Mission traveled:"
 msgstr "任务已行驶："
 
+#: src/components/MissionLibraryModal.vue
+msgid "Mission updated in library."
+msgstr "任务已在库中更新。"
+
 #: src/views/MissionPlanningView.vue
 msgid "Mission upload failed"
 msgstr "任务上传失败"
@@ -10069,6 +10094,14 @@ msgstr "叠加选项"
 msgid "Overlays"
 msgstr ""
 
+#: src/components/MissionLibraryModal.vue
+msgid "Overwrite"
+msgstr "覆盖"
+
+#: src/components/MissionLibraryModal.vue
+msgid "Overwrite mission"
+msgstr "覆盖任务"
+
 #: src/components/widgets/RovSideView.vue
 msgid "P"
 msgstr ""
@@ -11267,6 +11300,13 @@ msgstr "重复"
 #: src/components/vehicle-defaults/VehicleDefaultsViewsGroupContent.vue
 msgid "Replace"
 msgstr "替换"
+
+#: src/components/MissionLibraryModal.vue
+#, javascript-format
+msgid ""
+"Replace \"${ 0 }\" in your library with the mission on the planner? This "
+"cannot be undone."
+msgstr "用规划器中的任务替换库中的“${ 0 }”？此操作无法撤销。"
 
 #: src/components/vehicle-defaults/VehicleDefaultsReplaceConfirmationDialog.vue
 msgid "Replace existing configuration?"
@@ -14770,6 +14810,7 @@ msgid "Uploading with ${ 0 }."
 msgstr "正在以 ${ 0 } 上传。"
 
 #: src/components/BaseStationGnssSetupDialog.vue
+#: src/components/MissionLibraryModal.vue
 #, javascript-format
 msgid "Use \"${ 0 }\""
 msgstr "使用“${ 0 }”"
