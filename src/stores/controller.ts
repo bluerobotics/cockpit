@@ -18,7 +18,11 @@ import {
   JoystickStateEvent,
 } from '@/libs/joystick/manager'
 import { allAvailableAxes, allAvailableButtons, performJoystickMappingMigrations } from '@/libs/joystick/protocols'
-import { CockpitActionsFunction, executeActionCallback } from '@/libs/joystick/protocols/cockpit-actions'
+import {
+  CockpitActionsFunction,
+  executeActionCallback,
+  releaseActionCallback,
+} from '@/libs/joystick/protocols/cockpit-actions'
 import { updateDataLakeFromJoystick } from '@/libs/joystick/protocols/data-lake'
 import { modifierKeyActions, otherAvailableActions } from '@/libs/joystick/protocols/other'
 import { settingsManager } from '@/libs/settings-management'
@@ -588,6 +592,7 @@ export const useControllerStore = defineStore('controller', () => {
       const isCurrentlyActive = currentActiveActions.some((action) => action.id === actionId)
 
       if (!isCurrentlyActive) {
+        if (previousActionStates.value.get(actionStateKey)) releaseActionCallback(actionId)
         previousActionStates.value.set(actionStateKey, false)
       }
     })

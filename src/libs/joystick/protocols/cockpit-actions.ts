@@ -95,6 +95,10 @@ interface CallbackEntry {
    * Callback to be called
    */
   callback: CockpitActionCallback
+  /**
+   * Called when the input that ran the action is released
+   */
+  onRelease?: () => void
 }
 
 /**
@@ -112,8 +116,8 @@ export class CockpitActionsManager {
     delete this.availableActions[id]
   }
 
-  registerActionCallback = (action: CockpitAction, callback: CockpitActionCallback): string => {
-    this.actionsCallbacks[action.id] = { action, callback }
+  registerActionCallback = (action: CockpitAction, callback: CockpitActionCallback, onRelease?: () => void): string => {
+    this.actionsCallbacks[action.id] = { action, callback, onRelease }
     return action.id
   }
 
@@ -139,6 +143,10 @@ export class CockpitActionsManager {
       handleError(error)
     }
   }
+
+  releaseActionCallback = (id: string): void => {
+    this.actionsCallbacks[id]?.onRelease?.()
+  }
 }
 
 export const cockpitActionsManager = new CockpitActionsManager()
@@ -153,8 +161,19 @@ export const deleteAction = (id: CockpitActionsFunction): void => {
   console.debug(`Unregistered action with id (${id}).`)
 }
 
-export const registerActionCallback = (action: CockpitAction, callback: CockpitActionCallback): string => {
-  return cockpitActionsManager.registerActionCallback(action, callback)
+/**
+ * Register the callback an action runs, replacing the one it had
+ * @param {CockpitAction} action The action to register the callback for
+ * @param {CockpitActionCallback} callback Called when the action is executed
+ * @param {() => void} onRelease Called when the button or key that executed the action is released
+ * @returns {string} The id to unregister the callback with
+ */
+export const registerActionCallback = (
+  action: CockpitAction,
+  callback: CockpitActionCallback,
+  onRelease?: () => void
+): string => {
+  return cockpitActionsManager.registerActionCallback(action, callback, onRelease)
 }
 
 export const unregisterActionCallback = (id: string): void => {
@@ -163,6 +182,14 @@ export const unregisterActionCallback = (id: string): void => {
 
 export const executeActionCallback = (id: string, onError?: (error: unknown) => void): void => {
   cockpitActionsManager.executeActionCallback(id, onError)
+}
+
+/**
+ * Tell an action that the button or key that executed it was released, which most actions ignore
+ * @param {string} id The id of the action
+ */
+export const releaseActionCallback = (id: string): void => {
+  cockpitActionsManager.releaseActionCallback(id)
 }
 
 export const availableCockpitActions = cockpitActionsManager.availableActions
