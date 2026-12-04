@@ -102,7 +102,7 @@
             <span class="font-bold">{{ formattedTotalDistance }}</span>
           </div>
           <div class="flex items-center justify-between gap-3 text-odometer">
-            <span class="opacity-80">{{ t`Mission:` }}</span>
+            <span class="opacity-80">{{ t`Session:` }}</span>
             <div class="flex items-center gap-[3px]">
               <v-tooltip
                 v-if="missionStore.areOdometersAvailable"

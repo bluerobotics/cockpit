@@ -8611,12 +8611,6 @@ msgstr "任务已上传，但设备未接受新的起始位置。请重新设置
 msgid "Mission was not checked against hazard data"
 msgstr "任务未与危险区域数据进行核对"
 
-#: src/components/mini-widgets/MiniMissionControlPanel.vue
-#: src/components/widgets/MissionControlPanel.vue
-#: src/composables/map/useVehicleHistoryOverlay.ts
-msgid "Mission:"
-msgstr "任务："
-
 #: src/components/MissionLibraryModal.vue
 msgid "Missions"
 msgstr "任务"
@@ -11711,6 +11705,12 @@ msgstr "服务器："
 #: src/views/ToolsLogsView.vue
 msgid "Session deleted"
 msgstr "会话已删除"
+
+#: src/components/mini-widgets/MiniMissionControlPanel.vue
+#: src/components/widgets/MissionControlPanel.vue
+#: src/composables/map/useVehicleHistoryOverlay.ts
+msgid "Session:"
+msgstr "本次："
 
 #: src/components/widgets/IFrame.vue
 msgid "Set"
@@ -16423,3 +16423,6 @@ msgstr "——以按该单位制读取，而不是设备发送的原始值。较
 
 #~ msgid "Import file"
 #~ msgstr "导入文件"
+
+#~ msgid "Mission:"
+#~ msgstr "任务："

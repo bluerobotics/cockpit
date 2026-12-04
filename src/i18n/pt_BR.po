@@ -9277,12 +9277,6 @@ msgstr ""
 msgid "Mission was not checked against hazard data"
 msgstr "A missão não foi verificada contra os dados de perigo"
 
-#: src/components/mini-widgets/MiniMissionControlPanel.vue
-#: src/components/widgets/MissionControlPanel.vue
-#: src/composables/map/useVehicleHistoryOverlay.ts
-msgid "Mission:"
-msgstr "Missão:"
-
 #: src/components/MissionLibraryModal.vue
 msgid "Missions"
 msgstr "Missões"
@@ -12635,6 +12629,12 @@ msgstr "Servidor:"
 #: src/views/ToolsLogsView.vue
 msgid "Session deleted"
 msgstr "Sessão excluída"
+
+#: src/components/mini-widgets/MiniMissionControlPanel.vue
+#: src/components/widgets/MissionControlPanel.vue
+#: src/composables/map/useVehicleHistoryOverlay.ts
+msgid "Session:"
+msgstr "Sessão:"
 
 #: src/components/widgets/IFrame.vue
 msgid "Set"
@@ -17925,3 +17925,6 @@ msgstr ""
 
 #~ msgid "Import file"
 #~ msgstr "Importar arquivo"
+
+#~ msgid "Mission:"
+#~ msgstr "Missão:"

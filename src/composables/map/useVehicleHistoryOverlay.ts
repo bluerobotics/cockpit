@@ -21,7 +21,7 @@ export const useVehicleHistoryOverlay = (map: ShallowRef<LeafletMap | undefined>
 
   const resetLabel = t`Reset mission distance`
   const totalLabel = t`Total:`
-  const missionLabel = t`Mission:`
+  const missionLabel = t`Session:`
 
   const resetButton = `
         <button
