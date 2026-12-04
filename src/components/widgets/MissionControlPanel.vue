@@ -169,7 +169,7 @@
           >
             <template #activator="{ props: missionProps }">
               <div v-bind="missionProps" class="flex items-center gap-1 text-odometer">
-                <span class="opacity-80">{{ t`Mission:` }}</span>
+                <span class="opacity-80">{{ t`Session:` }}</span>
                 <span class="font-bold">{{ formattedMissionDistance }}</span>
               </div>
             </template>
