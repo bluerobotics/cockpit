@@ -15,6 +15,8 @@ export { CustomMode }
 export class ArduPlane extends ArduPilotVehicle<CustomMode> {
   _mode: CustomMode = CustomMode.PRE_FLIGHT
   _metadata = arduplane_metadata
+  // A quadplane reports a VTOL type and can come down on its lift motors; any other plane needs a runway.
+  _isVtol = false
 
   /**
    * Create ArduPlane vehicle
@@ -47,6 +49,24 @@ export class ArduPlane extends ArduPilotVehicle<CustomMode> {
   }
 
   /**
+   * Land, which a plane does without a LAND mode: a VTOL comes down vertically on its lift motors, and a fixed-wing
+   * flies itself back to land along the direction it took off in.
+   * @returns {Promise<void>}
+   */
+  async land(): Promise<void> {
+    try {
+      await this.setMode(this._isVtol ? CustomMode.QLAND : CustomMode.AUTOLAND)
+    } catch {
+      // The mode command fails both when the vehicle refuses it and when its answer is lost on the link, so this only
+      // says what is known and what to check, rather than protocol codes.
+      const reason = this._isVtol
+        ? 'The vehicle did not confirm Q-Land. Check the flight mode before trying again.'
+        : 'The vehicle did not confirm Autoland, which needs ArduPlane 4.6. Check the flight mode before trying again.'
+      throw new Error(reason)
+    }
+  }
+
+  /**
    * Deal with MAVLink messages necessary for vehicles of type plane
    * @param {Package} mavlink
    */
@@ -54,6 +74,7 @@ export class ArduPlane extends ArduPilotVehicle<CustomMode> {
     switch (mavlink.message.type) {
       case MAVLinkType.HEARTBEAT: {
         const heartbeat = mavlink.message as Message.Heartbeat
+        this._isVtol = heartbeat.mavtype.type.startsWith('MAV_TYPE_VTOL')
 
         // The special case where base_mode was not set by the vehicle
         if ((heartbeat.base_mode.bits as number) === 0) {

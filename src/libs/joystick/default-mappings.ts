@@ -1,5 +1,6 @@
 import { cockpitStandardToProtocols, defaultProtocolMappingVehicleCorrespondency } from '@/assets/joystick-profiles'
 import { MavType } from '@/libs/connection/m2r/messages/mavlink2rest-enum'
+import { isEqual, toPlain } from '@/libs/utils'
 import type { AxisCorrespondence, JoystickProtocolActionsMapping } from '@/types/joystick'
 
 /**
@@ -79,3 +80,61 @@ export const findOffCenterAxes = (
     const defaultRange = getDefaultAxisCorrespondence(vehicleType, correspondence.action.id)
     return defaultRange !== undefined && findAxisRangeIssues(correspondence, defaultRange).includes('off-center')
   })
+
+/**
+ * Mappings of the vehicle types not being flown, kept under the type each one was made for.
+ */
+export type VehicleTypeMappings = Partial<Record<MavType, JoystickProtocolActionsMapping>>
+
+/**
+ * The mapping to fly a detected vehicle type with, and where the one in use goes.
+ */
+export interface VehicleTypeMappingSwitch {
+  /**
+   * Mapping to fly the detected type with.
+   */
+  mapping: JoystickProtocolActionsMapping
+  /**
+   * Mappings of the other vehicle types, including the one put away now.
+   */
+  others: VehicleTypeMappings
+  /**
+   * Whether the mapping in use changes, rather than being kept for the detected type.
+   */
+  switched: boolean
+}
+
+// The vehicle type whose shipped mapping this one still is, unedited, looking at the preferred type first.
+const unchangedShippedOwner = (mapping: JoystickProtocolActionsMapping, preferred: MavType): MavType | undefined =>
+  [preferred, ...(Object.keys(defaultProtocolMappingVehicleCorrespondency) as MavType[])].find((vehicleType) => {
+    const shipped = getDefaultMapping(vehicleType)
+    return shipped !== undefined && isEqual(toPlain(shipped), mapping)
+  })
+
+/**
+ * Picks the mapping to fly a newly detected vehicle type with: the one that type was last flown with, or else its
+ * default. The mapping in use is put away under the type it was made for, so each type keeps its own edits.
+ * @param {JoystickProtocolActionsMapping} current - The mapping in use, as a plain copy
+ * @param {MavType | undefined} currentType - The vehicle type the mapping in use was made for, when known
+ * @param {MavType} detectedType - The vehicle type now connected
+ * @param {VehicleTypeMappings} others - The mappings of the other vehicle types, as a plain copy
+ * @returns {VehicleTypeMappingSwitch} The mapping to use and the other types' mappings
+ */
+export const mappingForVehicleType = (
+  current: JoystickProtocolActionsMapping,
+  currentType: MavType | undefined,
+  detectedType: MavType,
+  others: VehicleTypeMappings
+): VehicleTypeMappingSwitch => {
+  // A mapping kept from before Cockpit tracked its type is only put away when it is a shipped one left unedited, which
+  // its default can always restore. Anything the user changed stays in use for the type now connected.
+  const owner = currentType ?? unchangedShippedOwner(current, detectedType) ?? detectedType
+  if (owner === detectedType) return { mapping: current, others, switched: false }
+
+  const { [detectedType]: stored, ...rest } = others
+  const remaining: VehicleTypeMappings = { ...rest, [owner]: current }
+  const next = stored ?? getDefaultMapping(detectedType)
+  // A type with neither a mapping of its own nor a default keeps flying the one in use.
+  if (next === undefined) return { mapping: current, others: remaining, switched: false }
+  return { mapping: toPlain(next), others: remaining, switched: true }
+}
