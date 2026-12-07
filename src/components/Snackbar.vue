@@ -153,13 +153,14 @@ onMounted((): void => {
 <style scoped>
 .stacked-snackbar {
   position: static !important;
-  margin-bottom: 10px;
+  margin-block: 0;
   height: fit-content;
   width: 80vw;
   display: inline-block;
 }
 
 ::v-deep .v-snackbar__wrapper {
+  position: relative;
   max-width: 1200px !important;
   box-shadow: 0px 5px 6px 0px rgba(0, 0, 0, 0.21), 0px 10px 16px 8px rgba(0, 0, 0, 0.105);
   pointer-events: auto;
