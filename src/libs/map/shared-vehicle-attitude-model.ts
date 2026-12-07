@@ -1,7 +1,7 @@
 import type { VehicleAttitudeRenderer } from '@/libs/map/vehicle-attitude-model'
 
-// The canvas overhangs the 64 px marker by 10% so the model reads a little larger than the vehicle pictures.
-const vehicleAttitudeModelSizePx = 64 * 1.1
+// The canvas overhangs the 64 px marker by 26.5% so the model reads larger than the vehicle pictures.
+const vehicleAttitudeModelSizePx = 64 * 1.265
 
 /**
  * A model loaded for every canvas showing it, so several maps share one download and one WebGL context.
@@ -26,7 +26,12 @@ const propellerWindDownMs = 2000
 // Half the joystick preview's rate: at marker size the spin reads the same, for half the renders over an armed flight.
 const spinFrameIntervalMs = 1000 / 15
 
+// Below these the wheels are left still, so GPS and gyro noise on a parked rover does not keep them creeping.
+const minDrivingSpeed = 0.1
+const minTurningRate = (3 * Math.PI) / 180
+
 let attitude = { roll: 0, pitch: 0 }
+let motion = { speed: 0, yawRate: 0 }
 let armed = false
 let disarmedAt: number | undefined
 let frame: number | undefined
@@ -40,27 +45,42 @@ const propellerSpeedFactor = (now: number): number => {
 }
 
 const hasPropellers = (): boolean => [...pool.values()].some(({ renderer }) => renderer?.hasPropellers)
+const hasWheels = (): boolean => [...pool.values()].some(({ renderer }) => renderer?.hasWheels)
 
-// While the propellers turn the models keep being drawn, but only into markers on screen: an armed flight with every
-// marker panned away or behind another view costs no renders.
+// Wheels only roll under power: a disarmed rover being carried or towed reports a speed too.
+const isDriving = (): boolean => armed && (motion.speed !== 0 || motion.yawRate !== 0) && hasWheels()
+
+// While the propellers or wheels turn the models keep being drawn, but only into markers on screen: an armed flight
+// with every marker panned away or behind another view costs no renders.
 const drawAll = (now: number): void => {
   frame = undefined
   const speedFactor = propellerSpeedFactor(now)
-  const spinning = speedFactor > 0 && hasPropellers() && visibleCanvases.size > 0
-  if (spinning && lastSpin !== undefined && now - lastSpin < spinFrameIntervalMs) {
+  if (speedFactor === 0) disarmedAt = undefined
+  // With no marker on screen there is nothing to draw into, and the next drawn frame starts the motion afresh.
+  if (visibleCanvases.size === 0) {
+    lastSpin = undefined
+    return
+  }
+  const spinning = speedFactor > 0 && hasPropellers()
+  const driving = isDriving()
+  const moving = spinning || driving
+  if (moving && lastSpin !== undefined && now - lastSpin < spinFrameIntervalMs) {
     frame = requestAnimationFrame(drawAll)
     return
   }
-  const spinSeconds = spinning && lastSpin !== undefined ? ((now - lastSpin) / 1000) * speedFactor : 0
-  lastSpin = spinning ? now : undefined
-  if (speedFactor === 0) disarmedAt = undefined
+  // A stopped propeller has a speed factor of 0, so the spin needs no guard of its own.
+  const elapsedSeconds = lastSpin === undefined ? 0 : (now - lastSpin) / 1000
+  const spinSeconds = elapsedSeconds * speedFactor
+  const drivenSeconds = driving ? elapsedSeconds : 0
+  lastSpin = moving ? now : undefined
   pool.forEach(({ renderer, canvases }) => {
     const targets = [...canvases.keys()].filter((canvas) => visibleCanvases.has(canvas))
     if (targets.length === 0 || renderer === undefined) return
-    renderer.draw(attitude.roll, attitude.pitch, targets, spinSeconds)
+    const { roll, pitch } = attitude
+    renderer.draw(roll, pitch, targets, spinSeconds, motion.speed * drivenSeconds, motion.yawRate * drivenSeconds)
     targets.forEach((canvas) => (canvas.dataset.drawn = ''))
   })
-  if (spinning) frame = requestAnimationFrame(drawAll)
+  if (moving) frame = requestAnimationFrame(drawAll)
 }
 
 const scheduleDraw = (): void => {
@@ -80,12 +100,12 @@ const observeVisibility = (canvas: HTMLCanvasElement): void => {
 
 const failCanvases = (entry: PooledModel): void => [...entry.canvases.values()].forEach((onFailure) => onFailure())
 
-const load = async (modelUrl: string, entry: PooledModel): Promise<void> => {
+const load = async (modelUrl: string, entry: PooledModel, sizePx: number): Promise<void> => {
   try {
     const { createVehicleAttitudeRenderer } = await import('@/libs/map/vehicle-attitude-model')
     // A lost context is usually transient (a GPU reset, too many contexts), so unlike a failed load it is not
     // remembered, and the next map mount tries a fresh renderer.
-    const renderer = await createVehicleAttitudeRenderer(modelUrl, renderSizePx, () => failCanvases(entry))
+    const renderer = await createVehicleAttitudeRenderer(modelUrl, sizePx, () => failCanvases(entry))
     if (pool.get(modelUrl) !== entry) return renderer.dispose()
     entry.renderer = renderer
     scheduleDraw()
@@ -110,6 +130,22 @@ export const setVehicleModelAttitude = (roll: number, pitch: number): void => {
 }
 
 /**
+ * Sets how the vehicle is moving over the ground, which rolls the wheels of every model that has them while it is
+ * armed: both sides together for the speed, and against each other for the turn.
+ * @param {number} speed - Ground speed in metres per second.
+ * @param {number} yawRate - Turn rate in radians per second, positive to the right.
+ */
+export const setVehicleModelMotion = (speed: number, yawRate: number): void => {
+  // ponytail: ground speed carries no sign, so a rover reversing shows its wheels rolling forward; read the body-frame
+  // velocity instead if that ever matters.
+  motion = {
+    speed: Math.abs(speed) < minDrivingSpeed ? 0 : speed,
+    yawRate: Math.abs(yawRate) < minTurningRate ? 0 : yawRate,
+  }
+  if (isDriving()) scheduleDraw()
+}
+
+/**
  * Sets whether the vehicle is armed, which keeps the propellers of every model that has them turning, and winds them
  * down once it disarms.
  * @param {boolean} isArmed - Whether the vehicle is armed.
@@ -126,25 +162,30 @@ export const setVehicleModelArmed = (isArmed: boolean): void => {
  * @param {HTMLCanvasElement} canvas - Canvas to draw into; its pixel size is set here.
  * @param {string} modelUrl - URL of the vehicle's glTF model.
  * @param {() => void} onFailure - Called if the model cannot be drawn, so the caller can show something else.
+ * @param {number} scale - How much larger than the standard marker size the model is drawn, the same for every
+ * canvas showing that model.
  * @returns {() => void} Stops drawing into the canvas, releasing the model once no canvas shows it.
  */
 export const attachVehicleModel = (
   canvas: HTMLCanvasElement,
   modelUrl: string,
-  onFailure: () => void
+  onFailure: () => void,
+  scale = 1
 ): (() => void) => {
   if (failedModelUrls.has(modelUrl)) {
     onFailure()
     return () => undefined
   }
-  canvas.width = renderSizePx
-  canvas.height = renderSizePx
+  const sizePx = Math.round(renderSizePx * scale)
+  canvas.width = sizePx
+  canvas.height = sizePx
+  canvas.style.scale = String(scale)
 
   let entry = pool.get(modelUrl)
   if (entry === undefined) {
     entry = { canvases: new Map() }
     pool.set(modelUrl, entry)
-    load(modelUrl, entry)
+    load(modelUrl, entry, sizePx)
   }
   entry.canvases.set(canvas, onFailure)
   observeVisibility(canvas)
@@ -156,6 +197,7 @@ export const attachVehicleModel = (
     visibilityObserver?.unobserve(canvas)
     visibleCanvases.delete(canvas)
     delete canvas.dataset.drawn
+    canvas.style.scale = ''
     if (attached.canvases.size > 0) return
     attached.renderer?.dispose()
     if (pool.get(modelUrl) === attached) pool.delete(modelUrl)
@@ -166,5 +208,6 @@ export const attachVehicleModel = (
     lastSpin = undefined
     armed = false
     disarmedAt = undefined
+    motion = { speed: 0, yawRate: 0 }
   }
 }

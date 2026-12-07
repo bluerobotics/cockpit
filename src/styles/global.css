@@ -53,9 +53,9 @@
 .vehicle-attitude-model {
     display: none;
     position: absolute;
-    inset: -5%;
-    width: 110%;
-    height: 110%;
+    inset: -13.25%;
+    width: 126.5%;
+    height: 126.5%;
     transition: transform 0.8s ease-in-out;
     pointer-events: none;
 }

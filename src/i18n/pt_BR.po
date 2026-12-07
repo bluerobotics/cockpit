@@ -779,8 +779,12 @@ msgid "3D ${ 0 }"
 msgstr "3D ${ 0 }"
 
 #: src/views/ConfigurationMissionView.vue
-msgid "3D model with attitude and altitude (copters and boats)"
-msgstr "Modelo 3D com atitude e altitude (multirrotores e barcos)"
+msgid ""
+"3D model with attitude and altitude (subs, copters, planes, rovers and "
+"boats)"
+msgstr ""
+"Modelo 3D com atitude e altitude (submarinos, multirrotores, aviões, rovers "
+"e barcos)"
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "4K Cam Low-Light ROV Camera"
@@ -10937,6 +10941,10 @@ msgstr "Sonar de varredura Ping360"
 msgid "Pirate mode"
 msgstr "Modo pirata"
 
+#: src/libs/joystick/stick-modes.ts
+msgid "Pitch down/up"
+msgstr ""
+
 #: src/components/widgets/Attitude.vue
 #: src/components/widgets/VirtualHorizon.vue
 msgid "Pitch source"
@@ -10984,6 +10992,10 @@ msgid "Plan a mission and use “Save current mission” to add it to your libra
 msgstr ""
 "Planeje uma missão e use “Salvar missão atual” para adicioná-la à sua "
 "biblioteca."
+
+#: src/components/joysticks/VehicleMotionPreview.vue
+msgid "Plane"
+msgstr ""
 
 #: src/components/sources/GnssDeviceDialog.vue
 msgid "Planned ID:"
@@ -12168,6 +12180,10 @@ msgstr "Sobe acima da superfície da água a partir de ${ 0 }."
 msgid "Rock"
 msgstr "Rocha"
 
+#: src/libs/joystick/stick-modes.ts
+msgid "Roll left/right"
+msgstr ""
+
 #: src/components/widgets/Attitude.vue
 #: src/components/widgets/VirtualHorizon.vue
 msgid "Roll source"
@@ -12207,6 +12223,10 @@ msgstr "Rotação (°)"
 #: src/components/mission-planning/MissionPlacementToolbar.vue
 msgid "Rotation degrees"
 msgstr "Graus de rotação"
+
+#: src/components/joysticks/VehicleMotionPreview.vue
+msgid "Rover"
+msgstr ""
 
 #: src/composables/map/useMapMeasure.ts
 #, javascript-format
@@ -14290,6 +14310,12 @@ msgstr ""
 "Estados Unidos, EMODnet na Europa e AusBathyTopo ao redor da Austrália, e "
 "depois GMRT, GEBCO e Tilezen no restante."
 
+#: src/components/joysticks/VehicleMotionPreview.vue
+msgid ""
+"The motion preview is available for submarines, boats, rovers, copters and "
+"planes."
+msgstr ""
+
 #: src/components/geofence/GeoFenceEditor.vue
 msgid ""
 "The new size only applies once the autopilot starts again, so restart or "
@@ -15106,6 +15132,10 @@ msgid ""
 msgstr ""
 "Isso vai substituir a missão atual pela última enviada ao veículo. "
 "Continuar?"
+
+#: src/libs/joystick/stick-modes.ts
+msgid "Throttle"
+msgstr ""
 
 #: src/libs/terrain/shallows-osm.ts
 msgid "Tidal flat"

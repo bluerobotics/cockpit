@@ -1,10 +1,8 @@
 import {
   type Material,
-  type Mesh,
   type MeshStandardMaterial,
   type Object3D,
   AmbientLight,
-  Box3,
   DirectionalLight,
   Group,
   PerspectiveCamera,
@@ -22,7 +20,10 @@ import {
   materialsOf,
   prepareMaterials,
   propellersOf,
+  rollWheels,
   roomEnvironment,
+  tetherNodeName,
+  wheelsOf,
 } from '@/libs/vehicle/vehicle-model'
 
 /**
@@ -35,12 +36,25 @@ export interface VehicleAttitudeRenderer {
    * @param {number} pitch - Pitch in radians, positive with the nose up.
    * @param {Iterable<HTMLCanvasElement>} targets - Canvases the frame is copied into, scaled to their size.
    * @param {number} spinSeconds - Time the propellers turn for since the last frame, 0 to leave them still.
+   * @param {number} forward - Distance driven forward since the last frame, in metres, which rolls the wheels.
+   * @param {number} turnRight - Angle turned to the right since the last frame, in radians.
    */
-  draw: (roll: number, pitch: number, targets: Iterable<HTMLCanvasElement>, spinSeconds: number) => void
+  draw: (
+    roll: number,
+    pitch: number,
+    targets: Iterable<HTMLCanvasElement>,
+    spinSeconds: number,
+    forward: number,
+    turnRight: number
+  ) => void
   /**
    * Whether the model has propellers to spin.
    */
   hasPropellers: boolean
+  /**
+   * Whether the model has wheels to roll.
+   */
+  hasWheels: boolean
   /**
    * Releases the renderer and every GPU resource the vehicle holds.
    */
@@ -53,12 +67,20 @@ const rightAxis = new Vector3(-1, 0, 0)
 
 const fieldOfViewDegrees = 35
 
-// At marker size the quadcopter's blue shell washes out against map imagery, and its black parts reflect the studio
-// lighting enough to read as grey, so the marker darkens the shell and propellers and draws the black parts matte. Its
-// camera is left out, since from above it stretches the nose into a bottle neck.
+// At marker size a vehicle's blue shell washes out against map imagery, and its black parts reflect the studio
+// lighting enough to read as grey, so the marker darkens the shell and propellers and draws the black parts matte.
 const darkenedMaterials: Record<string, number> = { 'blue shell': 0.8, 'propeller grey': 0.3 }
-const matteBlackMaterials = new Set(['black hdpe', 'carbon fiber', 'motor top', 'propeller grey'])
-const hiddenMaterials = new Set(['camera housing', 'camera lens'])
+const matteBlackMaterials = new Set([
+  'black anodized',
+  'black hdpe',
+  'black plastic',
+  'blackmetal',
+  'camera housing',
+  'carbon fiber',
+  'motor top',
+  'propeller grey',
+  'tire rubber',
+])
 
 const adjustMaterialsForMap = (model: Object3D): void => {
   const materials = new Set<Material>()
@@ -68,30 +90,6 @@ const adjustMaterialsForMap = (model: Object3D): void => {
     const factor = darkenedMaterials[material.name]
     if (factor !== undefined) standard.color?.multiplyScalar(factor)
     if (matteBlackMaterials.has(material.name)) Object.assign(standard, { envMapIntensity: 0, roughness: 1 })
-    if (hiddenMaterials.has(material.name)) material.visible = false
-  })
-}
-
-// The quadcopter's GPS puck, mast and mount share materials with the frame, so they are cut out by where they sit:
-// on the centreline, behind the end of the body.
-const quadcopterNodeName = 'Quadcopter'
-const gpsAntennaBounds = new Box3(new Vector3(-0.025, 0.02, -0.175), new Vector3(0.025, 0.1, -0.1))
-
-const removeGpsAntenna = (model: Object3D): void => {
-  const vertex = new Vector3()
-  model.getObjectByName(quadcopterNodeName)?.traverse((object) => {
-    const geometry = (object as Partial<Mesh>).geometry
-    const index = geometry?.index
-    if (!geometry || !index) return
-    const position = geometry.getAttribute('position')
-    const inAntenna = (corner: number): boolean =>
-      gpsAntennaBounds.containsPoint(vertex.fromBufferAttribute(position, index.getX(corner)))
-    const kept: number[] = []
-    for (let corner = 0; corner < index.count; corner += 3) {
-      if (inAntenna(corner) && inAntenna(corner + 1) && inAntenna(corner + 2)) continue
-      kept.push(index.getX(corner), index.getX(corner + 1), index.getX(corner + 2))
-    }
-    if (kept.length < index.count) geometry.setIndex(kept)
   })
 }
 
@@ -122,7 +120,9 @@ export const createVehicleAttitudeRenderer = async (
   const model = await loadModel(modelUrl)
   prepareMaterials(model)
   adjustMaterialsForMap(model)
-  removeGpsAntenna(model)
+  // The tether trails past the frame the marker is sized to, so it would be cut off at the marker's edge.
+  const tether = model.getObjectByName(tetherNodeName)
+  if (tether) tether.visible = false
 
   const bounds = bodyBounds(model)
   model.position.sub(bounds.getCenter(new Vector3()))
@@ -130,6 +130,7 @@ export const createVehicleAttitudeRenderer = async (
   const radius = size.length() / 2
 
   const propellers = propellersOf(model)
+  const wheels = wheelsOf(model)
   const pivot = new Group().add(model)
   // Lit mostly from above, so a tilted vehicle shows a bright side rising towards the camera and a darker one sinking.
   const sun = new DirectionalLight(0xffffff, 2)
@@ -156,8 +157,10 @@ export const createVehicleAttitudeRenderer = async (
 
   return {
     hasPropellers: propellers.length > 0,
-    draw: (roll, pitch, targets, spinSeconds) => {
+    hasWheels: wheels.length > 0,
+    draw: (roll, pitch, targets, spinSeconds, forward, turnRight) => {
       propellers.forEach(({ node, spin }) => node.rotateY(spin * idlePropellerSpeed * spinSeconds))
+      rollWheels(wheels, forward, turnRight)
       pivot.quaternion.copy(attitudeQuaternion(roll, pitch))
       renderer.render(scene, camera)
       for (const target of targets) {

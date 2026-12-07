@@ -135,6 +135,7 @@ export const useMainVehicleStore = defineStore('main-vehicle', () => {
   const hasVehicleBeenOnlineThisSession = ref(false)
   const firmwareType = ref<MavAutopilot>()
   const vehicleType = ref<MavType>()
+  const subFrameConfig = ref<number>()
   // Machine-local, since it describes what this computer last flew rather than a setting of any one vehicle.
   const lastConnectedVehicleType = useStorage<MavType | null>('cockpit-last-connected-vehicle-type', null)
   const altitude: Altitude = reactive({} as Altitude)
@@ -954,6 +955,9 @@ export const useMainVehicleStore = defineStore('main-vehicle', () => {
     mainVehicle.value.onMissionItemReached.add((sequence: number) => {
       markMissionItemAsReached(sequence)
     })
+    mainVehicle.value.onParameter.add(([parameter]) => {
+      if (parameter?.name === 'FRAME_CONFIG') subFrameConfig.value = parameter.value
+    })
     mainVehicle.value.onIncomingMAVLinkMessage.add(MAVLinkType.HEARTBEAT, (pack: Package) => {
       if (pack.header.component_id != 1) {
         return
@@ -977,6 +981,8 @@ export const useMainVehicleStore = defineStore('main-vehicle', () => {
       if (oldVehicleType !== vehicleType.value && vehicleType.value !== undefined) {
         console.log('Vehicle type changed to', vehicleType.value)
         lastConnectedVehicleType.value = vehicleType.value
+        subFrameConfig.value = undefined
+        if (vehicleType.value === MavType.MAV_TYPE_SUBMARINE) mainVehicle.value?.requestParameter('FRAME_CONFIG')
 
         const friendlyType = getVehicleTypeFromMavType(vehicleType.value)
         if (friendlyType) {
@@ -1284,6 +1290,11 @@ export const useMainVehicleStore = defineStore('main-vehicle', () => {
   // would act on the default and rewrite the buttons of a user who turned it off. A failed sync still opens the gate.
   const vehicleSettingsSynced = ref(false)
   window.addEventListener('vehicle-online', () => (vehicleSettingsSynced.value = false))
+  // A sub coming back online may be another one behind the same address, so its frame is read again; the one known so far
+  // stays until the answer arrives, so a brief link drop does not swap the model back and forth.
+  window.addEventListener('vehicle-online', () => {
+    if (vehicleType.value === MavType.MAV_TYPE_SUBMARINE) mainVehicle.value?.requestParameter('FRAME_CONFIG')
+  })
   window.addEventListener('vehicle-sync-complete', () => (vehicleSettingsSynced.value = true))
   watch(
     () => controllerStore.autoAssignVehicleButtonFunctions && vehicleSettingsSynced.value,
@@ -1444,6 +1455,7 @@ export const useMainVehicleStore = defineStore('main-vehicle', () => {
     lastHeartbeat,
     firmwareType,
     vehicleType,
+    subFrameConfig,
     lastConnectedVehicleType,
     altitude,
     attitude,

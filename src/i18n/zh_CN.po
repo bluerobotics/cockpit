@@ -693,8 +693,10 @@ msgid "3D ${ 0 }"
 msgstr ""
 
 #: src/views/ConfigurationMissionView.vue
-msgid "3D model with attitude and altitude (copters and boats)"
-msgstr "带姿态和高度的 3D 模型（多旋翼和船只）"
+msgid ""
+"3D model with attitude and altitude (subs, copters, planes, rovers and "
+"boats)"
+msgstr "带姿态和高度的 3D 模型（潜水器、多旋翼、固定翼、地面车和船只）"
 
 #: src/libs/terrain/survey-sensors.ts
 msgid "4K Cam Low-Light ROV Camera"
@@ -10122,6 +10124,10 @@ msgstr ""
 msgid "Pirate mode"
 msgstr "海盗模式"
 
+#: src/libs/joystick/stick-modes.ts
+msgid "Pitch down/up"
+msgstr ""
+
 #: src/components/widgets/Attitude.vue
 #: src/components/widgets/VirtualHorizon.vue
 msgid "Pitch source"
@@ -10167,6 +10173,10 @@ msgstr "将此设备放置在地图上"
 #: src/components/MissionLibraryModal.vue
 msgid "Plan a mission and use “Save current mission” to add it to your library."
 msgstr "规划一个任务并使用“保存当前任务”将其添加到您的库中。"
+
+#: src/components/joysticks/VehicleMotionPreview.vue
+msgid "Plane"
+msgstr ""
 
 #: src/components/sources/GnssDeviceDialog.vue
 msgid "Planned ID:"
@@ -11269,6 +11279,10 @@ msgstr "从 ${ 0 } 起高出水面。"
 msgid "Rock"
 msgstr "岩石"
 
+#: src/libs/joystick/stick-modes.ts
+msgid "Roll left/right"
+msgstr ""
+
 #: src/components/widgets/Attitude.vue
 #: src/components/widgets/VirtualHorizon.vue
 msgid "Roll source"
@@ -11306,6 +11320,10 @@ msgstr "旋转（°）"
 #: src/components/mission-planning/MissionPlacementToolbar.vue
 msgid "Rotation degrees"
 msgstr "旋转角度"
+
+#: src/components/joysticks/VehicleMotionPreview.vue
+msgid "Rover"
+msgstr ""
 
 #: src/composables/map/useMapMeasure.ts
 #, javascript-format
@@ -13215,6 +13233,12 @@ msgstr ""
 "为每个区域选用最详细的数据源：加拿大使用 CHS NONNA，美国使用 NOAA，欧洲使用 EMODnet，澳大利亚周边使用 "
 "AusBathyTopo，其他地区依次使用 GMRT、GEBCO 和 Tilezen。"
 
+#: src/components/joysticks/VehicleMotionPreview.vue
+msgid ""
+"The motion preview is available for submarines, boats, rovers, copters and "
+"planes."
+msgstr ""
+
 #: src/components/geofence/GeoFenceEditor.vue
 msgid ""
 "The new size only applies once the autopilot starts again, so restart or "
@@ -13866,6 +13890,10 @@ msgid ""
 "This will replace the current mission with the last one uploaded to the "
 "vehicle. Continue?"
 msgstr "这会将当前任务替换为最后上传到设备的任务。是否继续？"
+
+#: src/libs/joystick/stick-modes.ts
+msgid "Throttle"
+msgstr ""
 
 #: src/libs/terrain/shallows-osm.ts
 msgid "Tidal flat"

@@ -10,8 +10,9 @@ import {
   attachVehicleModel,
   setVehicleModelArmed,
   setVehicleModelAttitude,
+  setVehicleModelMotion,
 } from '@/libs/map/shared-vehicle-attitude-model'
-import { vehicleIconAttributes } from '@/libs/vehicle/vehicle-marker'
+import { vehicleIconAttributes, vehicleModelScale } from '@/libs/vehicle/vehicle-marker'
 import type { VehicleIconAppearance } from '@/types/mission'
 
 const VEHICLE_ICON_SIZE_PX = 64
@@ -89,9 +90,12 @@ export const useMapVehicleMarker = (
   const { value: landedState } = dataLakeVariable('/mavlink/{{autopilotSystemId}}/1/EXTENDED_SYS_STATE/landed_state')
   const { value: roll } = dataLakeVariable(defaultRollVariableId)
   const { value: pitch } = dataLakeVariable(defaultPitchVariableId)
+  const { value: groundSpeed } = dataLakeVariable('/mavlink/{{autopilotSystemId}}/1/VFR_HUD/groundspeed')
+  const { value: yawRate } = dataLakeVariable('/mavlink/{{autopilotSystemId}}/1/ATTITUDE/yawspeed')
   const { displayValue: altitude, displayUnit: altitudeUnit } = dataLakeVariable(defaultAltitudeIndicatorVariableId)
 
   const radians = (value: unknown): number => (typeof value === 'number' ? value : 0)
+  const groundSpeedOf = (): number => (typeof groundSpeed.value === 'number' ? groundSpeed.value : 0)
   const altitudeLabel = (): string | undefined =>
     altitude.value === undefined ? undefined : `${altitude.value.toFixed(1)} ${altitudeUnit.value}`.trim()
 
@@ -149,12 +153,14 @@ export const useMapVehicleMarker = (
     const canvas = marker.value?.getElement()?.querySelector<HTMLCanvasElement>('.vehicle-attitude-model')
     const modelUrl = options.modelUrl()
     if (canvas && modelUrl !== undefined && showsModel()) {
-      detachModel = attachVehicleModel(canvas, modelUrl, () => {
+      const onFailure = (): void => {
         modelFailed = true
         updateModel()
-      })
+      }
+      detachModel = attachVehicleModel(canvas, modelUrl, onFailure, vehicleModelScale(modelUrl))
       setVehicleModelAttitude(radians(roll.value), radians(pitch.value))
       setVehicleModelArmed(options.isArmed() ?? false)
+      setVehicleModelMotion(groundSpeedOf(), radians(yawRate.value))
     }
     applyIconAppearance(options.iconAppearance())
     applyAltitudeLabel(altitudeLabel())
@@ -222,6 +228,15 @@ export const useMapVehicleMarker = (
 
   watch(() => options.iconAppearance(), applyIconAppearance, { deep: true })
 
+  // A sub's picture follows its frame, which can arrive after the marker was created.
+  watch(
+    () => options.iconUrl(),
+    (url) => {
+      const image = marker.value?.getElement()?.querySelector('img')
+      if (image) image.src = url
+    }
+  )
+
   watch([() => options.iconAppearance().style, () => options.modelUrl()], () => {
     modelFailed = false
     updateModel()
@@ -229,6 +244,10 @@ export const useMapVehicleMarker = (
 
   watch([roll, pitch], () => {
     if (detachModel) setVehicleModelAttitude(radians(roll.value), radians(pitch.value))
+  })
+
+  watch([groundSpeed, yawRate], () => {
+    if (detachModel) setVehicleModelMotion(groundSpeedOf(), radians(yawRate.value))
   })
 
   watch(
