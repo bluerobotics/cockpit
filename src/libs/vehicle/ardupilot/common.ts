@@ -45,7 +45,9 @@ const mavTypeToVehicleType: Partial<Record<MavType, VehicleType>> = {
  * @returns {VehicleType | undefined} The corresponding VehicleType, or undefined if not mapped
  */
 export function getVehicleTypeFromMavType(mavType: MavType | string): VehicleType | undefined {
-  return mavTypeToVehicleType[mavType as MavType]
+  return Object.prototype.hasOwnProperty.call(mavTypeToVehicleType, mavType)
+    ? mavTypeToVehicleType[mavType as MavType]
+    : undefined
 }
 
 /**
