@@ -23,11 +23,11 @@ const leftMargin = computed(() =>
 <style scoped>
 .snackbar-container {
   position: fixed;
-  bottom: 97px;
+  bottom: 115px;
   left: v-bind(leftMargin);
   display: flex;
   flex-direction: column;
-  gap: 35px;
+  gap: 12px;
   pointer-events: none;
   /* Matches the main menu's own 300ms slide, so a message never trails the panel it is stepping aside from. */
   transition: left 300ms ease;
