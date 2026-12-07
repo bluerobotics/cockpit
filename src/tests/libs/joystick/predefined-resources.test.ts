@@ -1,8 +1,11 @@
 import { expect, test, vi } from 'vitest'
 
-import { getDataLakeVariableData } from '@/libs/actions/data-lake'
+import { getDataLakeVariableData, setDataLakeVariableData } from '@/libs/actions/data-lake'
 import { updateDataLakeFromJoystick } from '@/libs/joystick/protocols/data-lake'
-import { joystickInputAxes } from '@/libs/joystick/protocols/predefined-resources'
+import {
+  joystickInputAxes,
+  setupPredefinedLakeAndActionResources,
+} from '@/libs/joystick/protocols/predefined-resources'
 import {
   type JoystickProtocolActionsMapping,
   type ProtocolAction,
@@ -25,6 +28,26 @@ vi.mock('@/libs/communication/mavlink', () => ({
 test('predefined joystick axis actions are initialized', () => {
   expect(joystickInputAxes.axis_x.id).toBe('inputs/mavlink/axis-x')
   expect(joystickInputAxes.axis_y.id).toBe('inputs/mavlink/axis-y')
+})
+
+test('MANUAL_CONTROL button outputs are bitfields of the button inputs', () => {
+  setupPredefinedLakeAndActionResources()
+  expect(getDataLakeVariableData('outputs/mavlink/buttons')).toBe(0)
+
+  setDataLakeVariableData('inputs/mavlink/btn1', 1)
+  setDataLakeVariableData('inputs/mavlink/btn15', 1)
+  setDataLakeVariableData('inputs/mavlink/btn16', 1)
+  setDataLakeVariableData('inputs/mavlink/btn31', 1)
+
+  expect(getDataLakeVariableData('outputs/mavlink/buttons')).toBe(2 ** 1 + 2 ** 15)
+  expect(getDataLakeVariableData('outputs/mavlink/buttons2')).toBe(2 ** 0 + 2 ** 15)
+
+  // Values outside 0/1 must threshold at 0.5 and never bleed into neighbouring bits
+  setDataLakeVariableData('inputs/mavlink/btn0', -1)
+  setDataLakeVariableData('inputs/mavlink/btn2', 0.5)
+  setDataLakeVariableData('inputs/mavlink/btn3', 2)
+  setDataLakeVariableData('inputs/mavlink/btn4', NaN)
+  expect(getDataLakeVariableData('outputs/mavlink/buttons')).toBe(2 ** 1 + 2 ** 3 + 2 ** 15)
 })
 
 const dataLakeAction = (id: string): ProtocolAction => ({
