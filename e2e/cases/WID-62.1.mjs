@@ -38,7 +38,7 @@ export default async function run({ page }) {
   const widget = await placeWidget(page, 'Depth HUD', { configure: true })
   await page.caption('Tick "Use custom data lake variable" and pick the stand-in')
   await page.click('text=Use custom data lake variable', { settle: 1000 })
-  await pickItem(page, 'Data lake variable', STAND_IN_NAME, 'Release test depth')
+  await pickItem(page, 'Altitude source', STAND_IN_NAME, 'Release test depth')
   await closeDialog(page)
   await exitEditMode(page)
   await page.check('The widget reads the stand-in variable', async () => {
