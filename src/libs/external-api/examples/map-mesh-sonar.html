@@ -1,0 +1,144 @@
+<!--
+This is an example page to stream a simulated Ping360 sweep to Cockpit's maps as a map mesh, in a widget
+to test, run "yarn build:lib" and "python -m http.server" in the cockpit root directory and create an iframe widget with the url
+http://localhost:8000/src/libs/external-api/examples/map-mesh-sonar.html
+Each ping is one quad from CockpitAPI.wedge, its strip one row of range bins, written into a ring of one full turn
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>Map mesh sonar example</h1>
+    <button id="start">Start streaming</button>
+    <button id="stop">Stop streaming</button>
+    <button id="clear">Clear</button>
+    <button id="remove">Remove</button>
+    <label><input type="checkbox" id="followVehicle"> Follow vehicle</label>
+    <div id="statusDisplay"></div>
+
+    <script src="/dist/lib/cockpit-external-api.browser.js"></script>
+    <script>
+        const statusDisplay = document.getElementById('statusDisplay');
+        const followVehicle = document.getElementById('followVehicle');
+        const meshId = 'example-map-mesh-sonar';
+        const mockSonar = { lat: -27.5935, lon: -48.5585 };
+        const rangeMeters = 50;
+        const minRangeMeters = 0.75;
+        const steps = 400;
+        const stepDegrees = 360 / steps;
+        // A capacity of one turn makes each ping replace the one at the same bearing a turn earlier.
+        const capacity = steps;
+        const texels = { format: 'r8', width: 600, height: 1 };
+        // Index 0 draws nothing, so silent bins leave the map visible. Echoes go from faint dark red to opaque yellow.
+        const palette = new Uint8Array(1024);
+        for (let i = 1; i < 256; i++) {
+          palette.set([Math.min(255, 2 * i), Math.max(0, 2 * i - 255), 0, Math.min(255, 4 * i)], i * 4);
+        }
+        // Pool walls, in meters from the sonar.
+        const pool = { west: -20, east: 20, south: -15, north: 25 };
+        let timer = undefined;
+        let step = 0;
+        let ownBytes = 0;
+        let drawn = '';
+
+        // Cockpit names MAVLink fields /mavlink/<system id>/<component id>/<message>/<field> in the data lake, here for
+        // ArduSub's default system id 1. GLOBAL_POSITION_INT carries degrees times 1e7.
+        const vehicle = {};
+        CockpitAPI.listenToDatalakeVariable('/mavlink/1/1/GLOBAL_POSITION_INT/lat', function(lat) {
+          vehicle.lat = lat / 1e7;
+        }, 5);
+        CockpitAPI.listenToDatalakeVariable('/mavlink/1/1/GLOBAL_POSITION_INT/lon', function(lon) {
+          vehicle.lon = lon / 1e7;
+        }, 5);
+
+        function sonarPosition() {
+          // A vehicle without a position fix reports 0, 0.
+          if (followVehicle.checked && vehicle.lat && vehicle.lon) {
+            return { lat: vehicle.lat, lon: vehicle.lon, source: 'vehicle' };
+          }
+          return { lat: mockSonar.lat, lon: mockSonar.lon, source: 'mock point' };
+        }
+
+        function ping(bearingDegrees) {
+          const east = Math.sin(bearingDegrees * Math.PI / 180);
+          const north = Math.cos(bearingDegrees * Math.PI / 180);
+          const toEastOrWestWall = (east > 0 ? pool.east : -pool.west) / Math.abs(east);
+          const toNorthOrSouthWall = (north > 0 ? pool.north : -pool.south) / Math.abs(north);
+          const wall = Math.min(toEastOrWestWall, toNorthOrSouthWall);
+          const strip = new Uint8Array(texels.width);
+          for (let bin = 0; bin < texels.width; bin++) {
+            const range = minRangeMeters + (bin + 0.5) * (rangeMeters - minRangeMeters) / texels.width;
+            const echo = 230 * Math.exp(-(((range - wall) / 0.4) ** 2)) + (range < wall ? 25 : 8) * Math.random();
+            strip[bin] = echo < 12 ? 0 : Math.min(255, echo);
+          }
+          return strip;
+        }
+
+        function sendPing() {
+          const sonar = sonarPosition();
+          const bearingDegrees = (step++ % steps) * stepDegrees;
+          // The strip's bins run from minRangeMeters at the wedge's near edge to rangeMeters at its far edge.
+          const corners = CockpitAPI.wedge({
+            lat: sonar.lat, lon: sonar.lon, bearingDegrees, widthDegrees: stepDegrees, rangeMeters, minRangeMeters,
+          });
+          // Without first, each write follows the previous one and wraps at the capacity. It is sent without waiting for
+          // an answer, so a refused one only warns in Cockpit's logs. Its arrays are transferred: build new ones each time.
+          CockpitAPI.setMapMeshQuads(meshId, { corners, texels: ping(bearingDegrees) });
+          statusDisplay.innerText = 'Streaming from the ' + sonar.source + ', ' + drawn;
+        }
+
+        function showError(error) {
+          const code = error instanceof CockpitAPI.MapMeshCommandError && error.result.code ? ' (' + error.result.code + ')' : '';
+          statusDisplay.innerText = 'Failed: ' + error.message + code;
+        }
+
+        document.getElementById('start').onclick = async function() {
+          try {
+            const { meshes } = await CockpitAPI.getMapCapabilities();
+            if (meshes.version !== 1) throw new Error('This page targets map mesh commands version 1, not ' + meshes.version);
+            // A mesh reserves its whole capacity when set. Our own mesh, if already set, is replaced rather than added to.
+            const reserved = CockpitAPI.mapMeshReservedBytes(capacity, texels);
+            const free = meshes.budgetBytes - meshes.usedBytes + ownBytes;
+            if (reserved > free) throw new Error('The mesh needs ' + reserved + ' bytes, but only ' + free + ' are free');
+            await CockpitAPI.setMapMesh({ id: meshId, name: 'Example sonar', capacity, texels, palette });
+            ownBytes = reserved;
+            drawn = meshes.drawn ? 'drawn: true' : 'drawn: false, warning: Cockpit has no WebGL2 here and shows nothing';
+            clearInterval(timer);
+            timer = setInterval(sendPing, 50);
+          } catch (error) {
+            showError(error);
+          }
+        };
+        document.getElementById('stop').onclick = function() {
+          clearInterval(timer);
+          statusDisplay.innerText = 'Stopped';
+        };
+        document.getElementById('clear').onclick = async function() {
+          try {
+            await CockpitAPI.clearMapMesh(meshId);
+            statusDisplay.innerText = 'Cleared';
+          } catch (error) {
+            showError(error);
+          }
+        };
+        document.getElementById('remove').onclick = async function() {
+          clearInterval(timer);
+          try {
+            await CockpitAPI.removeMapMesh(meshId);
+            ownBytes = 0;
+            statusDisplay.innerText = 'Mesh removed';
+          } catch (error) {
+            showError(error);
+          }
+        };
+    </script>
+</body>
+</html>
