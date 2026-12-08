@@ -26,9 +26,15 @@ export const useVehicleAlerterStore = defineStore('vehicle-alerter', () => {
     }
   )
 
+  // The store resets isArmed to undefined while the link is down, so remember the last known state across outages
+  let lastKnownArmed: boolean | undefined = undefined
   watch(
     () => vehicleStore.isArmed,
     (isArmedNow) => {
+      if (isArmedNow === undefined) return
+      const changed = lastKnownArmed !== undefined && lastKnownArmed !== isArmedNow
+      lastKnownArmed = isArmedNow
+      if (!changed) return
       alertStore.pushAlert(new Alert(AlertLevel.Info, isArmedNow ? t`Vehicle armed` : t`Vehicle disarmed`))
     }
   )
