@@ -1,0 +1,170 @@
+<!--
+This is an example page to draw the vehicle's track, colored by its Ping1D's distance to the seabed, on Cockpit's maps as a map mesh, in a widget
+to test, run "yarn build:lib" and "python -m http.server" in the cockpit root directory and create an iframe widget with the url
+http://localhost:8000/src/libs/external-api/examples/map-mesh-depth-track.html
+Without a vehicle position within 3 seconds, or with "Simulate" on, it follows a simulated survey over a synthetic seabed
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>Map mesh depth track example</h1>
+    <button id="start">Start</button>
+    <button id="trim">Trim oldest 100</button>
+    <button id="remove">Remove</button>
+    <label><input type="checkbox" id="simulate"> Simulate</label>
+    <div>
+        Distance to the seabed from <input type="number" id="minDistance" value="2" style="width: 4em"> m (light cyan)
+        to <input type="number" id="maxDistance" value="20" style="width: 4em"> m (dark blue)
+    </div>
+    <div id="statusDisplay"></div>
+
+    <script src="/dist/lib/cockpit-external-api.browser.js"></script>
+    <script>
+        const statusDisplay = document.getElementById('statusDisplay');
+        const simulate = document.getElementById('simulate');
+        const minDistance = document.getElementById('minDistance');
+        const maxDistance = document.getElementById('maxDistance');
+        const meshId = 'example-map-mesh-depth-track';
+        const capacity = 20000;
+        const stepMeters = 1;
+        const surveyCenter = { lat: -27.5925, lon: -48.5585 };
+        const metersPerDegree = 111320;
+        // Index 0 stays transparent; 1 to 255 ramp from light cyan (near) to dark blue (far).
+        const [shallow, deep] = [[170, 240, 250], [20, 40, 140]];
+        const palette = new Uint8Array(1024);
+        for (let i = 1; i < 256; i++) {
+          for (let c = 0; c < 3; c++) palette[i * 4 + c] = shallow[c] + (deep[c] - shallow[c]) * (i - 1) / 254;
+          palette[i * 4 + 3] = 255;
+        }
+        let timer = undefined;
+        let startedMs = 0;
+        let simulatedMeters = 0;
+        let last = undefined;
+        let head = 0;
+        let stored = 0;
+        let drawn = '';
+
+        // Cockpit names MAVLink fields /mavlink/<system id>/<component id>/<message>/<field> in the data lake, here for
+        // ArduSub's default system id 1. DISTANCE_SENSOR adds the sensor's id, 0 for the first rangefinder.
+        const vehicle = {};
+        const listen = (path, callback) => CockpitAPI.listenToDatalakeVariable('/mavlink/1/1/' + path, callback, 5);
+        // Latitude and longitude come in degrees times 1e7, the heading in centidegrees (65535 when unknown), and the
+        // rangefinder's distance in centimeters.
+        listen('GLOBAL_POSITION_INT/lat', (lat) => { vehicle.lat = lat / 1e7; });
+        listen('GLOBAL_POSITION_INT/lon', (lon) => { vehicle.lon = lon / 1e7; });
+        listen('GLOBAL_POSITION_INT/hdg', (hdg) => { vehicle.heading = hdg === 65535 ? 0 : hdg / 100; });
+        // The distance from the vehicle down to the seabed: add the vehicle's own depth for the water depth.
+        listen('DISTANCE_SENSOR/id=0/current_distance', (cm) => { vehicle.distance = cm / 100; });
+
+        function offset(north, east) {
+          const cosLat = Math.cos(surveyCenter.lat * Math.PI / 180);
+          return { lat: surveyCenter.lat + north / metersPerDegree, lon: surveyCenter.lon + east / (metersPerDegree * cosLat) };
+        }
+
+        // A lawnmower survey of 8 lanes 60 m long and 5 m apart, over a seabed sloping from 4 m below the vehicle in the
+        // south to 20 m in the north, with sand waves.
+        function simulatedSample(meters) {
+          const lane = Math.floor(meters / 65) % 8;
+          const along = meters % 65;
+          const goingEast = lane % 2 === 0;
+          const east = along < 60 ? (goingEast ? along : 60 - along) - 30 : (goingEast ? 30 : -30);
+          const north = lane * 5 - 17.5 + Math.max(0, along - 60);
+          const heading = along >= 60 ? 0 : goingEast ? 90 : 270;
+          return { ...offset(north, east), heading, distance: 11 + 0.4 * north + 0.8 * Math.sin(east / 4) };
+        }
+
+        function distanceIndex(distance) {
+          const [min, max] = [Number(minDistance.value), Number(maxDistance.value)];
+          return 1 + Math.round(254 * Math.min(1, Math.max(0, (distance - min) / (max - min))));
+        }
+
+        function record(sample) {
+          const cosLat = Math.cos(sample.lat * Math.PI / 180);
+          const moved = last && Math.hypot(sample.lat - last.lat, (sample.lon - last.lon) * cosLat) * metersPerDegree;
+          // A hair short of a step still counts, or a track sampled once a step would skip every other one.
+          if (last && moved < 0.9 * stepMeters) return;
+          last = { lat: sample.lat, lon: sample.lon };
+          // As wide as the Ping1D's 25° beam reaches across the track at the seabed.
+          const widthMeters = Math.max(1, 2 * sample.distance * Math.tan(12.5 * Math.PI / 180));
+          const corners = CockpitAPI.quadAround({
+            lat: sample.lat, lon: sample.lon, widthMeters, heightMeters: stepMeters, headingDegrees: sample.heading,
+          });
+          const texels = new Uint8Array([distanceIndex(sample.distance)]);
+          // Cockpit's answer carries the head, the slot the next write fills: the stored quads are the ones before it.
+          CockpitAPI.setMapMeshQuads(meshId, { corners, texels }, { confirm: true }).then((result) => {
+            head = result.head;
+            stored = Math.min(capacity, stored + result.count);
+          }).catch(showError);
+        }
+
+        function tick() {
+          if (!simulate.checked && !vehicle.lat && Date.now() - startedMs < 3000) {
+            statusDisplay.innerText = 'Waiting for the vehicle position';
+            return;
+          }
+          // A vehicle without a position fix reports 0, 0. The simulation is sped up to 5 m/s.
+          const simulated = simulate.checked || !vehicle.lat || !vehicle.lon;
+          if (simulated) simulatedMeters += 1;
+          const sample = simulated ? simulatedSample(simulatedMeters) : vehicle;
+          if (sample.distance !== undefined) record(sample);
+          const source = simulated ? 'simulated survey' : sample.distance === undefined ? 'vehicle, no rangefinder yet' : 'vehicle';
+          statusDisplay.innerText = 'Source: ' + source + ', ' + stored + ' quads stored, ' + drawn;
+        }
+
+        function showError(error) {
+          const code = error instanceof CockpitAPI.MapMeshCommandError && error.result.code ? ' (' + error.result.code + ')' : '';
+          statusDisplay.innerText = 'Failed: ' + error.message + code;
+        }
+
+        document.getElementById('start').onclick = async function() {
+          try {
+            const { meshes } = await CockpitAPI.getMapCapabilities();
+            if (meshes.version !== 1) throw new Error('This page targets map mesh commands version 1, not ' + meshes.version);
+            const texels = { format: 'r8', width: 1, height: 1 };
+            const result = await CockpitAPI.setMapMesh({ id: meshId, name: 'Example depth track', capacity, texels, palette });
+            // Set again with the same layout, the mesh keeps its quads and head, so the track carries on.
+            head = result.head;
+            drawn = meshes.drawn ? 'drawn: true' : 'drawn: false, warning: Cockpit has no WebGL2 here and shows nothing';
+            startedMs = Date.now();
+            clearInterval(timer);
+            timer = setInterval(tick, 200);
+          } catch (error) {
+            showError(error);
+          }
+        };
+        document.getElementById('trim').onclick = async function() {
+          try {
+            const count = Math.min(100, stored);
+            const oldest = (head - stored + capacity) % capacity;
+            // A removal cannot wrap past the last slot, so a run that does is removed in two parts.
+            const beforeWrap = Math.min(count, capacity - oldest);
+            if (beforeWrap > 0) await CockpitAPI.removeMapMeshQuads(meshId, oldest, beforeWrap);
+            if (count > beforeWrap) await CockpitAPI.removeMapMeshQuads(meshId, 0, count - beforeWrap);
+            stored -= count;
+            statusDisplay.innerText = 'Removed the oldest ' + count + ' quads';
+          } catch (error) {
+            showError(error);
+          }
+        };
+        document.getElementById('remove').onclick = async function() {
+          clearInterval(timer);
+          try {
+            await CockpitAPI.removeMapMesh(meshId);
+            [head, stored, last] = [0, 0, undefined];
+            statusDisplay.innerText = 'Mesh removed';
+          } catch (error) {
+            showError(error);
+          }
+        };
+    </script>
+</body>
+</html>
