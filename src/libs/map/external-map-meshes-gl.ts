@@ -1,6 +1,7 @@
 import { meshInstanceBytes } from '@/libs/map/external-map-mesh-layout'
 import {
   type MapMesh,
+  type MapMeshDrawRange,
   type MapMeshPage,
   type MapMeshRenderer,
   type MapMeshStore,
@@ -31,6 +32,42 @@ export interface MapMeshView {
    * Meters one canvas pixel spans
    */
   metresPerPixel: number
+}
+
+/**
+ * A mesh to draw, and the opacity it is mixed over the meshes drawn before it at
+ */
+export interface MapMeshDraw {
+  /**
+   * The mesh
+   */
+  mesh: MapMesh
+  /**
+   * Its opacity, from 0 to 1
+   */
+  opacity: number
+}
+
+/**
+ * Rectangle of a {@link MapMeshView}, in canvas pixels from its top-left corner
+ */
+export interface MapMeshDrawnArea {
+  /**
+   * Left column
+   */
+  x: number
+  /**
+   * Top row
+   */
+  y: number
+  /**
+   * Width, in canvas pixels
+   */
+  width: number
+  /**
+   * Height, in canvas pixels
+   */
+  height: number
 }
 
 const vertexShaderSource = `#version 300 es
@@ -86,6 +123,22 @@ void main() {
   color = vec4(straight.rgb * alpha, alpha);
 }`
 
+// One triangle covering the viewport.
+const compositeVertexShaderSource = `#version 300 es
+void main() {
+  gl_Position = vec4(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0, 0.0, 1.0);
+}`
+
+const compositeFragmentShaderSource = `#version 300 es
+precision highp float;
+uniform sampler2D scratch;
+uniform float opacity;
+out vec4 color;
+void main() {
+  // Premultiplied, so the blend state render() sets mixes it in as a 2D canvas' source-over at that globalAlpha does.
+  color = texelFetch(scratch, ivec2(gl_FragCoord.xy), 0) * opacity;
+}`
+
 const uniformNames = [
   'offset',
   'scale',
@@ -98,6 +151,15 @@ const uniformNames = [
 ] as const
 
 const softwareRendererPattern = /swiftshader|llvmpipe|softpipe|microsoft basic render|software/i
+
+// The drawing buffer is resized in steps of this many pixels, and grown by at least a quarter, as a resize costs
+// milliseconds, and on some drivers so does every copy out of it, in proportion to its whole area.
+const drawingBufferStep = 128
+const drawingBufferGrowth = 1.25
+// It is shrunk at most this often, to the largest area drawn since, when that is no more than half of it.
+const drawingBufferShrinkMs = 2000
+
+const bucketed = (pixels: number): number => Math.ceil(pixels / drawingBufferStep) * drawingBufferStep
 
 /**
  * Why a renderer stopped drawing: its context was lost, or was restored but could not be set up again
@@ -148,6 +210,68 @@ interface GpuMesh {
   pages: Map<number, GpuPage>
 }
 
+/**
+ * Framebuffer each mesh is drawn into on its own, before it is mixed into the drawing buffer at its opacity
+ */
+interface Scratch {
+  /**
+   * The framebuffer
+   */
+  framebuffer: WebGLFramebuffer
+  /**
+   * Its RGBA8 color, bound to texture unit 2
+   */
+  texture: WebGLTexture
+  /**
+   * Its depth and stencil
+   */
+  stencil: WebGLRenderbuffer
+  /**
+   * Width of both
+   */
+  width: number
+  /**
+   * Height of both
+   */
+  height: number
+}
+
+/**
+ * Slots of one page drawn by one call, with the page's GPU copy
+ */
+interface GpuDrawRange extends MapMeshDrawRange {
+  /**
+   * GPU copy of the page
+   */
+  gpuPage: GpuPage
+}
+
+/**
+ * A mesh's pages in a view, and the part of the view they can cover
+ */
+interface CulledMesh extends MapMeshDraw {
+  /**
+   * Its GPU copy
+   */
+  gpu: GpuMesh
+  /**
+   * Its slots in pages in view
+   */
+  ranges: GpuDrawRange[]
+  /**
+   * EPSG:3857 meters from the view's top-left corner east to the mesh's anchor
+   */
+  offsetX: number
+  /**
+   * EPSG:3857 meters from the view's top-left corner north to the mesh's anchor
+   */
+  offsetY: number
+  /**
+   * Part of the view its pages in view can cover
+   */
+  area: MapMeshDrawnArea
+}
+
 const formats = {
   r8: { internal: 'R8', format: 'RED' },
   rgba8: { internal: 'RGBA8', format: 'RGBA' },
@@ -159,11 +283,11 @@ const created = <T>(object: T | null): T => {
   return object
 }
 
-const compileProgram = (gl: WebGL2RenderingContext): WebGLProgram => {
+const compileProgram = (gl: WebGL2RenderingContext, vertexSource: string, fragmentSource: string): WebGLProgram => {
   const program = created(gl.createProgram())
   for (const [type, source] of [
-    [gl.VERTEX_SHADER, vertexShaderSource],
-    [gl.FRAGMENT_SHADER, fragmentShaderSource],
+    [gl.VERTEX_SHADER, vertexSource],
+    [gl.FRAGMENT_SHADER, fragmentSource],
   ] as const) {
     const shader = gl.createShader(type)
     if (!shader) throw new Error('Could not create a shader.')
@@ -183,6 +307,14 @@ const compileProgram = (gl: WebGL2RenderingContext): WebGLProgram => {
 export class MapMeshGlRenderer implements MapMeshRenderer {
   private program!: WebGLProgram
   private uniforms!: Record<(typeof uniformNames)[number], WebGLUniformLocation | null>
+  private vertexArray!: WebGLVertexArrayObject
+  private compositeProgram!: WebGLProgram
+  private compositeOpacity!: WebGLUniformLocation | null
+  private compositeVertexArray!: WebGLVertexArrayObject
+  private scratch?: Scratch
+  private peakWidth = 0
+  private peakHeight = 0
+  private peakSince = performance.now()
   private readonly meshes = new Map<string, GpuMesh>()
   private readonly problemListeners = new Set<(problem: MapMeshGlProblem) => void>()
   private broken = false
@@ -213,6 +345,7 @@ export class MapMeshGlRenderer implements MapMeshRenderer {
     })
     canvas.addEventListener('webglcontextrestored', () => {
       this.meshes.clear()
+      this.scratch = undefined
       try {
         this.setUp()
       } catch (error) {
@@ -239,94 +372,55 @@ export class MapMeshGlRenderer implements MapMeshRenderer {
   }
 
   /**
-   * Draws a mesh for an area of a map, in the bottom-left `width` x `height` corner of {@link canvas}, which stays
-   * valid until the current task ends.
-   * @param {MapMesh} mesh - The mesh
+   * Draws meshes for an area of a map, each mixed over the ones before it at its opacity, as a 2D canvas' source-over
+   * at that globalAlpha does. Only the part of the area their pages in view can cover is drawn, in the bottom-left
+   * corner of {@link canvas} of its size, which stays valid until the current task ends.
+   * @param {MapMeshDraw[]} meshes - The meshes, bottom first
    * @param {MapMeshView} view - Area of the map
    * @param {[number, number]} alphaCurve - The map's transparency range [hideBelow, opaqueAbove], drawing
    * each texel's alpha a > 0 as smoothstep(hideBelow, opaqueAbove, a), or as step(hideBelow, a) when opaqueAbove is
    * not above hideBelow
-   * @returns {boolean} Whether anything was drawn
+   * @returns {MapMeshDrawnArea | undefined} The part of the area drawn, or undefined when nothing was
    */
-  render(mesh: MapMesh, view: MapMeshView, alphaCurve: readonly [number, number]): boolean {
-    const { gl, canvas } = this
-    if (this.broken || gl.isContextLost()) return false
+  render(
+    meshes: readonly MapMeshDraw[],
+    view: MapMeshView,
+    alphaCurve: readonly [number, number]
+  ): MapMeshDrawnArea | undefined {
+    const { gl } = this
+    if (this.broken || gl.isContextLost()) return undefined
     this.store.flush(this)
-    const gpu = this.meshes.get(mesh.id)
-    if (!gpu || !mesh.anchor) return false
-
-    // Subtracted in float64, so the GPU only sees meters within the view.
-    const offsetX = mesh.anchor.x - view.originX
-    const offsetY = mesh.anchor.y - view.originY
-    // The view in meters from the anchor, to skip pages entirely outside it.
-    const left = -offsetX
-    const top = -offsetY
-    const right = left + view.width * view.metresPerPixel
-    const bottom = top - view.height * view.metresPerPixel
-    const ranges = meshDrawRanges(mesh).flatMap((range) => {
-      const gpuPage = gpu.pages.get(range.page.index)
-      const { bounds } = range.page
-      if (!gpuPage || bounds.minX > right || bounds.maxX < left || bounds.minY > top || bounds.maxY < bottom) return []
-      return [{ ...range, gpuPage }]
-    })
+    const culled = meshes.flatMap(({ mesh, opacity }) => this.culled(mesh, opacity, view) ?? [])
     // Before any GL work, so a mesh out of every map's view costs no buffer clear on each of their redraws.
-    if (ranges.length === 0) return false
+    if (culled.length === 0) return undefined
 
-    // Only grown, so maps of different sizes do not reallocate the drawing buffer on every redraw.
-    if (canvas.width < view.width || canvas.height < view.height) {
-      canvas.width = Math.max(canvas.width, view.width)
-      canvas.height = Math.max(canvas.height, view.height)
-    }
-    gl.viewport(0, 0, view.width, view.height)
+    const x = Math.min(...culled.map(({ area }) => area.x))
+    const y = Math.min(...culled.map(({ area }) => area.y))
+    const width = Math.max(...culled.map(({ area }) => area.x + area.width)) - x
+    const height = Math.max(...culled.map(({ area }) => area.y + area.height)) - y
+    const area = { x, y, width, height }
+    this.fitDrawingBuffer(width, height)
+    const scratch = this.scratchFor(width, height)
+    gl.viewport(0, 0, width, height)
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null)
     gl.clearColor(0, 0, 0, 0)
     gl.clearStencil(0)
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.STENCIL_BUFFER_BIT)
-
-    const { uniforms } = this
-    gl.useProgram(this.program)
-    gl.uniform2f(uniforms.offset, offsetX, offsetY)
-    gl.uniform2f(uniforms.scale, 2 / (view.width * view.metresPerPixel), 2 / (view.height * view.metresPerPixel))
-    gl.uniform1i(uniforms.stripsPerRow, mesh.stripsPerRow)
-    gl.uniform2f(uniforms.stripSize, mesh.stripWidth, mesh.stripHeight)
-    gl.uniform1i(uniforms.paletted, mesh.format === 'r8' ? 1 : 0)
-    gl.uniform2f(uniforms.alphaCurve, alphaCurve[0], alphaCurve[1])
-    gl.activeTexture(gl.TEXTURE1)
-    gl.bindTexture(gl.TEXTURE_2D, gpu.palette)
-    gl.activeTexture(gl.TEXTURE0)
-
-    const drawRanges = (): void => {
-      for (const { page, gpuPage, first, count } of ranges) {
-        gl.bindTexture(gl.TEXTURE_2D, gpuPage.texture)
-        gl.uniform2f(uniforms.pageSize, page.width, page.height)
-        gl.uniform1i(uniforms.firstSlot, first)
-        gl.bindBuffer(gl.ARRAY_BUFFER, gpuPage.buffer)
-        for (const [location, size, type, normalized, offset] of instanceAttributes) {
-          gl.vertexAttribPointer(
-            location,
-            size,
-            gl[type],
-            normalized,
-            meshInstanceBytes,
-            first * meshInstanceBytes + offset
-          )
-        }
-        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count)
-      }
+    gl.clear(gl.COLOR_BUFFER_BIT)
+    for (const culledMesh of culled) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, scratch.framebuffer)
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.STENCIL_BUFFER_BIT)
+      this.drawMesh(culledMesh, area, view.metresPerPixel, alphaCurve)
+      // Premultiplied source-over, as the composite program outputs.
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+      gl.disable(gl.STENCIL_TEST)
+      gl.enable(gl.BLEND)
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+      gl.useProgram(this.compositeProgram)
+      gl.bindVertexArray(this.compositeVertexArray)
+      gl.uniform1f(this.compositeOpacity, culledMesh.opacity)
+      gl.drawArrays(gl.TRIANGLES, 0, 3)
     }
-    // Writes and marks only pixels the mesh has not drawn yet, in drawing order, so each pixel takes its oldest quad.
-    gl.disable(gl.BLEND)
-    gl.enable(gl.STENCIL_TEST)
-    gl.stencilFunc(gl.EQUAL, 0, 0xff)
-    gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR)
-    drawRanges()
-    // Then every quad mixes into it in the same order, the oldest into itself, which leaves it as it is.
-    gl.enable(gl.BLEND)
-    gl.blendColor(0, 0, 0, meshMixWeight)
-    gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA)
-    gl.stencilFunc(gl.EQUAL, 1, 0xff)
-    gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP)
-    drawRanges()
-    return true
+    return area
   }
 
   /**
@@ -396,19 +490,28 @@ export class MapMeshGlRenderer implements MapMeshRenderer {
 
   private setUp(): void {
     const { gl } = this
-    this.program = compileProgram(gl)
+    this.program = compileProgram(gl, vertexShaderSource, fragmentShaderSource)
     this.uniforms = Object.fromEntries(
       uniformNames.map((name) => [name, gl.getUniformLocation(this.program, name)])
     ) as typeof this.uniforms
     gl.useProgram(this.program)
     gl.uniform1i(gl.getUniformLocation(this.program, 'texels'), 0)
     gl.uniform1i(gl.getUniformLocation(this.program, 'palette'), 1)
-    gl.bindVertexArray(gl.createVertexArray())
+    this.vertexArray = created(gl.createVertexArray())
+    gl.bindVertexArray(this.vertexArray)
     for (const [location] of instanceAttributes) {
       gl.enableVertexAttribArray(location)
       gl.vertexAttribDivisor(location, 1)
     }
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1)
+
+    this.compositeProgram = compileProgram(gl, compositeVertexShaderSource, compositeFragmentShaderSource)
+    this.compositeOpacity = gl.getUniformLocation(this.compositeProgram, 'opacity')
+    gl.useProgram(this.compositeProgram)
+    // A unit the mesh program never samples, so the scratch texture can stay bound while meshes are drawn into it.
+    gl.uniform1i(gl.getUniformLocation(this.compositeProgram, 'scratch'), 2)
+    // Without attributes, for its one triangle.
+    this.compositeVertexArray = created(gl.createVertexArray())
   }
 
   private gpuMesh(mesh: MapMesh): GpuMesh {
@@ -434,6 +537,156 @@ export class MapMeshGlRenderer implements MapMeshRenderer {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+  }
+
+  private culled(mesh: MapMesh, opacity: number, view: MapMeshView): CulledMesh | undefined {
+    const gpu = this.meshes.get(mesh.id)
+    if (!gpu || !mesh.anchor) return undefined
+
+    // Subtracted in float64, so the GPU only sees meters within the view.
+    const offsetX = mesh.anchor.x - view.originX
+    const offsetY = mesh.anchor.y - view.originY
+    // The view in meters from the anchor, to skip pages entirely outside it.
+    const left = -offsetX
+    const top = -offsetY
+    const right = left + view.width * view.metresPerPixel
+    const bottom = top - view.height * view.metresPerPixel
+    const ranges = meshDrawRanges(mesh).flatMap((range) => {
+      const gpuPage = gpu.pages.get(range.page.index)
+      const { bounds } = range.page
+      if (!gpuPage || bounds.minX > right || bounds.maxX < left || bounds.minY > top || bounds.maxY < bottom) return []
+      return [{ ...range, gpuPage }]
+    })
+    if (ranges.length === 0) return undefined
+
+    const covered = { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity }
+    for (const { page } of ranges) {
+      covered.minX = Math.min(covered.minX, page.bounds.minX)
+      covered.minY = Math.min(covered.minY, page.bounds.minY)
+      covered.maxX = Math.max(covered.maxX, page.bounds.maxX)
+      covered.maxY = Math.max(covered.maxY, page.bounds.maxY)
+    }
+    // In canvas pixels, y down, with one to spare for quads' float32 corners.
+    const { metresPerPixel } = view
+    const x = Math.max(Math.floor((offsetX + covered.minX) / metresPerPixel) - 1, 0)
+    const y = Math.max(Math.floor(-(offsetY + covered.maxY) / metresPerPixel) - 1, 0)
+    const endX = Math.min(Math.ceil((offsetX + covered.maxX) / metresPerPixel) + 1, view.width)
+    const endY = Math.min(Math.ceil(-(offsetY + covered.minY) / metresPerPixel) + 1, view.height)
+    if (endX <= x || endY <= y) return undefined
+    return { mesh, opacity, gpu, ranges, offsetX, offsetY, area: { x, y, width: endX - x, height: endY - y } }
+  }
+
+  // Draws into the bottom-left corner of the bound framebuffer, of the area's size.
+  private drawMesh(
+    culled: CulledMesh,
+    area: MapMeshDrawnArea,
+    metresPerPixel: number,
+    alphaCurve: readonly [number, number]
+  ): void {
+    const { gl, uniforms } = this
+    const { mesh, gpu, ranges } = culled
+    gl.useProgram(this.program)
+    gl.bindVertexArray(this.vertexArray)
+    // Shifted in float64 too, so the area's top-left corner is the viewport's.
+    gl.uniform2f(uniforms.offset, culled.offsetX - area.x * metresPerPixel, culled.offsetY + area.y * metresPerPixel)
+    gl.uniform2f(uniforms.scale, 2 / (area.width * metresPerPixel), 2 / (area.height * metresPerPixel))
+    gl.uniform1i(uniforms.stripsPerRow, mesh.stripsPerRow)
+    gl.uniform2f(uniforms.stripSize, mesh.stripWidth, mesh.stripHeight)
+    gl.uniform1i(uniforms.paletted, mesh.format === 'r8' ? 1 : 0)
+    gl.uniform2f(uniforms.alphaCurve, alphaCurve[0], alphaCurve[1])
+    gl.activeTexture(gl.TEXTURE1)
+    gl.bindTexture(gl.TEXTURE_2D, gpu.palette)
+    gl.activeTexture(gl.TEXTURE0)
+
+    const drawRanges = (): void => {
+      for (const { page, gpuPage, first, count } of ranges) {
+        gl.bindTexture(gl.TEXTURE_2D, gpuPage.texture)
+        gl.uniform2f(uniforms.pageSize, page.width, page.height)
+        gl.uniform1i(uniforms.firstSlot, first)
+        gl.bindBuffer(gl.ARRAY_BUFFER, gpuPage.buffer)
+        for (const [location, size, type, normalized, offset] of instanceAttributes) {
+          gl.vertexAttribPointer(
+            location,
+            size,
+            gl[type],
+            normalized,
+            meshInstanceBytes,
+            first * meshInstanceBytes + offset
+          )
+        }
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count)
+      }
+    }
+    // Writes and marks only pixels the mesh has not drawn yet, in drawing order, so each pixel takes its oldest quad.
+    gl.disable(gl.BLEND)
+    gl.enable(gl.STENCIL_TEST)
+    gl.stencilFunc(gl.EQUAL, 0, 0xff)
+    gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR)
+    drawRanges()
+    // Then every quad mixes into it in the same order, the oldest into itself, which leaves it as it is.
+    gl.enable(gl.BLEND)
+    gl.blendColor(0, 0, 0, meshMixWeight)
+    gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA)
+    gl.stencilFunc(gl.EQUAL, 1, 0xff)
+    gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP)
+    drawRanges()
+  }
+
+  // Grown at once to fit, and shrunk only once an area at most half of it has been enough for every map for a while.
+  private fitDrawingBuffer(width: number, height: number): void {
+    const { canvas } = this
+    const now = performance.now()
+    this.peakWidth = Math.max(this.peakWidth, width)
+    this.peakHeight = Math.max(this.peakHeight, height)
+    let fitWidth = canvas.width
+    let fitHeight = canvas.height
+    if (now - this.peakSince >= drawingBufferShrinkMs) {
+      const peakWidth = bucketed(this.peakWidth)
+      const peakHeight = bucketed(this.peakHeight)
+      if (peakWidth * peakHeight <= (fitWidth * fitHeight) / 2) {
+        fitWidth = Math.min(fitWidth, peakWidth)
+        fitHeight = Math.min(fitHeight, peakHeight)
+      }
+      this.peakSince = now
+      this.peakWidth = 0
+      this.peakHeight = 0
+    }
+    if (width > fitWidth) fitWidth = bucketed(Math.max(width, fitWidth * drawingBufferGrowth))
+    if (height > fitHeight) fitHeight = bucketed(Math.max(height, fitHeight * drawingBufferGrowth))
+    if (canvas.width !== fitWidth) canvas.width = fitWidth
+    if (canvas.height !== fitHeight) canvas.height = fitHeight
+  }
+
+  // Made on first use and again after a restore, and only grown, as it is never copied out of the context.
+  private scratchFor(width: number, height: number): Scratch {
+    const { gl } = this
+    if (!this.scratch) {
+      const texture = created(gl.createTexture())
+      gl.activeTexture(gl.TEXTURE2)
+      gl.bindTexture(gl.TEXTURE_2D, texture)
+      // Only read with texelFetch, which still finds it incomplete while its filter asks for mipmaps it lacks.
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST)
+      gl.activeTexture(gl.TEXTURE0)
+      const stencil = created(gl.createRenderbuffer())
+      // Attaching a renderbuffer never bound fails.
+      gl.bindRenderbuffer(gl.RENDERBUFFER, stencil)
+      const framebuffer = created(gl.createFramebuffer())
+      gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer)
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0)
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_STENCIL_ATTACHMENT, gl.RENDERBUFFER, stencil)
+      this.scratch = { framebuffer, texture, stencil, width: 0, height: 0 }
+    }
+    const { scratch } = this
+    if (scratch.width >= width && scratch.height >= height) return scratch
+    scratch.width = Math.max(scratch.width, bucketed(width))
+    scratch.height = Math.max(scratch.height, bucketed(height))
+    gl.activeTexture(gl.TEXTURE2)
+    gl.bindTexture(gl.TEXTURE_2D, scratch.texture)
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, scratch.width, scratch.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null)
+    gl.activeTexture(gl.TEXTURE0)
+    gl.bindRenderbuffer(gl.RENDERBUFFER, scratch.stencil)
+    gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH24_STENCIL8, scratch.width, scratch.height)
+    return scratch
   }
   /* eslint-enable jsdoc/require-jsdoc */
 }
@@ -461,7 +714,7 @@ export const mapMeshGlRenderer = (store: MapMeshStore): MapMeshGlRenderer | unde
     depth: false,
     premultipliedAlpha: true,
     preserveDrawingBuffer: false,
-    stencil: true,
+    stencil: false,
   }
   const gl = canvas.getContext('webgl2', options)
   try {

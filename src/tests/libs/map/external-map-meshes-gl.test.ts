@@ -8,9 +8,17 @@ import {
   lonToMercatorX,
   MapMeshStore,
 } from '@/libs/map/external-map-meshes'
-import { MapMeshGlRenderer, mapMeshGlRenderer, meshMixWeight } from '@/libs/map/external-map-meshes-gl'
+import {
+  type MapMeshDraw,
+  MapMeshGlRenderer,
+  mapMeshGlRenderer,
+  meshMixWeight,
+} from '@/libs/map/external-map-meshes-gl'
 
 type GlCall = [string, unknown[]]
+
+// The clear bits keep their own values, as they are combined.
+const bufferBits: Record<string, number> = { COLOR_BUFFER_BIT: 0x4000, STENCIL_BUFFER_BIT: 0x400 }
 
 // A context recording every call, where constants are their own names and uniform locations the uniforms' names.
 const recordingGl = (overrides: Record<string, unknown> = {}): [WebGL2RenderingContext, GlCall[]] => {
@@ -26,6 +34,7 @@ const recordingGl = (overrides: Record<string, unknown> = {}): [WebGL2RenderingC
     {},
     {
       get: (_, name) => {
+        if (String(name) in bufferBits) return bufferBits[String(name)]
         if (/^[A-Z0-9_]+$/.test(String(name))) return name
         return (...args: unknown[]) => {
           calls.push([String(name), args])
@@ -41,6 +50,10 @@ const recordingGl = (overrides: Record<string, unknown> = {}): [WebGL2RenderingC
 const fragmentSource = (calls: GlCall[]): string => String(calls.filter(([name]) => name === 'shaderSource')[1][1][1])
 
 const quad = (): Float64Array => Float64Array.of(-48.55, -27.59, -48.5499, -27.59, -48.5499, -27.5901, -48.55, -27.5901)
+
+const drawing = (store: MapMeshStore, id: string): MapMeshDraw[] => [
+  { mesh: store.meshes.get(id) as MapMesh, opacity: 1 },
+]
 
 // Renders a ring of 6 quads written 5 then 3, so it wraps, with every quad in view.
 const renderWrappedRing = (): GlCall[] => {
@@ -62,7 +75,8 @@ const renderWrappedRing = (): GlCall[] => {
   const originX = lonToMercatorX(-48.55) - 100
   const originY = latToMercatorY(-27.59) + 100
   const mesh = store.meshes.get('scan') as MapMesh
-  expect(renderer.render(mesh, { width: 400, height: 400, originX, originY, metresPerPixel: 1 }, [0.3, 0.7])).toBe(true)
+  const view = { width: 400, height: 400, originX, originY, metresPerPixel: 1 }
+  expect(renderer.render([{ mesh, opacity: 1 }], view, [0.3, 0.7])).toBeDefined()
   return calls
 }
 
@@ -120,6 +134,9 @@ describe('MapMeshGlRenderer', () => {
       ['stencilFunc', ['EQUAL', 1, 0xff]],
       ['stencilOp', ['KEEP', 'KEEP', 'KEEP']],
       ...ranges,
+      ['disable', ['STENCIL_TEST']],
+      ['enable', ['BLEND']],
+      ['blendFunc', ['ONE', 'ONE_MINUS_SRC_ALPHA']],
     ])
   })
 })
@@ -178,7 +195,7 @@ describe('MapMeshGlRenderer releasing meshes', () => {
     }
     const [gl, calls] = recordingGl()
     const renderer = new MapMeshGlRenderer(document.createElement('canvas'), gl, store)
-    for (const id of ids) expect(renderer.render(store.meshes.get(id) as MapMesh, view, [0, 0])).toBe(true)
+    for (const id of ids) expect(renderer.render(drawing(store, id), view, [0, 0])).toBeDefined()
     return [store, renderer, calls]
   }
 
@@ -196,7 +213,7 @@ describe('MapMeshGlRenderer releasing meshes', () => {
     expect(freed).toHaveLength(3)
 
     const drawnFrom = calls.length
-    expect(renderer.render(store.meshes.get('survey') as MapMesh, view, [0, 0])).toBe(true)
+    expect(renderer.render(drawing(store, 'survey'), view, [0, 0])).toBeDefined()
     const bound = calls
       .slice(drawnFrom)
       .filter(([name]) => name === 'bindTexture' || name === 'bindBuffer')
@@ -224,8 +241,7 @@ describe('MapMeshGlRenderer releasing meshes', () => {
     const [store, renderer, calls] = drawnMeshes(['scan', 'survey'])
     renderer.canvas.dispatchEvent(new Event('webglcontextrestored'))
     const from = calls.length
-    for (const id of ['scan', 'survey'])
-      expect(renderer.render(store.meshes.get(id) as MapMesh, view, [0, 0])).toBe(true)
+    for (const id of ['scan', 'survey']) expect(renderer.render(drawing(store, id), view, [0, 0])).toBeDefined()
     expect(calls.slice(from).filter(([name]) => name === 'bufferSubData')).toHaveLength(2)
   })
 
@@ -272,7 +288,7 @@ describe('MapMeshGlRenderer releasing meshes', () => {
     expect(error.mock.calls).toEqual([[expect.stringContaining('could not be set up'), expect.any(Error)]])
     expect(problems).toEqual(['unrestorable'])
     failing = false
-    expect(renderer.render(store.meshes.get('scan') as MapMesh, view, [0, 0])).toBe(false)
+    expect(renderer.render(drawing(store, 'scan'), view, [0, 0])).toBeUndefined()
   })
 
   test('deletes every GL object it made for a mesh of several pages and for one never written, once removed', () => {
@@ -343,7 +359,7 @@ describe('MapMeshGlRenderer releasing meshes', () => {
     const releaseMesh = vi.spyOn(renderer, 'releaseMesh')
 
     const mesh = store.meshes.get('scan') as MapMesh
-    expect(renderer.render(mesh, view, [0, 0])).toBe(true)
+    expect(renderer.render([{ mesh, opacity: 1 }], view, [0, 0])).toBeDefined()
     const page = mesh.pages[0] as MapMeshPage
     expect(uploaded(calls)).toEqual([mesh.palette, page.instances, page.texels])
     expect(releaseMesh).not.toHaveBeenCalled()
@@ -396,7 +412,7 @@ describe('MapMeshGlRenderer releasing meshes', () => {
     store.set(tinyMesh('scan'))
     store.writeQuads('scan', { corners: quad(), uv: new Float32Array(8), texels: Uint8Array.of(7) })
     const from = calls.length
-    expect(renderer.render(store.meshes.get('scan') as MapMesh, view, [0, 0])).toBe(true)
+    expect(renderer.render(drawing(store, 'scan'), view, [0, 0])).toBeDefined()
     const mesh = store.meshes.get('scan') as MapMesh
     const page = mesh.pages[0] as MapMeshPage
     expect(uploaded(calls.slice(from))).toEqual([mesh.palette, page.instances, page.texels])
@@ -420,7 +436,7 @@ describe('MapMeshGlRenderer releasing meshes', () => {
       throw new Error('Context lost.')
     })
     const releaseMesh = vi.spyOn(renderer, 'releaseMesh')
-    expect(() => renderer.render(store.meshes.get('scan') as MapMesh, view, [0, 0])).toThrow('Context lost.')
+    expect(() => renderer.render(drawing(store, 'scan'), view, [0, 0])).toThrow('Context lost.')
     expect(gpuMeshes(renderer).has('scan')).toBe(true)
 
     store.remove('scan')
@@ -431,7 +447,7 @@ describe('MapMeshGlRenderer releasing meshes', () => {
     expect(heldIds(store)).toBe(0)
   })
 
-  // 100 km east of the quad, and larger than any view drawn before, so drawing it would grow the canvas.
+  // 100 km east of the quad, and larger than any view drawn before.
   const offView = {
     width: 2000,
     height: 2000,
@@ -446,7 +462,7 @@ describe('MapMeshGlRenderer releasing meshes', () => {
     const inView = { ...offView, width: 1000, height: 1000, originX: view.originX }
     const drawnInView = (): GlCall[] => {
       const from = calls.length
-      expect(renderer.render(mesh, inView, [0, 0])).toBe(true)
+      expect(renderer.render([{ mesh, opacity: 1 }], inView, [0, 0])).toBeDefined()
       return calls.slice(from)
     }
     const before = drawnInView()
@@ -454,7 +470,7 @@ describe('MapMeshGlRenderer releasing meshes', () => {
     const canvasSize = [renderer.canvas.width, renderer.canvas.height]
 
     const from = calls.length
-    expect(renderer.render(mesh, offView, [0, 0])).toBe(false)
+    expect(renderer.render([{ mesh, opacity: 1 }], offView, [0, 0])).toBeUndefined()
     expect(calls.slice(from)).toEqual([['isContextLost', []]])
     expect([renderer.canvas.width, renderer.canvas.height]).toEqual(canvasSize)
 
@@ -468,11 +484,125 @@ describe('MapMeshGlRenderer releasing meshes', () => {
     const [gl, calls] = recordingGl()
     const renderer = new MapMeshGlRenderer(document.createElement('canvas'), gl, store)
     const mesh = store.meshes.get('scan') as MapMesh
-    expect(renderer.render(mesh, offView, [0, 0])).toBe(false)
+    expect(renderer.render([{ mesh, opacity: 1 }], offView, [0, 0])).toBeUndefined()
     const page = mesh.pages[0] as MapMeshPage
     expect(uploaded(calls)).toEqual([mesh.palette, page.instances, page.texels])
     expect(pending(store).size).toBe(0)
     expect(calls.filter(([name]) => ['clear', 'viewport', 'drawArraysInstanced'].includes(name))).toEqual([])
+  })
+})
+
+describe('MapMeshGlRenderer drawn area', () => {
+  // Meshes of one quad each, about 11.1 m wide and 12.6 m tall, anchored at its top-left corner.
+  const quadMeshes = (ids: string[]): MapMeshStore => {
+    const store = new MapMeshStore()
+    for (const id of ids) {
+      store.set({
+        id,
+        name: id,
+        capacity: 1,
+        texels: { format: 'r8', width: 1, height: 1 },
+        filter: 'nearest',
+        opacity: 1,
+      })
+      store.writeQuads(id, { corners: quad(), uv: new Float32Array(8), texels: new Uint8Array(1) })
+    }
+    return store
+  }
+  const anchorX = lonToMercatorX(-48.55)
+  const anchorY = latToMercatorY(-27.59)
+
+  test('draws a small quad in a large view in a corner of its own size, without growing the drawing buffer', () => {
+    const store = quadMeshes(['scan'])
+    const [gl, calls] = recordingGl()
+    const renderer = new MapMeshGlRenderer(document.createElement('canvas'), gl, store)
+    const view = { width: 2000, height: 1500, originX: anchorX - 100.5, originY: anchorY + 200.5, metresPerPixel: 1 }
+    // The quad spans 100.5 to 111.6 px across and 200.5 to 213.1 px down, rounded out with a pixel to spare.
+    expect(renderer.render(drawing(store, 'scan'), view, [0, 0])).toEqual({ x: 99, y: 199, width: 14, height: 16 })
+    expect(calls.filter(([name]) => name === 'viewport')).toEqual([['viewport', [0, 0, 14, 16]]])
+    expect(calls).toContainEqual(['uniform2f', ['scale', 2 / 14, 2 / 16]])
+    const offset = calls.find(([name, args]) => name === 'uniform2f' && args[0] === 'offset')?.[1] as number[]
+    expect(offset[1]).toBeCloseTo(1.5, 6)
+    expect(offset[2]).toBeCloseTo(-1.5, 6)
+    expect([renderer.canvas.width, renderer.canvas.height]).toEqual([300, 150])
+  })
+
+  test('grows the drawing buffer at once, keeps it for maps drawn in turn, and shrinks it after 2 s of smaller ones', () => {
+    let now = 0
+    vi.spyOn(performance, 'now').mockImplementation(() => now)
+    const store = quadMeshes(['scan'])
+    const renderer = new MapMeshGlRenderer(document.createElement('canvas'), recordingGl()[0], store)
+    // Inside the quad, so it covers either view whole.
+    const big = { width: 1000, height: 800, originX: anchorX + 1, originY: anchorY - 1, metresPerPixel: 0.001 }
+    const small = { ...big, width: 100, height: 80 }
+    const size = (): number[] => [renderer.canvas.width, renderer.canvas.height]
+    expect(renderer.render(drawing(store, 'scan'), big, [0, 0])).toEqual({ x: 0, y: 0, width: 1000, height: 800 })
+    expect(size()).toEqual([1024, 896])
+
+    const widths = vi.spyOn(HTMLCanvasElement.prototype, 'width', 'set')
+    const heights = vi.spyOn(HTMLCanvasElement.prototype, 'height', 'set')
+    // Two maps of those sizes, redrawing in turn every frame for 4.8 s.
+    for (let frame = 1; frame <= 300; frame++) {
+      now = frame * 16
+      renderer.render(drawing(store, 'scan'), frame % 2 ? small : big, [0, 0])
+    }
+    expect(widths).not.toHaveBeenCalled()
+    expect(heights).not.toHaveBeenCalled()
+
+    const lastBig = now
+    while (size()[0] === 1024 && now < lastBig + 10000) {
+      now += 16
+      renderer.render(drawing(store, 'scan'), small, [0, 0])
+    }
+    expect(now - lastBig).toBeGreaterThanOrEqual(2000)
+    expect(size()).toEqual([128, 128])
+    expect(widths).toHaveBeenCalledTimes(1)
+    expect(heights).toHaveBeenCalledTimes(1)
+  })
+
+  test('draws each mesh on a cleared scratch framebuffer, then mixes it into the drawing buffer at its opacity', () => {
+    const store = quadMeshes(['under', 'over'])
+    const [gl, calls] = recordingGl()
+    const renderer = new MapMeshGlRenderer(document.createElement('canvas'), gl, store)
+    const view = { width: 400, height: 400, originX: anchorX - 100, originY: anchorY + 100, metresPerPixel: 1 }
+    const meshes = [
+      { mesh: store.meshes.get('under') as MapMesh, opacity: 0.25 },
+      { mesh: store.meshes.get('over') as MapMesh, opacity: 0.75 },
+    ]
+    expect(renderer.render(meshes, view, [0, 0])).toBeDefined()
+    const from = calls.length
+    expect(renderer.render(meshes, view, [0, 0])).toBeDefined()
+    expect(calls.filter(([name]) => name === 'createFramebuffer')).toHaveLength(1)
+
+    const steps = calls.slice(from).flatMap(([name, args]): unknown[] => {
+      if (name === 'bindFramebuffer') return [args[1] === null ? 'drawing buffer' : 'scratch']
+      if (name === 'clear' || name === 'uniform1f') return [[name, ...args]]
+      return ['drawArraysInstanced', 'drawArrays'].includes(name) ? [name] : []
+    })
+    const mixed = (opacity: number): unknown[] => [
+      'scratch',
+      ['clear', bufferBits.COLOR_BUFFER_BIT | bufferBits.STENCIL_BUFFER_BIT],
+      'drawArraysInstanced',
+      'drawArraysInstanced',
+      'drawing buffer',
+      ['uniform1f', 'opacity', opacity],
+      'drawArrays',
+    ]
+    expect(steps).toEqual(['drawing buffer', ['clear', bufferBits.COLOR_BUFFER_BIT], ...mixed(0.25), ...mixed(0.75)])
+  })
+
+  test('binds the scratch stencil before attaching it, as a renderbuffer never bound cannot be', () => {
+    const store = quadMeshes(['scan'])
+    const [gl, calls] = recordingGl()
+    const renderer = new MapMeshGlRenderer(document.createElement('canvas'), gl, store)
+    const view = { width: 400, height: 400, originX: anchorX - 100, originY: anchorY + 100, metresPerPixel: 1 }
+    expect(renderer.render(drawing(store, 'scan'), view, [0, 0])).toBeDefined()
+    const attached = calls.findIndex(([name]) => name === 'framebufferRenderbuffer')
+    const stencil = calls[attached][1][3]
+    expect(calls[attached][1]).toEqual(['FRAMEBUFFER', 'DEPTH_STENCIL_ATTACHMENT', 'RENDERBUFFER', stencil])
+    const bound = calls.findIndex(([name, args]) => name === 'bindRenderbuffer' && args[1] === stencil)
+    expect(calls[bound]).toEqual(['bindRenderbuffer', ['RENDERBUFFER', stencil]])
+    expect(bound).toBeLessThan(attached)
   })
 })
 
@@ -501,10 +631,10 @@ describe('MapMeshGlRenderer software detection', () => {
 })
 
 describe('mapMeshGlRenderer', () => {
-  test('asks for a stencil buffer', () => {
+  test('asks for no stencil buffer, as meshes are drawn into a framebuffer with its own', () => {
     const getContext = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
     expect(mapMeshGlRenderer(new MapMeshStore())).toBeUndefined()
-    expect(getContext).toHaveBeenCalledWith('webgl2', expect.objectContaining({ stencil: true }))
+    expect(getContext).toHaveBeenCalledWith('webgl2', expect.objectContaining({ stencil: false }))
     getContext.mockRestore()
   })
 
