@@ -25,6 +25,8 @@ let layer: ExternalMapMeshesLayer
 let render: ReturnType<typeof vi.fn>
 let getRenderer: ReturnType<typeof vi.fn>
 let drawnAlphas: number[]
+let context = { clearRect: vi.fn(), drawImage: vi.fn(), globalAlpha: 1 }
+const drawnArea = { x: 10, y: 20, width: 30, height: 40 }
 
 const addLayer = (curve?: readonly [number, number], meshes = store): void => {
   layer = new ExternalMapMeshesLayer({
@@ -47,10 +49,10 @@ beforeEach(() => {
   drawnAlphas = []
   globalThis.requestAnimationFrame = (frame) => frames.push(frame)
   globalThis.cancelAnimationFrame = vi.fn()
-  const context = { clearRect: vi.fn(), drawImage: vi.fn(), globalAlpha: 1 }
+  context = { clearRect: vi.fn(), drawImage: vi.fn(), globalAlpha: 1 }
   context.drawImage.mockImplementation(() => drawnAlphas.push(context.globalAlpha))
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context as unknown as CanvasRenderingContext2D)
-  render = vi.fn(() => true)
+  render = vi.fn(() => drawnArea)
   getRenderer = vi.fn(() => ({ canvas: document.createElement('canvas'), render }))
   const container = document.createElement('div')
   document.body.appendChild(container)
@@ -88,16 +90,18 @@ describe('ExternalMapMeshesLayer transparency range', () => {
   test('draws with the default range until it is set', () => {
     addLayer()
     expect(render).toHaveBeenCalledTimes(1)
-    expect(render.mock.calls[0][0]).toBe(mesh)
+    expect(render.mock.calls[0][0]).toEqual([{ mesh, opacity: mesh.opacity }])
+    expect(render.mock.calls[0][0][0].mesh).toBe(mesh)
     expect(renderedCurves()).toEqual([[...defaultMeshAlphaCurve]])
-    expect(drawnAlphas).toEqual([mesh.opacity])
+    expect(drawnAlphas).toEqual([1])
     expect(canvas().style.opacity).toBe('')
   })
 
   test('hands a range set before the layer is added only to the renderer, not to the composite or the canvas', () => {
     addLayer([0.1, 0.9])
     expect(renderedCurves()).toEqual([[0.1, 0.9]])
-    expect(drawnAlphas).toEqual([mesh.opacity])
+    expect(render.mock.calls[0][0]).toEqual([{ mesh, opacity: mesh.opacity }])
+    expect(drawnAlphas).toEqual([1])
     expect(canvas().style.opacity).toBe('')
   })
 
@@ -111,7 +115,7 @@ describe('ExternalMapMeshesLayer transparency range', () => {
     expect(render).not.toHaveBeenCalled()
     runFrames()
     expect(renderedCurves()).toEqual([[0.2, 0.6]])
-    expect(drawnAlphas).toEqual([mesh.opacity])
+    expect(drawnAlphas).toEqual([1])
     expect(canvas().style.opacity).toBe('')
 
     layer.setMapAlphaCurve([0.2, 0.6])
@@ -194,7 +198,7 @@ describe('ExternalMapMeshesLayer removed and added again', () => {
     runFrames()
     expect(canvas()).not.toBe(previous)
     expect(render).toHaveBeenCalledTimes(1)
-    expect(drawnAlphas).toEqual([mesh.opacity])
+    expect(drawnAlphas).toEqual([1])
     expect(canvas().style.width).toBe('300px')
   }
 
@@ -269,6 +273,43 @@ describe('ExternalMapMeshesLayer mesh changes', () => {
     // Moves the head from 4 to 2, so slot 0 is now drawn over slot 2, where they overlap in view.
     meshes.writeQuads('survey', quad(false, 1))
     expect(frames).toHaveLength(1)
+  })
+})
+
+describe('ExternalMapMeshesLayer composite', () => {
+  test('renders every drawn mesh in one call, and copies only the area drawn onto the canvas, once per redraw', () => {
+    const under = { id: 'under', highWater: 1, opacity: 0.25 } as MapMesh
+    const hidden = { id: 'hidden', highWater: 1, opacity: 0 } as MapMesh
+    const over = { id: 'over', highWater: 1, opacity: 0.75 } as MapMesh
+    const meshes = {
+      meshes: new Map([under, hidden, over].map((drawn) => [drawn.id, drawn])),
+      subscribe: () => () => undefined,
+    } as unknown as MapMeshStore
+    getRenderer.mockImplementation(() => {
+      const source = document.createElement('canvas')
+      source.height = 500
+      return { canvas: source, render }
+    })
+    addLayer(undefined, meshes)
+    layer.redraw()
+    runFrames()
+
+    const drawn = [
+      { mesh: under, opacity: 0.25 },
+      { mesh: over, opacity: 0.75 },
+    ]
+    expect(render.mock.calls.map(([meshesDrawn]) => meshesDrawn)).toEqual([drawn, drawn])
+    const sources = getRenderer.mock.results.map(({ value }) => value.canvas)
+    expect(context.drawImage.mock.calls).toEqual(sources.map((source) => [source, 0, 460, 30, 40, 10, 20, 30, 40]))
+    expect(drawnAlphas).toEqual([1, 1])
+  })
+
+  test('clears the canvas and copies nothing onto it when the renderer draws nothing', () => {
+    render.mockReturnValue(undefined)
+    addLayer()
+    expect(render).toHaveBeenCalledTimes(1)
+    expect(context.clearRect).toHaveBeenCalledTimes(1)
+    expect(context.drawImage).not.toHaveBeenCalled()
   })
 })
 

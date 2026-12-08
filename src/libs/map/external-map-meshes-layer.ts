@@ -65,7 +65,8 @@ export const normalizeMeshAlphaCurve = (curve: unknown): [number, number] => {
  * Leaflet layer drawing the map meshes of a {@link MapMeshStore} on one canvas, padded past the view. Every draw
  * is a full redraw, made when the meshes change in view (once per frame), when a pan leaves the padding, when the
  * zoom or size changes, when the map's transparency range changes, and when the map becomes shown. Zooms scale the
- * last drawing until they end.
+ * last drawing until they end. The renderer draws every mesh of a draw together, and the canvas takes only the part
+ * they cover, in one copy.
  */
 export class ExternalMapMeshesLayer extends L.Layer {
   private canvas?: HTMLCanvasElement
@@ -246,8 +247,9 @@ export class ExternalMapMeshesLayer extends L.Layer {
       maxY: originY,
     }
 
-    // ponytail: every draw walks all meshes and renders and composites each drawn one over the whole view, even when
-    // only one changed, so it grows with the mesh count; skipping off-screen meshes and bounding composites is the fix.
+    // ponytail: every draw walks all meshes and renders each one in view, even when only one changed, so it grows with
+    // the mesh count, though they reach the canvas in one composite bounded to what they cover; keeping each mesh's
+    // rendering until it changes is the fix.
     const meshes = [...this.config.store.meshes.values()].filter((mesh) => mesh.highWater > 0 && mesh.opacity > 0)
     const renderer = meshes.length > 0 ? this.config.renderer() : undefined
     if (!renderer) {
@@ -267,13 +269,12 @@ export class ExternalMapMeshesLayer extends L.Layer {
     if (canvas.height !== height) canvas.height = height
     context.clearRect(0, 0, width, height)
     const view = { width, height, originX, originY, metresPerPixel: metresPerCssPixel / pixelRatio }
-    for (const mesh of meshes) {
-      if (!renderer.render(mesh, view, this.alphaCurve)) continue
-      context.globalAlpha = mesh.opacity
-      const source = renderer.canvas
-      context.drawImage(source, 0, source.height - height, width, height, 0, 0, width, height)
-    }
-    context.globalAlpha = 1
+    const drawn = meshes.map((mesh) => ({ mesh, opacity: mesh.opacity }))
+    const area = renderer.render(drawn, view, this.alphaCurve)
+    if (!area) return
+    const source = renderer.canvas
+    const sourceY = source.height - area.height
+    context.drawImage(source, 0, sourceY, area.width, area.height, area.x, area.y, area.width, area.height)
   }
   /* eslint-enable jsdoc/require-jsdoc */
 }
