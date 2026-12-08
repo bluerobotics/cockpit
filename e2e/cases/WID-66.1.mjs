@@ -1,5 +1,5 @@
 import { exitEditMode } from '../lib/custom-widget.mjs'
-import { DIY, diyElement, placeWidget, quietStart, widgetByHash, writeDiy } from '../lib/widgets.mjs'
+import { DIY, diyElement, diyFrame, placeWidget, quietStart, widgetByHash, writeDiy } from '../lib/widgets.mjs'
 
 export const meta = {
   title: 'DIY widget shows an HTML/CSS/JS change after Apply',
@@ -15,7 +15,7 @@ export const setup = quietStart
 export default async function run({ page }) {
   await page.caption('Edit interface: add a Do It Yourself widget')
   const widget = await placeWidget(page, 'Do It Yourself', { configure: true })
-  const before = await page.eval(`document.querySelector('[data-e2e-widget="${widget.hash}"]')?.innerText.trim() ?? ''`)
+  const before = (await page.evalInFrame(diyFrame(widget.hash), 'document.body.innerText.trim()')) ?? ''
   await page.caption('Write the HTML, JS and CSS, then Apply')
   await writeDiy(page, DIY)
   await exitEditMode(page)

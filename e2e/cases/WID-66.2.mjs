@@ -41,9 +41,12 @@ export default async function run({ page, widget, saved }) {
     timeout: 60000,
     label: 'the DIY widget to come back',
   })
-  await page.waitFor(() => page.eval(`!!document.querySelector('#r')`), { label: 'its #r element' })
+  const frame = `iframe[title=${JSON.stringify(widget.name)}]`
+  await page.waitFor(() => page.evalInFrame(frame, `!!document.querySelector('#r')`), { label: 'its #r element' })
   await page.eval(
-    `document.querySelector('#r').closest('.outerWidget').dataset.e2eWidget = ${JSON.stringify(widget.hash)}`
+    `document.querySelector(${JSON.stringify(frame)}).closest('.outerWidget').dataset.e2eWidget = ${JSON.stringify(
+      widget.hash
+    )}`
   )
   await page.wait(2000)
   const shown = await diyElement(page, widget.hash, 'r')

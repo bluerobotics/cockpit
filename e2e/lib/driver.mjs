@@ -311,6 +311,8 @@ export async function launch(options = {}) {
       '--disable-background-networking',
       '--disable-component-update',
       '--autoplay-policy=no-user-gesture-required',
+      // Keeps sandboxed iframes (the DIY widget) in the page's own session, where evalInFrame reaches them.
+      '--disable-features=IsolateSandboxedIframes',
       ...(options.args ?? []),
       'about:blank',
     ]
@@ -415,6 +417,25 @@ export async function launch(options = {}) {
     })
     if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text)
     return result.value
+  }
+  // Same as evaluate, inside the frame of the first iframe matching `frameSelector`, even an opaque-origin one;
+  // null when there is no such iframe.
+  const evaluateInFrame = async (frameSelector, expression) => {
+    const { result } = await send('Runtime.evaluate', {
+      expression: `document.querySelector(${JSON.stringify(frameSelector)})`,
+    })
+    if (!result.objectId) return null
+    const { node } = await send('DOM.describeNode', { objectId: result.objectId })
+    if (!node.frameId) return null
+    const { executionContextId } = await send('Page.createIsolatedWorld', { frameId: node.frameId, worldName: 'e2e' })
+    const { result: value, exceptionDetails } = await send('Runtime.evaluate', {
+      expression,
+      contextId: executionContextId,
+      returnByValue: true,
+      awaitPromise: true,
+    })
+    if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text)
+    return value.value
   }
   // With a capture card the page stays exactly as in the unrecorded arm: the overlay calls are only logged, with this
   // machine's time, and drawn onto the video afterwards (lib/overlay-burn.mjs).
@@ -746,6 +767,7 @@ export async function launch(options = {}) {
     // Run `source` at the start of every document, including after a browser restart.
     addScript,
     eval: evaluate,
+    evalInFrame: evaluateInFrame,
     wait: sleep,
     box: boxOf,
     moveTo,

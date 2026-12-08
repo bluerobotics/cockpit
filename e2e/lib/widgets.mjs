@@ -521,8 +521,14 @@ export async function typeDiyCode(page, editor, code) {
  * @returns {Promise<{text: string, color: string}|null>} What it shows
  */
 export const diyElement = (page, hash, id) =>
-  page.eval(`(() => { const el = document.querySelector('[data-e2e-widget="${hash}"] #${id}')
-    return el ? { text: el.textContent.trim(), color: getComputedStyle(el).color } : null })()`)
+  page.evalInFrame(
+    diyFrame(hash),
+    `(() => { const el = document.getElementById(${JSON.stringify(id)})
+    return el ? { text: el.textContent.trim(), color: getComputedStyle(el).color } : null })()`
+  )
+
+// The DIY widget runs its code in a sandboxed iframe, so what it shows is read inside that frame.
+export const diyFrame = (hash) => `[data-e2e-widget="${hash}"] iframe`
 
 export const DIY = {
   html: '<div id="r">Release test</div>',
