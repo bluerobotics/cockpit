@@ -7,10 +7,13 @@ import { fileURLToPath } from 'node:url'
 import { sleep } from './driver.mjs'
 import { openMenuPage } from './mavlink-tools.mjs'
 
-// The main connection form: the one with an "Enable custom" switch whose field holds a vehicle link
-// (the WebRTC signalling form next to it has a switch too, but a signalling address).
+// The main connection form: the one picking a "Connection type".
 const formExpr = `(window.__mainConnectionForm ??= [...document.querySelectorAll('form')].find((f) => f.checkVisibility({ visibilityProperty: true })
-  && f.querySelector('input[type=checkbox]') && [...f.querySelectorAll('input')].some((i) => /mavlink2rest|tcp|udp|serial/.test(i.value))))`
+  && [...f.querySelectorAll('label')].some((l) => l.textContent.trim() === 'Connection type')))`
+const fieldExpr = (label) =>
+  `[...(${formExpr}).querySelectorAll('.v-field')].find((f) => f.querySelector('label')?.textContent.trim() === ${JSON.stringify(
+    label
+  )})`
 
 const centre = (page, expr) =>
   page.eval(`(() => { const el = ${expr}; if (!el) return null; el.scrollIntoView({ block: 'center' }); const r = el.getBoundingClientRect()
@@ -33,17 +36,21 @@ export async function connectionSummary(page) {
 }
 
 /**
- * Settings → General → the main connection panel: enable a custom URI, type it, Apply.
+ * Settings → General → the main connection panel: pick "Custom address", type the URI, Apply.
+ * A custom address takes any URI, including a serial path the type list would not offer.
  * @param {object} page - Driver page
  * @param {string} uri - Connection URI, e.g. tcpout://192.168.0.2:5762
  */
 export async function setMainConnection(page, uri) {
   if (!(await page.eval(`!!${formExpr}`))) await openMenuPage(page, 'settings-general')
   await page.waitFor(() => page.eval(`!!(${formExpr})`), { label: 'the main connection form' })
-  const enabled = await page.eval(`(${formExpr}).querySelector('input[type=checkbox]').checked`)
-  if (!enabled)
-    await page.click(await centre(page, `(${formExpr}).querySelector('input[type=checkbox]')`), { settle: 800 })
-  await page.fill(await centre(page, `(${formExpr}).querySelector('input:not([type=checkbox])')`), uri)
+  if (!(await page.eval(`!!${fieldExpr('Connection address')}`))) {
+    await page.click(await centre(page, fieldExpr('Connection type')), { settle: 800 })
+    const custom = `[...document.querySelectorAll('.v-overlay--active .v-list-item')]
+      .find((i) => i.checkVisibility({ visibilityProperty: true }) && i.innerText.trim() === 'Custom address')`
+    await page.click(await centre(page, custom), { settle: 800 })
+  }
+  await page.fill(await centre(page, `${fieldExpr('Connection address')}.querySelector('input')`), uri)
   await page.wait(500)
   const apply = `[...(${formExpr}).querySelectorAll('button[type=submit]')].find((b) => b.textContent.trim() === 'Apply')`
   await page.click(await centre(page, apply), { settle: 1500 })
