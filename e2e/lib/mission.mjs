@@ -156,14 +156,24 @@ export async function sawSnackbar(page, text, timeout = 8000) {
   return false
 }
 
-// Rows of the "Mission estimates" card, as { label: text }.
-export const estimates = (page) =>
-  page.eval(`(() => {
-    const title = [...document.querySelectorAll('*')].find((e) => e.childElementCount === 0
-      && e.textContent.trim() === 'Mission estimates' && e.checkVisibility({ visibilityProperty: true }))
-    const lines = (title?.closest('.v-card, div[class*=rounded]')?.innerText ?? '').split('\\n').map((l) => l.trim()).filter(Boolean).slice(1)
-    const out = {}; for (let i = 0; i + 1 < lines.length; i += 2) out[lines[i]] = lines[i + 1]
+const OPEN_ESTIMATES = '[aria-label="Open the mission estimates panel"]'
+
+/**
+ * Rows of the "Mission estimates" drawer, opening it first when it is collapsed.
+ * @param {object} page - Driver page
+ * @returns {Promise<object>} The rows, as { label: text }
+ */
+export async function estimates(page) {
+  if (await page.exists(OPEN_ESTIMATES)) await page.click(OPEN_ESTIMATES, { settle: 500 })
+  return page.eval(`(() => {
+    const out = {}
+    for (const row of document.querySelectorAll('[aria-label="Close the mission estimates panel"]')[0]
+      ?.closest('div[class*=rounded]')?.querySelectorAll('.justify-between') ?? []) {
+      const [label, value] = [...row.children].map((e) => e.innerText.trim())
+      if (label && value) out[label] = value
+    }
     return out })()`)
+}
 
 /**
  * Parse an estimates value ("1.2 km", "3m 49s", "222 m") into metres or seconds.
