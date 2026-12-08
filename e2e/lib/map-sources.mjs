@@ -75,13 +75,15 @@ export const mapRect = (page, which) =>
   page.eval(`(() => { const r = ${mapExpr(which)}.getContainer().getBoundingClientRect()
     return { left: r.left, top: r.top, right: r.right, bottom: r.bottom } })()`)
 
+const LAYERS_BUTTON = '[aria-label="Map layers"]'
+
 /**
  * Add a URL tile provider through the map layers menu's "Add map provider", then close the menu.
  * @param {object} page - Driver page
  * @param {{name: string, url: string, maxZoom: number}} provider - Name, XYZ URL template and deepest zoom served
  */
 export async function addUrlProvider(page, { name, url, maxZoom }) {
-  await page.hover('.leaflet-control-layers', 700)
+  await page.click(LAYERS_BUTTON, { settle: 700 })
   await page.click('text=Add map provider', { settle: 1500 })
   await page.fill(await fieldByLabel(page, 'Name'), name)
   await page.fill(await fieldByLabel(page, 'Tile URL'), url)
@@ -91,13 +93,14 @@ export async function addUrlProvider(page, { name, url, maxZoom }) {
 }
 
 /**
- * Pick a base map in the Leaflet layers control of a map.
+ * Pick a base map in the map layers menu of a map, then close the menu.
  * @param {object} page - Driver page
  * @param {string} name - Layer name as listed
  */
 export async function selectBaseMap(page, name) {
-  await page.hover('.leaflet-control-layers', 700)
+  await page.click(LAYERS_BUTTON, { settle: 700 })
   await page.click(`text=${name}`, { settle: 2500 })
+  await page.key('Escape')
 }
 
 /**
