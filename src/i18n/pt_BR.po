@@ -14566,6 +14566,14 @@ msgstr ""
 "O veículo está armado no momento, e o menu principal contém configurações e "
 "ferramentas que podem causar situações inseguras."
 
+#: src/stores/video.ts
+#, javascript-format
+msgid ""
+"The vehicle is streaming video on the allowed IP addresses (${ 0 }), but "
+"Cockpit could not connect to any of them from this computer. This will lead "
+"to no video being streamed."
+msgstr ""
+
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
 msgid "The vehicle leaves every observer's sight in ${ 0 } places."
@@ -15274,6 +15282,13 @@ msgid ""
 msgstr ""
 "Para resolver este problema, abra as configurações de vídeo e limpe os IPs "
 "selecionados. Depois, selecione um IP disponível na lista."
+
+#: src/stores/video.ts
+msgid ""
+"To solve this problem, please open the video settings and select a "
+"different IP address from the list, one this computer can reach, or check "
+"the network route to the addresses above."
+msgstr ""
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "To starboard"
@@ -16271,8 +16286,16 @@ msgstr ""
 "endereços IP permitidos nas configurações de vídeo."
 
 #: src/stores/video.ts
+msgid "Video could not connect through the allowed IP addresses."
+msgstr ""
+
+#: src/stores/video.ts
 msgid "Video is coming from multiple IPs, which can make it stutter."
 msgstr "O vídeo está vindo de vários IPs, o que pode causar travamentos."
+
+#: src/stores/video.ts
+msgid "Video is not reachable through the allowed IP addresses"
+msgstr ""
 
 #: src/views/ConfigurationVideoView.vue
 msgid "Video library options:"
@@ -16707,6 +16730,14 @@ msgid ""
 msgstr ""
 "O que o veículo faz ao cruzar a cerca. As opções dependem do tipo de "
 "veículo."
+
+#: src/stores/video.ts
+msgid ""
+"When Cockpit is connected to the vehicle by name (like blueos-avahi.local) "
+"instead of by IP address, it cannot fall back to the address it is "
+"connected to, so connect by IP address or edit the allowed IP addresses on "
+"this computer."
+msgstr ""
 
 #: src/views/ConfigurationUIView.vue
 msgid ""

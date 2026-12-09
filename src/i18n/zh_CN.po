@@ -13447,6 +13447,14 @@ msgid ""
 "and tools that can cause unsafe situations."
 msgstr "设备当前已解锁，主菜单包含可能导致不安全情况的配置和工具。"
 
+#: src/stores/video.ts
+#, javascript-format
+msgid ""
+"The vehicle is streaming video on the allowed IP addresses (${ 0 }), but "
+"Cockpit could not connect to any of them from this computer. This will lead "
+"to no video being streamed."
+msgstr ""
+
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
 msgid "The vehicle leaves every observer's sight in ${ 0 } places."
@@ -14020,6 +14028,13 @@ msgid ""
 "To solve this problem, please open the video settings and clear the "
 "selected IPs. Then, select an available IP from the list."
 msgstr "要解决此问题，请打开视频设置并清除已选择的 IP。然后从列表中选择一个可用的 IP。"
+
+#: src/stores/video.ts
+msgid ""
+"To solve this problem, please open the video settings and select a "
+"different IP address from the list, one this computer can reach, or check "
+"the network route to the addresses above."
+msgstr ""
 
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid "To starboard"
@@ -14970,7 +14985,15 @@ msgid ""
 msgstr "视频无法通过允许的 IP 地址连接，因此正在使用 Cockpit 所连接的地址 ${ 0 }。请在视频设置中检查允许的 IP 地址。"
 
 #: src/stores/video.ts
+msgid "Video could not connect through the allowed IP addresses."
+msgstr ""
+
+#: src/stores/video.ts
 msgid "Video is coming from multiple IPs, which can make it stutter."
+msgstr ""
+
+#: src/stores/video.ts
+msgid "Video is not reachable through the allowed IP addresses"
 msgstr ""
 
 #: src/views/ConfigurationVideoView.vue
@@ -15357,6 +15380,14 @@ msgid ""
 "What the vehicle does when it crosses the fence. The options depend on the "
 "vehicle type."
 msgstr "设备越过围栏时的行为。可选内容取决于设备类型。"
+
+#: src/stores/video.ts
+msgid ""
+"When Cockpit is connected to the vehicle by name (like blueos-avahi.local) "
+"instead of by IP address, it cannot fall back to the address it is "
+"connected to, so connect by IP address or edit the allowed IP addresses on "
+"this computer."
+msgstr ""
 
 #: src/views/ConfigurationUIView.vue
 msgid ""

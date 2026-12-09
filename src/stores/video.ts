@@ -575,9 +575,9 @@ export const useVideoStore = defineStore('video', () => {
   let rtspUnsupportedWarned = false
   const unreceivableVideoWarned = new Set<string>()
   let unreceivableVideoDialogOpened = false
-  // The ICE warnings share one snackbar, so a newer state replaces the older one, and each is posted once per
-  // allowed-list change whatever the number of streams or retries
-  let shownIceWarning: 'fallback' | undefined
+  // The fallback and the unreachable warnings share one snackbar, so a newer state replaces the older one, and each
+  // is posted once per allowed-list change whatever the number of streams or retries
+  let shownIceWarning: 'fallback' | 'unreachable' | undefined
   let iceWarningId: number | undefined
 
   const withdrawIceWarning = (): void => {
@@ -586,7 +586,7 @@ export const useVideoStore = defineStore('video', () => {
     iceWarningId = undefined
   }
 
-  const showIceWarning = (kind: 'fallback', open: () => number): void => {
+  const showIceWarning = (kind: 'fallback' | 'unreachable', open: () => number): void => {
     if (shownIceWarning === kind) return
     shownIceWarning = kind
     withdrawIceWarning()
@@ -701,6 +701,16 @@ export const useVideoStore = defineStore('video', () => {
           persistent: true,
           action: { label: t`Open video settings`, handler: openVideoSettings },
         })
+      )
+    }
+    webRtcManager.onAllowedIpsUnreachable = (): void => {
+      const offeredAllowedIps = webRtcManager.availableICEIPs.value.filter((ip) => allowedIceIps.value.includes(ip))
+      // None of them offered at all is the blocked-IPs warning's case
+      if (offeredAllowedIps.isEmpty()) return
+      showIceWarning('unreachable', () =>
+        offerVideoStreamingWarning(t`Video could not connect through the allowed IP addresses.`, () =>
+          issueAllowedIpsUnreachableWarning(offeredAllowedIps)
+        )
       )
     }
 
@@ -1722,6 +1732,22 @@ export const useVideoStore = defineStore('video', () => {
     })
   }
 
+  const issueAllowedIpsUnreachableWarning = (offeredAllowedIps: string[]): void => {
+    const allowedIps = offeredAllowedIps.join(', ')
+    showDialog({
+      maxWidth: 600,
+      title: t`Video is not reachable through the allowed IP addresses`,
+      message: [
+        t`The vehicle is streaming video on the allowed IP addresses (${allowedIps}), but Cockpit could not connect to any of them from this computer. This will lead to no video being streamed.`,
+        t`This can happen if you changed your network or the IP of your vehicle.`,
+        t`To solve this problem, please open the video settings and select a different IP address from the list, one this computer can reach, or check the network route to the addresses above.`,
+        t`When Cockpit is connected to the vehicle by name (like blueos-avahi.local) instead of by IP address, it cannot fall back to the address it is connected to, so connect by IP address or edit the allowed IP addresses on this computer.`,
+      ],
+      variant: 'warning',
+      actions: videoStreamingWarningActions,
+    })
+  }
+
   const issueNoIpSelectedWarning = (): void => {
     showDialog({
       maxWidth: 600,
@@ -1735,8 +1761,13 @@ export const useVideoStore = defineStore('video', () => {
     })
   }
 
-  const offerVideoStreamingWarning = (message: string, showDetails: () => void): void => {
-    openSnackbar({ message, variant: 'warning', persistent: true, action: { label: t`Details`, handler: showDetails } })
+  const offerVideoStreamingWarning = (message: string, showDetails: () => void): number => {
+    return openSnackbar({
+      message,
+      variant: 'warning',
+      persistent: true,
+      action: { label: t`Details`, handler: showDetails },
+    })
   }
 
   if (enableAutoIceIpFetch.value) {
