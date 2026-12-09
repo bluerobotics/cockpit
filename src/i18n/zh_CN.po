@@ -1551,6 +1551,7 @@ msgstr "任意"
 #: src/components/widgets/Attitude.vue
 #: src/components/widgets/Compass.vue
 #: src/components/widgets/CompassHUD.vue
+#: src/components/widgets/RovSideView.vue
 #: src/components/widgets/VirtualHorizon.vue
 msgid "Any numeric data lake variable, read in degrees when it has no unit"
 msgstr ""
@@ -1801,6 +1802,7 @@ msgid "AusBathyTopo (Australia)"
 msgstr "AusBathyTopo（澳大利亚）"
 
 #: src/components/widgets/IFrame.vue
+#: src/components/widgets/RovSideView.vue
 #: src/libs/terrain/bathymetry.ts
 msgid "Auto"
 msgstr "自动"
@@ -1829,6 +1831,10 @@ msgstr "解锁时自动启用围栏"
 #: src/views/ConfigurationMissionView.vue
 msgid "Auto switch to flight mode on mission upload"
 msgstr "任务上传时自动切换到飞行模式"
+
+#: src/components/widgets/RovSideView.vue
+msgid "Auto uses the first source that is reporting"
+msgstr ""
 
 #: src/components/sources/GnssDeviceDialog.vue
 msgid "Auto-detect"
@@ -2309,6 +2315,10 @@ msgstr "校准您的摇杆以确保准确的轴输入。"
 msgid "Calibrating all inputs..."
 msgstr "正在校准所有输入……"
 
+#: src/components/widgets/RovSideView.vue
+msgid "Cam"
+msgstr ""
+
 #: src/components/poi/PoiManager.vue
 msgid "Camera"
 msgstr "相机"
@@ -2347,6 +2357,18 @@ msgstr ""
 msgid "Camera stream change detected"
 msgstr "检测到相机流变化"
 
+#: src/components/widgets/RovSideView.vue
+msgid "Camera tilt data lake variable"
+msgstr ""
+
+#: src/components/widgets/RovSideView.vue
+msgid "Camera tilt is reported relative to"
+msgstr ""
+
+#: src/components/widgets/RovSideView.vue
+msgid "Camera tilt source"
+msgstr ""
+
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid ""
 "Camera used to judge photo survey resolution and overlap, and that marine "
@@ -2354,6 +2376,7 @@ msgid ""
 msgstr ""
 
 #: src/components/widgets/Attitude.vue
+#: src/components/widgets/RovSideView.vue
 msgid "Camera vertical FOV"
 msgstr "相机垂直视场角"
 
@@ -2963,6 +2986,7 @@ msgstr "克隆小部件到"
 #: src/components/widgets/ImageView.vue
 #: src/components/widgets/MiniMap.vue
 #: src/components/widgets/Plotter.vue
+#: src/components/widgets/RovSideView.vue
 #: src/components/widgets/URLVideoPlayer.vue
 #: src/components/widgets/VirtualHorizon.vue
 #: src/stores/video.ts
@@ -4269,6 +4293,10 @@ msgstr "数据导出设置"
 #: src/components/recipes/RecipeDialog.vue
 msgid "Data lake"
 msgstr "数据湖"
+
+#: src/components/widgets/RovSideView.vue
+msgid "Data lake variable"
+msgstr "数据湖变量"
 
 #: src/libs/menu-pages.ts
 msgid "Data-lake"
@@ -6315,6 +6343,10 @@ msgstr "模拟运行在任务中的位置"
 msgid "Gimbal ${ 0 } was not detected"
 msgstr "未检测到云台 ${ 0 }"
 
+#: src/components/widgets/RovSideView.vue
+msgid "Gimbal attitude"
+msgstr ""
+
 #: src/components/mini-widgets/CameraGimbalControl.vue
 msgid "Gimbal/camera ID"
 msgstr "云台/相机 ID"
@@ -6787,6 +6819,10 @@ msgstr "起点箭头"
 #: src/components/widgets/Map.vue
 msgid "Home position set on the vehicle."
 msgstr "已在设备上设置原点。"
+
+#: src/components/widgets/RovSideView.vue
+msgid "Horizon"
+msgstr ""
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Horizontal distance between a deep turn and the next shallow one."
@@ -8736,6 +8772,18 @@ msgstr "更多信息"
 msgid "More than one vehicle is using system ID"
 msgstr "多个设备正在使用同一系统 ID"
 
+#: src/components/widgets/RovSideView.vue
+msgid "Mount max tilt"
+msgstr ""
+
+#: src/components/widgets/RovSideView.vue
+msgid "Mount min tilt"
+msgstr ""
+
+#: src/components/widgets/RovSideView.vue
+msgid "Mount status"
+msgstr ""
+
 #: src/components/poi/PoiManager.vue
 msgid "Mountain"
 msgstr "山脉"
@@ -9911,6 +9959,10 @@ msgstr "叠加选项"
 msgid "Overlays"
 msgstr ""
 
+#: src/components/widgets/RovSideView.vue
+msgid "P"
+msgstr ""
+
 #: src/components/widgets/Map.vue
 msgid "POI Manager (map widget) is not available."
 msgstr "POI 管理器（地图组件）不可用。"
@@ -10139,6 +10191,7 @@ msgid "Pirate mode"
 msgstr "海盗模式"
 
 #: src/components/widgets/Attitude.vue
+#: src/components/widgets/RovSideView.vue
 #: src/components/widgets/VirtualHorizon.vue
 msgid "Pitch source"
 msgstr ""
@@ -10519,6 +10572,10 @@ msgstr "重置"
 msgid "RESTORE LAST UPLOADED MISSION"
 msgstr "恢复上次上传的任务"
 
+#: src/components/widgets/RovSideView.vue
+msgid "ROV side view config"
+msgstr ""
+
 #: src/views/ConfigurationVideoView.vue
 msgid "RTP Jitter Buffer (Target) duration:"
 msgstr "RTP 抖动缓冲区（目标）持续时间："
@@ -10715,6 +10772,10 @@ msgstr "已读取“${ 0 }”：添加了 ${ 1 } 个项目。${ 2 }"
 #: src/components/recipes/ReadRecipeDialog.vue
 msgid "Read anyway"
 msgstr "仍然读取"
+
+#: src/components/widgets/RovSideView.vue
+msgid "Read in degrees when it has no unit"
+msgstr ""
 
 #: src/views/ConfigurationSourcesView.vue
 msgid ""
@@ -12094,6 +12155,10 @@ msgstr "显示任务创建检查清单"
 msgid "Show mission estimates panel"
 msgstr "显示任务估算面板"
 
+#: src/components/widgets/RovSideView.vue
+msgid "Show mount limits"
+msgstr ""
+
 #: src/components/widgets/MiniMap.vue
 msgid "Show north indicator"
 msgstr "显示正北指示"
@@ -12155,6 +12220,10 @@ msgstr "显示教程"
 #: src/components/configuration/MavlinkMessageActionConfig.vue
 msgid "Show unused params"
 msgstr "显示未使用的参数"
+
+#: src/components/widgets/RovSideView.vue
+msgid "Show values"
+msgstr ""
 
 #: src/components/widgets/MiniMap.vue
 msgid "Show vehicle path"
@@ -14554,6 +14623,10 @@ msgstr "使用 ${ 0 }/Cockpit"
 msgid "Use -180/+180 range"
 msgstr "使用 -180/+180 范围"
 
+#: src/components/widgets/RovSideView.vue
+msgid "Use Horizon for gimbals that stabilise themselves"
+msgstr ""
+
 #: src/components/BaseStationGnssSetupDialog.vue
 msgid "Use a serial/USB device"
 msgstr "使用串口/USB 设备"
@@ -14770,6 +14843,7 @@ msgstr "变量："
 #: src/components/terrain/TerrainPlanningDock.vue
 #: src/components/terrain/TerrainProfileChart.vue
 #: src/components/widgets/MiniMap.vue
+#: src/components/widgets/RovSideView.vue
 #: src/composables/map/useMapCursorTerrain.ts
 #: src/composables/map/useMapMeasure.ts
 #: src/views/MissionPlanningView.vue
@@ -16554,9 +16628,6 @@ msgstr "——以按该单位制读取，而不是设备发送的原始值。较
 
 #~ msgid "Save ${ 0 } tiles"
 #~ msgstr "保存 ${ 0 } 瓦片"
-
-#~ msgid "Data lake variable"
-#~ msgstr "数据湖变量"
 
 #~ msgid "Select any numeric data lake variable"
 #~ msgstr "选择任意数值型数据湖变量"

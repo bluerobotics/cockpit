@@ -1711,6 +1711,7 @@ msgstr "Qualquer"
 #: src/components/widgets/Attitude.vue
 #: src/components/widgets/Compass.vue
 #: src/components/widgets/CompassHUD.vue
+#: src/components/widgets/RovSideView.vue
 #: src/components/widgets/VirtualHorizon.vue
 msgid "Any numeric data lake variable, read in degrees when it has no unit"
 msgstr ""
@@ -1992,6 +1993,7 @@ msgid "AusBathyTopo (Australia)"
 msgstr "AusBathyTopo (Austrália)"
 
 #: src/components/widgets/IFrame.vue
+#: src/components/widgets/RovSideView.vue
 #: src/libs/terrain/bathymetry.ts
 msgid "Auto"
 msgstr "Automático"
@@ -2020,6 +2022,10 @@ msgstr "Ativar cerca automaticamente ao armar"
 #: src/views/ConfigurationMissionView.vue
 msgid "Auto switch to flight mode on mission upload"
 msgstr "Mudar automaticamente para o modo de voo ao enviar a missão"
+
+#: src/components/widgets/RovSideView.vue
+msgid "Auto uses the first source that is reporting"
+msgstr ""
 
 #: src/components/sources/GnssDeviceDialog.vue
 msgid "Auto-detect"
@@ -2519,6 +2525,10 @@ msgstr "Calibre seu joystick para garantir entradas de eixo precisas."
 msgid "Calibrating all inputs..."
 msgstr "Calibrando todas as entradas..."
 
+#: src/components/widgets/RovSideView.vue
+msgid "Cam"
+msgstr ""
+
 #: src/components/poi/PoiManager.vue
 msgid "Camera"
 msgstr "Câmera"
@@ -2557,6 +2567,18 @@ msgstr "Largura do sensor da câmera"
 msgid "Camera stream change detected"
 msgstr "Mudança no stream da câmera detectada"
 
+#: src/components/widgets/RovSideView.vue
+msgid "Camera tilt data lake variable"
+msgstr ""
+
+#: src/components/widgets/RovSideView.vue
+msgid "Camera tilt is reported relative to"
+msgstr ""
+
+#: src/components/widgets/RovSideView.vue
+msgid "Camera tilt source"
+msgstr ""
+
 #: src/components/terrain/TerrainSurveySensorsPanel.vue
 msgid ""
 "Camera used to judge photo survey resolution and overlap, and that marine "
@@ -2566,6 +2588,7 @@ msgstr ""
 "fotográficos, e para a qual os levantamentos marinhos podem ser reespaçados."
 
 #: src/components/widgets/Attitude.vue
+#: src/components/widgets/RovSideView.vue
 msgid "Camera vertical FOV"
 msgstr "FOV vertical da câmera"
 
@@ -3216,6 +3239,7 @@ msgstr "Clonar widget para"
 #: src/components/widgets/ImageView.vue
 #: src/components/widgets/MiniMap.vue
 #: src/components/widgets/Plotter.vue
+#: src/components/widgets/RovSideView.vue
 #: src/components/widgets/URLVideoPlayer.vue
 #: src/components/widgets/VirtualHorizon.vue
 #: src/stores/video.ts
@@ -4641,6 +4665,10 @@ msgstr "Configurações de exportação de dados"
 #: src/components/recipes/RecipeDialog.vue
 msgid "Data lake"
 msgstr "Data lake"
+
+#: src/components/widgets/RovSideView.vue
+msgid "Data lake variable"
+msgstr "Variável do data lake"
 
 #: src/libs/menu-pages.ts
 msgid "Data-lake"
@@ -6816,6 +6844,10 @@ msgstr "Posição da execução simulada ao longo da missão"
 msgid "Gimbal ${ 0 } was not detected"
 msgstr "O gimbal ${ 0 } não foi detectado"
 
+#: src/components/widgets/RovSideView.vue
+msgid "Gimbal attitude"
+msgstr ""
+
 #: src/components/mini-widgets/CameraGimbalControl.vue
 msgid "Gimbal/camera ID"
 msgstr "ID do gimbal/câmera"
@@ -7332,6 +7364,10 @@ msgstr "Seta do Home"
 #: src/components/widgets/Map.vue
 msgid "Home position set on the vehicle."
 msgstr "Posição Home definida no veículo."
+
+#: src/components/widgets/RovSideView.vue
+msgid "Horizon"
+msgstr ""
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Horizontal distance between a deep turn and the next shallow one."
@@ -9422,6 +9458,18 @@ msgstr "Mais informações"
 msgid "More than one vehicle is using system ID"
 msgstr "Mais de um veículo está usando o ID de sistema"
 
+#: src/components/widgets/RovSideView.vue
+msgid "Mount max tilt"
+msgstr ""
+
+#: src/components/widgets/RovSideView.vue
+msgid "Mount min tilt"
+msgstr ""
+
+#: src/components/widgets/RovSideView.vue
+msgid "Mount status"
+msgstr ""
+
 #: src/components/poi/PoiManager.vue
 msgid "Mountain"
 msgstr "Montanha"
@@ -10708,6 +10756,10 @@ msgstr "Opções de sobreposição"
 msgid "Overlays"
 msgstr "Sobreposições"
 
+#: src/components/widgets/RovSideView.vue
+msgid "P"
+msgstr ""
+
 #: src/components/widgets/Map.vue
 msgid "POI Manager (map widget) is not available."
 msgstr "O gerenciador de POIs (widget de mapa) não está disponível."
@@ -10957,6 +11009,7 @@ msgid "Pirate mode"
 msgstr "Modo pirata"
 
 #: src/components/widgets/Attitude.vue
+#: src/components/widgets/RovSideView.vue
 #: src/components/widgets/VirtualHorizon.vue
 msgid "Pitch source"
 msgstr "Fonte de arfagem"
@@ -11366,6 +11419,10 @@ msgstr "REDEFINIR"
 msgid "RESTORE LAST UPLOADED MISSION"
 msgstr "RESTAURAR ÚLTIMA MISSÃO ENVIADA"
 
+#: src/components/widgets/RovSideView.vue
+msgid "ROV side view config"
+msgstr ""
+
 #: src/views/ConfigurationVideoView.vue
 msgid "RTP Jitter Buffer (Target) duration:"
 msgstr "Duração (alvo) do buffer de jitter RTP:"
@@ -11580,6 +11637,10 @@ msgstr "\"${ 0 }\" lida: ${ 1 } item(ns) adicionado(s).${ 2 }"
 #: src/components/recipes/ReadRecipeDialog.vue
 msgid "Read anyway"
 msgstr "Ler mesmo assim"
+
+#: src/components/widgets/RovSideView.vue
+msgid "Read in degrees when it has no unit"
+msgstr ""
 
 #: src/views/ConfigurationSourcesView.vue
 msgid ""
@@ -13052,6 +13113,10 @@ msgstr "Mostrar checklist de criação de missão"
 msgid "Show mission estimates panel"
 msgstr "Mostrar painel de estimativas da missão"
 
+#: src/components/widgets/RovSideView.vue
+msgid "Show mount limits"
+msgstr ""
+
 #: src/components/widgets/MiniMap.vue
 msgid "Show north indicator"
 msgstr "Mostrar indicador de norte"
@@ -13113,6 +13178,10 @@ msgstr "Mostrar tutorial"
 #: src/components/configuration/MavlinkMessageActionConfig.vue
 msgid "Show unused params"
 msgstr "Mostrar parâmetros não usados"
+
+#: src/components/widgets/RovSideView.vue
+msgid "Show values"
+msgstr ""
 
 #: src/components/widgets/MiniMap.vue
 msgid "Show vehicle path"
@@ -15845,6 +15914,10 @@ msgstr "Usar ${ 0 }/Cockpit"
 msgid "Use -180/+180 range"
 msgstr "Usar intervalo -180/+180"
 
+#: src/components/widgets/RovSideView.vue
+msgid "Use Horizon for gimbals that stabilise themselves"
+msgstr ""
+
 #: src/components/BaseStationGnssSetupDialog.vue
 msgid "Use a serial/USB device"
 msgstr "Usar um dispositivo serial/USB"
@@ -16074,6 +16147,7 @@ msgstr "Variáveis:"
 #: src/components/terrain/TerrainPlanningDock.vue
 #: src/components/terrain/TerrainProfileChart.vue
 #: src/components/widgets/MiniMap.vue
+#: src/components/widgets/RovSideView.vue
 #: src/composables/map/useMapCursorTerrain.ts
 #: src/composables/map/useMapMeasure.ts
 #: src/views/MissionPlanningView.vue
@@ -18082,9 +18156,6 @@ msgstr ""
 
 #~ msgid "Save ${ 0 } tiles"
 #~ msgstr "Salvar blocos de ${ 0 }"
-
-#~ msgid "Data lake variable"
-#~ msgstr "Variável do data lake"
 
 #~ msgid "Select any numeric data lake variable"
 #~ msgstr "Selecione qualquer variável numérica do data lake"
