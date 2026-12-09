@@ -36,6 +36,9 @@ export class Session {
   // Candidates outside the selected IPs that are still let in when none of the selected ones connects
   public fallbackICEIPs: string[] = []
   public fallbackReleased = false
+  // Whether ICE ran out of candidate pairs, which tells a session that could not reach the vehicle from one ended for
+  // another reason
+  public iceFailed = false
   private heldBackCandidates: RTCIceCandidateInit[] = []
   private fallbackTimeout: ReturnType<typeof setTimeout> | undefined
 
@@ -351,6 +354,15 @@ export class Session {
   }
 
   /**
+   * Whether ICE never found a route to the vehicle: its checks all failed, or were still running when the session
+   * ended, which on a vehicle whose negotiation timeout ends the session before the browser gives up is the usual case
+   * @returns {boolean} Whether the session ended without any candidate pair reaching the vehicle
+   */
+  public iceFoundNoRoute(): boolean {
+    return this.iceFailed || this.peerConnection.iceConnectionState === 'checking'
+  }
+
+  /**
    * Defines the behavior for the RTCPeerConnection's 'oniceconnectionstatechange' event
    */
   private onIceConnectionStateChange(): void {
@@ -359,6 +371,7 @@ export class Session {
     this.onStatusChange?.(msg)
 
     if (this.peerConnection.iceConnectionState === 'failed') {
+      this.iceFailed = true
       this.peerConnection.restartIce()
     }
   }

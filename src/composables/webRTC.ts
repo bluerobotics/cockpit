@@ -47,6 +47,7 @@ export class WebRTCManager {
   private streamName: string | undefined
   public session: Session | undefined
   public onUnreceivableVideo?: (codecs: string[]) => void
+  public onAllowedIpsUnreachable?: () => void
   public onConnected?: (throughFallback: boolean) => void
   private rtcConfiguration: RTCConfiguration
   private selectedICEIPs: string[] = []
@@ -383,6 +384,12 @@ export class WebRTCManager {
    * @param {string} reason
    */
   private onSessionClosed(reason: string): void {
+    // An allowed IP can be offered by the vehicle and still not be routable from here, which shows as a session whose
+    // ICE never found a route; a BlueOS vehicle ends such a session with its negotiation timeout while ICE is still
+    // checking, before the browser reports it failed
+    if (!this.connected.value && this.session?.iceFoundNoRoute() && !this.selectedICEIPs.isEmpty()) {
+      this.onAllowedIpsUnreachable?.()
+    }
     this.stopSession(reason)
     this.consumerId = undefined
     this.startConsumer()

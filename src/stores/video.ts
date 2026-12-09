@@ -66,6 +66,9 @@ const { openSnackbar, closeSnackbar } = useSnackbar()
 
 // How long a recording cut by a video outage waits for its stream before the stop is reported as final
 const secondsToWaitForStreamToResumeRecording = 120
+
+// How a stream is reaching the vehicle when it is not through the allowed IPs
+type IceRouteIssue = 'fallback' | 'unreachable'
 // Resumes of the same stream in a row, after which a link that keeps flapping stops spawning a file per outage
 const maxSequentialRecordingResumes = 3
 // A take that lasted this long is a new incident rather than another bounce of a link that was already flapping
@@ -502,8 +505,8 @@ export const useVideoStore = defineStore('video', () => {
 
   // If the allowed ICE IPs are updated, all WebRTC streams should be reconnected (not RTSP/go2rtc)
   watch([allowedIceIps, allowedIceProtocols], () => {
-    streamsOnIceFallback.clear()
-    updateIceFallbackWarning()
+    iceRouteIssues.clear()
+    updateIceWarning()
     Object.keys(activeStreams.value).forEach((streamName) => {
       if (getStreamProtocol(streamName) !== 'webrtc') return
       // The entry is dropped below without going through teardown, so a wait would outlive the stream it waits on
@@ -600,25 +603,35 @@ export const useVideoStore = defineStore('video', () => {
   let go2rtcUnsupportedWarned = false
   const unreceivableVideoWarned = new Set<string>()
   let unreceivableVideoDialogOpened = false
-  // Streams connected through the fallback: one warning stands while any of them is, whatever the number of streams
-  // or retries, and goes once none is
-  const streamsOnIceFallback = new Set<string>()
-  let iceFallbackWarningId: number | undefined
+  // Streams that are not reaching the vehicle through the allowed IPs, and how: one warning stands for the worse of
+  // the two, whatever the number of streams or retries, and goes once every stream connects through them
+  const iceRouteIssues = new Map<string, IceRouteIssue>()
+  let shownIceWarningKind: IceRouteIssue | undefined
+  let shownIceWarningId: number | undefined
 
-  const updateIceFallbackWarning = (): void => {
-    if (streamsOnIceFallback.size === 0) {
-      if (iceFallbackWarningId !== undefined) closeSnackbar(iceFallbackWarningId)
-      iceFallbackWarningId = undefined
-      return
+  const openIceWarning = (kind: IceRouteIssue): number => {
+    if (kind === 'unreachable') {
+      return offerVideoStreamingWarning(
+        t`Video could not connect through the allowed IP addresses.`,
+        issueAllowedIpsUnreachableWarning
+      )
     }
-    if (iceFallbackWarningId !== undefined) return
     const addresses = fallbackIceIps.value.join(', ')
-    iceFallbackWarningId = openSnackbar({
+    return openSnackbar({
       message: t`Video could not connect through the allowed IP addresses, so it is using ${addresses}, the address Cockpit is connected to. Check the allowed IP addresses in the video settings.`,
       variant: 'warning',
       persistent: true,
       action: { label: t`Open video settings`, handler: openVideoSettings },
     })
+  }
+
+  const updateIceWarning = (): void => {
+    const issues = [...iceRouteIssues.values()]
+    const kind = issues.includes('unreachable') ? 'unreachable' : issues.includes('fallback') ? 'fallback' : undefined
+    if (kind === shownIceWarningKind) return
+    if (shownIceWarningId !== undefined) closeSnackbar(shownIceWarningId)
+    shownIceWarningKind = kind
+    shownIceWarningId = kind === undefined ? undefined : openIceWarning(kind)
   }
 
   /**
@@ -733,9 +746,15 @@ export const useVideoStore = defineStore('video', () => {
     }
 
     webRtcManager.onConnected = (throughFallback: boolean): void => {
-      if (throughFallback) streamsOnIceFallback.add(streamName)
-      else streamsOnIceFallback.delete(streamName)
-      updateIceFallbackWarning()
+      if (throughFallback) iceRouteIssues.set(streamName, 'fallback')
+      else iceRouteIssues.delete(streamName)
+      updateIceWarning()
+    }
+    webRtcManager.onAllowedIpsUnreachable = (): void => {
+      // None of them offered at all is the blocked-IPs warning's case
+      if (!webRtcManager.availableICEIPs.value.some((ip) => allowedIceIps.value.includes(ip))) return
+      iceRouteIssues.set(streamName, 'unreachable')
+      updateIceWarning()
     }
 
     const { mediaStream, connected } = webRtcManager.startStream(
@@ -811,8 +830,8 @@ export const useVideoStore = defineStore('video', () => {
         }
       }
     } finally {
-      streamsOnIceFallback.delete(externalId)
-      updateIceFallbackWarning()
+      iceRouteIssues.delete(externalId)
+      updateIceWarning()
       delete activeStreams.value[externalId]
       console.log(`Cleaned up all resources for external stream '${externalId}'`)
     }
@@ -1758,6 +1777,27 @@ export const useVideoStore = defineStore('video', () => {
     })
   }
 
+  const issueAllowedIpsUnreachableWarning = (): void => {
+    const allowedIps = availableIceIps.value.filter((ip) => allowedIceIps.value.includes(ip)).join(', ')
+    showDialog({
+      maxWidth: 600,
+      title: t`Video could not connect through the allowed IP addresses`,
+      message: [
+        t`The vehicle is streaming video on the allowed IP addresses (${allowedIps}), but Cockpit could not connect through any of them from this computer. This will lead to no video being streamed.`,
+        t`This can happen if you changed your network or the IP of your vehicle.`,
+        t`To solve this problem, please open the video settings and select a different IP address from the list, one this computer can reach, or check the network route to the addresses above.`,
+        // Over an IP the address Cockpit is connected to is already tried as a fallback
+        ...(fallbackIceIps.value.isEmpty()
+          ? [
+              t`When Cockpit is connected to the vehicle by name (like blueos-avahi.local) instead of by IP address, it cannot fall back to the address it is connected to, so connect by IP address or edit the allowed IP addresses on this computer.`,
+            ]
+          : []),
+      ],
+      variant: 'warning',
+      actions: videoStreamingWarningActions,
+    })
+  }
+
   const issueNoIpSelectedWarning = (): void => {
     showDialog({
       maxWidth: 600,
@@ -1771,8 +1811,13 @@ export const useVideoStore = defineStore('video', () => {
     })
   }
 
-  const offerVideoStreamingWarning = (message: string, showDetails: () => void): void => {
-    openSnackbar({ message, variant: 'warning', persistent: true, action: { label: t`Details`, handler: showDetails } })
+  const offerVideoStreamingWarning = (message: string, showDetails: () => void): number => {
+    return openSnackbar({
+      message,
+      variant: 'warning',
+      persistent: true,
+      action: { label: t`Details`, handler: showDetails },
+    })
   }
 
   if (enableAutoIceIpFetch.value) {
