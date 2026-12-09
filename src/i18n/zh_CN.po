@@ -825,6 +825,10 @@ msgstr ""
 msgid "AI agent access"
 msgstr "AI 代理访问"
 
+#: src/components/GraphicsInfo.vue
+msgid "ANGLE backend"
+msgstr "ANGLE 后端"
+
 #: src/components/BaseStationConfigPanel.vue
 msgid "API key"
 msgstr "API 密钥"
@@ -937,6 +941,10 @@ msgstr "操作"
 #: src/views/ConfigurationActionsView.vue
 msgid "Actions can also be tested/run manually, using the play button."
 msgstr "操作也可以使用播放按钮手动测试/运行。"
+
+#: src/components/GraphicsInfo.vue
+msgid "Active"
+msgstr "当前使用"
 
 #: src/views/ConfigurationUIView.vue
 msgid "Adaptive window colors"
@@ -1622,6 +1630,10 @@ msgstr "应用摇杆映射建议"
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Applying"
 msgstr "正在应用"
+
+#: src/components/GraphicsInfo.vue
+msgid "Architecture"
+msgstr "架构"
 
 #: src/components/map/CustomTileProvidersManager.vue
 msgid ""
@@ -2722,6 +2734,13 @@ msgstr "在每个标签页中选择要放入配置方案的内容。所选项目
 msgid "Chosen items need: ${ 0 }."
 msgstr "所选项目需要：${ 0 }。"
 
+#: src/components/GraphicsInfo.vue
+msgid ""
+"Chromium reports no driver or GL details on this platform, so the WebGL "
+"renderer above is the most accurate description of the GPU Cockpit draws "
+"with."
+msgstr "Chromium 在此平台上不报告驱动或 GL 详细信息，因此上方的 WebGL 渲染器是对 Cockpit 所用 GPU 最准确的描述。"
+
 #: src/components/geofence/GeoFenceEditor.vue
 msgid "Circle"
 msgstr "圆形"
@@ -3570,6 +3589,10 @@ msgstr "复制纬度到剪贴板"
 msgid "Copy longitude to clipboard"
 msgstr "复制经度到剪贴板"
 
+#: src/components/GraphicsInfo.vue
+msgid "Copy summary"
+msgstr "复制摘要"
+
 #: src/components/ConsoleViewer.vue
 msgid "Copy visible logs"
 msgstr "复制可见日志"
@@ -3659,6 +3682,10 @@ msgstr "无法连接到设备：${ 0 }"
 #: src/components/configuration/McpSettings.vue
 msgid "Could not copy the command. Select it and copy it by hand."
 msgstr "无法复制命令。请选中后手动复制。"
+
+#: src/components/GraphicsInfo.vue
+msgid "Could not copy the graphics information."
+msgstr "无法复制图形信息。"
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid "Could not delete that dataset:"
@@ -4606,6 +4633,7 @@ msgid ""
 msgstr ""
 
 #: src/components/DataLakeVariableDialog.vue
+#: src/components/GraphicsInfo.vue
 #: src/components/InputElementConfig.vue
 #: src/components/TransformingFunctionDialog.vue
 #: src/components/poi/PoiManager.vue
@@ -4656,6 +4684,10 @@ msgstr "开发设置"
 msgid "Development configuration"
 msgstr "开发配置"
 
+#: src/components/GraphicsInfo.vue
+msgid "Device"
+msgstr "设备"
+
 #: src/components/sources/GnssDeviceDialog.vue
 msgid "Device Status"
 msgstr "设备状态"
@@ -4694,6 +4726,7 @@ msgstr "禁用网格"
 msgid "Disable pirate mode"
 msgstr "禁用海盗模式"
 
+#: src/components/GraphicsInfo.vue
 #: src/views/ConfigurationGeneralView.vue
 #: src/views/ConfigurationJoystickView.vue
 #: src/views/ConfigurationMAVLinkView.vue
@@ -4748,6 +4781,10 @@ msgstr "显示"
 #: src/components/mini-widgets/VeryGenericIndicator.vue
 msgid "Display name"
 msgstr "显示名称"
+
+#: src/components/GraphicsInfo.vue
+msgid "Display type"
+msgstr "显示类型"
 
 #: src/views/ConfigurationUIView.vue
 msgid "Display units"
@@ -4995,6 +5032,11 @@ msgid ""
 "Draw a survey to judge its photo quality over the terrain, or to re-space "
 "its lines for the depth."
 msgstr ""
+
+#: src/components/GraphicsInfo.vue
+#, javascript-format
+msgid "Driver: ${ 0 }"
+msgstr "驱动：${ 0 }"
 
 #: src/components/poi/PoiManager.vue
 msgid "Drone"
@@ -5833,10 +5875,18 @@ msgstr "更新设置失败：${ 0 }"
 msgid "Failed to write ${ 0 }: ${ 1 }"
 msgstr "写入 ${ 0 } 失败：${ 1 }"
 
+#: src/components/GraphicsInfo.vue
+msgid "Fallback adapter"
+msgstr "后备适配器"
+
 #: src/composables/map/useMapTetherReach.ts
 #, javascript-format
 msgid "Farthest point ${ 0 } of ${ 1 } tether"
 msgstr ""
+
+#: src/components/GraphicsInfo.vue
+msgid "Feature status"
+msgstr "功能状态"
 
 #: src/libs/units.ts
 msgid "Feet"
@@ -6147,6 +6197,22 @@ msgstr "GEBCO 2024"
 msgid "GENERATE WAYPOINTS"
 msgstr "生成航点"
 
+#: src/components/GraphicsInfo.vue
+msgid "GL implementation"
+msgstr "GL 实现"
+
+#: src/components/GraphicsInfo.vue
+msgid "GL renderer"
+msgstr "GL 渲染器"
+
+#: src/components/GraphicsInfo.vue
+msgid "GL vendor"
+msgstr "GL 供应商"
+
+#: src/components/GraphicsInfo.vue
+msgid "GL version"
+msgstr "GL 版本"
+
 #: src/libs/terrain/bathymetry.ts
 msgid "GMRT"
 msgstr "GMRT"
@@ -6166,6 +6232,20 @@ msgstr "GPS 健康状态——EKF 是否检测到 GPS 输入数据存在问题"
 #: src/components/BaseStationConfigPanel.vue
 msgid "GPS source"
 msgstr "GPS 来源"
+
+#: src/components/GraphicsInfo.vue
+msgid "GPU"
+msgstr "GPU"
+
+#: src/components/GraphicsInfo.vue
+msgid "GPU devices"
+msgstr "GPU 设备"
+
+#: src/components/GraphicsInfo.vue
+msgid ""
+"GPU devices, drivers and feature status are only available in Cockpit "
+"Standalone."
+msgstr "GPU 设备、驱动和功能状态仅在 Cockpit Standalone 中可用。"
 
 #: src/components/BaseStationConfigPanel.vue
 msgid "Gain (dBi)"
@@ -6396,6 +6476,22 @@ msgstr "知道了"
 msgid "Grade"
 msgstr "坡度"
 
+#: src/views/ConfigurationDevelopmentView.vue
+msgid "Graphics"
+msgstr "图形"
+
+#: src/components/GraphicsInfo.vue
+#, javascript-format
+msgid ""
+"Graphics are being rendered on the CPU (${ 0 }) instead of the GPU, so "
+"video, maps and widgets may be slow. Check that the graphics drivers are "
+"installed and that hardware acceleration is enabled."
+msgstr "图形正在由 CPU（${ 0 }）而不是 GPU 渲染，因此视频、地图和小部件可能会变慢。请检查是否已安装显卡驱动，并已启用硬件加速。"
+
+#: src/components/GraphicsInfo.vue
+msgid "Graphics information copied to the clipboard."
+msgstr "图形信息已复制到剪贴板。"
+
 #: src/components/map/MapOverlaysDialog.vue
 msgid "Grayscale / RGB"
 msgstr "灰度 / RGB"
@@ -6443,6 +6539,10 @@ msgstr "HTTP Request 操作可用于调用外部 API，如服务器、设备、�
 #: src/components/widgets/CompassHUD.vue
 msgid "HUD Compass widget config"
 msgstr "指南针 HUD 小部件配置"
+
+#: src/components/GraphicsInfo.vue
+msgid "Hardware"
+msgstr "硬件"
 
 #: src/components/vehicle-defaults/VehicleDefaultsAutoImportModal.vue
 msgid ""
@@ -8979,6 +9079,10 @@ msgstr "没有 EKF 数据 - 请检查设备连接"
 msgid "No GNSS devices configured."
 msgstr "未配置GNSS设备"
 
+#: src/components/GraphicsInfo.vue
+msgid "No GPU devices were reported."
+msgstr "未报告任何 GPU 设备。"
+
 #: src/components/map/MapOverlaysDialog.vue
 msgid "No GeoTIFF overlays loaded. Use \"Add GeoTIFF\" to load a survey."
 msgstr "未加载 GeoTIFF 叠加层。使用“添加 GeoTIFF”加载测绘数据。"
@@ -9124,6 +9228,10 @@ msgstr "没有条目符合当前筛选条件。"
 #: src/components/configuration/ActionLinkConfig.vue
 msgid "No faster than"
 msgstr "不快于"
+
+#: src/components/GraphicsInfo.vue
+msgid "No feature status was reported."
+msgstr "未报告任何功能状态。"
 
 #: src/components/widgets/CollapsibleContainer.vue
 msgid "No file selected."
@@ -11056,6 +11164,14 @@ msgstr "重命名当前任务"
 msgid "Render mode"
 msgstr "渲染模式"
 
+#: src/components/GraphicsInfo.vue
+msgid "Renderer"
+msgstr "渲染器"
+
+#: src/components/GraphicsInfo.vue
+msgid "Renderer string"
+msgstr "渲染器字符串"
+
 #: src/components/widgets/IFrame.vue
 #, javascript-format
 msgid "Rendering at ${ 0 }% at the current widget size"
@@ -11928,6 +12044,10 @@ msgstr "设备上的设置不会受到影响 —— 当您重新连接到设备�
 msgid "Setup"
 msgstr "设置"
 
+#: src/components/GraphicsInfo.vue
+msgid "Shading language"
+msgstr "着色语言"
+
 #: src/views/ConfigurationLogsView.vue
 msgid "Shadow color"
 msgstr "阴影颜色"
@@ -12292,6 +12412,14 @@ msgstr "快照"
 #: src/components/VideoLibraryModal.vue
 msgid "Snapshots deleted successfully."
 msgstr "快照删除成功。"
+
+#: src/components/GraphicsInfo.vue
+msgid "Software"
+msgstr "软件"
+
+#: src/components/GraphicsInfo.vue
+msgid "Software rendering"
+msgstr "软件渲染"
 
 #: src/components/mini-widgets/SnapshotTool.vue
 msgid ""
@@ -12829,6 +12957,10 @@ msgstr "系统"
 #, javascript-format
 msgid "System ID ${ 0 }"
 msgstr "系统 ID ${ 0 }"
+
+#: src/views/ConfigurationDevelopmentView.vue
+msgid "System info"
+msgstr "系统信息"
 
 #: src/App.vue
 msgid "System logging is disabled — enable it above to capture console output."
@@ -14348,6 +14480,7 @@ msgid "Unit not recognized. The value will be shown exactly as it arrives."
 msgstr "无法识别单位。数值将按原样显示。"
 
 #: src/components/ExternalFeaturesDiscoveryModal.vue
+#: src/components/GraphicsInfo.vue
 #: src/components/configuration/ActionLinkConfig.vue
 #: src/views/ConfigurationVideoView.vue
 msgid "Unknown"
@@ -14357,6 +14490,10 @@ msgstr "未知"
 #, javascript-format
 msgid "Unknown action type: ${ 0 }"
 msgstr "未知操作类型：${ 0 }"
+
+#: src/components/GraphicsInfo.vue
+msgid "Unknown backend"
+msgstr "未知后端"
 
 #: src/libs/monaco-manager.ts
 #, javascript-format
@@ -14956,6 +15093,10 @@ msgstr "找到设备！"
 msgid "Velocity"
 msgstr "速度"
 
+#: src/components/GraphicsInfo.vue
+msgid "Vendor"
+msgstr "供应商"
+
 #: src/components/widgets/VideoPlayer.vue
 msgid "Verbose loading status"
 msgstr "详细加载状态"
@@ -15400,6 +15541,18 @@ msgstr "建议保留默认值，如需停止 Cockpit 与 BlueOS 设备的设置�
 msgid "Weak radio signal, about ${ 0 } dBm"
 msgstr ""
 
+#: src/components/GraphicsInfo.vue
+msgid "WebGL is not available."
+msgstr "WebGL 不可用。"
+
+#: src/components/GraphicsInfo.vue
+msgid "WebGL version"
+msgstr "WebGL 版本"
+
+#: src/components/GraphicsInfo.vue
+msgid "WebGPU is not available."
+msgstr "WebGPU 不可用。"
+
 #: src/views/ConfigurationGeneralView.vue
 msgid "WebSocket address"
 msgstr "WebSocket 地址"
@@ -15599,6 +15752,10 @@ msgstr "沉船"
 #: src/components/MissionLibraryModal.vue
 msgid "Write the mission on the planner to a file"
 msgstr "将规划器中的任务写入文件"
+
+#: src/components/GraphicsInfo.vue
+msgid "Yes"
+msgstr "是"
 
 #: src/components/UpdateNotification.vue
 msgid "You are running the latest version of the application."
