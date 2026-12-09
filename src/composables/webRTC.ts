@@ -47,7 +47,7 @@ export class WebRTCManager {
   private streamName: string | undefined
   public session: Session | undefined
   public onUnreceivableVideo?: (codecs: string[]) => void
-  public onFallbackUsed?: (ips: string[]) => void
+  public onConnected?: (throughFallback: boolean) => void
   private rtcConfiguration: RTCConfiguration
   private selectedICEIPs: string[] = []
   private fallbackICEIPs: Ref<string[]> = ref([])
@@ -305,6 +305,9 @@ export class WebRTCManager {
    */
   private onPeerConnected(): void {
     this.connected.value = true
+    // ponytail: an allowed route that connects after the fallback was released is taken for the fallback; reading the
+    // selected candidate pair from getStats would tell them apart.
+    this.onConnected?.(this.session?.fallbackReleased ?? false)
   }
 
   /**
@@ -411,7 +414,6 @@ export class WebRTCManager {
 
     this.session.onUnreceivableVideo = (codecs: string[]): void => this.onUnreceivableVideo?.(codecs)
     this.session.fallbackICEIPs = this.fallbackICEIPs.value
-    this.session.onFallbackUsed = (ips: string[]): void => this.onFallbackUsed?.(ips)
 
     // Registers Session callback for the Signaller endSession parser
     this.signaller.parseEndSessionQuestion(this.consumerId!, producerId, this.session.id, (sessionId, reason) => {

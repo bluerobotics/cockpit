@@ -53,7 +53,7 @@ import {
 import { videoChunkName, videoFilename, videoSubtitlesFilename, videoThumbnailFilename } from '@/utils/video'
 
 import { useAlertStore } from './alert'
-const { openSnackbar } = useSnackbar()
+const { openSnackbar, closeSnackbar } = useSnackbar()
 
 // How long a recording cut by a video outage waits for its stream before the stop is reported as final
 const secondsToWaitForStreamToResumeRecording = 120
@@ -477,6 +477,8 @@ export const useVideoStore = defineStore('video', () => {
 
   // If the allowed ICE IPs are updated, all WebRTC streams should be reconnected (not RTSP/go2rtc)
   watch([allowedIceIps, allowedIceProtocols], () => {
+    shownIceWarning = undefined
+    withdrawIceWarning()
     Object.keys(activeStreams.value).forEach((streamName) => {
       if (getStreamProtocol(streamName) !== 'webrtc') return
       // The entry is dropped below without going through teardown, so a wait would outlive the stream it waits on
@@ -573,7 +575,23 @@ export const useVideoStore = defineStore('video', () => {
   let rtspUnsupportedWarned = false
   const unreceivableVideoWarned = new Set<string>()
   let unreceivableVideoDialogOpened = false
-  let iceFallbackWarned = false
+  // The ICE warnings share one snackbar, so a newer state replaces the older one, and each is posted once per
+  // allowed-list change whatever the number of streams or retries
+  let shownIceWarning: 'fallback' | undefined
+  let iceWarningId: number | undefined
+
+  const withdrawIceWarning = (): void => {
+    if (iceWarningId === undefined) return
+    closeSnackbar(iceWarningId)
+    iceWarningId = undefined
+  }
+
+  const showIceWarning = (kind: 'fallback', open: () => number): void => {
+    if (shownIceWarning === kind) return
+    shownIceWarning = kind
+    withdrawIceWarning()
+    iceWarningId = open()
+  }
 
   /**
    * Activates a stream by starting it and storing it's variables inside a common object.
@@ -673,17 +691,17 @@ export const useVideoStore = defineStore('video', () => {
       showDialog({ message, variant: 'error' })
     }
 
-    webRtcManager.onFallbackUsed = (ips: string[]): void => {
-      // Every stream and reconnection falls back the same way, so the operator is told once
-      if (iceFallbackWarned) return
-      iceFallbackWarned = true
-      const addresses = ips.join(', ')
-      openSnackbar({
-        message: t`Video could not connect through the allowed IP addresses, so it is using ${addresses}, the address Cockpit is connected to. Check the allowed IP addresses in the video settings.`,
-        variant: 'warning',
-        persistent: true,
-        action: { label: t`Open video settings`, handler: openVideoSettings },
-      })
+    webRtcManager.onConnected = (throughFallback: boolean): void => {
+      if (!throughFallback) return withdrawIceWarning()
+      const addresses = fallbackIceIps.value.join(', ')
+      showIceWarning('fallback', () =>
+        openSnackbar({
+          message: t`Video could not connect through the allowed IP addresses, so it is using ${addresses}, the address Cockpit is connected to. Check the allowed IP addresses in the video settings.`,
+          variant: 'warning',
+          persistent: true,
+          action: { label: t`Open video settings`, handler: openVideoSettings },
+        })
+      )
     }
 
     const { mediaStream, connected } = webRtcManager.startStream(

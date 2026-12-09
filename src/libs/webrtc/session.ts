@@ -35,7 +35,7 @@ export class Session {
   public onUnreceivableVideo?: OnUnreceivableVideoCallback
   // Candidates outside the selected IPs that are still let in when none of the selected ones connects
   public fallbackICEIPs: string[] = []
-  public onFallbackUsed?: (ips: string[]) => void
+  public fallbackReleased = false
   private heldBackCandidates: RTCIceCandidateInit[] = []
   private fallbackTimeout: ReturnType<typeof setTimeout> | undefined
 
@@ -293,7 +293,7 @@ export class Session {
     const msg = `No connection through the selected IPs, also trying ${this.fallbackICEIPs.join(', ')}`
     console.debug(`[WebRTC] [Session] ${msg}`)
     this.onStatusChange?.(msg)
-    this.onFallbackUsed?.(this.fallbackICEIPs)
+    this.fallbackReleased = true
     candidates.forEach((candidate) => {
       this.peerConnection.addIceCandidate(candidate).catch((reason) => {
         console.error(`[WebRTC] [Session] Failed adding fallback ICE candidate ${candidate}. Reason: ${reason}`)
