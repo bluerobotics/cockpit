@@ -8,6 +8,7 @@ import store from './services/config-store'
 import { setupElectronLogService } from './services/electron-log'
 import { setupFirewallService } from './services/firewall'
 import { setupGo2RTCService } from './services/go2rtc'
+import { setupGpuInfoService } from './services/gpu-info'
 import { setupHardwareTelemetryService } from './services/hardware-telemetry'
 import { setupJoystickMonitoring } from './services/joystick'
 import { linkService } from './services/link'
@@ -190,6 +191,7 @@ setupTrafficService()
 setupTerrainService()
 setupResourceMonitoringService()
 setupSystemInfoService()
+setupGpuInfoService()
 setupFirewallService()
 setupHardwareTelemetryService()
 setupUserAgentService()

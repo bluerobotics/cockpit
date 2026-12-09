@@ -1,5 +1,6 @@
 import { isBrowser } from 'browser-or-node'
 
+import type { ElectronGpuReport } from '@/libs/graphics-info'
 import type { NearbyOpenCellIdCell, OpenCellIdBboxRequest } from '@/types/baseStation'
 import { type ElectronLog } from '@/types/electron-general'
 import { ElectronStorageDB } from '@/types/general'
@@ -549,6 +550,11 @@ declare global {
           scaleFactor: number
         }>
       }>
+      /**
+       * Get the GPU devices, drivers and Chromium's GPU feature status
+       * @returns {Promise<ElectronGpuReport>} The GPU report from the main process
+       */
+      getGpuInfo: () => Promise<ElectronGpuReport>
       /**
        * Hardware snapshot for telemetry (main process / systeminformation)
        * @returns {Promise<TelemetrySystemHardwareInfo>} Serializable hardware fields
