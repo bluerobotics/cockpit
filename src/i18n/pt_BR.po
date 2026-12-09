@@ -940,6 +940,10 @@ msgstr ""
 msgid "AI agent access"
 msgstr "Acesso de agentes de IA"
 
+#: src/components/GraphicsInfo.vue
+msgid "ANGLE backend"
+msgstr "Backend do ANGLE"
+
 #: src/components/BaseStationConfigPanel.vue
 msgid "API key"
 msgstr "Chave de API"
@@ -1054,6 +1058,10 @@ msgid "Actions can also be tested/run manually, using the play button."
 msgstr ""
 "As ações também podem ser testadas/executadas manualmente, usando o botão "
 "de reproduzir."
+
+#: src/components/GraphicsInfo.vue
+msgid "Active"
+msgstr "Ativa"
 
 #: src/views/ConfigurationUIView.vue
 msgid "Adaptive window colors"
@@ -1782,6 +1790,10 @@ msgstr "Aplicar sugestão de mapeamento de joystick"
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Applying"
 msgstr "Aplicando"
+
+#: src/components/GraphicsInfo.vue
+msgid "Architecture"
+msgstr "Arquitetura"
 
 #: src/components/map/CustomTileProvidersManager.vue
 msgid ""
@@ -2957,6 +2969,16 @@ msgstr ""
 msgid "Chosen items need: ${ 0 }."
 msgstr "Os itens escolhidos precisam de: ${ 0 }."
 
+#: src/components/GraphicsInfo.vue
+msgid ""
+"Chromium reports no driver or GL details on this platform, so the WebGL "
+"renderer above is the most accurate description of the GPU Cockpit draws "
+"with."
+msgstr ""
+"O Chromium não informa detalhes de driver ou GL nesta plataforma, então o "
+"renderizador WebGL acima é a descrição mais precisa da GPU usada pelo "
+"Cockpit para desenhar."
+
 #: src/components/geofence/GeoFenceEditor.vue
 msgid "Circle"
 msgstr "Círculo"
@@ -3878,6 +3900,10 @@ msgstr "Copiar latitude para a área de transferência"
 msgid "Copy longitude to clipboard"
 msgstr "Copiar longitude para a área de transferência"
 
+#: src/components/GraphicsInfo.vue
+msgid "Copy summary"
+msgstr "Copiar resumo"
+
 #: src/components/ConsoleViewer.vue
 msgid "Copy visible logs"
 msgstr "Copiar logs visíveis"
@@ -3973,6 +3999,10 @@ msgstr "Não foi possível conectar ao dispositivo: ${ 0 }"
 #: src/components/configuration/McpSettings.vue
 msgid "Could not copy the command. Select it and copy it by hand."
 msgstr "Não foi possível copiar o comando. Selecione-o e copie manualmente."
+
+#: src/components/GraphicsInfo.vue
+msgid "Could not copy the graphics information."
+msgstr "Não foi possível copiar as informações gráficas."
 
 #: src/composables/terrain/useTerrainLibrary.ts
 msgid "Could not delete that dataset:"
@@ -4964,6 +4994,7 @@ msgstr ""
 "Deixe em 0 para usar apenas a batimetria."
 
 #: src/components/DataLakeVariableDialog.vue
+#: src/components/GraphicsInfo.vue
 #: src/components/InputElementConfig.vue
 #: src/components/TransformingFunctionDialog.vue
 #: src/components/poi/PoiManager.vue
@@ -5016,6 +5047,10 @@ msgstr "Configurações de desenvolvimento"
 msgid "Development configuration"
 msgstr "Configuração de desenvolvimento"
 
+#: src/components/GraphicsInfo.vue
+msgid "Device"
+msgstr "Dispositivo"
+
 #: src/components/sources/GnssDeviceDialog.vue
 msgid "Device Status"
 msgstr "Status do dispositivo"
@@ -5059,6 +5094,7 @@ msgstr "Desativar grade"
 msgid "Disable pirate mode"
 msgstr "Desativar modo pirata"
 
+#: src/components/GraphicsInfo.vue
 #: src/views/ConfigurationGeneralView.vue
 #: src/views/ConfigurationJoystickView.vue
 #: src/views/ConfigurationMAVLinkView.vue
@@ -5113,6 +5149,10 @@ msgstr "Exibição"
 #: src/components/mini-widgets/VeryGenericIndicator.vue
 msgid "Display name"
 msgstr "Nome de exibição"
+
+#: src/components/GraphicsInfo.vue
+msgid "Display type"
+msgstr "Tipo de display"
 
 #: src/views/ConfigurationUIView.vue
 msgid "Display units"
@@ -5374,6 +5414,11 @@ msgid ""
 msgstr ""
 "Desenhe um levantamento para avaliar a qualidade das fotos sobre o terreno "
 "ou para reespaçar as linhas dele conforme a profundidade."
+
+#: src/components/GraphicsInfo.vue
+#, javascript-format
+msgid "Driver: ${ 0 }"
+msgstr "Driver: ${ 0 }"
 
 #: src/components/poi/PoiManager.vue
 msgid "Drone"
@@ -6267,10 +6312,18 @@ msgstr "Falha ao atualizar a configuração: ${ 0 }"
 msgid "Failed to write ${ 0 }: ${ 1 }"
 msgstr "Falha ao gravar ${ 0 }: ${ 1 }"
 
+#: src/components/GraphicsInfo.vue
+msgid "Fallback adapter"
+msgstr "Adaptador de fallback"
+
 #: src/composables/map/useMapTetherReach.ts
 #, javascript-format
 msgid "Farthest point ${ 0 } of ${ 1 } tether"
 msgstr "Ponto mais distante a ${ 0 } de ${ 1 } de cabo"
+
+#: src/components/GraphicsInfo.vue
+msgid "Feature status"
+msgstr "Status dos recursos"
 
 #: src/libs/units.ts
 msgid "Feet"
@@ -6617,6 +6670,22 @@ msgstr "GEBCO 2024"
 msgid "GENERATE WAYPOINTS"
 msgstr "GERAR WAYPOINTS"
 
+#: src/components/GraphicsInfo.vue
+msgid "GL implementation"
+msgstr "Implementação GL"
+
+#: src/components/GraphicsInfo.vue
+msgid "GL renderer"
+msgstr "Renderizador GL"
+
+#: src/components/GraphicsInfo.vue
+msgid "GL vendor"
+msgstr "Fabricante GL"
+
+#: src/components/GraphicsInfo.vue
+msgid "GL version"
+msgstr "Versão GL"
+
 #: src/libs/terrain/bathymetry.ts
 msgid "GMRT"
 msgstr "GMRT"
@@ -6638,6 +6707,22 @@ msgstr ""
 #: src/components/BaseStationConfigPanel.vue
 msgid "GPS source"
 msgstr "Fonte de GPS"
+
+#: src/components/GraphicsInfo.vue
+msgid "GPU"
+msgstr "GPU"
+
+#: src/components/GraphicsInfo.vue
+msgid "GPU devices"
+msgstr "Dispositivos de GPU"
+
+#: src/components/GraphicsInfo.vue
+msgid ""
+"GPU devices, drivers and feature status are only available in Cockpit "
+"Standalone."
+msgstr ""
+"Dispositivos de GPU, drivers e status dos recursos só estão disponíveis no "
+"Cockpit Standalone."
 
 #: src/components/BaseStationConfigPanel.vue
 msgid "Gain (dBi)"
@@ -6875,6 +6960,25 @@ msgstr "Entendi"
 msgid "Grade"
 msgstr "Inclinação"
 
+#: src/views/ConfigurationDevelopmentView.vue
+msgid "Graphics"
+msgstr "Gráficos"
+
+#: src/components/GraphicsInfo.vue
+#, javascript-format
+msgid ""
+"Graphics are being rendered on the CPU (${ 0 }) instead of the GPU, so "
+"video, maps and widgets may be slow. Check that the graphics drivers are "
+"installed and that hardware acceleration is enabled."
+msgstr ""
+"Os gráficos estão sendo renderizados na CPU (${ 0 }) em vez da GPU, então "
+"vídeo, mapas e widgets podem ficar lentos. Verifique se os drivers gráficos "
+"estão instalados e se a aceleração por hardware está ativada."
+
+#: src/components/GraphicsInfo.vue
+msgid "Graphics information copied to the clipboard."
+msgstr "Informações gráficas copiadas para a área de transferência."
+
 #: src/components/map/MapOverlaysDialog.vue
 msgid "Grayscale / RGB"
 msgstr "Escala de cinza / RGB"
@@ -6926,6 +7030,10 @@ msgstr ""
 #: src/components/widgets/CompassHUD.vue
 msgid "HUD Compass widget config"
 msgstr "Configuração do widget de bússola HUD"
+
+#: src/components/GraphicsInfo.vue
+msgid "Hardware"
+msgstr "Hardware"
 
 #: src/components/vehicle-defaults/VehicleDefaultsAutoImportModal.vue
 msgid ""
@@ -9664,6 +9772,10 @@ msgstr "Sem dados do EKF - verifique a conexão com o veículo"
 msgid "No GNSS devices configured."
 msgstr "Nenhum dispositivo GNSS configurado."
 
+#: src/components/GraphicsInfo.vue
+msgid "No GPU devices were reported."
+msgstr "Nenhum dispositivo de GPU foi informado."
+
 #: src/components/map/MapOverlaysDialog.vue
 msgid "No GeoTIFF overlays loaded. Use \"Add GeoTIFF\" to load a survey."
 msgstr ""
@@ -9818,6 +9930,10 @@ msgstr "Nenhuma entrada corresponde ao filtro atual."
 #: src/components/configuration/ActionLinkConfig.vue
 msgid "No faster than"
 msgstr "No máximo a cada"
+
+#: src/components/GraphicsInfo.vue
+msgid "No feature status was reported."
+msgstr "Nenhum status de recurso foi informado."
 
 #: src/components/widgets/CollapsibleContainer.vue
 msgid "No file selected."
@@ -11918,6 +12034,14 @@ msgstr "Renomear missão atual"
 msgid "Render mode"
 msgstr "Modo de renderização"
 
+#: src/components/GraphicsInfo.vue
+msgid "Renderer"
+msgstr "Renderizador"
+
+#: src/components/GraphicsInfo.vue
+msgid "Renderer string"
+msgstr "Texto do renderizador"
+
 #: src/components/widgets/IFrame.vue
 #, javascript-format
 msgid "Rendering at ${ 0 }% at the current widget size"
@@ -12845,6 +12969,10 @@ msgstr ""
 msgid "Setup"
 msgstr "Configuração"
 
+#: src/components/GraphicsInfo.vue
+msgid "Shading language"
+msgstr "Linguagem de shading"
+
 #: src/views/ConfigurationLogsView.vue
 msgid "Shadow color"
 msgstr "Cor da sombra"
@@ -13215,6 +13343,14 @@ msgstr "Capturas"
 #: src/components/VideoLibraryModal.vue
 msgid "Snapshots deleted successfully."
 msgstr "Capturas excluídas com sucesso."
+
+#: src/components/GraphicsInfo.vue
+msgid "Software"
+msgstr "Software"
+
+#: src/components/GraphicsInfo.vue
+msgid "Software rendering"
+msgstr "Renderização por software"
 
 #: src/components/mini-widgets/SnapshotTool.vue
 msgid ""
@@ -13785,6 +13921,10 @@ msgstr "Sistema"
 #, javascript-format
 msgid "System ID ${ 0 }"
 msgstr "ID de sistema ${ 0 }"
+
+#: src/views/ConfigurationDevelopmentView.vue
+msgid "System info"
+msgstr "Informações do sistema"
 
 #: src/App.vue
 msgid "System logging is disabled — enable it above to capture console output."
@@ -15562,6 +15702,7 @@ msgid "Unit not recognized. The value will be shown exactly as it arrives."
 msgstr "Unidade não reconhecida. O valor será exibido exatamente como chega."
 
 #: src/components/ExternalFeaturesDiscoveryModal.vue
+#: src/components/GraphicsInfo.vue
 #: src/components/configuration/ActionLinkConfig.vue
 #: src/views/ConfigurationVideoView.vue
 msgid "Unknown"
@@ -15571,6 +15712,10 @@ msgstr "Desconhecido"
 #, javascript-format
 msgid "Unknown action type: ${ 0 }"
 msgstr "Tipo de ação desconhecido: ${ 0 }"
+
+#: src/components/GraphicsInfo.vue
+msgid "Unknown backend"
+msgstr "Backend desconhecido"
 
 #: src/libs/monaco-manager.ts
 #, javascript-format
@@ -16199,6 +16344,10 @@ msgstr "Veículos encontrados!"
 msgid "Velocity"
 msgstr "Velocidade"
 
+#: src/components/GraphicsInfo.vue
+msgid "Vendor"
+msgstr "Fabricante"
+
 #: src/components/widgets/VideoPlayer.vue
 msgid "Verbose loading status"
 msgstr "Status de carregamento detalhado"
@@ -16685,6 +16834,18 @@ msgstr ""
 msgid "Weak radio signal, about ${ 0 } dBm"
 msgstr "Sinal de rádio fraco, cerca de ${ 0 } dBm"
 
+#: src/components/GraphicsInfo.vue
+msgid "WebGL is not available."
+msgstr "O WebGL não está disponível."
+
+#: src/components/GraphicsInfo.vue
+msgid "WebGL version"
+msgstr "Versão do WebGL"
+
+#: src/components/GraphicsInfo.vue
+msgid "WebGPU is not available."
+msgstr "O WebGPU não está disponível."
+
 #: src/views/ConfigurationGeneralView.vue
 msgid "WebSocket address"
 msgstr "Endereço do WebSocket"
@@ -16920,6 +17081,10 @@ msgstr "Naufrágio"
 #: src/components/MissionLibraryModal.vue
 msgid "Write the mission on the planner to a file"
 msgstr "Salvar a missão do planejador em um arquivo"
+
+#: src/components/GraphicsInfo.vue
+msgid "Yes"
+msgstr "Sim"
 
 #: src/components/UpdateNotification.vue
 msgid "You are running the latest version of the application."

@@ -118,6 +118,7 @@ Below is a table summarizing the current status, but in general, you can expect 
 | **Terrain Database** | Tilezen or custom tiles, with regional bathymetry under water | ✅ Also the Copernicus surface model (trees and buildings) |
 | **Updates** | Manual updates required | ✅ Auto-updates / update notifications |
 | **System Monitoring** | Memory usage only | ✅ CPU and Memory tracking |
+| **Graphics Diagnostics** | WebGL and WebGPU renderer only | ✅ Also GPU devices, drivers and Chromium's GPU feature status |
 | **Workspace Capture** | ❌ Not available | ✅ Full interface screenshots |
 | **AI Agent Access (MCP)** | ❌ Not available (a browser tab cannot accept connections) | ✅ Local agents can create variables, actions and DIY widgets, arrange widgets and mini-widgets and manage views |
 | **Adaptive Window Colors** | Chromium-based browsers only (Chrome, Edge); other browsers keep the fixed glass tint | ✅ Always available |
