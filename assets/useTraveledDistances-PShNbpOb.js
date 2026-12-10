@@ -1,0 +1,1 @@
+import{bT as i,a as c,g as s,aB as m}from"./index-7eEJdgZa.js";const f=()=>{const e=i(),a=c(),t=n=>e.areOdometersAvailable?m(n,a.displayUnitPreferences):"--",o=s(()=>t(e.totalTraveledDistanceMeters)),r=s(()=>t(e.missionTraveledDistanceMeters));return{formattedTotalDistance:o,formattedMissionDistance:r}};export{f as u};
