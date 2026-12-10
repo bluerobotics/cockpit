@@ -60,6 +60,7 @@ export function useBlueOsStorage<T>(
   const valueOnLocalStorage = settingsManager.getKeyValue(key)
   let watchUpdaterTimeout: ReturnType<typeof setTimeout> | undefined = undefined
   let firstPendingChangeEpoch: number | undefined = undefined
+  let lastPendingChangeEpoch: number | undefined = undefined
   let valueToBeUsedOnStart: T | undefined = undefined
 
   if (valueOnLocalStorage === undefined) {
@@ -89,7 +90,12 @@ export function useBlueOsStorage<T>(
       const isTheSameObject = Object.is(newValue, oldRefedValue)
       const hasTheSameSerialization = prettyFormat(newValue) === prettyFormat(oldRefedValue)
 
+      // Back at the stored value, whether reverted locally or replaced from the vehicle, so a pending write is stale.
       if (isTheSameObject || hasTheSameSerialization) {
+        clearTimeout(watchUpdaterTimeout)
+        watchUpdaterTimeout = undefined
+        firstPendingChangeEpoch = undefined
+        lastPendingChangeEpoch = undefined
         return
       }
 
@@ -105,8 +111,23 @@ export function useBlueOsStorage<T>(
       // pending for `maxWaitMs`, instead of the reset-on-every-change debounce never firing.
       const remainingMaxWait = Math.max(0, maxWaitMs - (Date.now() - firstPendingChangeEpoch))
       const writeDelay = Math.min(debounceMs, remainingMaxWait)
+      const { currentUsername, currentVehicleId } = settingsManager
+      const changeEpoch = Date.now()
+      lastPendingChangeEpoch = changeEpoch
 
       watchUpdaterTimeout = setTimeout(() => {
+        firstPendingChangeEpoch = undefined
+        lastPendingChangeEpoch = undefined
+        // Made for a user or vehicle no longer active, so the screen reloads what the active one stores.
+        if (
+          settingsManager.currentUsername !== currentUsername ||
+          settingsManager.currentVehicleId !== currentVehicleId
+        ) {
+          console.warn(`[SettingsSyncer] Dropping pending change of key ${key}, made for another user or vehicle.`)
+          refedValue.value = (settingsManager.getKeyValue(key) ?? oldRefedValue) as T
+          oldRefedValue = deserialize(JSON.stringify(refedValue.value)) as T
+          return
+        }
         const diffInValue = diff(oldRefedValue, newValue, {
           expand: false,
           contextLines: 3,
@@ -119,9 +140,8 @@ export function useBlueOsStorage<T>(
           diffToPrint = truncatedDiff
         }
         console.log(`[SettingsSyncer] Key ${key} changed on watch:\n${diffToPrint}.`)
-        settingsManager.setKeyValue(key, newValue)
+        settingsManager.setKeyValue(key, newValue, changeEpoch)
         oldRefedValue = deserialize(JSON.stringify(newValue)) as T
-        firstPendingChangeEpoch = undefined
       }, writeDelay)
     },
     { deep: true }
@@ -138,8 +158,8 @@ export function useBlueOsStorage<T>(
     if (isEqual(newValue, refedValue.value)) {
       return
     }
-    // A pending local write has not reached the store yet; applying its old value would bounce the UI back.
-    if (firstPendingChangeEpoch !== undefined && isEqual(newValue, oldRefedValue)) {
+    // The newest change wins, and a pending local edit made after the incoming value was stored is newer.
+    if (lastPendingChangeEpoch !== undefined && newSetting.epochLastChangedLocally < lastPendingChangeEpoch) {
       return
     }
 
