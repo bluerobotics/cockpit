@@ -879,6 +879,15 @@ msgstr ""
 msgid "A short verification code will be displayed."
 msgstr "Um código de verificação curto será exibido."
 
+#: src/components/DefaultUserRenameDialog.vue
+#, javascript-format
+msgid "A user named '${ 0 }' already exists."
+msgstr ""
+
+#: src/components/DefaultUserRenameDialog.vue
+msgid "A user with this name already exists."
+msgstr ""
+
 #: src/components/configuration/KeyboardMappingConfig.vue
 msgid ""
 "A variable mapped to a key is 1 while the key is held and 0 once it is "
@@ -3517,6 +3526,10 @@ msgstr ""
 "O padrão do Cockpit é zero milissegundos, mas você pode definir um valor "
 "personalizado ou deixar o campo vazio para usar o padrão do navegador."
 
+#: src/components/UserNameInputDialog.vue
+msgid "Cockpit's defaults"
+msgstr ""
+
 #: src/components/VideoPlayerStatsForNerds.vue
 #: src/views/ConfigurationVideoView.vue
 msgid "Codec"
@@ -3878,6 +3891,10 @@ msgstr "Copiar comando"
 msgid "Copy coordinates"
 msgstr "Copiar coordenadas"
 
+#: src/components/UserNameInputDialog.vue
+msgid "Copy from"
+msgstr ""
+
 #: src/components/BaseStationContextPopup.vue
 #: src/components/poi/PoiActionPopup.vue
 msgid "Copy latitude to clipboard"
@@ -4118,6 +4135,13 @@ msgstr "Não foi possível elevar os waypoints: ${ 0 }"
 #, javascript-format
 msgid "Could not re-space survey ${ 0 }. ${ 1 }"
 msgstr "Não foi possível reespaçar o levantamento ${ 0 }. ${ 1 }"
+
+#: src/composables/useNewUserSeeding.ts
+#, javascript-format
+msgid ""
+"Could not reach the vehicle to copy the settings of '${ 0 }'. Check the "
+"connection and try again."
+msgstr ""
 
 #: src/components/BaseStationGnssSetupDialog.vue
 #: src/components/recipes/ReadRecipeDialog.vue
@@ -4727,6 +4751,15 @@ msgstr "Posição padrão do mapa:"
 #: src/views/ConfigurationMissionView.vue
 msgid "Default map tile provider"
 msgstr "Provedor de tiles padrão do mapa"
+
+#: src/libs/username.ts
+msgid "Default user"
+msgstr ""
+
+#: src/components/DefaultUserRenameDialog.vue
+#, javascript-format
+msgid "Default user renamed to '${ 0 }'."
+msgstr ""
 
 #: src/components/vehicle-defaults/VehicleDefaultsAutoImportModal.vue
 msgid "Default views"
@@ -8318,6 +8351,7 @@ msgstr ""
 msgid "Lat.:"
 msgstr "Lat.:"
 
+#: src/components/DefaultUserRenameDialog.vue
 #: src/components/UpdateNotification.vue
 msgid "Later"
 msgstr "Mais tarde"
@@ -10011,6 +10045,13 @@ msgstr "Nenhuma porta serial encontrada"
 #: src/components/configuration/CockpitSettingsManager.vue
 msgid "No settings available for current selection."
 msgstr "Nenhuma configuração disponível para a seleção atual."
+
+#: src/composables/useNewUserSeeding.ts
+#, javascript-format
+msgid ""
+"No settings of '${ 0 }' were found to copy. Pick another user or start from "
+"Cockpit's defaults."
+msgstr ""
 
 #: src/components/mini-widgets/SnapshotTool.vue
 msgid ""
@@ -11947,9 +11988,17 @@ msgstr "Remover veículo"
 msgid "Removed \"${ 0 }\" from the library."
 msgstr "\"${ 0 }\" removido da biblioteca."
 
+#: src/components/DefaultUserRenameDialog.vue
+msgid "Rename"
+msgstr ""
+
 #: src/components/mini-widgets/MissionIdentifier.vue
 msgid "Rename current mission"
 msgstr "Renomear missão atual"
+
+#: src/components/DefaultUserRenameDialog.vue
+msgid "Rename the default user"
+msgstr ""
 
 #: src/components/map/MapOverlaysDialog.vue
 msgid "Render mode"
@@ -15919,6 +15968,11 @@ msgstr "Usuário"
 
 #: src/components/UserNameInputDialog.vue
 #, javascript-format
+msgid "User '${ 0 }' already exists, so it was selected with its own settings."
+msgstr ""
+
+#: src/components/UserNameInputDialog.vue
+#, javascript-format
 msgid "User '${ 0 }' deleted"
 msgstr "Usuário '${ 0 }' excluído"
 
@@ -15939,11 +15993,12 @@ msgstr ""
 msgid "User settings"
 msgstr "Configurações do usuário"
 
+#: src/components/DefaultUserRenameDialog.vue
 #: src/components/UserNameInputDialog.vue
 msgid "Username"
 msgstr "Nome de usuário"
 
-#: src/components/UserNameInputDialog.vue
+#: src/libs/username.ts
 msgid ""
 "Username can only contain letters, numbers, and the following characters: _ "
 "- ."
@@ -15951,23 +16006,23 @@ msgstr ""
 "O nome de usuário só pode conter letras, números e os seguintes caracteres: "
 "_ - ."
 
-#: src/components/UserNameInputDialog.vue
+#: src/libs/username.ts
 msgid "Username cannot contain \"cockpit\" as it is reserved for internal use."
 msgstr ""
 "O nome de usuário não pode conter \"cockpit\", pois é reservado para uso "
 "interno."
 
-#: src/components/UserNameInputDialog.vue
+#: src/libs/username.ts
 msgid "Username cannot contain \"fallback\" as it is reserved for internal use."
 msgstr ""
 "O nome de usuário não pode conter \"fallback\", pois é reservado para uso "
 "interno."
 
-#: src/components/UserNameInputDialog.vue
+#: src/libs/username.ts
 msgid "Username cannot contain spaces."
 msgstr "O nome de usuário não pode conter espaços."
 
-#: src/components/UserNameInputDialog.vue
+#: src/libs/username.ts
 msgid "Username must be at least 3 characters long."
 msgstr "O nome de usuário deve ter pelo menos 3 caracteres."
 
@@ -15979,11 +16034,11 @@ msgstr ""
 "O nome de usuário deve ter pelo menos 3 caracteres. Nenhum nome de usuário "
 "foi definido. Sincronização automática desativada."
 
-#: src/components/UserNameInputDialog.vue
+#: src/libs/username.ts
 msgid "Username must be at most 16 characters long."
 msgstr "O nome de usuário deve ter no máximo 16 caracteres."
 
-#: src/components/UserNameInputDialog.vue
+#: src/libs/username.ts
 msgid "Username must be lowercase."
 msgstr "O nome de usuário deve estar em letras minúsculas."
 
@@ -17005,6 +17060,18 @@ msgstr ""
 "Você está executando a versão x64 do Cockpit em um Mac com Apple Silicon "
 "(série M), o que causa desempenho gravemente degradado, incluindo:"
 
+#: src/components/DefaultUserRenameDialog.vue
+msgid ""
+"You are using Cockpit's default user. Give it a name to keep your settings "
+"easy to manage under your own user."
+msgstr ""
+
+#: src/components/DefaultUserRenameDialog.vue
+msgid ""
+"You are using Cockpit's default user. Rename it to keep your settings easy "
+"to manage under your own user."
+msgstr ""
+
 #: src/views/ConfigurationVideoView.vue
 msgid ""
 "You can always manually clean up backup chunks later using the "
@@ -17144,10 +17211,6 @@ msgstr ""
 #, javascript-format
 msgid "Your current mapping is missing ${ 0 } default axis function(s)."
 msgstr "Seu mapeamento atual não tem ${ 0 } função(ões) de eixo padrão."
-
-#: src/components/UserNameInputDialog.vue
-msgid "Your identification username."
-msgstr "Seu nome de usuário de identificação."
 
 #: src/components/vehicle-defaults/VehicleDefaultsJoystickMappingContent.vue
 #, javascript-format
@@ -18180,3 +18243,6 @@ msgstr ""
 
 #~ msgid "Joystick configuration"
 #~ msgstr "Configuração do joystick"
+
+#~ msgid "Your identification username."
+#~ msgstr "Seu nome de usuário de identificação."

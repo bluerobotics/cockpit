@@ -50,6 +50,8 @@ export const isBlueOsSettingsSyncEnabled = (): boolean => localStorage.getItem(b
 // No `undefined`: a cleared setting is spelled `null`, so writing one with no value at all is a type error.
 export type SettingValue = string | number | boolean | object | null
 
+export type SeedUserOutcome = 'seeded' | 'exists' | 'no-source' | 'vehicle-unreachable'
+
 /**
  * Error thrown when the vehicle ID does not match the expected ID
  */
@@ -210,6 +212,7 @@ export class SettingsManager {
   public currentUsername: string = fallbackUsername
   public currentVehicleId: string = fallbackVehicleId
   private listeners: SettingsListeners = {}
+  private defaultValues: Record<string, SettingValue> = {}
   private keyValueUpdateTimeouts: Record<string, ReturnType<typeof setTimeout>> = {}
   private pendingKeyValues: Record<
     string,
@@ -361,6 +364,63 @@ export class SettingsManager {
     }
     this.listeners[key].push({ id: listenerId, callback })
     return listenerId
+  }
+
+  /**
+   * Records the default value of a setting, used when a new user starts from the defaults
+   * @param {string} key - The key of the setting
+   * @param {SettingValue} value - The default value of the setting
+   */
+  public registerDefaultValue = (key: string, value: SettingValue): void => {
+    // Snapshot it, since the caller keeps mutating the same object as its live value.
+    this.defaultValues[key] = deserialize(JSON.stringify(value))
+  }
+
+  /**
+   * Gives a new user settings, so switching to it applies them. Defaults are written for the current vehicle, while a
+   * copy takes every vehicle's settings the source user has on this computer, plus the current vehicle's own copy
+   * @param {string} username - The new user
+   * @param {string | null} sourceUser - The user whose settings are copied, or null to start from the defaults
+   * @returns {Promise<SeedUserOutcome>} 'exists' when the user already has settings here or on the vehicle, and
+   * 'no-source' when the source user has none to copy, or 'vehicle-unreachable' when the vehicle that would have them
+   * cannot be read; nothing is written in those cases. When the vehicle cannot be read, only this computer's settings
+   * are used
+   */
+  public seedNewUserSettings = async (username: string, sourceUser: string | null): Promise<SeedUserOutcome> => {
+    // ponytail: with no vehicle connected, or one whose settings can't be read, users stored only on a vehicle are
+    // invisible here, so seeding can still land on one of them and merge into it on the next connection.
+    let isVehicleUnreadable = false
+    // A single attempt, since a failed read falls back to local settings and the dialog waiting on it is locked meanwhile.
+    const vehicleSettings = await this.getValidSettingsFromVehicle(this.currentVehicleAddress, 1).catch((error) => {
+      isVehicleUnreadable = true
+      console.warn('[SettingsManager]', `Seeding '${username}' from this computer's settings only. ${error}`)
+      return {} as VehicleSettings
+    })
+    if (this.getLocalSettings()[username] || vehicleSettings[username]) return 'exists'
+
+    const packages: Record<string, SettingsPackage> = {}
+    if (sourceUser === null) {
+      packages[this.currentVehicleId] = {}
+      Object.entries(this.defaultValues).forEach(([key, value]) => {
+        packages[this.currentVehicleId][key] = { epochLastChangedLocally: 0, value: deserialize(JSON.stringify(value)) }
+      })
+    } else {
+      Object.assign(packages, this.getLocalSettings()[sourceUser])
+      if (Object.keys(packages[this.currentVehicleId] ?? {}).length === 0 && vehicleSettings[sourceUser]) {
+        packages[this.currentVehicleId] = vehicleSettings[sourceUser]
+      }
+      Object.keys(packages).forEach((vehicleId) => {
+        if (Object.keys(packages[vehicleId]).length === 0) delete packages[vehicleId]
+      })
+      if (Object.keys(packages).length === 0) return isVehicleUnreadable ? 'vehicle-unreachable' : 'no-source'
+    }
+
+    console.log('[SettingsManager]', `Seeding settings of new user '${username}' from '${sourceUser ?? 'defaults'}'.`)
+    Object.entries(packages).forEach(([vehicleId, settings]) => {
+      const seededSettings = this.getSettingsWithEpochZeroed(deserialize(JSON.stringify(settings)))
+      this.setLocalSettingsForUserAndVehicle(username, vehicleId, seededSettings)
+    })
+    return 'seeded'
   }
 
   /**
@@ -602,9 +662,10 @@ export class SettingsManager {
   /**
    * Retrieves settings from the vehicle
    * @param {string} vehicleAddress - The address of the vehicle to retrieve settings from
+   * @param {number} attempts - How many times to try the read before giving up
    * @returns {Promise<VehicleSettings>} The settings from the vehicle. If no settings are found, an empty object is returned.
    */
-  private getValidSettingsFromVehicle = async (vehicleAddress: string): Promise<VehicleSettings> => {
+  private getValidSettingsFromVehicle = async (vehicleAddress: string, attempts = 5): Promise<VehicleSettings> => {
     // Before any vehicle has connected there is no address to read from, which for our purposes is the
     // same as a vehicle with no settings stored on it.
     if (this.isNullValue(vehicleAddress)) {
@@ -614,7 +675,7 @@ export class SettingsManager {
     // eslint-disable-next-line vue/max-len, prettier/prettier, max-len
     const getSettingsFn = (): Promise<VehicleSettings | undefined> => this.vehicle.getKeyData(vehicleAddress, vehicleNewStyleSettingsKey)
     try {
-      const maybeSettings = await this.tryOnVehicle(getSettingsFn, 5, 300)
+      const maybeSettings = await this.tryOnVehicle(getSettingsFn, attempts, 300)
       if (maybeSettings !== undefined) {
         return maybeSettings
       } else {
@@ -1337,6 +1398,9 @@ export class SettingsManager {
       this.currentUsername = username
     }
 
+    // Update last connected user to the current one
+    this.saveLastConnectedUser(this.currentUsername)
+
     let toBeUsedUser: string | undefined | undefined = undefined
     let toBeUsedVehicle: string | undefined | undefined = undefined
 
@@ -1393,9 +1457,6 @@ export class SettingsManager {
 
     // Set the local settings to the best settings between local and vehicle for the current user and vehicle
     this.setLocalSettingsForUserAndVehicle(this.currentUsername, this.currentVehicleId, bestSettingsForCurrentUserAndVehicle)
-
-    // Update last connected user to the current one
-    this.saveLastConnectedUser(this.currentUsername)
 
     // Apply side effect of setting local settings
     this.notifyAllListenersAboutSettingsChange()
