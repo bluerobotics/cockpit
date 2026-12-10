@@ -3866,6 +3866,15 @@ msgstr "Copernicus"
 msgid "Copernicus surface model"
 msgstr "Modelo de superfície Copernicus"
 
+#: src/components/configuration/CockpitSettingsManager.vue
+#, javascript-format
+msgid "Copied '${ 0 }' to the other vehicles."
+msgstr ""
+
+#: src/components/configuration/CockpitSettingsManager.vue
+msgid "Copy"
+msgstr ""
+
 #: src/views/ToolsDataLakeView.vue
 msgid "Copy ID"
 msgstr "Copiar ID"
@@ -3887,6 +3896,10 @@ msgstr "Copiar latitude para a área de transferência"
 #: src/components/poi/PoiActionPopup.vue
 msgid "Copy longitude to clipboard"
 msgstr "Copiar longitude para a área de transferência"
+
+#: src/components/configuration/CockpitSettingsManager.vue
+msgid "Copy to the other vehicles"
+msgstr ""
 
 #: src/components/ConsoleViewer.vue
 msgid "Copy visible logs"
@@ -8826,6 +8839,14 @@ msgstr "Sobreposições do mapa"
 msgid "Map overlays (GeoTIFF)"
 msgstr "Sobreposições do mapa (GeoTIFF)"
 
+#: src/App.vue
+msgid ""
+"Map overlays, saved missions, points of interest, DIY widgets and some "
+"preferences (units, alerts, interface look) now follow you across all your "
+"vehicles. Lists that differed between your vehicles were combined, and for "
+"preferences the most recently changed value is now used everywhere."
+msgstr ""
+
 #: src/components/widgets/MiniMap.vue
 msgid "Map provider"
 msgstr "Provedor de mapa"
@@ -10237,6 +10258,13 @@ msgstr "Nada medido a menos de ${ 0 } m da missão"
 #: src/views/MissionPlanningView.vue
 msgid "Nothing to undo."
 msgstr "Nada para desfazer."
+
+#: src/components/configuration/CockpitSettingsManager.vue
+#, javascript-format
+msgid ""
+"Nothing was copied for '${ 0 }', because the values it would replace could "
+"not be backed up."
+msgstr ""
 
 #: src/components/DataLakeVariableDialog.vue
 #: src/components/TransformingFunctionDialog.vue
@@ -11980,6 +12008,13 @@ msgstr "Repetidamente"
 msgid "Replace"
 msgstr "Substituir"
 
+#: src/components/configuration/CockpitSettingsManager.vue
+#, javascript-format
+msgid ""
+"Replace '${ 0 }' on every other vehicle of user '${ 1 }' with the value "
+"from the selected vehicle?"
+msgstr ""
+
 #: src/components/vehicle-defaults/VehicleDefaultsReplaceConfirmationDialog.vue
 msgid "Replace existing configuration?"
 msgstr "Substituir a configuração existente?"
@@ -12903,6 +12938,10 @@ msgstr "Compartilhar especificações detalhadas do hardware"
 msgid "Shared Data"
 msgstr "Dados compartilhados"
 
+#: src/components/configuration/CockpitSettingsManager.vue
+msgid "Shared across vehicles"
+msgstr ""
+
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid "Shift every height by"
 msgstr "Deslocar todas as alturas em"
@@ -13533,6 +13572,7 @@ msgstr ""
 
 #: src/components/VehicleDiscoveryDialog.vue
 #: src/components/development/MAVLinkMessagesDumper.vue
+#: src/composables/map/useCustomTileProviderVehicleSync.ts
 msgid "Stop"
 msgstr "Parar"
 
@@ -14165,19 +14205,19 @@ msgstr ""
 
 #: src/components/map/CustomTileProvidersManager.vue
 msgid ""
+"The copies stored on your vehicles are deleted the next time each of them "
+"connects to this computer."
+msgstr ""
+"As cópias armazenadas nos seus veículos são excluídas na próxima vez que "
+"cada um deles se conectar a este computador."
+
+#: src/components/map/CustomTileProvidersManager.vue
+msgid ""
 "The copy stored on the vehicle is kept, since BlueOS settings sync is off "
 "on this computer."
 msgstr ""
 "A cópia armazenada no veículo é mantida, pois a sincronização de "
 "configurações do BlueOS está desativada neste computador."
-
-#: src/components/map/CustomTileProvidersManager.vue
-msgid ""
-"The copy stored on the vehicle is kept, since no vehicle is connected to "
-"delete it from."
-msgstr ""
-"A cópia armazenada no veículo é mantida, pois nenhum veículo está conectado "
-"para excluí-la."
 
 #: src/stores/terrain.ts
 msgid "The custom tile address needs http(s) and the {z}, {x} and {y} placeholders."
@@ -14387,6 +14427,12 @@ msgstr ""
 #: src/libs/audio-recording.ts
 msgid "The recording has no audio data."
 msgstr "A gravação não tem dados de áudio."
+
+#: src/composables/map/useCustomTileProviderVehicleSync.ts
+msgid ""
+"The remaining map archives will be uploaded the next time the vehicle "
+"connects."
+msgstr ""
 
 #: src/components/terrain/TerrainSightPanel.vue
 #, javascript-format
@@ -14751,6 +14797,11 @@ msgstr ""
 "Não há espaço suficiente no veículo para armazenar esta cerca: ela tem ${ 0 "
 "} pontos, e o veículo tem espaço para cerca de ${ 1 }."
 
+#: src/components/configuration/CockpitSettingsManager.vue
+#, javascript-format
+msgid "There was no value to copy for '${ 0 }'."
+msgstr ""
+
 #: src/components/WidgetBar.vue
 msgid ""
 "There's no available space for all widgets, so some elements are cut off. "
@@ -14855,10 +14906,14 @@ msgstr ""
 "cada joystick."
 
 #: src/components/map/CustomTileProvidersManager.vue
-msgid "This also deletes the archive stored on the vehicle, which cannot be undone."
+msgid ""
+"This also deletes the archive stored on this vehicle, and on your other "
+"vehicles the next time each of them connects to this computer, which cannot "
+"be undone."
 msgstr ""
-"Isto também exclui o arquivo armazenado no veículo, o que não pode ser "
-"desfeito."
+"Isto também exclui o arquivo armazenado neste veículo e, nos seus outros "
+"veículos, na próxima vez que cada um deles se conectar a este computador, o "
+"que não pode ser desfeito."
 
 #: src/components/widgets/VideoPlayer.vue
 msgid ""
@@ -15809,6 +15864,12 @@ msgstr "Enviar ao veículo"
 msgid "Upload to vehicle anyway"
 msgstr "Enviar ao veículo mesmo assim"
 
+#: src/composables/map/useCustomTileProviderVehicleSync.ts
+#, javascript-format
+msgid "Uploading ${ 0 } map archive (${ 1 }) to the vehicle."
+msgid_plural "Uploading ${ 0 } map archives (${ 1 }) to the vehicle."
+msgstr[0] ""
+
 #: src/composables/mission-planning/useMissionPreflightChecks.ts
 msgid ""
 "Uploading anyway may trigger the fence action the autopilot is configured "
@@ -16261,6 +16322,10 @@ msgstr "Informações sobre a verificação de waypoints no veículo"
 #: src/components/VehicleDiscoveryDialog.vue
 msgid "Vehicles found!"
 msgstr "Veículos encontrados!"
+
+#: src/components/configuration/CockpitSettingsManager.vue
+msgid "Vehicles that are not connected receive it the next time they connect."
+msgstr ""
 
 #: src/components/mini-widgets/EkfStateIndicator.vue
 msgid "Velocity"
@@ -18180,3 +18245,15 @@ msgstr ""
 
 #~ msgid "Joystick configuration"
 #~ msgstr "Configuração do joystick"
+
+#~ msgid ""
+#~ "The copy stored on the vehicle is kept, since no vehicle is connected to "
+#~ "delete it from."
+#~ msgstr ""
+#~ "A cópia armazenada no veículo é mantida, pois nenhum veículo está conectado "
+#~ "para excluí-la."
+
+#~ msgid "This also deletes the archive stored on the vehicle, which cannot be undone."
+#~ msgstr ""
+#~ "Isto também exclui o arquivo armazenado no veículo, o que não pode ser "
+#~ "desfeito."
