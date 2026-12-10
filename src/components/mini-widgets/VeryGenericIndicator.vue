@@ -305,7 +305,6 @@
 
 <script setup lang="ts">
 import { useElementSize, watchThrottled } from '@vueuse/core'
-import Fuse from 'fuse.js'
 import { t } from 'ttag'
 import { computed, onBeforeMount, onBeforeUnmount, onMounted, ref, toRefs, watch } from 'vue'
 
@@ -577,8 +576,6 @@ onBeforeUnmount(() => {
   }
 })
 
-const fuseOptions = { includeScore: true, ignoreLocation: true, threshold: 0.3 }
-
 let iconsNames: string[] = []
 
 // Search for icon using fuzzy-finder
@@ -598,9 +595,8 @@ const iconsToShow = ref<string[]>([])
 watchThrottled(
   iconSearchString,
   () => {
-    const iconFuse = new Fuse(iconsNames, fuseOptions)
-    const filteredIconsResult = iconFuse.search(iconSearchString.value)
-    iconsToShow.value = filteredIconsResult.map((r) => r.item)
+    const query = iconSearchString.value.toLowerCase()
+    iconsToShow.value = iconsNames.filter((name) => name.includes(query))
   },
   { throttle: 1000 }
 )
