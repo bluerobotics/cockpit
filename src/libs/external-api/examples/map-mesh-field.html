@@ -1,0 +1,141 @@
+<!--
+This is an example page to animate a synthetic water temperature field on Cockpit's maps as an rgba8 map mesh, in a widget
+to test, run "yarn build:lib" and "python -m http.server" in the cockpit root directory and create an iframe widget with the url
+http://localhost:8000/src/libs/external-api/examples/map-mesh-field.html
+The field is drawn on a canvas twice a second and rewrites the mesh's only quad, turned 30° from north
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>Map mesh field example</h1>
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+    <button id="remove">Remove</button>
+    <label>Opacity <input type="range" id="opacity" min="0" max="1" step="0.05" value="0.8"></label>
+    <div id="statusDisplay"></div>
+
+    <script src="/dist/lib/cockpit-external-api.browser.js"></script>
+    <script>
+        const statusDisplay = document.getElementById('statusDisplay');
+        const opacity = document.getElementById('opacity');
+        const meshId = 'example-map-mesh-field';
+        const size = 128;
+        const texels = { format: 'rgba8', width: size, height: size };
+        const fieldCenter = { lat: -27.5935, lon: -48.5565 };
+        const canvas = Object.assign(document.createElement('canvas'), { width: size, height: size });
+        const context = canvas.getContext('2d', { willReadFrequently: true });
+        // Gray level to color, 3 bytes each: cold blue through cyan and yellow to warm red.
+        const stops = [[30, 60, 200], [0, 200, 220], [250, 230, 60], [220, 40, 30]];
+        const colormap = new Uint8Array(256 * 3);
+        for (let gray = 0; gray < 256; gray++) {
+          const s = Math.min(2.999, 3 * gray / 255);
+          const from = stops[Math.floor(s)];
+          const to = stops[Math.floor(s) + 1];
+          for (let c = 0; c < 3; c++) colormap[gray * 3 + c] = from[c] + (to[c] - from[c]) * (s % 1);
+        }
+        let timer = undefined;
+        let meshSet = false;
+        let drawn = '';
+
+        // The same capacity and texels every time, so setting it again for a new opacity keeps the quad.
+        function mesh() {
+          return { id: meshId, name: 'Example field', capacity: 1, texels, filter: 'linear', opacity: Number(opacity.value) };
+        }
+
+        function drawField(seconds) {
+          // Warmer water to the east, with three warm patches drifting around.
+          const gradient = context.createLinearGradient(0, 0, size, 0);
+          gradient.addColorStop(0, '#202020');
+          gradient.addColorStop(1, '#909090');
+          context.globalCompositeOperation = 'source-over';
+          context.fillStyle = gradient;
+          context.fillRect(0, 0, size, size);
+          context.globalCompositeOperation = 'lighter';
+          for (let i = 0; i < 3; i++) {
+            const x = size * (0.5 + 0.35 * Math.sin(0.5 * seconds + 2.1 * i));
+            const y = size * (0.5 + 0.35 * Math.cos(0.4 * seconds + 1.7 * i));
+            const patch = context.createRadialGradient(x, y, 0, x, y, size / 4);
+            patch.addColorStop(0, 'rgba(255, 255, 255, 0.5)');
+            patch.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            context.fillStyle = patch;
+            context.fillRect(0, 0, size, size);
+          }
+          // A canvas stores premultiplied colors, so a transparent pixel would read back black. The field is drawn
+          // opaque, and its alpha set in the texels read back.
+          const data = context.getImageData(0, 0, size, size).data;
+          for (let i = 0; i < size * size; i++) {
+            const [x, y, gray] = [i % size, Math.floor(i / size), data[i * 4]];
+            data.set(colormap.subarray(gray * 3, gray * 3 + 3), i * 4);
+            // Fades out over the 10 texels nearest the edge. These keep their own field colors, since 'linear' blends a
+            // transparent texel's color into its neighbors' edge, which black would fringe dark.
+            data[i * 4 + 3] = 255 * Math.min(1, Math.min(x, y, size - 1 - x, size - 1 - y) / 10);
+          }
+          return data;
+        }
+
+        function sendFrame() {
+          // Rewrites slot 0 without waiting for an answer. Both arrays are transferred, so every frame builds new ones.
+          CockpitAPI.setMapMeshQuads(meshId, {
+            first: 0,
+            corners: CockpitAPI.quadAround({ ...fieldCenter, widthMeters: 120, heightMeters: 120, headingDegrees: 30 }),
+            texels: drawField(performance.now() / 1000),
+          });
+        }
+
+        function showError(error) {
+          const code = error instanceof CockpitAPI.MapMeshCommandError && error.result.code ? ' (' + error.result.code + ')' : '';
+          statusDisplay.innerText = 'Failed: ' + error.message + code;
+        }
+
+        document.getElementById('start').onclick = async function() {
+          try {
+            const { meshes } = await CockpitAPI.getMapCapabilities();
+            if (meshes.version !== 1) throw new Error('This page targets map mesh commands version 1, not ' + meshes.version);
+            await CockpitAPI.setMapMesh(mesh());
+            meshSet = true;
+            drawn = meshes.drawn ? 'drawn: true' : 'drawn: false, warning: Cockpit has no WebGL2 here and shows nothing';
+            clearInterval(timer);
+            sendFrame();
+            timer = setInterval(sendFrame, 500);
+            statusDisplay.innerText = 'Animating, ' + drawn;
+          } catch (error) {
+            showError(error);
+          }
+        };
+        document.getElementById('stop').onclick = function() {
+          clearInterval(timer);
+          timer = undefined;
+          statusDisplay.innerText = 'Stopped';
+        };
+        opacity.onchange = async function() {
+          // Before the mesh is set, Start picks the opacity up.
+          if (!meshSet) return;
+          try {
+            await CockpitAPI.setMapMesh(mesh());
+            statusDisplay.innerText = 'Opacity ' + opacity.value + ', ' + drawn;
+          } catch (error) {
+            showError(error);
+          }
+        };
+        document.getElementById('remove').onclick = async function() {
+          clearInterval(timer);
+          try {
+            await CockpitAPI.removeMapMesh(meshId);
+            meshSet = false;
+            statusDisplay.innerText = 'Mesh removed';
+          } catch (error) {
+            showError(error);
+          }
+        };
+    </script>
+</body>
+</html>
