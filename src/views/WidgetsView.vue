@@ -45,6 +45,13 @@
         </WidgetHugger>
       </template>
     </div>
+    <div
+      v-if="store.isShowingPreviewViewsGroup"
+      class="absolute left-1/2 -translate-x-1/2 z-[3] px-4 py-1.5 rounded-full text-sm pointer-events-none"
+      :style="[interfaceStore.globalGlassMenuStyles, { top: `${store.currentTopBarHeightPixelsScaled + 8}px` }]"
+    >
+      {{ t`Example layout. Your vehicle's layout loads when it connects.` }}
+    </div>
   </div>
 </template>
 
@@ -53,6 +60,7 @@ import { type AsyncComponentLoader, computed, defineAsyncComponent, provide } fr
 
 import { flightHiddenKey } from '@/composables/interactionDialog'
 import { useActiveMenuRoute } from '@/composables/menuRouting'
+import { useAppInterfaceStore } from '@/stores/appInterface'
 import { useWidgetManagerStore } from '@/stores/widgetManager'
 import { WidgetType } from '@/types/widgets'
 
@@ -60,6 +68,7 @@ import SnappingGrid from '../components/SnappingGrid.vue'
 import WidgetHugger from '../components/WidgetHugger.vue'
 
 const store = useWidgetManagerStore()
+const interfaceStore = useAppInterfaceStore()
 const { isFlightVisible } = useActiveMenuRoute()
 // Only this tree is hidden with Flight; the top and bottom bars sit outside and must keep their dialogs.
 provide(
