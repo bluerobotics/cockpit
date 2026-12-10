@@ -7792,6 +7792,11 @@ got@^11.8.5:
     p-cancelable "^2.0.0"
     responselike "^2.0.0"
 
+gpu-icons-search@^0.2.0:
+  version "0.2.0"
+  resolved "https://registry.yarnpkg.com/gpu-icons-search/-/gpu-icons-search-0.2.0.tgz#3a517735198cbf7a56124738a4483a35a7d106c4"
+  integrity sha512-VVcsEc26bphqpAhDgMEXpBHeaXbTMwKm46S0rIfpaxTyDXSL5G/RfndYywrHWJUd9421+id5yM5bfr6VHuRmTA==
+
 graceful-fs@^4.1.6, graceful-fs@^4.2.0, graceful-fs@^4.2.11, graceful-fs@^4.2.2, graceful-fs@^4.2.4, graceful-fs@^4.2.6:
   version "4.2.11"
   resolved "https://registry.yarnpkg.com/graceful-fs/-/graceful-fs-4.2.11.tgz#4183e4e8bf08bb6e05bbb2f7d2e0c8f712ca40e3"

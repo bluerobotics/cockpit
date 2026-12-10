@@ -47,6 +47,7 @@ application's resources.
 | `serialport`, `@serialport/bindings-cpp` | 13.x, 13.0.0 | MIT | Standalone | [serialport/node-serialport](https://github.com/serialport/node-serialport) |
 | Font Awesome Free icons | 6.7.2 | CC-BY-4.0 (icon artwork) AND MIT (code) | Standalone, Lite | [FortAwesome/Font-Awesome](https://github.com/FortAwesome/Font-Awesome) |
 | Material Design Icons webfont | 7.4.47 | Apache-2.0 (icons, fonts) AND MIT (code) | Standalone, Lite | [Templarian/MaterialDesign-Webfont](https://github.com/Templarian/MaterialDesign-Webfont) |
+| gpu-icons-search (word-suggestion model for the icon search, weights included) | 0.2.0 | MIT | Standalone, Lite | [antfu/gpu-icons-search](https://github.com/antfu/gpu-icons-search) |
 | Leaflet | 1.9.3 | BSD-2-Clause | Standalone, Lite | [Leaflet/Leaflet](https://github.com/Leaflet/Leaflet) |
 | leaflet-edgebuffer | 1.0.7 | MIT | Standalone, Lite | [TolonUK/Leaflet.EdgeBuffer](https://github.com/TolonUK/Leaflet.EdgeBuffer) |
 | MarchingSquaresJS (via `@turf/turf`) | 1.3.3 | AGPL-3.0, with an additional permission for unmodified versions | Neither build; tree-shaken out of the bundle | [RaumZeit/MarchingSquares.js](https://github.com/RaumZeit/MarchingSquares.js) |
@@ -312,6 +313,9 @@ Apache-2.0 for the icons and the fonts, and MIT for everything else.
 - License: Apache-2.0 (icons and fonts) AND MIT (code)
 - Source: <https://github.com/Templarian/MaterialDesign-Webfont>, artwork from
   <https://pictogrammers.com/>
+
+`src/assets/mdi-icon-aliases.json` holds the icon aliases (alternative names) from the `meta.json` of
+`@mdi/svg` 7.4.47 (Apache-2.0), used by the icon search.
 
 ### Roboto
 

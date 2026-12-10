@@ -84,6 +84,10 @@ const baseConfig = {
       '@': path.resolve(__dirname, 'src'),
     },
   },
+  optimizeDeps: {
+    // Pre-bundling moves the package away from the model.bin it fetches relative to itself
+    exclude: ['gpu-icons-search'],
+  },
   test: {
     globals: true,
     environment: 'jsdom',
