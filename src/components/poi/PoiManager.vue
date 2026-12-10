@@ -130,6 +130,7 @@
           <div v-if="isIconPickerOpen" class="icon-picker-container">
             <v-text-field
               v-model="iconSearchQuery"
+              :loading="isSearchingIcons"
               :label="t`Search icons`"
               variant="outlined"
               density="compact"
@@ -139,7 +140,7 @@
               @update:model-value="searchIcons"
             ></v-text-field>
 
-            <div class="icon-grid">
+            <div class="icon-grid" :class="{ 'opacity-50 pointer-events-none': isSearchingIcons }">
               <div
                 v-for="icon in filteredIcons"
                 :key="icon.value"
@@ -164,6 +165,7 @@
 </template>
 
 <script setup lang="ts">
+import { useDebounceFn } from '@vueuse/core'
 import { t } from 'ttag'
 import { computed, defineExpose, ref, watch } from 'vue'
 
@@ -172,6 +174,7 @@ import InteractionDialog from '@/components/InteractionDialog.vue'
 import { useInteractionDialog } from '@/composables/interactionDialog'
 import { generatePointOfInterestId, usePointsOfInterest } from '@/composables/usePointsOfInterest'
 import { type DataLakeVariable } from '@/libs/actions/data-lake'
+import { findIcons } from '@/libs/icon-prediction'
 import { machinizeString } from '@/libs/utils'
 import type { PoiCoordinateSource, PointOfInterest, PointOfInterestCoordinates } from '@/types/mission'
 
@@ -273,6 +276,7 @@ const availableIcons = ref([
 ])
 
 const filteredIcons = ref(availableIcons.value)
+const isSearchingIcons = ref(false)
 
 // Function to generate a random color
 const getRandomColor = (): string => {
@@ -317,16 +321,28 @@ const getRandomIcon = (): string => {
   return availableIcons.value[randomIndex].value
 }
 
+const rankIcons = useDebounceFn(async (rawQuery: string): Promise<void> => {
+  const ranked = await findIcons(
+    rawQuery,
+    availableIcons.value,
+    (icon) => icon.value,
+    (icon) => icon.name
+  )
+  if (rawQuery !== iconSearchQuery.value) return
+  filteredIcons.value = ranked
+  isSearchingIcons.value = false
+}, 300)
+
 const searchIcons = (): void => {
-  if (!iconSearchQuery.value.trim()) {
+  const rawQuery = iconSearchQuery.value
+  if (!rawQuery.trim()) {
     filteredIcons.value = availableIcons.value
+    isSearchingIcons.value = false
     return
   }
 
-  const query = iconSearchQuery.value.toLowerCase()
-  filteredIcons.value = availableIcons.value.filter(
-    (icon) => icon.name.toLowerCase().includes(query) || icon.value.toLowerCase().includes(query)
-  )
+  isSearchingIcons.value = true
+  rankIcons(rawQuery)
 }
 
 // A coordinate field holding a plain number is stored as a number; anything else is kept as a
@@ -413,6 +429,7 @@ const openDialog = (coordinates?: PointOfInterestCoordinates | null, poiToEdit?:
   isColorPickerOpen.value = false
   iconSearchQuery.value = ''
   filteredIcons.value = availableIcons.value
+  isSearchingIcons.value = false
   isManualIdEnabled.value = false
   newPoiId.value = ''
 
