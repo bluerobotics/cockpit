@@ -1220,6 +1220,8 @@ export const useMainVehicleStore = defineStore('main-vehicle', () => {
   // would act on the default and rewrite the buttons of a user who turned it off. A failed sync still opens the gate.
   const vehicleSettingsSynced = ref(false)
   window.addEventListener('vehicle-online', () => (vehicleSettingsSynced.value = false))
+  // A link coming back reports its first heartbeat before vehicle-online fires, so the flag drops when the link does.
+  window.addEventListener('vehicle-offline', () => (vehicleSettingsSynced.value = false))
   window.addEventListener('vehicle-sync-complete', () => (vehicleSettingsSynced.value = true))
   watch(
     () => controllerStore.autoAssignVehicleButtonFunctions && vehicleSettingsSynced.value,
@@ -1380,6 +1382,7 @@ export const useMainVehicleStore = defineStore('main-vehicle', () => {
     lastHeartbeat,
     firmwareType,
     vehicleType,
+    vehicleSettingsSynced,
     lastConnectedVehicleType,
     altitude,
     attitude,

@@ -6424,6 +6424,10 @@ msgstr "地面低于起点 ${ 0 }"
 msgid "Ground Rover"
 msgstr "地面漫游车"
 
+#: src/migration/default-profile-importer.ts
+msgid "Ground rover"
+msgstr "地面漫游车"
+
 #: src/libs/terrain/sources.ts
 msgid ""
 "Ground with trees and buildings, 30 m per sample worldwide; the sea reads "
@@ -10184,6 +10188,10 @@ msgstr "将此设备放置在地图上"
 msgid "Plan a mission and use “Save current mission” to add it to your library."
 msgstr "规划一个任务并使用“保存当前任务”将其添加到您的库中。"
 
+#: src/migration/default-profile-importer.ts
+msgid "Plane"
+msgstr ""
+
 #: src/components/sources/GnssDeviceDialog.vue
 msgid "Planned ID:"
 msgstr "规划 ID："
@@ -12821,6 +12829,11 @@ msgstr "切换到飞行模式"
 msgid "Switch to Mission Planning mode"
 msgstr "切换到任务规划模式"
 
+#: src/composables/vehicleDefaults/vehicleDefaultsAutoImport.ts
+#, javascript-format
+msgid "Switched to the joystick mapping for ${ 0 }."
+msgstr ""
+
 #: src/views/ConfigurationUIView.vue
 msgid "System"
 msgstr "系统"
@@ -14687,6 +14700,10 @@ msgstr "用户名必须是小写。"
 msgid "VPN / overlay network"
 msgstr "VPN / 覆盖网络"
 
+#: src/migration/default-profile-importer.ts
+msgid "VTOL plane"
+msgstr ""
+
 #: src/components/configuration/CockpitSettingsManager.vue
 #: src/views/ToolsDataLakeView.vue
 msgid "Value"
@@ -16372,6 +16389,7 @@ msgstr "此计算机的"
 
 #: src/components/vehicle-defaults/VehicleDefaultsJoystickMappingContent.vue
 #: src/components/vehicle-defaults/VehicleDefaultsViewsGroupContent.vue
+#: src/composables/vehicleDefaults/vehicleDefaultsAutoImport.ts
 msgid "this vehicle"
 msgstr "此设备"
 

@@ -6928,6 +6928,10 @@ msgstr "Solo ${ 0 } abaixo do Home"
 msgid "Ground Rover"
 msgstr "Rover terrestre"
 
+#: src/migration/default-profile-importer.ts
+msgid "Ground rover"
+msgstr "Rover terrestre"
+
 #: src/libs/terrain/sources.ts
 msgid ""
 "Ground with trees and buildings, 30 m per sample worldwide; the sea reads "
@@ -11004,6 +11008,10 @@ msgstr ""
 "Planeje uma missão e use “Salvar missão atual” para adicioná-la à sua "
 "biblioteca."
 
+#: src/migration/default-profile-importer.ts
+msgid "Plane"
+msgstr ""
+
 #: src/components/sources/GnssDeviceDialog.vue
 msgid "Planned ID:"
 msgstr "ID planejado:"
@@ -13823,6 +13831,11 @@ msgstr "Mudar para o modo de voo"
 msgid "Switch to Mission Planning mode"
 msgstr "Mudar para o modo de planejamento de missão"
 
+#: src/composables/vehicleDefaults/vehicleDefaultsAutoImport.ts
+#, javascript-format
+msgid "Switched to the joystick mapping for ${ 0 }."
+msgstr ""
+
 #: src/views/ConfigurationUIView.vue
 msgid "System"
 msgstr "Sistema"
@@ -15991,6 +16004,10 @@ msgstr "O nome de usuário deve estar em letras minúsculas."
 msgid "VPN / overlay network"
 msgstr "VPN / rede overlay"
 
+#: src/migration/default-profile-importer.ts
+msgid "VTOL plane"
+msgstr ""
+
 #: src/components/configuration/CockpitSettingsManager.vue
 #: src/views/ToolsDataLakeView.vue
 msgid "Value"
@@ -17882,6 +17899,7 @@ msgstr "deste computador"
 
 #: src/components/vehicle-defaults/VehicleDefaultsJoystickMappingContent.vue
 #: src/components/vehicle-defaults/VehicleDefaultsViewsGroupContent.vue
+#: src/composables/vehicleDefaults/vehicleDefaultsAutoImport.ts
 msgid "this vehicle"
 msgstr "este veículo"
 
