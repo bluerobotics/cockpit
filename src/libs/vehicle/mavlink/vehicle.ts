@@ -48,6 +48,7 @@ import {
   convertMavlinkToGeoFencePlan,
   emptyGeoFencePlan,
 } from '@/libs/vehicle/mavlink/geofence-conversion'
+import { gimbalPitchFromQuaternion } from '@/libs/vehicle/mavlink/gimbal-attitude'
 import { downloadMissionItems } from '@/libs/vehicle/mavlink/mission-download'
 import { MissionRefusedError, uploadMissionItems } from '@/libs/vehicle/mavlink/mission-upload'
 import {
@@ -481,18 +482,8 @@ export abstract class MAVLinkVehicle<Modes> extends Vehicle.AbstractVehicle<Mode
       case MAVLinkType.GIMBAL_DEVICE_ATTITUDE_STATUS: {
         const attitude = mavlink_message.message as Message.GimbalDeviceAttitudeStatus
 
-        const x = attitude.q[0]
-        const y = attitude.q[1]
-        const z = attitude.q[2]
-        const w = attitude.q[3]
-
-        const sinp = 2 * (w * y - z * x)
-        let pitch
-        if (Math.abs(sinp) >= 1) {
-          pitch = (Math.PI / 2) * Math.sign(sinp) // use 90 degrees if out of range
-        } else {
-          pitch = Math.asin(sinp)
-        }
+        const pitch = gimbalPitchFromQuaternion(attitude.q)
+        if (pitch === undefined) break
         setDataLakeVariableData(this.preDefinedDataLakeVariables.cameraTilt.id, degrees(pitch))
         setDataLakeVariableData(this.preDefinedDataLakeVariables.cameraTiltLegacy.id, degrees(pitch))
         break

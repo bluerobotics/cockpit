@@ -302,7 +302,7 @@ const renderCanvas = (): void => {
 
   let centerPos = 0
   if (cameraTiltDeg.value !== undefined) {
-    centerPos = -angleY(renderVars.cameraTiltDeg + renderVars.pitchDegrees)
+    centerPos = angleY(renderVars.cameraTiltDeg - renderVars.pitchDegrees)
   }
 
   // Draw line for each angle
@@ -389,7 +389,7 @@ const renderCanvas = (): void => {
 // Update the height of each pitch line when the vehicle pitch is updated
 watch(pitchAngleDeg, () => {
   pitchAngles.forEach((angle: number) => {
-    const y = -round(angleY(angle + renderVars.cameraTiltDeg - pitchAngleDeg.value), 2)
+    const y = -round(angleY(angle - renderVars.cameraTiltDeg - pitchAngleDeg.value), 2)
     tweenTo(renderVars.pitchLinesHeights, 0.1, { [angle]: y })
   })
   tweenTo(renderVars, 0.1, { pitchDegrees: pitchAngleDeg.value })
@@ -404,7 +404,7 @@ watch(cameraTiltDeg, () => {
   if (cameraTiltDeg.value === undefined) return
   tweenTo(renderVars, 0.1, { cameraTiltDeg: cameraTiltDeg.value })
   pitchAngles.forEach((angle: number) => {
-    const y = -round(angleY(angle + renderVars.cameraTiltDeg - pitchAngleDeg.value), 2)
+    const y = -round(angleY(angle - renderVars.cameraTiltDeg - pitchAngleDeg.value), 2)
     tweenTo(renderVars.pitchLinesHeights, 0.1, { [angle]: y })
   })
 })
