@@ -527,17 +527,19 @@ export class MavlinkManualControlManager {
     const sVal = Number(getDataLakeVariableData('outputs/mavlink/axis-s'))
     const tVal = Number(getDataLakeVariableData('outputs/mavlink/axis-t'))
     // Users can modify the inputs arbitrarily, so handle NaN values gracefully.
-    // TODO: replace the ArduSub fallbacks with INT16_MAX (ignored) when ArduSub supports it (ArduPilot/ardupilot#32639)
+    // MAVLink spec treats INT16_MAX as invalid data for axes x/y/z/r, and 0 for axes s/t
     // ArduSub reads z as 0 to 1000 with 500 as neutral, so 0 would command full down.
+    // TODO: replace the ArduSub fallbacks with INT16_MAX (ignored) when ArduSub supports it (ArduPilot/ardupilot#32639)
     const isSub = this.vehicle?.type() === VehicleType.Sub
     const fallback = isSub ? 0 : INT16_MAX
     const zFallback = isSub ? 500 : INT16_MAX
+    const stFallback = 0
     this.manualControlState.x = round(Number.isNaN(xVal) ? fallback : xVal, 0)
     this.manualControlState.y = round(Number.isNaN(yVal) ? fallback : yVal, 0)
     this.manualControlState.z = round(Number.isNaN(zVal) ? zFallback : zVal, 0)
     this.manualControlState.r = round(Number.isNaN(rVal) ? fallback : rVal, 0)
-    this.manualControlState.s = round(Number.isNaN(sVal) ? fallback : sVal, 0)
-    this.manualControlState.t = round(Number.isNaN(tVal) ? fallback : tVal, 0)
+    this.manualControlState.s = round(Number.isNaN(sVal) ? stFallback : sVal, 0)
+    this.manualControlState.t = round(Number.isNaN(tVal) ? stFallback : tVal, 0)
   }
 
   updateVehicleButtonsParameters = (): void => {
