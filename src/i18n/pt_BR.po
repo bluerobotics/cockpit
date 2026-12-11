@@ -316,6 +316,26 @@ msgstr "${ 0 } m sob a quilha"
 msgid "${ 0 } m under the keel from ${ 1 }."
 msgstr "${ 0 } m sob a quilha de ${ 1 }."
 
+#: src/components/terrain/TerrainTidePanel.vue
+#, javascript-format
+msgid "${ 0 } m, the highest during the mission"
+msgstr ""
+
+#: src/components/terrain/TerrainTidePanel.vue
+#, javascript-format
+msgid "${ 0 } m, the highest of the day"
+msgstr ""
+
+#: src/components/terrain/TerrainTidePanel.vue
+#, javascript-format
+msgid "${ 0 } m, the lowest during the mission"
+msgstr ""
+
+#: src/components/terrain/TerrainTidePanel.vue
+#, javascript-format
+msgid "${ 0 } m, the lowest of the day"
+msgstr ""
+
 #: src/components/map/MapOverlaysDialog.vue
 #, javascript-format
 msgid "${ 0 } map overlay added."
@@ -13414,6 +13434,10 @@ msgstr "Comece a gravar vídeos para criar fragmentos brutos."
 msgid "Start the simulator"
 msgstr "Iniciar o simulador"
 
+#: src/components/terrain/TerrainTidePanel.vue
+msgid "Start time"
+msgstr ""
+
 #: src/App.vue
 msgid "Start tour"
 msgstr "Iniciar tour"
@@ -16661,6 +16685,10 @@ msgstr ""
 #: src/components/poi/PoiManager.vue
 msgid "Water"
 msgstr "Água"
+
+#: src/components/terrain/TerrainTidePanel.vue
+msgid "Water level for the checks"
+msgstr ""
 
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "Water level now"

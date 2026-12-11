@@ -282,6 +282,26 @@ msgstr "龙骨下 ${ 0 } m"
 msgid "${ 0 } m under the keel from ${ 1 }."
 msgstr "${ 1 } 之间龙骨下 ${ 0 } m。"
 
+#: src/components/terrain/TerrainTidePanel.vue
+#, javascript-format
+msgid "${ 0 } m, the highest during the mission"
+msgstr ""
+
+#: src/components/terrain/TerrainTidePanel.vue
+#, javascript-format
+msgid "${ 0 } m, the highest of the day"
+msgstr ""
+
+#: src/components/terrain/TerrainTidePanel.vue
+#, javascript-format
+msgid "${ 0 } m, the lowest during the mission"
+msgstr ""
+
+#: src/components/terrain/TerrainTidePanel.vue
+#, javascript-format
+msgid "${ 0 } m, the lowest of the day"
+msgstr ""
+
 #: src/components/map/MapOverlaysDialog.vue
 #, javascript-format
 msgid "${ 0 } map overlay added."
@@ -12437,6 +12457,10 @@ msgstr "开始录制视频以创建原始视频块。"
 msgid "Start the simulator"
 msgstr "启动模拟器"
 
+#: src/components/terrain/TerrainTidePanel.vue
+msgid "Start time"
+msgstr ""
+
 #: src/App.vue
 msgid "Start tour"
 msgstr "开始导览"
@@ -15316,6 +15340,10 @@ msgstr ""
 #: src/components/poi/PoiManager.vue
 msgid "Water"
 msgstr "水域"
+
+#: src/components/terrain/TerrainTidePanel.vue
+msgid "Water level for the checks"
+msgstr ""
 
 #: src/components/terrain/TerrainTidePanel.vue
 msgid "Water level now"

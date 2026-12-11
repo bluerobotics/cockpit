@@ -21,7 +21,7 @@
             :points="analysis.points"
             :vehicle-class="dock.terrain.vehicleClass.value"
             :uncertainty-m="terrainStore.effectiveSource.verticalUncertaintyM"
-            :water-level-m="terrainStore.waterLevelNowM()"
+            :water-level-m="dock.terrain.waterLevelM()"
             :draft-m="terrainStore.settings.vesselDraftM"
             :tide-range-m="tideOutlineM"
             :shallows="chartShallows"
@@ -529,7 +529,7 @@ const coastlineM = computed(() =>
 
 // Loaded predictions set the water level for the time of day, so the range is only outlined without them.
 const tideOutlineM = computed(() => {
-  return marine.value && terrainStore.tidePredictions.length === 0 ? terrainStore.settings.tideRangeM : 0
+  return marine.value && dock.dayTide.value.length === 0 ? terrainStore.settings.tideRangeM : 0
 })
 
 // Kinds read as possibly shallow water on the chart, with the land the model reads there drawn under the low tide.

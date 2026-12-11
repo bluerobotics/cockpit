@@ -276,7 +276,7 @@ const linkSummary = computed(() => {
 const groundAt = async (position: [number, number]): Promise<number> => {
   const [ground] = await sampleTerrain([position], { mode: 'bilinear' })
   if (ground === null) throw new Error(t`the terrain under the base station or an observer could not be read`)
-  return surfaceHeight(ground, terrainStore.waterLevelNowM())
+  return surfaceHeight(ground, terrainStore.planningWaterLevelM())
 }
 
 const onCheckLink = async (): Promise<void> => {
@@ -287,7 +287,7 @@ const onCheckLink = async (): Promise<void> => {
   checkingLink.value = true
   try {
     checkLineOfSightOnce()
-    const waterLevelM = terrainStore.waterLevelNowM()
+    const waterLevelM = terrainStore.planningWaterLevelM()
     const baseAmslM = (await groundAt(base)) + baseStation.config.baseStationAntennaHeightMeters
     const antennaM = vehicleAntennaHeightM(baseStation.config.vehicleHasBlueBoatAntennaMast)
     const vehicleClass = dock.terrain.vehicleClass.value
@@ -354,7 +354,7 @@ const onComputeSight = async (): Promise<void> => {
   computingSight.value = true
   try {
     const { visualRangeM, cloudBaseM } = terrainStore.settings
-    const waterLevelM = terrainStore.waterLevelNowM()
+    const waterLevelM = terrainStore.planningWaterLevelM()
     const observers = dock.sightObservers.value.map(({ position }) => position)
     const grid = await sampleHeightGrid(paddedBbox(observers, visualRangeM))
     const eyes = await Promise.all(

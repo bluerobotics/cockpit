@@ -97,7 +97,7 @@ export const useMeasureProfile = (
 
   const read = async (corners: MapMeasureVertex[]): Promise<MeasureProfile> => {
     const coordinates = corners.map((corner) => corner.coordinates)
-    const waterLevelM = terrainStore.waterLevelNowM()
+    const waterLevelM = terrainStore.planningWaterLevelM()
     const lengthM = coordinates.slice(1).reduce((sum, to, index) => sum + legLengthM(coordinates[index], to), 0)
     const spaced = densifyPath(coordinates, profileSpacingM(lengthM))
     const groundM = await sampleTerrain(

@@ -29,6 +29,11 @@
           :style="{ left: percent(fraction(bestMs)) }"
         />
         <div
+          v-if="startMs !== null"
+          class="absolute inset-y-0 w-0 border-l border-dashed border-white"
+          :style="{ left: percent(fraction(startMs)) }"
+        />
+        <div
           v-if="hoverMs !== null"
           class="absolute inset-y-0 w-0 border-l border-white/70"
           :style="{ left: percent(fraction(hoverMs)) }"
@@ -91,6 +96,10 @@ const props = defineProps<{
    * Best start time, null when none is known.
    */
   bestMs: number | null
+  /**
+   * Mission start time picked, null when none is.
+   */
+  startMs: number | null
   /**
    * Title over the chart.
    */

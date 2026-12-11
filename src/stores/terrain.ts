@@ -232,29 +232,30 @@ export const useTerrainStore = defineStore('terrain', () => {
   let tideRun = 0
 
   /**
-   * Reads a station's tide over a time window, replacing what was loaded; a later call supersedes one still running.
+   * Reads a station's tide over one or more time windows, replacing what was loaded; a later call supersedes one
+   * still running.
    * @param {string} stationId Tide service id, as `source/id`, or empty to drop the loaded tide.
-   * @param {number} fromMs First moment, in milliseconds since the epoch.
-   * @param {number} toMs Last moment, in milliseconds since the epoch.
+   * @param {[number, number][]} windows First and last moments of each window, in milliseconds since the epoch.
    * @returns {Promise<void>}
    */
-  const loadTide = async (stationId: string, fromMs: number, toMs: number): Promise<void> => {
+  const loadTide = async (stationId: string, windows: [number, number][]): Promise<void> => {
     const run = ++tideRun
     tidePredictions.value = []
     tideStation.value = null
     tideError.value = null
     loadingTide.value = stationId !== ''
     if (!stationId) return
-    try {
-      const result = await fetchTidePredictions(stationId, fromMs, toMs)
-      if (run !== tideRun) return
-      tidePredictions.value = result.predictions
-      tideStation.value = result.station
-    } catch (error) {
-      if (run === tideRun) tideError.value = String(error)
-    } finally {
-      if (run === tideRun) loadingTide.value = false
-    }
+    const results = await Promise.allSettled(
+      windows.map(([fromMs, toMs]) => fetchTidePredictions(stationId, fromMs, toMs))
+    )
+    if (run !== tideRun) return
+    // A failed window, usually the far mission day, keeps the others, so the water level now does not depend on it.
+    const loaded = results.flatMap((result) => (result.status === 'fulfilled' ? [result.value] : []))
+    const failed = results.find((result): result is PromiseRejectedResult => result.status === 'rejected')
+    tidePredictions.value = loaded.flatMap(({ predictions }) => predictions).sort((a, b) => a.timeMs - b.timeMs)
+    tideStation.value = loaded[0]?.station ?? null
+    if (failed) tideError.value = String(failed.reason)
+    loadingTide.value = false
   }
 
   /**
@@ -263,6 +264,14 @@ export const useTerrainStore = defineStore('terrain', () => {
    */
   const waterLevelNowM = (): number =>
     settings.value.waterLevelOffsetM + (waterLevelAt(tidePredictions.value, Date.now()) ?? 0)
+  // Set by the terrain dock while a mission start time or a later day is planned, and never persisted.
+  const plannedWaterLevelM = ref<number | null>(null)
+  /**
+   * Water surface height the mission is planned for: the most cautious one over the planned mission while a start time
+   * or a later day is set, otherwise the one now.
+   * @returns {number} Meters above the terrain model's sea level.
+   */
+  const planningWaterLevelM = (): number => plannedWaterLevelM.value ?? waterLevelNowM()
   const vehicleLink = useTerrainVehicleLink(settings)
   // Serving is passive: the vehicle holds Cockpit's terrain only once it has asked for some and received it.
   const servesVehicleTerrain = computed(
@@ -322,5 +331,7 @@ export const useTerrainStore = defineStore('terrain', () => {
     tideError,
     loadTide,
     waterLevelNowM,
+    plannedWaterLevelM,
+    planningWaterLevelM,
   }
 })
