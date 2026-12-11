@@ -1060,6 +1060,7 @@ const missionSignature = (mission: Waypoint[]): string => {
 
 let missionChangeCheckInFlight: Promise<void> | undefined
 let lastKnownVehicleMissionSignature = ''
+let skipNextRevisionRefresh = false
 
 const checkIfMissionChanged = async (): Promise<void> => {
   if (!vehicleStore.isVehicleOnline || missionStore.vehicleMission.length === 0 || missionChangeCheckInFlight) return
@@ -1109,6 +1110,10 @@ watch(
 watch(
   () => missionStore.vehicleMissionRevision,
   () => {
+    if (skipNextRevisionRefresh) {
+      skipNextRevisionRefresh = false
+      return
+    }
     refreshMission()
   }
 )
@@ -1676,8 +1681,9 @@ const onMenuOptionSelect = async (option: string): Promise<void> => {
         openSnackbar({ message: t`Cannot skip (vehicle offline or invalid WP).`, variant: 'error' })
         break
       }
+      logUserAction(`Skipped the mission to waypoint ${idx} from the map`)
       try {
-        vehicleStore.setMissionCurrent(idx)
+        await missionStore.skipToWaypointIndex(idx)
       } catch (error) {
         const reason = (error as Error).message
         openSnackbar({ message: t`Failed to skip to WP #${idx}: ${reason}`, variant: 'error' })
@@ -1870,6 +1876,9 @@ const downloadMissionFromVehicle = async (): Promise<void> => {
 
   try {
     missionItemsInVehicle.value = await vehicleStore.fetchMission(loadingCallback)
+    // Stored through the bump so every map redraws from it, while this one draws it below and skips its own refetch.
+    skipNextRevisionRefresh = true
+    missionStore.bumpVehicleMissionRevision(missionItemsInVehicle.value)
     rebuildMissionSeqMapping(missionItemsInVehicle.value as Waypoint[])
     drawMission(missionItemsInVehicle.value as Waypoint[], { fromVehicle: true })
 
