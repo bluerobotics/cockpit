@@ -16183,6 +16183,7 @@ msgstr "O veículo voltou para dentro da cerca virtual."
 msgid "Vehicle is disconnected."
 msgstr "O veículo está desconectado."
 
+#: src/stores/mission.ts
 #: src/views/MissionPlanningView.vue
 msgid "Vehicle is not online."
 msgstr "O veículo não está online."
@@ -16696,6 +16697,11 @@ msgid "Waypoint ${ 0 } height, drag up or down or use the arrow keys"
 msgstr ""
 "Altura do waypoint ${ 0 }, arraste para cima ou para baixo ou use as setas "
 "do teclado"
+
+#: src/stores/mission.ts
+#, javascript-format
+msgid "Waypoint ${ 0 } is not on the vehicle mission."
+msgstr ""
 
 #: src/components/mission-planning/WaypointConfigPanel.vue
 msgid "Waypoint Commands"

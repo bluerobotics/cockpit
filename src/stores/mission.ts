@@ -917,20 +917,29 @@ export const useMissionStore = defineStore('mission', () => {
     return currentWaypointOnMission.value < navigationSequence.length - 1
   })
 
+  /**
+   * Makes the vehicle's mission continue from the given waypoint.
+   * @param {number} wpIndex - Waypoint index on the vehicle mission, where 0 is home
+   * @returns {Promise<void>} Resolves once the vehicle accepted the new current item
+   */
+  const skipToWaypointIndex = async (wpIndex: number): Promise<void> => {
+    const targetSeq = navMissionSeqByWaypointIndex.value[wpIndex]
+    if (!mainVehicleStore.isVehicleOnline) throw new Error(t`Vehicle is not online.`)
+    if (targetSeq === undefined) throw new Error(t`Waypoint ${wpIndex} is not on the vehicle mission.`)
+    await mainVehicleStore.setMissionCurrent(targetSeq)
+  }
+
   const skipToWaypoint = async (delta: number): Promise<boolean> => {
     const navigationSequence = navMissionSeqByWaypointIndex.value
     const currentWp = currentWpIndex.value
     const maxWp = navigationSequence.length - 1
     const targetWp = Math.max(0, Math.min(maxWp, currentWp + delta))
-    const targetSeq = navigationSequence[targetWp]
 
-    if (!mainVehicleStore.isVehicleOnline) return false
     if (navigationSequence.length <= 1) return false
     if (targetWp === currentWp) return false
-    if (targetSeq === undefined) return false
 
     try {
-      await mainVehicleStore.setMissionCurrent(targetSeq)
+      await skipToWaypointIndex(targetWp)
     } catch (err) {
       return false
     }
@@ -1299,6 +1308,7 @@ export const useMissionStore = defineStore('mission', () => {
     stopMission,
     executeMissionOnVehicle,
     skipToWaypoint,
+    skipToWaypointIndex,
     isMissionRunning,
     currentWpIndex,
     canSkipToPrevWp,

@@ -14875,6 +14875,7 @@ msgstr "设备已回到围栏内。"
 msgid "Vehicle is disconnected."
 msgstr "载具已断开连接。"
 
+#: src/stores/mission.ts
 #: src/views/MissionPlanningView.vue
 msgid "Vehicle is not online."
 msgstr "设备不在线。"
@@ -15349,6 +15350,11 @@ msgstr ""
 #, javascript-format
 msgid "Waypoint ${ 0 } height, drag up or down or use the arrow keys"
 msgstr "航点 ${ 0 } 高度，上下拖动或使用方向键调整"
+
+#: src/stores/mission.ts
+#, javascript-format
+msgid "Waypoint ${ 0 } is not on the vehicle mission."
+msgstr ""
 
 #: src/components/mission-planning/WaypointConfigPanel.vue
 msgid "Waypoint Commands"
