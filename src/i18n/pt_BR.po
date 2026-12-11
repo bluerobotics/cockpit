@@ -7584,7 +7584,7 @@ msgstr "Sensores de imagem"
 msgid "Imaging sensors:"
 msgstr "Sensores de imagem:"
 
-#: src/views/ConfigurationUIView.vue
+#: src/libs/units.ts
 msgid "Imperial"
 msgstr "Imperial"
 
@@ -9089,7 +9089,7 @@ msgstr "Metros"
 msgid "Meters per second"
 msgstr "Metros por segundo"
 
-#: src/views/ConfigurationUIView.vue
+#: src/libs/units.ts
 msgid "Metric"
 msgstr "Métrico"
 
@@ -9553,7 +9553,7 @@ msgstr "O nome é obrigatório"
 msgid "Name:"
 msgstr "Nome:"
 
-#: src/views/ConfigurationUIView.vue
+#: src/libs/units.ts
 msgid "Nautical"
 msgstr "Náutico"
 
@@ -11483,6 +11483,7 @@ msgstr ""
 "conectado)"
 
 #: src/components/VideoLibraryModal.vue
+#: src/views/ToolsDataLakeView.vue
 #: src/views/ToolsLogsView.vue
 msgid "Raw"
 msgstr "Brutos"

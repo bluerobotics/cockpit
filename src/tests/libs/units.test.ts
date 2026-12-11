@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 
 import {
   type DisplayUnitPreferences,
@@ -16,6 +16,7 @@ import {
   TemperatureDisplayUnit,
   UnitSystem,
   unitSystemFromPreferences,
+  unitSystemPrettyName,
   unitSystems,
 } from '@/libs/units'
 import { round } from '@/libs/utils'
@@ -193,4 +194,26 @@ test('the MAVLink definition still states the units we read them from', () => {
   expect(mavlinkDefinition.messageField('ATTITUDE', 'roll')?.units).toBe('rad')
   expect(mavlinkDefinition.messageField('GLOBAL_POSITION_INT', 'lat')?.units).toBe('degE7')
   expect(mavlinkDefinition.messageField('SCALED_PRESSURE2', 'temperature')?.units).toBe('cdegC')
+})
+
+test('unit system names are shown in the interface language', async () => {
+  expect(unitSystemPrettyName[UnitSystem.Metric]).toBe('Metric')
+  vi.resetModules()
+  const { addLocale, useLocale } = await import('ttag')
+  const translations = { Metric: 'Métrico', Imperial: 'Imperial', Nautical: 'Náutico' }
+  addLocale('pt_BR', {
+    charset: 'utf-8',
+    headers: { 'plural-forms': 'nplurals=2; plural=(n != 1);' },
+    translations: {
+      '': Object.fromEntries(Object.entries(translations).map(([msgid, text]) => [msgid, { msgid, msgstr: [text] }])),
+    },
+  })
+  useLocale('pt_BR')
+  try {
+    const units = await import('@/libs/units')
+    expect(units.unitSystemPrettyName[UnitSystem.Metric]).toBe('Métrico')
+    expect(units.unitSystemPrettyName[UnitSystem.Nautical]).toBe('Náutico')
+  } finally {
+    useLocale('en')
+  }
 })
