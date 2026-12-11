@@ -178,6 +178,7 @@
                     <template v-if="iconCategory === 'stock'">
                       <v-text-field
                         v-model="iconSearchString"
+                        :loading="isSearchingIcons"
                         :placeholder="t`Search icons...`"
                         variant="outlined"
                         density="compact"
@@ -185,7 +186,7 @@
                         class="w-full"
                       />
                       <RecycleScroller
-                        v-if="iconSearchString === ''"
+                        v-if="iconSearchString.trim() === ''"
                         ref="iconGridRef"
                         v-slot="{ item }"
                         class="w-full h-40 mt-3"
@@ -206,6 +207,7 @@
                       <div
                         v-else
                         class="grid w-full h-40 mt-3 overflow-x-hidden overflow-y-scroll"
+                        :class="{ 'opacity-50 pointer-events-none': isSearchingIcons }"
                         :style="{
                           gridTemplateColumns: `repeat(${iconGridColumns}, minmax(0, 1fr))`,
                           gridAutoRows: `${iconGridRowHeight}px`,
@@ -305,7 +307,6 @@
 
 <script setup lang="ts">
 import { useElementSize, watchThrottled } from '@vueuse/core'
-import Fuse from 'fuse.js'
 import { t } from 'ttag'
 import { computed, onBeforeMount, onBeforeUnmount, onMounted, ref, toRefs, watch } from 'vue'
 
@@ -317,6 +318,7 @@ import { useDataLakeVariable } from '@/composables/useDataLakeVariable'
 import { useResolvedDataLakeTemplate } from '@/composables/useResolvedDataLakeTemplate'
 import { type CustomIcon, customIconRefFromId, idFromCustomIconRef, isCustomIconRef } from '@/libs/custom-icons'
 import { isIndicatorAsShipped } from '@/libs/generic-indicator'
+import { findIcons } from '@/libs/icon-prediction'
 import { CurrentlyLoggedVariables, datalogger } from '@/libs/sensors-logging'
 import { round } from '@/libs/utils'
 import { getSoleDataLakeVariableIdInString, replaceDataLakeInputsInString } from '@/libs/utils-data-lake'
@@ -577,8 +579,6 @@ onBeforeUnmount(() => {
   }
 })
 
-const fuseOptions = { includeScore: true, ignoreLocation: true, threshold: 0.3 }
-
 let iconsNames: string[] = []
 
 // Search for icon using fuzzy-finder
@@ -595,12 +595,22 @@ const iconGridSecondarySize = computed(() => {
 
 const iconSearchString = ref('')
 const iconsToShow = ref<string[]>([])
+const isSearchingIcons = ref(false)
 watchThrottled(
   iconSearchString,
-  () => {
-    const iconFuse = new Fuse(iconsNames, fuseOptions)
-    const filteredIconsResult = iconFuse.search(iconSearchString.value)
-    iconsToShow.value = filteredIconsResult.map((r) => r.item)
+  async () => {
+    const query = iconSearchString.value
+    if (query.trim() === '') {
+      iconsToShow.value = []
+      isSearchingIcons.value = false
+      return
+    }
+
+    isSearchingIcons.value = true
+    const ranked = await findIcons(query, iconsNames, (name) => name)
+    if (query !== iconSearchString.value) return
+    iconsToShow.value = ranked
+    isSearchingIcons.value = false
   },
   { throttle: 1000 }
 )
