@@ -937,28 +937,35 @@ export const useMainVehicleStore = defineStore('main-vehicle', () => {
 
     // Get the ID for the currently connected vehicle, or create one if it does not exist
     // Try this every 5 seconds until we have an ID
+    let newVehicleId: string | undefined
     const updateVehicleId = async (): Promise<void> => {
+      let maybeId: unknown
       try {
-        const maybeId = await getKeyDataFromCockpitVehicleStorage(globalAddress.value, 'cockpit-vehicle-id')
-        if (typeof maybeId !== 'string') {
-          throw new Error('Vehicle ID is not a string.')
-        }
+        maybeId = await getKeyDataFromCockpitVehicleStorage(globalAddress.value, 'cockpit-vehicle-id')
+      } catch (idFetchError) {
+        // A failed read says nothing about whether the vehicle has an ID, so writing one now could replace it.
+        console.error(`Could not get vehicle ID from storage. ${(idFetchError as Error).message}`)
+        console.log('Will try getting the vehicle ID again in 5 seconds...')
+        setTimeout(updateVehicleId, 5000)
+        return
+      }
+      if (typeof maybeId === 'string') {
         currentlyConnectedVehicleId.value = maybeId
         localStorage.setItem('cockpit-last-connected-vehicle-id', currentlyConnectedVehicleId.value)
-      } catch (idFetchError) {
-        console.error(`Could not get vehicle ID from storage. ${(idFetchError as Error).message}`)
+        return
+      }
 
-        const newVehicleId = uuid()
-        console.log(`Setting new vehicle ID: ${newVehicleId}`)
-        try {
-          await setKeyDataOnCockpitVehicleStorage(globalAddress.value, 'cockpit-vehicle-id', newVehicleId)
-          currentlyConnectedVehicleId.value = newVehicleId
-          localStorage.setItem('cockpit-last-connected-vehicle-id', currentlyConnectedVehicleId.value)
-        } catch (idSetError) {
-          console.error(`Could not set vehicle ID in storage. ${(idSetError as Error).message}`)
-          console.log('Will try setting the vehicle ID again in 5 seconds...')
-          setTimeout(updateVehicleId, 5000)
-        }
+      // Kept across retries, so a write that timed out but still landed is not followed by a different ID.
+      newVehicleId ??= uuid()
+      console.log(`Setting new vehicle ID: ${newVehicleId}`)
+      try {
+        await setKeyDataOnCockpitVehicleStorage(globalAddress.value, 'cockpit-vehicle-id', newVehicleId)
+        currentlyConnectedVehicleId.value = newVehicleId
+        localStorage.setItem('cockpit-last-connected-vehicle-id', currentlyConnectedVehicleId.value)
+      } catch (idSetError) {
+        console.error(`Could not set vehicle ID in storage. ${(idSetError as Error).message}`)
+        console.log('Will try setting the vehicle ID again in 5 seconds...')
+        setTimeout(updateVehicleId, 5000)
       }
     }
 
