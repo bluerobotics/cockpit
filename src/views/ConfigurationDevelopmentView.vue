@@ -128,6 +128,22 @@
             </v-data-table>
           </template>
         </ExpansiblePanel>
+        <ExpansiblePanel no-bottom-divider>
+          <template #title>{{ t`System info` }}</template>
+          <template #content>
+            <ExpansiblePanel
+              compact
+              follow-window-width
+              mark-expanded
+              darken-content
+              hover-effect
+              @update:is-expanded="onGraphicsPanelToggled"
+            >
+              <template #title>{{ t`Graphics` }}</template>
+              <template #content><GraphicsInfo v-if="graphicsPanelOpened" /></template>
+            </ExpansiblePanel>
+          </template>
+        </ExpansiblePanel>
       </div>
     </template>
   </BaseConfigurationView>
@@ -143,6 +159,7 @@ import { t } from 'ttag'
 import { computed, onBeforeMount, onBeforeUnmount, ref } from 'vue'
 
 import ExpansiblePanel from '@/components/ExpansiblePanel.vue'
+import GraphicsInfo from '@/components/GraphicsInfo.vue'
 import { useSnackbar } from '@/composables/snackbar'
 import {
   type SystemLog,
@@ -182,6 +199,12 @@ const onToggleSplashScreen = (value: boolean | null): void => {
 const openConsole = (): void => {
   logUserAction('Opened system console')
   devStore.showConsole = true
+}
+
+// Mounting GraphicsInfo runs its GPU probes, so wait until the panel is first opened, then keep it loaded
+const graphicsPanelOpened = ref(false)
+const onGraphicsPanelToggled = (isExpanded: boolean): void => {
+  if (isExpanded) graphicsPanelOpened.value = true
 }
 
 /* eslint-disable jsdoc/require-jsdoc */
