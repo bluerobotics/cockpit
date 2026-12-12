@@ -6,6 +6,7 @@ export const BLUEOS_CLOUD_AUTH0_AUDIENCE = 'https://app.blueos.cloud/api/v1'
 export const BLUEOS_CLOUD_AUTH0_SCOPE = 'openid profile email offline_access'
 
 const TOKEN_REFRESH_SAFETY_MARGIN_MS = 60_000
+const AUTH_REQUEST_TIMEOUT_MS = 15_000
 
 /**
  * Custom error thrown when the user explicitly cancels or rejects the device authorization request.
@@ -42,6 +43,7 @@ export const requestDeviceAuthorization = async (): Promise<DeviceAuthorizationR
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: body.toString(),
+    signal: AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS),
   })
 
   if (!res.ok) {
@@ -111,6 +113,7 @@ export const pollForDeviceAuthorizationToken = async (
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: body.toString(),
+      signal: AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS),
     })
 
     if (res.ok) {
@@ -163,6 +166,7 @@ export const refreshAccessToken = async (refreshToken: string): Promise<BlueOsCl
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: body.toString(),
+    signal: AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS),
   })
 
   if (!res.ok) {
@@ -195,6 +199,7 @@ export const isTokenValid = (tokens: BlueOsCloudTokens | null): boolean => {
 export const fetchAuthenticatedUser = async (accessToken: string): Promise<BlueOsCloudUser> => {
   const res = await fetch(`https://${BLUEOS_CLOUD_AUTH0_DOMAIN}/userinfo`, {
     headers: { Authorization: `Bearer ${accessToken}` },
+    signal: AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS),
   })
 
   if (!res.ok) {
