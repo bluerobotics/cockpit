@@ -23,7 +23,7 @@ import {
   executeActionCallback,
   releaseActionCallback,
 } from '@/libs/joystick/protocols/cockpit-actions'
-import { updateDataLakeFromJoystick } from '@/libs/joystick/protocols/data-lake'
+import { releaseUnmappedDataLakeVariables, updateDataLakeFromJoystick } from '@/libs/joystick/protocols/data-lake'
 import { modifierKeyActions, otherAvailableActions } from '@/libs/joystick/protocols/other'
 import { settingsManager } from '@/libs/settings-management'
 import { isElectron, isEqual } from '@/libs/utils'
@@ -585,6 +585,9 @@ export const useControllerStore = defineStore('controller', () => {
   const previousActionStates = ref<Map<string, boolean>>(new Map())
 
   registerControllerUpdateCallback(updateDataLakeFromJoystick)
+
+  // A mapping change reaches the vehicle without a stick movement, and only a stick movement runs the callbacks above
+  watch(protocolMapping, (mapping) => releaseUnmappedDataLakeVariables(mapping), { deep: true })
 
   registerControllerUpdateCallback(async (joystickState, actionsMapping, activeActions, actionsConfirmRequired) => {
     if (!joystickState || !actionsMapping || !activeActions || !actionsConfirmRequired) {
