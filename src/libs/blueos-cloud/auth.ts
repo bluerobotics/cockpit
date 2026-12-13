@@ -7,6 +7,52 @@ export const BLUEOS_CLOUD_AUTH0_SCOPE = 'openid profile email offline_access'
 
 const TOKEN_REFRESH_SAFETY_MARGIN_MS = 60_000
 const AUTH_REQUEST_TIMEOUT_MS = 15_000
+const AUTH_REQUEST_ATTEMPTS = 3
+const AUTH_REQUEST_RETRY_DELAY_MS = 1_000
+
+/**
+ * Custom error thrown when Auth0 explicitly rejects the refresh token (e.g. `invalid_grant`).
+ *
+ * Unlike timeouts and network failures, it means the stored session cannot be recovered and the user must sign in again.
+ */
+export class RefreshTokenRejected extends Error {
+  /**
+   * Creates a new RefreshTokenRejected error.
+   * @param {string} message - Human readable description of the rejection.
+   */
+  constructor(message: string) {
+    super(message)
+    this.name = 'RefreshTokenRejected'
+  }
+}
+
+/**
+ * Whether a fetch failure is transient: the request timed out or never got an HTTP answer (offline, DNS, reset).
+ * @param {unknown} error - Error thrown by `fetch`.
+ * @returns {boolean} `true` when the same request may succeed if repeated.
+ */
+const isTransientFetchError = (error: unknown): boolean =>
+  error instanceof TypeError || (error instanceof DOMException && ['TimeoutError', 'NetworkError'].includes(error.name))
+
+/**
+ * Fetches an Auth0 endpoint with a per-attempt timeout, retrying transient failures (timeouts and network errors).
+ *
+ * HTTP error answers are returned to the caller untouched, as Auth0 has already given its verdict.
+ * @param {string} url - Request URL.
+ * @param {RequestInit} init - Request options. The `signal` is set per attempt.
+ * @param {number} attempts - Maximum number of attempts.
+ * @returns {Promise<Response>} The first response received.
+ */
+const fetchWithRetry = async (url: string, init: RequestInit, attempts = AUTH_REQUEST_ATTEMPTS): Promise<Response> => {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fetch(url, { ...init, signal: AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS) })
+    } catch (error) {
+      if (attempt >= attempts || !isTransientFetchError(error)) throw error
+      await new Promise((resolve) => setTimeout(resolve, AUTH_REQUEST_RETRY_DELAY_MS * attempt))
+    }
+  }
+}
 
 /**
  * Custom error thrown when the user explicitly cancels or rejects the device authorization request.
@@ -39,11 +85,10 @@ export const requestDeviceAuthorization = async (): Promise<DeviceAuthorizationR
     audience: BLUEOS_CLOUD_AUTH0_AUDIENCE,
   })
 
-  const res = await fetch(`https://${BLUEOS_CLOUD_AUTH0_DOMAIN}/oauth/device/code`, {
+  const res = await fetchWithRetry(`https://${BLUEOS_CLOUD_AUTH0_DOMAIN}/oauth/device/code`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: body.toString(),
-    signal: AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS),
   })
 
   if (!res.ok) {
@@ -109,12 +154,16 @@ export const pollForDeviceAuthorizationToken = async (
       device_code: authorization.device_code,
       client_id: BLUEOS_CLOUD_AUTH0_CLIENT_ID,
     })
-    const res = await fetch(`https://${BLUEOS_CLOUD_AUTH0_DOMAIN}/oauth/token`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: body.toString(),
-      signal: AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS),
+    // A slow or failed poll is not fatal: the next iteration polls again, until the device code expires.
+    const res = await fetchWithRetry(
+      `https://${BLUEOS_CLOUD_AUTH0_DOMAIN}/oauth/token`,
+      { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() },
+      1
+    ).catch((error) => {
+      if (isTransientFetchError(error)) return null
+      throw error
     })
+    if (!res) continue
 
     if (res.ok) {
       const data: TokenResponse = await res.json()
@@ -162,16 +211,18 @@ export const refreshAccessToken = async (refreshToken: string): Promise<BlueOsCl
     refresh_token: refreshToken,
   })
 
-  const res = await fetch(`https://${BLUEOS_CLOUD_AUTH0_DOMAIN}/oauth/token`, {
+  const res = await fetchWithRetry(`https://${BLUEOS_CLOUD_AUTH0_DOMAIN}/oauth/token`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: body.toString(),
-    signal: AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS),
   })
 
   if (!res.ok) {
     const text = await res.text().catch(() => '')
-    throw new Error(`Failed to refresh BlueOS Cloud session: ${res.status} ${text || res.statusText}`)
+    const message = `Failed to refresh BlueOS Cloud session: ${res.status} ${text || res.statusText}`
+    // Only an Auth0 answer saying the token is no good ends the session; server errors and rate limits may pass.
+    if (res.status === 400 || res.status === 401 || res.status === 403) throw new RefreshTokenRejected(message)
+    throw new Error(message)
   }
 
   const data: TokenResponse = await res.json()
@@ -197,9 +248,8 @@ export const isTokenValid = (tokens: BlueOsCloudTokens | null): boolean => {
  * @returns {Promise<BlueOsCloudUser>} Profile data describing the authenticated user.
  */
 export const fetchAuthenticatedUser = async (accessToken: string): Promise<BlueOsCloudUser> => {
-  const res = await fetch(`https://${BLUEOS_CLOUD_AUTH0_DOMAIN}/userinfo`, {
+  const res = await fetchWithRetry(`https://${BLUEOS_CLOUD_AUTH0_DOMAIN}/userinfo`, {
     headers: { Authorization: `Bearer ${accessToken}` },
-    signal: AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS),
   })
 
   if (!res.ok) {
