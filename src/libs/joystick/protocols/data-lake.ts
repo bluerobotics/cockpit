@@ -47,7 +47,8 @@ export const availableDataLakeActions = (): Record<string, DataLakeVariableActio
   return actions
 }
 
-// Resting value of each variable this module has written, so it can be restored when the mapping stops feeding it
+// Resting value of each variable this module has written, so it can be restored when the mapping stops feeding it.
+// Axes are written after buttons, so a variable fed by both rests at the axis centre, the value it reads at rest.
 const writtenVariablesRestValues = new Map<string, number>()
 
 /**
@@ -84,8 +85,6 @@ export const updateDataLakeFromJoystick = (
   activeActions: ProtocolAction[]
 ): void => {
   if (!joystickState || !actionsMapping) return
-
-  releaseUnmappedDataLakeVariables(actionsMapping)
 
   const useShift = activeActions.map((a) => a.id).includes(modifierKeyActions.shift.id)
 

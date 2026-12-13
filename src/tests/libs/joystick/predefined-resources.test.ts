@@ -1,4 +1,4 @@
-import { expect, test, vi } from 'vitest'
+import { beforeEach, expect, test, vi } from 'vitest'
 
 import { getDataLakeVariableData } from '@/libs/actions/data-lake'
 import { releaseUnmappedDataLakeVariables, updateDataLakeFromJoystick } from '@/libs/joystick/protocols/data-lake'
@@ -67,6 +67,9 @@ const mappingOf = (
   },
 })
 
+// Releasing against an empty mapping forgets every recorded variable, so no test sees another test's rest values
+beforeEach(() => releaseUnmappedDataLakeVariables(mappingOf({})))
+
 test('an axis that is no longer mapped goes back to its resting value', () => {
   const axisAction = dataLakeAction('test/release/axis')
   const mapped = mappingOf({ 0: { action: axisAction, min: 0, max: 1000 } })
@@ -77,15 +80,17 @@ test('an axis that is no longer mapped goes back to its resting value', () => {
   expect(getDataLakeVariableData('test/release/axis')).toBe(500)
 })
 
-test('a variable still fed by another axis keeps its value', () => {
-  const axisAction = dataLakeAction('test/release/shared')
-  const mapped = mappingOf({
-    0: { action: axisAction, min: -1000, max: 1000 },
-    1: { action: axisAction, min: -1000, max: 1000 },
-  })
-  updateDataLakeFromJoystick({ buttons: [], axes: [0.5, 0.5] }, mapped, [])
+test('a variable fed by an axis and a button is released only when both are unmapped', () => {
+  const sharedAction = dataLakeAction('test/release/shared')
+  const axisMapping = { action: sharedAction, min: 0, max: 1000 }
+  updateDataLakeFromJoystick({ buttons: [1], axes: [1] }, mappingOf({ 0: axisMapping }, [sharedAction]), [])
+  expect(getDataLakeVariableData('test/release/shared')).toBe(1000)
 
-  releaseUnmappedDataLakeVariables(mappingOf({ 1: { action: axisAction, min: -1000, max: 1000 } }))
+  releaseUnmappedDataLakeVariables(mappingOf({}, [sharedAction]))
+  expect(getDataLakeVariableData('test/release/shared')).toBe(1000)
+
+  // Its resting value is the axis centre, which is what it reads with the stick centred even while the button is held
+  releaseUnmappedDataLakeVariables(mappingOf({}))
   expect(getDataLakeVariableData('test/release/shared')).toBe(500)
 })
 
@@ -95,6 +100,6 @@ test('a button that is unmapped while held is released', () => {
   updateDataLakeFromJoystick({ buttons: [1], axes: [] }, mapped, [])
   expect(getDataLakeVariableData('test/release/button')).toBe(1)
 
-  updateDataLakeFromJoystick({ buttons: [1], axes: [] }, mappingOf({}), [])
+  releaseUnmappedDataLakeVariables(mappingOf({}))
   expect(getDataLakeVariableData('test/release/button')).toBe(0)
 })
