@@ -9,6 +9,7 @@ import { blankMapping } from '@/assets/joystick-profiles'
 import { useInteractionDialog } from '@/composables/interactionDialog'
 import { useBlueOsStorage } from '@/composables/settingsSyncer'
 import { openActionErrorSnackbar, openSnackbar } from '@/composables/snackbar'
+import { getDataLakeVariableData, listenDataLakeVariable, setDataLakeVariableData } from '@/libs/actions/data-lake'
 import { checkForOtherManualControlSources } from '@/libs/blueos'
 import {
   joystickCalibrationOptionsKey,
@@ -19,12 +20,23 @@ import {
 } from '@/libs/joystick/manager'
 import { allAvailableAxes, allAvailableButtons, performJoystickMappingMigrations } from '@/libs/joystick/protocols'
 import {
+  availableCockpitActions,
   CockpitActionsFunction,
   executeActionCallback,
+  registerActionCallback,
   releaseActionCallback,
 } from '@/libs/joystick/protocols/cockpit-actions'
 import { updateDataLakeFromJoystick } from '@/libs/joystick/protocols/data-lake'
 import { modifierKeyActions, otherAvailableActions } from '@/libs/joystick/protocols/other'
+import { reversedMotionsVariableId } from '@/libs/joystick/protocols/predefined-resources'
+import {
+  type VehicleMotion,
+  invertReversedAxes,
+  nextMotionsToReverse,
+  reversedMotionsFrom,
+  reversedMotionsValue,
+} from '@/libs/joystick/reverse-controls'
+import { vehicleMotion } from '@/libs/joystick/stick-modes'
 import { settingsManager } from '@/libs/settings-management'
 import { isElectron, isEqual } from '@/libs/utils'
 import { isMappingBlank } from '@/migration/default-profile-importer'
@@ -75,6 +87,13 @@ export const useControllerStore = defineStore('controller', () => {
   const enableForwarding = ref(false)
   const preventJoystickForwarding = ref(false)
   const showOtherControlStationWarning = ref(false)
+  // Persisted: a pilot who flies a reversed vehicle flies it reversed every session, and the snackbar at startup
+  // below says so, so a forgotten toggle is announced rather than silent.
+  const controlsReversed = useBlueOsStorage('cockpit-controls-reversed', false)
+  // The pilot's choice of motions to reverse, mirrored from the data-lake variable so the joystick hot path reads a
+  // plain value instead of the lake on every event. The variable is the source of truth: a widget or another action
+  // writing it changes what gets reversed, and the listener below picks the new value up.
+  const reversedMotions = ref<VehicleMotion[]>(reversedMotionsFrom(getDataLakeVariableData(reversedMotionsVariableId)))
   // The other-GCS conflict check runs at most once per session. Neither of the calls it awaits can reject, so there
   // is no failure path that would have to reset this back to 'pending'.
   let otherSourcesCheck: 'pending' | 'running' | 'done' = 'pending'
@@ -191,6 +210,50 @@ export const useControllerStore = defineStore('controller', () => {
 
   onMounted(() => {
     initializeProtocolMapping(protocolMapping.value)
+
+    // The data-lake variable is the source of truth for which motions get reversed, so anything that writes it (a
+    // widget, a text field, another action) changes what the sticks do without this store having to know about it.
+    listenDataLakeVariable(reversedMotionsVariableId, (value) => {
+      reversedMotions.value = reversedMotionsFrom(value)
+    })
+    // Read once more: creating the variable does not notify value listeners, so a store mounted before the resources
+    // were set up would otherwise keep the defaults and ignore the value the pilot saved.
+    reversedMotions.value = reversedMotionsFrom(getDataLakeVariableData(reversedMotionsVariableId))
+
+    registerActionCallback(availableCockpitActions.toggle_reverse_controls, () => {
+      controlsReversed.value = !controlsReversed.value
+      openSnackbar({
+        message: controlsReversed.value ? t`Controls reversed.` : t`Controls back to normal.`,
+        variant: 'info',
+        duration: 3000,
+      })
+      logUserAction(`Toggled reversed joystick controls ${controlsReversed.value ? 'on' : 'off'}`)
+    })
+
+    // A single button cannot pick one motion out of four, so this walks through the useful combinations instead of
+    // asking for a UI. The variable stays writable for anything that wants to set an exact list.
+    registerActionCallback(availableCockpitActions.cycle_reversed_motions, () => {
+      const next = nextMotionsToReverse(reversedMotions.value)
+      setDataLakeVariableData(reversedMotionsVariableId, reversedMotionsValue(next))
+      reversedMotions.value = next
+      openSnackbar({
+        message:
+          next.length === 0 ? t`Reversed controls flip nothing.` : t`Reversed controls now flip: ${next.join(', ')}.`,
+        variant: 'info',
+        duration: 3000,
+      })
+      logUserAction(`Reversed joystick motions set to ${next.join(', ') || 'none'}`)
+    })
+
+    // The toggle is persisted, so a session can start with the controls already reversed: say so instead of letting
+    // the pilot find out on the first stick movement.
+    if (controlsReversed.value) {
+      openSnackbar({
+        message: t`Controls are reversed (they stay reversed between sessions). Set which motions flip in the "Reversed motions" data-lake variable.`,
+        variant: 'warning',
+        duration: 5000,
+      })
+    }
   })
 
   watch(
@@ -333,6 +396,15 @@ export const useControllerStore = defineStore('controller', () => {
     const currentState = {
       axes: [...event.calibratedState.axes],
       buttons: [...event.calibratedState.buttons],
+    }
+
+    // Reverse only the copy handed to the callbacks: the stored joystick state, the stick diagram and the motion
+    // preview keep following the physical sticks.
+    if (controlsReversed.value) {
+      const motions = currentState.axes.map((_, index) =>
+        vehicleMotion(protocolMapping.value.axesCorrespondencies[index]?.action, mainVehicleStore.vehicleType)
+      )
+      currentState.axes = invertReversedAxes(currentState.axes, motions, reversedMotions.value)
     }
 
     // If joystick forwarding is disabled, disable the callback processing
@@ -662,5 +734,6 @@ export const useControllerStore = defineStore('controller', () => {
     currentMainJoystick,
     disabledJoysticks,
     checkForOtherManualControlSources,
+    controlsReversed,
   }
 })

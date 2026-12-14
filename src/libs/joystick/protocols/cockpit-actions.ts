@@ -11,6 +11,8 @@ export const CockpitActionsFunction = {
   go_to_next_view: 'go_to_next_view',
   go_to_previous_view: 'go_to_previous_view',
   toggle_full_screen: 'toggle_full_screen',
+  toggle_reverse_controls: 'toggle_reverse_controls',
+  cycle_reversed_motions: 'cycle_reversed_motions',
   mavlink_arm: 'mavlink_arm',
   mavlink_disarm: 'mavlink_disarm',
   toggle_bottom_bar: 'toggle_bottom_bar',
@@ -61,6 +63,14 @@ export const predefinedCockpitActions: { [key in CockpitActionsFunction]: Cockpi
   [CockpitActionsFunction.go_to_next_view]: new CockpitAction(CockpitActionsFunction.go_to_next_view, 'Go to next view'),
   [CockpitActionsFunction.go_to_previous_view]: new CockpitAction(CockpitActionsFunction.go_to_previous_view, 'Go to previous view'),
   [CockpitActionsFunction.toggle_full_screen]: new CockpitAction(CockpitActionsFunction.toggle_full_screen, 'Toggle full screen'),
+  [CockpitActionsFunction.toggle_reverse_controls]: new CockpitAction(
+    CockpitActionsFunction.toggle_reverse_controls,
+    'Toggle reversed controls'
+  ),
+  [CockpitActionsFunction.cycle_reversed_motions]: new CockpitAction(
+    CockpitActionsFunction.cycle_reversed_motions,
+    'Cycle the motions reversed controls flip'
+  ),
   [CockpitActionsFunction.mavlink_arm]: new CockpitAction(CockpitActionsFunction.mavlink_arm, 'Mavlink arm'),
   [CockpitActionsFunction.mavlink_disarm]: new CockpitAction(CockpitActionsFunction.mavlink_disarm, 'Mavlink disarm'),
   [CockpitActionsFunction.toggle_bottom_bar]: new CockpitAction(CockpitActionsFunction.toggle_bottom_bar, 'Toggle bottom bar'),

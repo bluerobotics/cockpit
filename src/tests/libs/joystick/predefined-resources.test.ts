@@ -1,8 +1,13 @@
 import { expect, test, vi } from 'vitest'
 
-import { getDataLakeVariableData } from '@/libs/actions/data-lake'
+import { getDataLakeVariableData, getDataLakeVariableInfo, setDataLakeVariableData } from '@/libs/actions/data-lake'
 import { updateDataLakeFromJoystick } from '@/libs/joystick/protocols/data-lake'
-import { joystickInputAxes } from '@/libs/joystick/protocols/predefined-resources'
+import {
+  joystickInputAxes,
+  reversedMotionsVariableId,
+  setupPredefinedLakeAndActionResources,
+} from '@/libs/joystick/protocols/predefined-resources'
+import { defaultReversedMotions, reversedMotionsFrom, reversedMotionsValue } from '@/libs/joystick/reverse-controls'
 import {
   type JoystickProtocolActionsMapping,
   type ProtocolAction,
@@ -21,6 +26,9 @@ vi.mock('@/libs/communication/mavlink', () => ({
   sendMavlinkMessage: (): void => undefined,
   sendManualControl: (): void => undefined,
 }))
+
+// The variables are created by the same call `main.ts` makes at boot.
+setupPredefinedLakeAndActionResources()
 
 test('predefined joystick axis actions are initialized', () => {
   expect(joystickInputAxes.axis_x.id).toBe('inputs/mavlink/axis-x')
@@ -52,4 +60,20 @@ test('mapped joystick inputs write into data-lake variables', () => {
 
   expect(getDataLakeVariableData('test/joystick/button')).toBe(1)
   expect(getDataLakeVariableData('test/joystick/axis')).toBe(1000)
+})
+
+test("the reversed motions variable exists, is the pilot's to change and keeps its value", () => {
+  const info = getDataLakeVariableInfo(reversedMotionsVariableId)
+  expect(info?.type).toBe('string')
+  // A widget or the Data Lake page may set it, which is what lets the pilot choose the motions.
+  expect(info?.allowUserToChangeValue).toBe(true)
+  // A pilot who flies a reversed vehicle flies it reversed with the same motions next session.
+  expect(info?.persistValue).toBe(true)
+  expect(reversedMotionsFrom(getDataLakeVariableData(reversedMotionsVariableId))).toEqual(defaultReversedMotions)
+})
+
+test('writing the variable changes what the joystick hot path reverses', () => {
+  setDataLakeVariableData(reversedMotionsVariableId, 'yaw')
+  expect(reversedMotionsFrom(getDataLakeVariableData(reversedMotionsVariableId))).toEqual(['yaw'])
+  setDataLakeVariableData(reversedMotionsVariableId, reversedMotionsValue(defaultReversedMotions))
 })

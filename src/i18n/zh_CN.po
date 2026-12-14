@@ -3523,6 +3523,20 @@ msgstr "控制器配置"
 msgid "Controls"
 msgstr "控件"
 
+#: src/stores/controller.ts
+msgid ""
+"Controls are reversed (they stay reversed between sessions). Set which "
+"motions flip in the \"Reversed motions\" data-lake variable."
+msgstr ""
+
+#: src/stores/controller.ts
+msgid "Controls back to normal."
+msgstr ""
+
+#: src/stores/controller.ts
+msgid "Controls reversed."
+msgstr ""
+
 #: src/components/widgets/Map.vue
 msgid "Coordinate grid"
 msgstr "坐标网格"
@@ -11276,6 +11290,15 @@ msgstr "return 是可选的，但应包含在复杂表达式中"
 #: src/components/widgets/MissionControlPanel.vue
 msgid "Return to home"
 msgstr "返航"
+
+#: src/stores/controller.ts
+msgid "Reversed controls flip nothing."
+msgstr ""
+
+#: src/stores/controller.ts
+#, javascript-format
+msgid "Reversed controls now flip: ${ 0 }."
+msgstr ""
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 msgid ""
