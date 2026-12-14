@@ -205,7 +205,7 @@
                       <v-radio
                         v-for="system in selectableUnitSystems"
                         :key="system"
-                        :label="unitSystemNames[system]"
+                        :label="unitSystemPrettyName[system]"
                         :value="system"
                         class="mr-6"
                       />
@@ -315,6 +315,7 @@ import {
   unitPrettyName,
   UnitSystem,
   unitSystemFromPreferences,
+  unitSystemPrettyName,
   unitSystems,
 } from '@/libs/units'
 import { useAppInterfaceStore } from '@/stores/appInterface'
@@ -355,12 +356,6 @@ const shownUnitChoices = computed(() => {
 })
 
 const selectableUnitSystems = Object.keys(unitSystems) as (keyof typeof unitSystems)[]
-
-const unitSystemNames: Record<keyof typeof unitSystems, string> = {
-  [UnitSystem.Metric]: t`Metric`,
-  [UnitSystem.Imperial]: t`Imperial`,
-  [UnitSystem.Nautical]: t`Nautical`,
-}
 
 const currentUnitSystem = computed(() => unitSystemFromPreferences(interfaceStore.displayUnitPreferences))
 

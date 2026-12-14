@@ -217,6 +217,12 @@ export const unitAbbreviation = Object.fromEntries(
   Object.entries(displayUnits).map(([unitName, info]) => [unitName, info.abbreviation])
 ) as Record<DisplayUnit, string>
 
+export const unitSystemPrettyName: Record<Exclude<UnitSystem, UnitSystem.Custom>, string> = {
+  [UnitSystem.Metric]: t`Metric`,
+  [UnitSystem.Imperial]: t`Imperial`,
+  [UnitSystem.Nautical]: t`Nautical`,
+}
+
 export const unitSystems: Record<Exclude<UnitSystem, UnitSystem.Custom>, DisplayUnitPreferences> = {
   [UnitSystem.Metric]: {
     distance: DistanceDisplayUnit.Meters,
