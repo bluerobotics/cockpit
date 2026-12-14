@@ -50,6 +50,23 @@ export const trackVideoArrival = (streamName: string, missingStatConsequence: st
 }
 
 /**
+ * Codec of the video a peer connection receives, read from its inbound RTP stats. These name the codec of the packets
+ * that actually arrive, where the session descriptions only list every codec both ends could use.
+ * @param {RTCPeerConnection} pc - Peer connection to read the stats of
+ * @returns {Promise<string | undefined>} MIME type of the codec, such as 'video/H264', or undefined until the first
+ * video packet arrives
+ */
+export const receivedVideoCodec = async (pc: RTCPeerConnection): Promise<string | undefined> => {
+  const report = await pc.getStats()
+  let codec: string | undefined
+  report.forEach((stat) => {
+    if (codec !== undefined || stat.type !== 'inbound-rtp' || stat.kind !== 'video' || !stat.codecId) return
+    codec = report.get(stat.codecId)?.mimeType
+  })
+  return codec
+}
+
+/**
  * Register a stream's current peer connection for stats monitoring, dropping the monitors of the previous ones
  * Expects a stats instance dedicated to a single stream, as every other peer registered on it is dropped
  * @param {ReturnType<typeof WebRTCStats>} stats - Stats instance monitoring the stream

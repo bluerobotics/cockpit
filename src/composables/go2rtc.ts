@@ -2,8 +2,9 @@ import { t } from 'ttag'
 import { v4 as uuid } from 'uuid'
 import { type Ref, ref } from 'vue'
 
+import { sleep } from '@/libs/utils'
 import { setJitterBufferTarget } from '@/libs/webrtc/jitter-buffer'
-import { trackVideoArrival } from '@/libs/webrtc/stats'
+import { receivedVideoCodec, trackVideoArrival } from '@/libs/webrtc/stats'
 
 const RECONNECT_DELAY_MS = 3000
 // Time we give the peer connection to reach 'connected' before assuming go2rtc is stuck waiting for an
@@ -226,8 +227,17 @@ export class Go2RTCManager {
    */
   private async moveHevcToFfmpeg(pc: RTCPeerConnection): Promise<void> {
     const registerSource = this.registerSource
-    // From go2rtc's answer, which names the one codec the camera sends, where the receiver lists all it accepts
-    if (!registerSource || !/a=rtpmap:\d+ H265\//i.test(pc.remoteDescription?.sdp ?? '')) return
+    if (!registerSource) return
+
+    // Not from go2rtc's answer, which lists every codec the offer shares with go2rtc, H.265 included for an H.264
+    // camera. The received packets tell, once the first one is in, for as long as the video watchdog waits for it.
+    let codec: string | undefined
+    for (let second = 0; codec === undefined && second < SECONDS_WITHOUT_VIDEO_TO_RECONNECT; second++) {
+      if (second > 0) await sleep(1000)
+      if (this.pc !== pc) return
+      codec = await receivedVideoCodec(pc).catch(() => undefined)
+    }
+    if (this.pc !== pc || codec?.toLowerCase() !== 'video/h265') return
 
     // Tried once: a registration that still is not read through FFmpeg will not become so by asking again
     this.registerSource = undefined
