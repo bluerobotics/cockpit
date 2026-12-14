@@ -680,6 +680,23 @@ jobs:
           # The reaction marks the request as answered where its author is looking.
           gh api -X POST "repos/$REPO/issues/comments/$COMMENT_ID/reactions" -f content=rocket > /dev/null || true
 
+          # The same silence leaves a contributor new to the bot unsure the request was heard or where
+          # the result went, so the first appended round gets one comment of its own, once per PR.
+          # Non-fatal: the round is already published.
+          if [ -n "$target" ] && [ "$code" = 0 ] \
+             && ! jq -e 'select(.user.login == "github-actions[bot]" and .user.type == "Bot"
+                                and (.body | startswith("<!-- claude-pr-review-notice:v1 followup -->")))' \
+                  publish-comments.ndjson > /dev/null; then
+            url=$(jq -rs --argjson id "$target" '.[] | select(.id == $id) | .html_url' publish-comments.ndjson)
+            {
+              printf '<!-- claude-pr-review-notice:v1 followup -->\n'
+              printf 'Review request accepted. Every round is added to [the original review comment](%s) instead of a new comment, so check there for the result.\n\n' "$url"
+              printf 'To ask for another round, edit your own comment on this PR and add a `/review round %s` line (then `/review round %s` after that one, and so on).\n' "$NEXT_SEQ" "$(( NEXT_SEQ + 1 ))"
+            } > followup-notice.md
+            gh pr comment "$PR_NUMBER" --repo "$REPO" --body-file followup-notice.md \
+              || echo "::warning::could not post the follow-up notice"
+          fi
+
           # A comment of its own per disputed finding and argument, so the choice can be made with one
           # reaction instead of a checkbox nothing could attribute. After the review and non-fatal: a
           # dispute left without a comment gets one at the next round, while a failure here must not
