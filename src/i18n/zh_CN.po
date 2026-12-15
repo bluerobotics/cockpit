@@ -15203,6 +15203,14 @@ msgid "Video connection (WebRTC)"
 msgstr "视频连接 (WebRTC)"
 
 #: src/stores/video.ts
+#, javascript-format
+msgid ""
+"Video could not connect through the allowed IP addresses, so it is using ${ "
+"0 }, the address Cockpit is connected to. Check the allowed IP addresses in "
+"the video settings."
+msgstr "视频无法通过允许的 IP 地址连接，因此正在使用 Cockpit 所连接的地址 ${ 0 }。请在视频设置中检查允许的 IP 地址。"
+
+#: src/stores/video.ts
 msgid "Video is coming from multiple IPs, which can make it stutter."
 msgstr ""
 
