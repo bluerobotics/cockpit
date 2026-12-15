@@ -6,8 +6,9 @@ import { t } from 'ttag'
 import { capitalize } from 'vue'
 
 import { useInteractionDialog } from '@/composables/interactionDialog'
-import { getDataLakeVariableData } from '@/libs/actions/data-lake'
+import { getDataLakeVariableData, getDataLakeVariableInfo, setDataLakeVariableData, updateDataLakeVariableInfo } from '@/libs/actions/data-lake'
 import { sendManualControl } from '@/libs/communication/mavlink'
+import { mavlinkButtonInputId, mavlinkButtonsPerBitfield } from '@/libs/joystick/protocols/mavlink-buttons'
 import { modifierKeyActions, otherAvailableActions } from '@/libs/joystick/protocols/other'
 import { round } from '@/libs/utils'
 import type { ArduPilot } from '@/libs/vehicle/ardupilot/ardupilot'
@@ -362,7 +363,7 @@ const mavlinkManualControlButtonFunctions: { [key in MAVLinkButtonFunction]: MAV
 export const { [MAVLinkButtonFunction.shift]: _, ...availableMavlinkManualControlButtonFunctions } = mavlinkManualControlButtonFunctions
 
 export class MavlinkManualControlState {
-  public static readonly BUTTONS_PER_BITFIELD = 16
+  public static readonly BUTTONS_PER_BITFIELD = mavlinkButtonsPerBitfield
   x = 0
   y = 0
   z = 0
@@ -406,6 +407,7 @@ export class MavlinkManualControlManager {
   vehicleTotalParametersCount: number | undefined = undefined
   public vehicle: ArduPilot | undefined
   autoAssignButtonFunctions = true
+  private lastWrittenButtonStates: number[] = []
   onUnassignedButtonFunctions?: (functions: UnassignedButtonFunction[]) => void
 
   constructor() {
@@ -423,6 +425,7 @@ export class MavlinkManualControlManager {
       const newVehicleParameters = { ...this.currentVehicleParameters, ...{ [newParameter.name]: newParameter.value } }
       this.currentVehicleParameters = newVehicleParameters
       this.vehicleTotalParametersCount = parametersCount
+      this.updateButtonVariableName(newParameter.name)
     })
 
     this.vehicle.requestParametersList()
@@ -437,6 +440,7 @@ export class MavlinkManualControlManager {
     this.manualControlState ??= new MavlinkManualControlState()
     // Joystick events only fire on change, and other sources (e.g. the keyboard) also write these variables
     this.updateAxesFromDataLake()
+    this.updateButtonsFromDataLake()
     sendManualControl(this.manualControlState, this.vehicle.systemId)
   }
 
@@ -459,8 +463,7 @@ export class MavlinkManualControlManager {
       this.manualControlState = new MavlinkManualControlState()
     }
 
-    let buttons_int = 0
-    let buttons2_int = 0
+    const pressedVehicleButtons = new Set<number>()
 
     // If insuficient vehicle data, do not send buttons values (preventing dangerous manual control messages)
     if (this.currentVehicleParameters && this.vehicleButtonParameterTable) {
@@ -489,31 +492,43 @@ export class MavlinkManualControlManager {
 
       const vehicleButtonsToActivate = useShift ? shiftVehicleButtonsToActivate.concat([manualControlButtonFromParameterName(shiftButton!.button)]) : regularVehicleButtonsToActivate
 
-      // Calculate buttons value
-      for (let i = 0; i < MavlinkManualControlState.BUTTONS_PER_BITFIELD; i++) {
-        let buttonState = 0
-        vehicleButtonsToActivate.forEach((btn) => {
-          if (btn !== undefined && Number(btn.replace('R', '').replace('S', '')) === i) {
-            buttonState = 1
-          }
-        })
-        buttons_int += buttonState * 2 ** i
-      }
-
-      // Calculate buttons2 value
-      for (let i = 16; i < 2 * MavlinkManualControlState.BUTTONS_PER_BITFIELD; i++) {
-        let buttonState = 0
-        vehicleButtonsToActivate.forEach((btn) => {
-          if (btn !== undefined && Number(btn.replace('R', '').replace('S', '')) === i) {
-            buttonState = 1
-          }
-        })
-        buttons2_int += buttonState * 2 ** (i - 16)
-      }
+      vehicleButtonsToActivate.forEach((btn) => {
+        if (btn !== undefined) pressedVehicleButtons.add(Number(btn.replace('R', '').replace('S', '')))
+      })
     }
 
-    this.manualControlState.buttons = buttons_int
-    this.manualControlState.buttons2 = buttons2_int
+    // Only changes are written, so a button slot the user drives straight through the data lake is not zeroed on every update
+    for (let i = 0; i < 2 * MavlinkManualControlState.BUTTONS_PER_BITFIELD; i++) {
+      const buttonState = pressedVehicleButtons.has(i) ? 1 : 0
+      if (this.lastWrittenButtonStates[i] === buttonState) continue
+      this.lastWrittenButtonStates[i] = buttonState
+      setDataLakeVariableData(mavlinkButtonInputId(i), buttonState)
+    }
+  }
+
+  updateButtonsFromDataLake(): void {
+    if (!this.manualControlState) return
+
+    // The message fields are uint16, so the bitwise AND also turns a missing or NaN value into 0
+    this.manualControlState.buttons = Number(getDataLakeVariableData('outputs/mavlink/buttons')) & 0xffff
+    this.manualControlState.buttons2 = Number(getDataLakeVariableData('outputs/mavlink/buttons2')) & 0xffff
+  }
+
+  private updateButtonVariableName = (parameterName: string): void => {
+    const buttonIndex = parameterName.match(/^BTN(\d+)_S?FUNCTION$/)?.[1]
+    if (buttonIndex === undefined) return
+
+    const functionTitle = (name: string): string | undefined => {
+      const value = this.currentVehicleParameters[name]
+      return this.vehicleButtonParameterTable.find((entry) => entry.value === value)?.title
+    }
+    const regularTitle = functionTitle(`BTN${buttonIndex}_FUNCTION`)
+    const shiftTitle = functionTitle(`BTN${buttonIndex}_SFUNCTION`)
+    const variable = getDataLakeVariableInfo(mavlinkButtonInputId(Number(buttonIndex)))
+    if (regularTitle === undefined || shiftTitle === undefined || variable === undefined) return
+
+    const name = `${regularTitle} / ${shiftTitle} (BTN${buttonIndex})`
+    if (variable.name !== name) updateDataLakeVariableInfo({ ...variable, name })
   }
 
   updateAxesFromDataLake(): void {

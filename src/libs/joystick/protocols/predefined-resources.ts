@@ -7,6 +7,7 @@ import {
   registerMavlinkMessageActionConfig,
 } from '@/libs/actions/mavlink-message-actions'
 import { MavCmd, MAVLinkType } from '@/libs/connection/m2r/messages/mavlink2rest-enum'
+import { mavlinkButtonInputId, mavlinkButtonsPerBitfield } from '@/libs/joystick/protocols/mavlink-buttons'
 import { getUnindentedString } from '@/libs/utils'
 import { MessageFieldType } from '@/types/cockpit-actions'
 import { customActionTypes } from '@/types/cockpit-actions'
@@ -179,7 +180,45 @@ const setupJoystickAxesResources = (): void => {
   }
 }
 
+const mavlinkButtonsOutputs = [
+  { id: 'outputs/mavlink/buttons', name: 'Buttons Output', firstButton: 0 },
+  { id: 'outputs/mavlink/buttons2', name: 'Buttons 2 Output', firstButton: mavlinkButtonsPerBitfield },
+]
+
+const setupMavlinkButtonsResources = (): void => {
+  const commonVariableConfig = { type: 'number' as DataLakeVariableType, allowUserToChangeValue: true }
+  const buttonsCount = mavlinkButtonsOutputs.length * mavlinkButtonsPerBitfield
+
+  for (let button = 0; button < buttonsCount; button++) {
+    createDataLakeVariable(
+      { id: mavlinkButtonInputId(button), name: `Button ${button}`, source: 'Joystick', ...commonVariableConfig },
+      0
+    )
+  }
+
+  for (const output of mavlinkButtonsOutputs) {
+    const expression = Array.from({ length: mavlinkButtonsPerBitfield }, (_, bit) => {
+      const operator = bit < mavlinkButtonsPerBitfield - 1 ? ' |' : ''
+      return `({{ ${mavlinkButtonInputId(output.firstButton + bit)} }} > 0.5) << ${bit}${operator}`
+    }).join('\n')
+
+    try {
+      ensureCockpitTransformingFunction({
+        id: output.id,
+        name: output.name,
+        type: 'number',
+        expression,
+        description: `Output bitfield for MANUAL_CONTROL ${output.id.split('/').pop()}, one bit per vehicle button.`,
+        allowUserToChangeValue: true,
+      })
+    } catch (error) {
+      console.error(`Error creating transforming function for ${output.name}:`, error)
+    }
+  }
+}
+
 export const setupPredefinedLakeAndActionResources = (): void => {
   setupMavlinkCameraResources()
   setupJoystickAxesResources()
+  setupMavlinkButtonsResources()
 }

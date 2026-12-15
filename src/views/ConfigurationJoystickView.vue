@@ -823,6 +823,7 @@ import { getDefaultMapping } from '@/libs/joystick/default-mappings'
 import { JoystickModel } from '@/libs/joystick/manager'
 import { isAssignableToButton } from '@/libs/joystick/protocols'
 import { actionDisplayName } from '@/libs/joystick/protocols/cockpit-actions'
+import { isMavlinkButtonInput } from '@/libs/joystick/protocols/mavlink-buttons'
 import { type UnassignedButtonFunction } from '@/libs/joystick/protocols/mavlink-manual-control'
 import { modifierKeyActions, otherAvailableActions } from '@/libs/joystick/protocols/other'
 import { setKeyboardControlPaused } from '@/libs/keyboard'
@@ -1002,12 +1003,13 @@ const filteredAndSortedJoystickActions = computed((): JoystickAction[] => {
     .filter((action: JoystickAction) => action.name.toLowerCase().includes(searchText.value.toLowerCase()))
     .filter((action: JoystickAction) => allowedProtocols.includes(action.protocol as JoystickProtocol))
     .filter((action: JoystickAction) => isAssignableToButton(action.id))
+    .filter((action: JoystickAction) => !isMavlinkButtonInput(action.id))
     .sort((a: JoystickAction, b: JoystickAction) => a.name.localeCompare(b.name))
 })
 
 const filteredAndSortedAxisActions = computed((): ProtocolAction[] => {
   return controllerStore.availableAxesActions.filter((action: ProtocolAction) => {
-    if (isCompoundDataLakeVariable(action.id)) return false
+    if (isCompoundDataLakeVariable(action.id) || isMavlinkButtonInput(action.id)) return false
     const dataLakeVariableInfo = getDataLakeVariableInfo(action.id)
     if (!dataLakeVariableInfo) return true
     return dataLakeVariableInfo.allowUserToChangeValue && dataLakeVariableInfo.type === 'number'
