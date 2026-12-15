@@ -40,6 +40,7 @@ import { useMainVehicleStore } from '@/stores/mainVehicle'
 import { useMissionStore } from '@/stores/mission'
 import { Alert, AlertLevel } from '@/types/alert'
 import { SubMenuComponentName } from '@/types/general'
+import { cockpitLastConnectedVehicleKey, fallbackVehicleId } from '@/types/settings-management'
 import {
   type DownloadProgressCallback,
   type Go2RTCStreamInfo,
@@ -89,7 +90,16 @@ export const useVideoStore = defineStore('video', () => {
 
   const streamsCorrespondency = useBlueOsStorage<VideoStreamCorrespondency[]>('cockpit-streams-correspondency', [])
   const persistedIgnoredStreamExternalIds = useBlueOsStorage<string[]>('cockpit-ignored-stream-external-ids', [])
-  const allowedIceIps = useBlueOsStorage<string[]>('cockpit-allowed-stream-ips', [])
+  // Kept per vehicle, since the routes that reach each one differ, with the last connected one used until it is known
+  const allowedIceIpsPerVehicle = useStorage<Record<string, string[]>>('cockpit-allowed-stream-ips-per-vehicle', {})
+  const lastConnectedVehicleId = localStorage.getItem(cockpitLastConnectedVehicleKey) || fallbackVehicleId
+  const allowedIceIpsVehicleId = computed(() => mainVehicleStore.currentlyConnectedVehicleId ?? lastConnectedVehicleId)
+  const allowedIceIps = computed<string[]>({
+    get: () => allowedIceIpsPerVehicle.value[allowedIceIpsVehicleId.value] ?? [],
+    set: (ips) => {
+      allowedIceIpsPerVehicle.value = { ...allowedIceIpsPerVehicle.value, [allowedIceIpsVehicleId.value]: ips }
+    },
+  })
   const enableAutoIceIpFetch = useBlueOsStorage('cockpit-enable-auto-ice-ip-fetch', true)
   const allowedIceProtocols = useBlueOsStorage<string[]>('cockpit-allowed-stream-protocols', [])
   const jitterBufferTarget = useBlueOsStorage<number>('cockpit-jitter-buffer-target', 0)
@@ -1740,12 +1750,15 @@ export const useVideoStore = defineStore('video', () => {
           )
           selectedIpNotAvailableWarningIssued = true
         }
-        clearInterval(iceIpCheckInterval)
+        // Until the vehicle is identified the list in effect can be the previous one's, so the check goes on
+        if (mainVehicleStore.currentlyConnectedVehicleId !== undefined) clearInterval(iceIpCheckInterval)
       }
 
       // If the user has not selected any IPs and there's more than one IP candidate available, try getting information
       // about them from BlueOS. If that fails, send a warning an clear the check routine.
       if (allowedIceIps.value.isEmpty() && availableIceIps.value.length >= 1) {
+        // Wait for the vehicle to be identified, so the routes fetched are kept under its own id
+        if (mainVehicleStore.currentlyConnectedVehicleId === undefined) return
         // Try to select the IP automatically if it's a wired connection (based on BlueOS data).
         let currentlyOnWirelessConnection = false
         try {
@@ -1759,10 +1772,15 @@ export const useVideoStore = defineStore('video', () => {
               currentlyOnWirelessConnection = true
             }
             if (!isTethered || alreadyAllowedIp || !isIceIp) return
-            console.info(`Adding the wired address '${ipInfo.ipv4Address}' to the list of allowed ICE IPs.`)
             newAllowedIps.push(ipInfo.ipv4Address)
           })
-          allowedIceIps.value = newAllowedIps
+          // A computer that reaches the vehicle over another link may not reach its tether at all, so it keeps every route
+          if (!currentlyOnWirelessConnection) {
+            newAllowedIps.forEach((ip) =>
+              console.info(`Adding the wired address '${ip}' to the list of allowed ICE IPs.`)
+            )
+            allowedIceIps.value = newAllowedIps
+          }
           if (!allowedIceIps.value.isEmpty()) {
             openSnackbar({
               message: t`Preferred video stream routes fetched from BlueOS.`,
