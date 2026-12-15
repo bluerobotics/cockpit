@@ -1236,6 +1236,8 @@ export const useMainVehicleStore = defineStore('main-vehicle', () => {
   // would act on the default and rewrite the buttons of a user who turned it off. A failed sync still opens the gate.
   const vehicleSettingsSynced = ref(false)
   window.addEventListener('vehicle-online', () => (vehicleSettingsSynced.value = false))
+  // A link coming back reports its first heartbeat before vehicle-online fires, so the flag drops when the link does.
+  window.addEventListener('vehicle-offline', () => (vehicleSettingsSynced.value = false))
   // A sub or a plane coming back online may be another one behind the same address, or rebooted with a new frame or
   // quadplane setting, so that is read again; the one known so far stays until the answer arrives, so a brief link drop
   // does not swap the model or the landing mode back and forth.
