@@ -4,7 +4,7 @@ import { availableMavlinkManualControlButtonFunctions } from '@/libs/joystick/pr
 import { modifierKeyActions, otherAvailableActions } from '@/libs/joystick/protocols/other'
 import { joystickInputAxes } from '@/libs/joystick/protocols/predefined-resources'
 import { getVehicleModeAction } from '@/libs/vehicle/ardupilot/common'
-import { RoverMode } from '@/libs/vehicle/ardupilot/types/modes'
+import { PlaneMode, RoverMode } from '@/libs/vehicle/ardupilot/types/modes'
 import { Type as VehicleType } from '@/libs/vehicle/vehicle'
 import {
   type JoystickProtocolActionsMapping,
@@ -16,11 +16,18 @@ import {
 export const defaultRovMappingHash = '10b0075a-27a7-4800-ba95-f35fd722d1df'
 export const defaultBoatMappingHash = 'd3427f20-ba28-4cf7-ae24-ec740dd6dce0'
 export const defaultMavMappingHash = 'dd654387-18fc-4674-89a6-4dc4d0bc8240'
+export const defaultPlaneMappingHash = 'aac1e2a7-7977-4f31-846e-fff0f70edb5f'
 
 export const defaultProtocolMappingVehicleCorrespondency = {
   [MavType.MAV_TYPE_SUBMARINE]: defaultRovMappingHash,
   [MavType.MAV_TYPE_SURFACE_BOAT]: defaultBoatMappingHash,
+  // ArduRover reads the controller the same way whether it drives a boat or a ground rover.
+  [MavType.MAV_TYPE_GROUND_ROVER]: defaultBoatMappingHash,
   [MavType.MAV_TYPE_QUADROTOR]: defaultMavMappingHash,
+  [MavType.MAV_TYPE_FIXED_WING]: defaultPlaneMappingHash,
+  [MavType.MAV_TYPE_VTOL_TILTROTOR]: defaultPlaneMappingHash,
+  [MavType.MAV_TYPE_VTOL_QUADROTOR]: defaultPlaneMappingHash,
+  [MavType.MAV_TYPE_VTOL_DUOROTOR]: defaultPlaneMappingHash,
 }
 
 export const blankMapping: JoystickProtocolActionsMapping = {
@@ -159,12 +166,32 @@ export const cockpitStandardToProtocols: JoystickProtocolActionsMapping[] = [
     },
     buttonsCorrespondencies: {
       [CockpitModifierKeyOption.regular]: {
-        [JoystickButton.B0]: { action: availableCockpitActions.mavlink_disarm },
-        [JoystickButton.B1]: { action: availableCockpitActions.mavlink_arm },
+        [JoystickButton.B0]: { action: otherAvailableActions.no_function },
+        [JoystickButton.B1]: { action: otherAvailableActions.no_function },
         [JoystickButton.B2]: { action: otherAvailableActions.no_function },
         [JoystickButton.B3]: { action: otherAvailableActions.no_function },
         [JoystickButton.B4]: { action: availableCockpitActions.go_to_previous_view },
         [JoystickButton.B5]: { action: availableCockpitActions.go_to_next_view },
+        [JoystickButton.B6]: { action: otherAvailableActions.no_function },
+        [JoystickButton.B7]: { action: otherAvailableActions.no_function },
+        [JoystickButton.B8]: { action: availableCockpitActions.mavlink_disarm },
+        [JoystickButton.B9]: { action: availableCockpitActions.mavlink_arm },
+        [JoystickButton.B10]: { action: otherAvailableActions.no_function },
+        [JoystickButton.B11]: { action: otherAvailableActions.no_function },
+        [JoystickButton.B12]: { action: otherAvailableActions.no_function },
+        [JoystickButton.B13]: { action: modifierKeyActions.shift },
+        [JoystickButton.B14]: { action: otherAvailableActions.no_function },
+        [JoystickButton.B15]: { action: otherAvailableActions.no_function },
+        [JoystickButton.B16]: { action: otherAvailableActions.no_function },
+        [JoystickButton.B17]: { action: otherAvailableActions.no_function },
+      },
+      [CockpitModifierKeyOption.shift]: {
+        [JoystickButton.B0]: { action: otherAvailableActions.no_function },
+        [JoystickButton.B1]: { action: otherAvailableActions.no_function },
+        [JoystickButton.B2]: { action: otherAvailableActions.no_function },
+        [JoystickButton.B3]: { action: otherAvailableActions.no_function },
+        [JoystickButton.B4]: { action: otherAvailableActions.no_function },
+        [JoystickButton.B5]: { action: otherAvailableActions.no_function },
         [JoystickButton.B6]: { action: otherAvailableActions.no_function },
         [JoystickButton.B7]: { action: otherAvailableActions.no_function },
         [JoystickButton.B8]: { action: otherAvailableActions.no_function },
@@ -172,9 +199,42 @@ export const cockpitStandardToProtocols: JoystickProtocolActionsMapping[] = [
         [JoystickButton.B10]: { action: otherAvailableActions.no_function },
         [JoystickButton.B11]: { action: otherAvailableActions.no_function },
         [JoystickButton.B12]: { action: otherAvailableActions.no_function },
-        [JoystickButton.B13]: { action: modifierKeyActions.shift },
+        [JoystickButton.B13]: { action: otherAvailableActions.no_function },
         [JoystickButton.B14]: { action: otherAvailableActions.no_function },
         [JoystickButton.B15]: { action: otherAvailableActions.no_function },
+        [JoystickButton.B16]: { action: otherAvailableActions.no_function },
+        [JoystickButton.B17]: { action: otherAvailableActions.no_function },
+      },
+    },
+  },
+  {
+    name: 'Plane functions mapping (half throttle at rest)',
+    hash: defaultPlaneMappingHash,
+    // RC Mode 2, as on the drone mapping: a released left stick holds half throttle.
+    axesCorrespondencies: {
+      [JoystickAxis.A0]: { action: joystickInputAxes.axis_r, min: -1000, max: +1000 },
+      [JoystickAxis.A1]: { action: joystickInputAxes.axis_z, min: +1000, max: 0 },
+      [JoystickAxis.A2]: { action: joystickInputAxes.axis_y, min: -1000, max: +1000 },
+      [JoystickAxis.A3]: { action: joystickInputAxes.axis_x, min: +1000, max: -1000 },
+    },
+    buttonsCorrespondencies: {
+      [CockpitModifierKeyOption.regular]: {
+        [JoystickButton.B0]: { action: otherAvailableActions.no_function },
+        [JoystickButton.B1]: { action: otherAvailableActions.no_function },
+        [JoystickButton.B2]: { action: getVehicleModeAction(VehicleType.Plane, PlaneMode.FLY_BY_WIRE_A) },
+        [JoystickButton.B3]: { action: getVehicleModeAction(VehicleType.Plane, PlaneMode.MANUAL) },
+        [JoystickButton.B4]: { action: availableCockpitActions.go_to_previous_view },
+        [JoystickButton.B5]: { action: availableCockpitActions.go_to_next_view },
+        [JoystickButton.B6]: { action: otherAvailableActions.no_function },
+        [JoystickButton.B7]: { action: otherAvailableActions.no_function },
+        [JoystickButton.B8]: { action: availableCockpitActions.mavlink_disarm },
+        [JoystickButton.B9]: { action: availableCockpitActions.mavlink_arm },
+        [JoystickButton.B10]: { action: otherAvailableActions.no_function },
+        [JoystickButton.B11]: { action: otherAvailableActions.no_function },
+        [JoystickButton.B12]: { action: getVehicleModeAction(VehicleType.Plane, PlaneMode.CRUISE) },
+        [JoystickButton.B13]: { action: getVehicleModeAction(VehicleType.Plane, PlaneMode.RTL) },
+        [JoystickButton.B14]: { action: getVehicleModeAction(VehicleType.Plane, PlaneMode.LOITER) },
+        [JoystickButton.B15]: { action: getVehicleModeAction(VehicleType.Plane, PlaneMode.AUTO) },
         [JoystickButton.B16]: { action: otherAvailableActions.no_function },
         [JoystickButton.B17]: { action: otherAvailableActions.no_function },
       },
