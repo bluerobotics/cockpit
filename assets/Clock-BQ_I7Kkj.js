@@ -1,0 +1,1 @@
+import{d as s,dh as n,s as o,v as a,F as m,B as e,dm as c}from"./index-BaG_TyqH.js";const r={class:"flex items-center justify-center m-2 text-sm font-bold text-center text-white select-none min-w-[90px]"},d=s({__name:"Clock",setup(i){const t=n({interval:1e3});return(l,p)=>(a(),o("div",r,m(e(c)(e(t),"E LLL do HH:mm")),1))}});export{d as default};
