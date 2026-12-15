@@ -11,6 +11,7 @@ import { getUnindentedString } from '@/libs/utils'
 import { MessageFieldType } from '@/types/cockpit-actions'
 import { customActionTypes } from '@/types/cockpit-actions'
 
+import { defaultReversedMotions, reversedMotionsValue } from '../reverse-controls'
 import { DataLakeVariableAction } from './data-lake'
 
 export let mavlinkCameraZoomActionId: string | undefined = undefined
@@ -179,7 +180,31 @@ const setupJoystickAxesResources = (): void => {
   }
 }
 
+/**
+ * The data-lake variable holding which motions a reversed vehicle flips.
+ *
+ * It is a variable rather than a store field so that widgets, views and other actions can read and write the pilot's
+ * choice: a switch or a text field bound to it changes what gets reversed, and anything that needs to know the state
+ * listens to it. The value is persisted, since a pilot who flies a reversed vehicle flies it reversed every session.
+ */
+export const reversedMotionsVariableId = 'joystick/reversed-motions'
+
+const setupReversedMotionsResource = (): void => {
+  createDataLakeVariable(
+    {
+      id: reversedMotionsVariableId,
+      name: 'Reversed motions',
+      type: 'string',
+      description: 'Motions a reversed vehicle flips, comma-separated: surge, sway, heave, yaw. "none" flips nothing.',
+      allowUserToChangeValue: true,
+      persistValue: true,
+    },
+    reversedMotionsValue(defaultReversedMotions)
+  )
+}
+
 export const setupPredefinedLakeAndActionResources = (): void => {
   setupMavlinkCameraResources()
   setupJoystickAxesResources()
+  setupReversedMotionsResource()
 }
