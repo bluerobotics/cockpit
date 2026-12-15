@@ -49,7 +49,8 @@ export interface UseTerrainLibraryReturn {
    */
   refreshMissionCells: () => void
   /**
-   * Keeps the current mission's measurements in the library, under a name.
+   * Keeps the current mission's measurements in the library, under a name. Given a saved mission, they replace
+   * the dataset already linked to it.
    */
   saveMissionTerrain: (name: string, missionId?: string) => Promise<void>
   /**
@@ -196,7 +197,14 @@ const createState = (): UseTerrainLibraryReturn => {
       logUserAction(`Kept the measured terrain of a mission in the library as "${name}"`)
       const geojson = await buildGeoJson(cells, { vehicleClass: vehicleClass(), missionName: missionName() })
       const meta = metaFor(name, geojson, missionId)
+      const replaced = missionId ? datasets.value.filter((dataset) => dataset.missionId === missionId) : []
+      // Added before the old one goes, so a failed save never leaves the mission without its terrain.
       await terrainStore.addTerrainDataset(meta, JSON.stringify(geojson))
+      if (replaced.some(({ id }) => shownIds.value.includes(id))) showOnMap(meta, geojson)
+      for (const { id } of replaced) {
+        hideFromMap(id)
+        await terrainStore.removeTerrainDataset(id)
+      }
       refreshMissionCells()
       const message = t`"${name}" kept with ${cells.length} measured cells, and copied to the vehicle when it is online.`
       openSnackbar({ variant: 'success', message, duration: 5000 })
