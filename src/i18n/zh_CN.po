@@ -313,6 +313,11 @@ msgstr "规划器中任务范围内的 ${ 0 } 个实测单元"
 msgid "${ 0 } measured cells saved as ${ 1 }."
 msgstr "${ 0 } 个实测单元已保存为 ${ 1 }。"
 
+#: src/components/VoiceAlertsPauseControl.vue
+#, javascript-format
+msgid "${ 0 } min"
+msgstr ""
+
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "${ 0 } min ${ 1 } s into the mission, ${ 2 } m along, ${ 3 } m clearance."
@@ -10192,6 +10197,10 @@ msgstr "暂停任务"
 msgid "Pause the ghost run"
 msgstr "暂停模拟运行"
 
+#: src/components/VoiceAlertsPauseControl.vue
+msgid "Pause voice alerts for"
+msgstr ""
+
 #: src/components/ExternalFeaturesDiscoveryModal.vue
 msgid "Pending Extension Features"
 msgstr "待处理扩展功能"
@@ -11437,6 +11446,10 @@ msgstr "已恢复 ${ 0 } 个被忽略的操作。"
 #, javascript-format
 msgid "Restored ${ 0 } ignored joystick mappings from ${ 1 }."
 msgstr "已从 ${ 1 } 恢复 ${ 0 } 个被忽略的摇杆映射。"
+
+#: src/components/VoiceAlertsPauseControl.vue
+msgid "Resume"
+msgstr ""
 
 #: src/App.vue
 msgid "Resume keyboard controls"
@@ -15445,6 +15458,16 @@ msgid ""
 "without covering the screen. The voice and reported alert severities can be "
 "configured here."
 msgstr "语音警报可以在操作期间宣布通知和问题,而不会覆盖屏幕。可以在此处配置语音和报告的警报严重性。"
+
+#: src/components/VoiceAlertsPauseControl.vue
+#, javascript-format
+msgid "Voice alerts paused for ${ 0 }"
+msgstr ""
+
+#: src/components/mini-widgets/Alerter.vue
+#, javascript-format
+msgid "Voice alerts paused for ${ 0 }. Click to resume."
+msgstr ""
 
 #: src/views/ConfigurationAlertsView.vue
 msgid "Voice alerts will sound like this."

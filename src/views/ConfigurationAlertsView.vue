@@ -33,6 +33,7 @@
                 :disabled="!alertStore.enableVoiceAlerts"
               />
             </div>
+            <VoiceAlertsPauseControl class="ml-3 mb-4" />
             <span class="text-sm font-medium mt-4">{{ t`Alert levels:` }}</span>
             <div class="flex flex-wrap items-center justify-start">
               <div
@@ -147,6 +148,7 @@ import { t } from 'ttag'
 import { capitalize, computed } from 'vue'
 
 import ExpansiblePanel from '@/components/ExpansiblePanel.vue'
+import VoiceAlertsPauseControl from '@/components/VoiceAlertsPauseControl.vue'
 import { useInteractionDialog } from '@/composables/interactionDialog'
 import { openSnackbar } from '@/composables/snackbar'
 import { useTextToSpeech } from '@/composables/useTextToSpeech'
