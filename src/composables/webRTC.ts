@@ -47,8 +47,11 @@ export class WebRTCManager {
   private streamName: string | undefined
   public session: Session | undefined
   public onUnreceivableVideo?: (codecs: string[]) => void
+  public onAllowedIpsUnreachable?: () => void
+  public onConnected?: (throughFallback: boolean) => void
   private rtcConfiguration: RTCConfiguration
   private selectedICEIPs: string[] = []
+  private fallbackICEIPs: Ref<string[]> = ref([])
   private selectedICEProtocols: string[] = []
   private JitterBufferTarget = 0
 
@@ -93,14 +96,17 @@ export class WebRTCManager {
    * @param { Ref<string[]> } selectedICEIPs - ICE IPs allowed to be used in the connection
    * @param { Ref<string[]> } selectedICEProtocols - ICE protocols allowed to be used in the connection
    * @param { Ref<number | null> } jitterBufferTarget - RTP receiver jitter buffer target in milliseconds
+   * @param { Ref<string[]> } fallbackICEIPs - ICE IPs tried only when none of the selected ones connects
    * @returns { startStreamReturn }
    */
   public startStream(
     selectedStream: Ref<Stream | undefined>,
     selectedICEIPs: Ref<string[]>,
     selectedICEProtocols: Ref<string[]>,
-    jitterBufferTarget: Ref<number>
+    jitterBufferTarget: Ref<number>,
+    fallbackICEIPs: Ref<string[]>
   ): startStreamReturn {
+    this.fallbackICEIPs = fallbackICEIPs
     this.selectedICEIPs = selectedICEIPs.value
     this.selectedICEProtocols = selectedICEProtocols.value
     this.JitterBufferTarget = jitterBufferTarget.value
@@ -300,6 +306,9 @@ export class WebRTCManager {
    */
   private onPeerConnected(): void {
     this.connected.value = true
+    // ponytail: an allowed route that connects after the fallback was released is taken for the fallback; reading the
+    // selected candidate pair from getStats would tell them apart.
+    this.onConnected?.(this.session?.fallbackReleased ?? false)
   }
 
   /**
@@ -375,6 +384,12 @@ export class WebRTCManager {
    * @param {string} reason
    */
   private onSessionClosed(reason: string): void {
+    // An allowed IP can be offered by the vehicle and still not be routable from here, which shows as a session whose
+    // ICE never found a route; a BlueOS vehicle ends such a session with its negotiation timeout while ICE is still
+    // checking, before the browser reports it failed
+    if (!this.connected.value && this.session?.iceFoundNoRoute() && !this.selectedICEIPs.isEmpty()) {
+      this.onAllowedIpsUnreachable?.()
+    }
     this.stopSession(reason)
     this.consumerId = undefined
     this.startConsumer()
@@ -405,6 +420,7 @@ export class WebRTCManager {
     )
 
     this.session.onUnreceivableVideo = (codecs: string[]): void => this.onUnreceivableVideo?.(codecs)
+    this.session.fallbackICEIPs = this.fallbackICEIPs.value
 
     // Registers Session callback for the Signaller endSession parser
     this.signaller.parseEndSessionQuestion(this.consumerId!, producerId, this.session.id, (sessionId, reason) => {
