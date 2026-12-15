@@ -30,7 +30,14 @@ import {
 import { type RtpSourceConfig, buildRtpUrl, parseRtpUrl, rtpConfigError } from '@/libs/rtp-source'
 import { datalogger } from '@/libs/sensors-logging'
 import { StreamActivationBackoff } from '@/libs/stream-activation-backoff'
-import { isElectron, isEqual, messageFromError, sanitizeFilenameComponent, sleep } from '@/libs/utils'
+import {
+  isElectron,
+  isEqual,
+  isValidIpv4Address,
+  messageFromError,
+  sanitizeFilenameComponent,
+  sleep,
+} from '@/libs/utils'
 import { protocolFromExternalId, streamProtocolChips } from '@/libs/video-stream-protocol'
 import { telemetryOverlayWindowCandidates } from '@/libs/video-telemetry'
 import { tempVideoStorage, videoStorage } from '@/libs/videoStorage'
@@ -55,7 +62,7 @@ import {
 import { videoChunkName, videoFilename, videoSubtitlesFilename, videoThumbnailFilename } from '@/utils/video'
 
 import { useAlertStore } from './alert'
-const { openSnackbar } = useSnackbar()
+const { openSnackbar, closeSnackbar } = useSnackbar()
 
 // How long a recording cut by a video outage waits for its stream before the stop is reported as final
 const secondsToWaitForStreamToResumeRecording = 120
@@ -100,6 +107,12 @@ export const useVideoStore = defineStore('video', () => {
       allowedIceIpsPerVehicle.value = { ...allowedIceIpsPerVehicle.value, [allowedIceIpsVehicleId.value]: ips }
     },
   })
+  // The address Cockpit reached the vehicle through, tried only when none of the allowed IPs connects
+  // ponytail: a hostname address cannot match a candidate, so it gets no fallback; resolving it would need the vehicle
+  // to report which of its interfaces carries that name.
+  const fallbackIceIps = computed(() =>
+    isValidIpv4Address(mainVehicleStore.globalAddress) ? [mainVehicleStore.globalAddress] : []
+  )
   const enableAutoIceIpFetch = useBlueOsStorage('cockpit-enable-auto-ice-ip-fetch', true)
   const allowedIceProtocols = useBlueOsStorage<string[]>('cockpit-allowed-stream-protocols', [])
   const jitterBufferTarget = useBlueOsStorage<number>('cockpit-jitter-buffer-target', 0)
@@ -489,6 +502,8 @@ export const useVideoStore = defineStore('video', () => {
 
   // If the allowed ICE IPs are updated, all WebRTC streams should be reconnected (not RTSP/go2rtc)
   watch([allowedIceIps, allowedIceProtocols], () => {
+    iceFallbackWarned = false
+    withdrawIceWarning()
     Object.keys(activeStreams.value).forEach((streamName) => {
       if (getStreamProtocol(streamName) !== 'webrtc') return
       // The entry is dropped below without going through teardown, so a wait would outlive the stream it waits on
@@ -585,6 +600,16 @@ export const useVideoStore = defineStore('video', () => {
   let go2rtcUnsupportedWarned = false
   const unreceivableVideoWarned = new Set<string>()
   let unreceivableVideoDialogOpened = false
+  // The fallback warning is posted once per allowed-list change whatever the number of streams or retries, and a
+  // connection through the allowed addresses withdraws it
+  let iceFallbackWarned = false
+  let iceFallbackWarningId: number | undefined
+
+  const withdrawIceWarning = (): void => {
+    if (iceFallbackWarningId === undefined) return
+    closeSnackbar(iceFallbackWarningId)
+    iceFallbackWarningId = undefined
+  }
 
   /**
    * Activates a stream by starting it and storing it's variables inside a common object.
@@ -697,11 +722,25 @@ export const useVideoStore = defineStore('video', () => {
       showDialog({ message, variant: 'error' })
     }
 
+    webRtcManager.onConnected = (throughFallback: boolean): void => {
+      if (!throughFallback) return withdrawIceWarning()
+      if (iceFallbackWarned) return
+      iceFallbackWarned = true
+      const addresses = fallbackIceIps.value.join(', ')
+      iceFallbackWarningId = openSnackbar({
+        message: t`Video could not connect through the allowed IP addresses, so it is using ${addresses}, the address Cockpit is connected to. Check the allowed IP addresses in the video settings.`,
+        variant: 'warning',
+        persistent: true,
+        action: { label: t`Open video settings`, handler: openVideoSettings },
+      })
+    }
+
     const { mediaStream, connected } = webRtcManager.startStream(
       stream,
       allowedIceIps,
       allowedIceProtocols,
-      jitterBufferTarget
+      jitterBufferTarget,
+      fallbackIceIps
     )
     activeStreams.value[streamName] = {
       // @ts-ignore: This is actually not reactive
@@ -1742,7 +1781,9 @@ export const useVideoStore = defineStore('video', () => {
       if (!allowedIceIps.value.isEmpty()) {
         // If the user has selected IPs, but none of them are available, warn about it, since no video will be streamed.
         // Otherwise, if IPs are selected and available, clear the check routine.
-        const availableSelectedIps = availableIceIps.value.filter((ip) => allowedIceIps.value.includes(ip))
+        const availableSelectedIps = availableIceIps.value.filter(
+          (ip) => allowedIceIps.value.includes(ip) || fallbackIceIps.value.includes(ip)
+        )
         if (availableSelectedIps.isEmpty() && !selectedIpNotAvailableWarningIssued) {
           offerVideoStreamingWarning(
             t`None of the allowed IPs are streaming video, so no video will be shown.`,
@@ -2092,6 +2133,7 @@ export const useVideoStore = defineStore('video', () => {
   return {
     availableIceIps,
     allowedIceIps,
+    fallbackIceIps,
     enableAutoIceIpFetch,
     allowedIceProtocols,
     jitterBufferTarget,
