@@ -229,8 +229,7 @@ export class Go2RTCManager {
     const registerSource = this.registerSource
     if (!registerSource) return
 
-    // Not from go2rtc's answer, which lists every codec the offer shares with go2rtc, H.265 included for an H.264
-    // camera. The received packets tell, once the first one is in, for as long as the video watchdog waits for it.
+    // go2rtc's answer lists every codec it shares with the offer, so only the received packets tell which one is sent
     let codec: string | undefined
     for (let second = 0; codec === undefined && second < SECONDS_WITHOUT_VIDEO_TO_RECONNECT; second++) {
       if (second > 0) await sleep(1000)

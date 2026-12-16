@@ -58,12 +58,10 @@ export const trackVideoArrival = (streamName: string, missingStatConsequence: st
  */
 export const receivedVideoCodec = async (pc: RTCPeerConnection): Promise<string | undefined> => {
   const report = await pc.getStats()
-  let codec: string | undefined
-  report.forEach((stat) => {
-    if (codec !== undefined || stat.type !== 'inbound-rtp' || stat.kind !== 'video' || !stat.codecId) return
-    codec = report.get(stat.codecId)?.mimeType
-  })
-  return codec
+  for (const stat of report.values()) {
+    if (stat.type === 'inbound-rtp' && stat.kind === 'video' && stat.codecId) return report.get(stat.codecId)?.mimeType
+  }
+  return undefined
 }
 
 /**
