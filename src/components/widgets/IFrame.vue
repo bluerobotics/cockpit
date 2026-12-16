@@ -266,12 +266,13 @@ import { msgid, ngettext, t } from 'ttag'
 import { computed, inject, onBeforeMount, onBeforeUnmount, ref, toRefs, watch } from 'vue'
 
 import { defaultBlueOsAddress } from '@/assets/defaults'
+import { useExternalMapMeshes } from '@/composables/map/useExternalMapMeshes'
 import { useExternalMapOverlays } from '@/composables/map/useExternalMapOverlays'
 import { openSnackbar } from '@/composables/snackbar'
 import { usePointsOfInterest } from '@/composables/usePointsOfInterest'
 import { widgetDraggingKey, widgetLivePositionKey, widgetLiveSizeKey } from '@/composables/useWidgetGeometry'
 import { getDataLakeVariableData, listenDataLakeVariable, unlistenDataLakeVariable } from '@/libs/actions/data-lake'
-import { isValidURL } from '@/libs/utils'
+import { isValidURL, replyToMessageSender } from '@/libs/utils'
 import { useAppInterfaceStore } from '@/stores/appInterface'
 import { useWidgetManagerStore } from '@/stores/widgetManager'
 import type { Widget } from '@/types/widgets'
@@ -315,7 +316,9 @@ const getInternalState = (): Record<string, any> => {
 
 const iframe_loaded = ref(false)
 const inputURL = ref(widget.value.options.source)
-const vehicleAddressFromDataLake = ref<string>('')
+// Read before the URL is watched, so mounting does not count as a change of URL.
+const initialVehicleAddress = getDataLakeVariableData('vehicle-address')
+const vehicleAddressFromDataLake = ref(typeof initialVehicleAddress === 'string' ? initialVehicleAddress : '')
 const lastUsedURL = ref<Record<string, string>>({
   usingVehicleAddressAsBase: '',
   notUsingVehicleAddressAsBase: '',
@@ -697,6 +700,7 @@ const apiListenerIds = new Map<string, string>()
 
 const { handleExternalPoiMessage } = usePointsOfInterest()
 const { handleExternalMapOverlayMessage } = useExternalMapOverlays()
+const { handleExternalMapMeshMessage, removeWidgetMeshes } = useExternalMapMeshes()
 
 // ponytail: a link followed inside the frame keeps the same window, so its new page inherits these subscriptions.
 const stopApiListeners = (): void => {
@@ -708,7 +712,9 @@ const apiEventCallback = (event: MessageEvent): void => {
   // Every iframe widget hears every message, so only the one embedding the sender applies a command.
   if (event.source !== iframe.value?.contentWindow) return
   handleExternalPoiMessage(event.data)
-  handleExternalMapOverlayMessage(event.data)
+  const sender = { kind: 'widget', widgetHash: widget.value.hash, origin: event.origin } as const
+  handleExternalMapOverlayMessage(event.data, sender)
+  handleExternalMapMeshMessage(event.data, replyToMessageSender(event), sender)
   if (event.data?.type !== 'cockpit:listenToDatalakeVariables') {
     return
   }
@@ -728,6 +734,7 @@ const apiEventCallback = (event: MessageEvent): void => {
 // hidden until the new URL passes the check and finishes loading.
 watch(toBeUsedURL, () => {
   stopApiListeners()
+  removeWidgetMeshes(widget.value.hash)
   iframe_loaded.value = false
   urlCheckStatus.value = 'checking'
   checkUrlStatus()
@@ -761,12 +768,6 @@ onBeforeMount((): void => {
     widget.value.size.height = collapsedHeaderHeightPx / windowHeight.value
   } else if (widget.value.options.isCollapsible) {
     lockedExpandDirection.value = computeDirectionFromPosition()
-  }
-
-  // Get initial vehicle address from data lake
-  const vehicleAddressData = getDataLakeVariableData('vehicle-address')
-  if (typeof vehicleAddressData === 'string') {
-    vehicleAddressFromDataLake.value = vehicleAddressData
   }
 
   // Listen to vehicle address changes

@@ -132,6 +132,40 @@
               />
             </div>
           </template>
+
+          <p class="text-md">{{ t`Map meshes from external software` }}</p>
+          <p v-if="meshSummaries.length === 0" class="text-sm text-slate-400">
+            {{ t`No map meshes received. Extensions and other software can send them to show live data on the map.` }}
+          </p>
+          <div
+            v-for="mesh in meshSummaries"
+            :key="mesh.id"
+            class="flex items-center justify-between gap-x-3 p-3 rounded-sm bg-[#FFFFFF14]"
+          >
+            <div class="flex flex-col min-w-0">
+              <span class="text-sm text-white truncate">{{ mesh.name }}</span>
+              <span class="text-xs text-slate-400 truncate">{{ meshUsage(mesh) }}</span>
+              <span class="text-xs text-slate-400 truncate">{{ meshSender(mesh) }}</span>
+            </div>
+            <div class="flex items-center shrink-0">
+              <v-btn
+                v-tooltip.bottom="t`Clear mesh`"
+                icon="mdi-eraser"
+                variant="text"
+                size="small"
+                :aria-label="t`Clear mesh`"
+                @click="clearMesh(mesh)"
+              />
+              <v-btn
+                v-tooltip.bottom="t`Remove mesh`"
+                icon="mdi-trash-can-outline"
+                variant="text"
+                size="small"
+                :aria-label="t`Remove mesh`"
+                @click="removeMesh(mesh)"
+              />
+            </div>
+          </div>
         </div>
       </v-card-text>
       <v-divider class="mx-8" />
@@ -146,8 +180,13 @@
 
 <script setup lang="ts">
 import { msgid, ngettext, t } from 'ttag'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
+import {
+  type ExternalMapMeshSummary,
+  useExternalMapMeshes,
+  useExternalMapMeshSummaries,
+} from '@/composables/map/useExternalMapMeshes'
 import { type ReceivedMapOverlay, useExternalMapOverlays } from '@/composables/map/useExternalMapOverlays'
 import { openSnackbar } from '@/composables/snackbar'
 import {
@@ -160,9 +199,10 @@ import {
 import { formatBytes, isElectron } from '@/libs/utils'
 import { useAppInterfaceStore } from '@/stores/appInterface'
 import { useMissionStore } from '@/stores/mission'
+import { useWidgetManagerStore } from '@/stores/widgetManager'
 import type { MapOverlayMeta, MapOverlayRenderMode } from '@/types/mission'
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     /**
      * Whether the dialog is open.
@@ -185,7 +225,10 @@ const emit = defineEmits<{
 
 const missionStore = useMissionStore()
 const interfaceStore = useAppInterfaceStore()
+const widgetStore = useWidgetManagerStore()
 const { overlays: externalOverlays, removeOverlay: removeExternalMapOverlay } = useExternalMapOverlays()
+const { meshes } = useExternalMapMeshes()
+const meshSummaries = useExternalMapMeshSummaries(() => props.modelValue)
 
 const renderModeOptions: {
   /**
@@ -246,6 +289,39 @@ const removeOverlay = async (overlay: MapOverlayMeta): Promise<void> => {
 const removeExternalOverlay = (overlay: ReceivedMapOverlay): void => {
   removeExternalMapOverlay(overlay.id)
   logUserAction(`Removed the map overlay "${overlay.name}" sent by external software`)
+}
+
+const meshUsage = (mesh: ExternalMapMeshSummary): string => {
+  const { usedQuads, capacity } = mesh
+  const reserved = formatBytes(mesh.reservedBytes, 1)
+  return ngettext(
+    msgid`${usedQuads} of ${capacity} quad used, ${reserved} of memory reserved`,
+    `${usedQuads} of ${capacity} quads used, ${reserved} of memory reserved`,
+    capacity
+  )
+}
+
+const widgetNames = computed(
+  () => new Map(widgetStore.currentProfile.views.flatMap((view) => view.widgets.map((w) => [w.hash, w.name])))
+)
+
+const meshSender = ({ owner }: ExternalMapMeshSummary): string => {
+  if (owner?.kind === 'websocket') return t`Sent through the WebSocket connection ${owner.url}`
+  const widgetName = owner && widgetNames.value.get(owner.widgetHash)
+  if (widgetName) return t`Sent by the IFrame widget "${widgetName}"`
+  return owner ? t`Sent by a page from ${owner.origin}` : t`Sender unknown`
+}
+
+const clearMesh = (mesh: ExternalMapMeshSummary): void => {
+  if (!meshes.meshes.has(mesh.id)) return
+  meshes.clear(mesh.id)
+  logUserAction(`Cleared the map mesh "${mesh.name}" sent by external software`)
+}
+
+const removeMesh = (mesh: ExternalMapMeshSummary): void => {
+  if (!meshes.meshes.has(mesh.id)) return
+  meshes.remove(mesh.id)
+  logUserAction(`Removed the map mesh "${mesh.name}" sent by external software`)
 }
 
 // Frame the map on the overlay but keep the dialog open so the user can keep adjusting overlay properties.
