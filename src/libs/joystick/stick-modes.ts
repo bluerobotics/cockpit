@@ -6,8 +6,13 @@ import {
   defaultMavMappingHash,
   defaultRovMappingHash,
 } from '@/assets/joystick-profiles'
+import {
+  getDataLakeVariableInfo,
+  listenToDataLakeVariablesInfoChanges,
+  updateDataLakeVariableInfo,
+} from '@/libs/actions/data-lake'
 import { otherAvailableActions } from '@/libs/joystick/protocols/other'
-import { joystickInputAxes } from '@/libs/joystick/protocols/predefined-resources'
+import { joystickAxisConfig, joystickInputAxes } from '@/libs/joystick/protocols/predefined-resources'
 import { Type as VehicleType } from '@/libs/vehicle/vehicle'
 import { type JoystickAxisActionCorrespondency, type ProtocolAction, JoystickAxis } from '@/types/joystick'
 
@@ -24,6 +29,8 @@ export enum StickMode {
 const stickFunctions = ['axis_x', 'axis_y', 'axis_z', 'axis_r'] as const
 
 type StickFunction = (typeof stickFunctions)[number]
+
+type AxisFunction = keyof typeof joystickInputAxes
 
 const rcNames: Record<StickFunction, string> = {
   axis_x: 'Pitch',
@@ -122,10 +129,17 @@ const motionNames: Record<VehicleMotion, string> = {
 
 // Each firmware reads the manual-control axes its own way, so the same stick drives a different motion on each
 // vehicle. Taken from the handlers themselves: ArduSub/joystick.cpp, Rover/GCS_MAVLink_Rover.cpp,
-// ArduCopter/GCS_MAVLink_Copter.cpp and ArduPlane/GCS_MAVLink_Plane.cpp. A rover only reads two of them, so the other
-// two do nothing on a boat.
-const vehicleMotions: Partial<Record<VehicleType, Partial<Record<StickFunction, VehicleMotion>>>> = {
-  [VehicleType.Sub]: { axis_x: 'surge', axis_y: 'sway', axis_z: 'heave', axis_r: 'yaw' },
+// ArduCopter/GCS_MAVLink_Copter.cpp and ArduPlane/GCS_MAVLink_Plane.cpp. A rover only reads two of the six, so
+// the other four do nothing on a boat.
+const vehicleMotions: Partial<Record<VehicleType, Partial<Record<AxisFunction, VehicleMotion>>>> = {
+  [VehicleType.Sub]: {
+    axis_x: 'surge',
+    axis_y: 'sway',
+    axis_z: 'heave',
+    axis_r: 'yaw',
+    axis_s: 'pitch',
+    axis_t: 'roll',
+  },
   [VehicleType.Copter]: { axis_x: 'surge', axis_y: 'sway', axis_z: 'heave', axis_r: 'yaw' },
   [VehicleType.Rover]: { axis_y: 'yaw', axis_z: 'surge' },
   [VehicleType.Plane]: { axis_x: 'pitch', axis_y: 'roll', axis_z: 'throttle', axis_r: 'yaw' },
@@ -145,7 +159,9 @@ export const hasVehicleMotionNames = (vehicleType?: VehicleType): boolean =>
  * @returns {VehicleMotion[]} Its motions, or none when Cockpit does not know its manual-control handling.
  */
 export const vehicleMotionsOf = (vehicleType?: VehicleType): VehicleMotion[] =>
-  Object.values(vehicleType === undefined ? {} : vehicleMotions[vehicleType] ?? {})
+  stickFunctions
+    .map((stickFunction) => (vehicleType === undefined ? undefined : vehicleMotions[vehicleType]?.[stickFunction]))
+    .filter((motion): motion is VehicleMotion => motion !== undefined)
 
 /**
  * Reads the motion a stick function commands on a given vehicle.
@@ -171,6 +187,43 @@ export const vehicleMotionName = (action?: ProtocolAction, vehicleType?: Vehicle
   if (functionOf(action) === undefined || !hasVehicleMotionNames(vehicleType)) return undefined
   const motion = vehicleMotion(action, vehicleType)
   return motion === undefined ? 'Not used' : motionNames[motion]
+}
+
+const isGeneratedAxisName = (currentName: string, baseName: string): boolean =>
+  currentName === baseName || Object.values(motionNames).some((motion) => currentName === `${motion} (${baseName})`)
+
+const renameDataLakeVariable = (id: string, baseName: string, motionName?: string): void => {
+  const variable = getDataLakeVariableInfo(id)
+  if (!variable || !isGeneratedAxisName(variable.name, baseName)) return
+
+  const name = motionName === undefined ? baseName : `${motionName} (${baseName})`
+  if (variable.name !== name) {
+    updateDataLakeVariableInfo({ ...variable, name })
+  }
+}
+
+let appliedVehicleType: VehicleType | undefined
+let axisRenameListenerRegistered = false
+
+/**
+ * Renames the `inputs/mavlink/axis-*` and `outputs/mavlink/axis-*` data-lake variables to include the motion each axis
+ * commands on the given vehicle, or reverts them to their generic axis name when the vehicle does not use the axis.
+ * @param {VehicleType} vehicleType - Connected vehicle type, if known.
+ */
+export const renameJoystickAxisVariables = (vehicleType?: VehicleType): void => {
+  appliedVehicleType = vehicleType
+  if (!axisRenameListenerRegistered) {
+    axisRenameListenerRegistered = true
+    // Saving any transforming function rebuilds the output variables from their stored generic names, so reapply.
+    listenToDataLakeVariablesInfoChanges(() => renameJoystickAxisVariables(appliedVehicleType))
+  }
+
+  for (const axis of joystickAxisConfig) {
+    const motion = vehicleType === undefined ? undefined : vehicleMotions[vehicleType]?.[axis.key]
+    const motionName = motion === undefined ? undefined : motionNames[motion]
+    renameDataLakeVariable(axis.inputId, axis.name, motionName)
+    renameDataLakeVariable(axis.outputId, `${axis.name} Output`, motionName)
+  }
 }
 
 /**
