@@ -354,14 +354,15 @@ export const useMainVehicleStore = defineStore('main-vehicle', () => {
   /**
    * Arm the vehicle.
    * Awaits user confirmation before arming the vehicle. Resolves when arming is successful or rejects if the action is cancelled.
+   * @param {boolean} force Override the autopilot's pre-arm checks
    * @returns {Promise<void>}
    */
-  async function arm(): Promise<void> {
+  async function arm(force = false): Promise<void> {
     if (!mainVehicle.value) {
       throw new Error('No vehicle available to arm.')
     }
 
-    await mainVehicle.value.arm()
+    await mainVehicle.value.arm(force)
   }
 
   /**

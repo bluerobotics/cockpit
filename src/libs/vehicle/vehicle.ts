@@ -158,7 +158,7 @@ export abstract class AbstractVehicle<Modes> {
   abstract onIncomingMessage(message: Uint8Array): void
   abstract onOutgoingMessage(message: Uint8Array): void
 
-  abstract arm(): Promise<void>
+  abstract arm(force?: boolean): Promise<void>
   abstract dateLastHeartbeat(): Date | undefined
   abstract altitude(): Altitude
   abstract attitude(): Attitude

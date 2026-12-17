@@ -6614,6 +6614,19 @@ msgstr ""
 "levantamento como \"Relative to terrain\" e ative \"Manter altura sobre o "
 "terreno no envio\" nas configurações de terreno."
 
+#: src/components/mini-widgets/ArmerButton.vue
+msgid "Force arm"
+msgstr ""
+
+#: src/components/mini-widgets/ArmerButton.vue
+#, javascript-format
+msgid "Force arm request failed: ${ 0 }"
+msgstr ""
+
+#: src/components/mini-widgets/ArmerButton.vue
+msgid "Force arm, skipping pre-arm checks"
+msgstr ""
+
 #: src/components/OtherControlStationWarningDialog.vue
 msgid "Force forwarding"
 msgstr "Forçar repasse"
@@ -7413,6 +7426,10 @@ msgstr "Informações sobre manter altura sobre o terreno no envio"
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Hold terrain height on upload:"
 msgstr "Manter altura sobre o terreno no envio:"
+
+#: src/components/mini-widgets/ArmerButton.vue
+msgid "Hold to force arm"
+msgstr ""
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
@@ -16418,6 +16435,10 @@ msgstr "O veículo tem mastro de antena"
 #: src/views/ConfigurationMissionView.vue
 msgid "Vehicle icon on maps"
 msgstr "Ícone do veículo nos mapas"
+
+#: src/components/mini-widgets/ArmerButton.vue
+msgid "Vehicle is already armed."
+msgstr ""
 
 #: src/components/geofence/GeoFenceEditor.vue
 msgid "Vehicle is armed"

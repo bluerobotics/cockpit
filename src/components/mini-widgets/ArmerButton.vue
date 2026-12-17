@@ -1,8 +1,11 @@
 <template>
   <button
+    ref="armerButton"
     class="relative flex items-center justify-center w-32 p-1 rounded-md shadow-inner h-9 bg-slate-800/60"
     :class="{ 'cursor-not-allowed': !vehicleStore.isVehicleOnline }"
-    :title="!vehicleStore.isVehicleOnline ? t`Vehicle disconnected` : undefined"
+    :title="buttonTooltip"
+    @pointerdown="wasLongPressed = false"
+    @keydown="wasLongPressed = false"
     @click="handleClick"
   >
     <div
@@ -17,8 +20,9 @@
 </template>
 
 <script setup lang="ts">
+import { onLongPress } from '@vueuse/core'
 import { t } from 'ttag'
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
 
 import { useSnackbar } from '@/composables/snackbar'
 import { canByPassCategory, EventCategory, slideToConfirm } from '@/libs/slide-to-confirm'
@@ -28,6 +32,19 @@ import { useWidgetManagerStore } from '@/stores/widgetManager'
 const vehicleStore = useMainVehicleStore()
 const widgetStore = useWidgetManagerStore()
 const { openSnackbar } = useSnackbar()
+
+const armerButton = ref<HTMLButtonElement>()
+// A long press still ends in a click on release, which must not also trigger the regular arm.
+const wasLongPressed = ref(false)
+// onLongPress does not clear its pending timer on unmount, so a hold cut short by unmounting would still fire.
+let isUnmounted = false
+onBeforeUnmount(() => (isUnmounted = true))
+
+const buttonTooltip = computed(() => {
+  if (!vehicleStore.isVehicleOnline) return t`Vehicle disconnected`
+  if (vehicleStore.isArmed === false) return t`Hold to force arm`
+  return undefined
+})
 
 const stateLabel = computed(() => {
   if (!vehicleStore.isVehicleOnline) return t`Offline`
@@ -43,6 +60,10 @@ const stateClasses = computed(() => {
 })
 
 const handleClick = (): void => {
+  if (wasLongPressed.value) {
+    wasLongPressed.value = false
+    return
+  }
   if (widgetStore.editingMode) return
   if (!vehicleStore.isVehicleOnline) {
     openSnackbar({ message: t`Vehicle is disconnected.`, variant: 'error', duration: 3000 })
@@ -57,13 +78,58 @@ const handleClick = (): void => {
   }
 }
 
-const arm = async (): Promise<void> => {
+onLongPress(
+  armerButton,
+  (event: PointerEvent) => {
+    if (
+      isUnmounted ||
+      event.button !== 0 ||
+      widgetStore.editingMode ||
+      !vehicleStore.isVehicleOnline ||
+      vehicleStore.isArmed !== false
+    )
+      return
+    wasLongPressed.value = true
+    logUserAction('Requested vehicle force arm by holding the Armer button')
+    arm(true)
+  },
+  { delay: 3000 }
+)
+
+const arm = async (force = false): Promise<void> => {
+  // The failed-arm snackbar offers force arm for a while, during which the vehicle may have armed or gone offline.
+  if (force && !vehicleStore.isVehicleOnline) {
+    openSnackbar({ message: t`Vehicle is disconnected.`, variant: 'error', duration: 3000 })
+    return
+  }
+  if (force && vehicleStore.isArmed) {
+    openSnackbar({ message: t`Vehicle is already armed.`, variant: 'info', duration: 3000 })
+    return
+  }
   try {
-    await slideToConfirm({ command: t`Arm` }, canByPassCategory(EventCategory.ARM))
-    await vehicleStore.arm()
+    // Forcing skips the autopilot's pre-arm checks, so it is always confirmed, whatever the arm bypass setting says.
+    const byPass = !force && canByPassCategory(EventCategory.ARM)
+    const content = force ? { command: t`Force arm`, text: t`Force arm, skipping pre-arm checks` } : { command: t`Arm` }
+    await slideToConfirm(content, byPass)
   } catch (error) {
     const errorMessage = (error as Error).message
     openSnackbar({ message: t`Arm request failed: ${errorMessage}`, variant: 'error', duration: 3000 })
+    return
+  }
+  try {
+    await vehicleStore.arm(force)
+  } catch (error) {
+    const errorMessage = (error as Error).message
+    if (force) {
+      openSnackbar({ message: t`Force arm request failed: ${errorMessage}`, variant: 'error', duration: 3000 })
+      return
+    }
+    openSnackbar({
+      message: t`Arm request failed: ${errorMessage}`,
+      variant: 'error',
+      duration: 10000,
+      action: { label: t`Force arm`, handler: () => void arm(true) },
+    })
   }
 }
 
