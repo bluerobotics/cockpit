@@ -610,10 +610,11 @@ export abstract class MAVLinkVehicle<Modes> extends Vehicle.AbstractVehicle<Mode
 
   /**
    * Arm vehicle
+   * @param {boolean} force Override the autopilot's pre-arm checks
    * @returns {Promise<void>}
    */
-  async arm(): Promise<void> {
-    await this._arm(true)
+  async arm(force = false): Promise<void> {
+    await this._arm(true, force)
   }
 
   /**

@@ -6125,6 +6125,19 @@ msgid ""
 "settings."
 msgstr ""
 
+#: src/components/mini-widgets/ArmerButton.vue
+msgid "Force arm"
+msgstr ""
+
+#: src/components/mini-widgets/ArmerButton.vue
+#, javascript-format
+msgid "Force arm request failed: ${ 0 }"
+msgstr ""
+
+#: src/components/mini-widgets/ArmerButton.vue
+msgid "Force arm, skipping pre-arm checks"
+msgstr ""
+
 #: src/components/OtherControlStationWarningDialog.vue
 msgid "Force forwarding"
 msgstr "强制转发"
@@ -6867,6 +6880,10 @@ msgstr "上传时保持离地高度信息"
 #: src/components/terrain/TerrainSettingsPanel.vue
 msgid "Hold terrain height on upload:"
 msgstr "上传时保持离地高度："
+
+#: src/components/mini-widgets/ArmerButton.vue
+msgid "Hold to force arm"
+msgstr ""
 
 #: src/components/terrain/TerrainQuickActionsPanel.vue
 #, javascript-format
@@ -15099,6 +15116,10 @@ msgstr "设备配有天线桅杆"
 
 #: src/views/ConfigurationMissionView.vue
 msgid "Vehicle icon on maps"
+msgstr ""
+
+#: src/components/mini-widgets/ArmerButton.vue
+msgid "Vehicle is already armed."
 msgstr ""
 
 #: src/components/geofence/GeoFenceEditor.vue
