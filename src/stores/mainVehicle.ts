@@ -34,6 +34,7 @@ import {
   type UnassignedButtonFunction,
   MavlinkManualControlManager,
 } from '@/libs/joystick/protocols/mavlink-manual-control'
+import { renameJoystickAxisVariables } from '@/libs/joystick/stick-modes'
 import { canByPassCategory, EventCategory, slideToConfirm } from '@/libs/slide-to-confirm'
 import type { ArduPilot } from '@/libs/vehicle/ardupilot/ardupilot'
 import { CustomMode } from '@/libs/vehicle/ardupilot/ardurover'
@@ -192,6 +193,8 @@ export const useMainVehicleStore = defineStore('main-vehicle', () => {
   const ardupilotVehicleType = computed(() =>
     vehicleType.value === undefined ? undefined : getVehicleTypeFromMavType(vehicleType.value)
   )
+
+  watch(ardupilotVehicleType, (type) => renameJoystickAxisVariables(type), { immediate: true })
 
   /**
    * Name to show the user for one of the modes of the connected vehicle
