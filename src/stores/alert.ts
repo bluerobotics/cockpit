@@ -28,20 +28,32 @@ export const useAlertStore = defineStore('alert', () => {
     alert: Alert
     /** State group whose older pending announcement this alert supersedes. */
     replacementKey?: string
-    /** Volume captured on arrival, or zero after voice alerts are disabled. */
+    /** Volume captured on arrival, or zero once voice alerts are disabled or paused. */
     volume: number
   }[] = []
   const currentAlert = ref(alerts[0])
   const lastAlertPlaybackFinishedAt = ref(currentAlert.value.time_created)
   const isProcessingAlerts = ref(false)
+  // Session-only and kept off the vehicle, so one operator stepping away does not silence the others.
+  const voiceAlertsPausedUntil = ref<Date | null>(null)
+
+  const silenceQueuedSpeech = (): void => {
+    pendingAlerts.forEach((pending) => (pending.volume = 0))
+    cancelSpeech()
+  }
 
   watch(
     enableVoiceAlerts,
     (enabled) => {
-      if (!enabled) {
-        pendingAlerts.forEach((pending) => (pending.volume = 0))
-        cancelSpeech()
-      }
+      if (!enabled) silenceQueuedSpeech()
+    },
+    { flush: 'sync' }
+  )
+
+  watch(
+    voiceAlertsPausedUntil,
+    (pausedUntil) => {
+      if (pausedUntil) silenceQueuedSpeech()
     },
     { flush: 'sync' }
   )
@@ -131,8 +143,10 @@ export const useAlertStore = defineStore('alert', () => {
       }
     }
     const alertLevelEnabled = enabledAlertLevels.value.find((enabledAlert) => enabledAlert.level === alert.level)
+    const voiceAlertsPaused = (voiceAlertsPausedUntil.value?.getTime() ?? 0) > Date.now()
     const shouldMute =
       !enableVoiceAlerts.value ||
+      voiceAlertsPaused ||
       ((alertLevelEnabled === undefined || !alertLevelEnabled.enabled) && !alert.message.startsWith('#'))
     const volume = shouldMute ? 0 : alertVolume.value
     pendingAlerts.push({ alert, replacementKey, volume })
@@ -159,5 +173,6 @@ export const useAlertStore = defineStore('alert', () => {
     currentAlert,
     lastAlertPlaybackFinishedAt,
     isProcessingAlerts,
+    voiceAlertsPausedUntil,
   }
 })

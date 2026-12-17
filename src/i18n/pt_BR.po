@@ -353,6 +353,11 @@ msgstr "${ 0 } células medidas sobre a missão no planejador"
 msgid "${ 0 } measured cells saved as ${ 1 }."
 msgstr "${ 0 } células medidas salvas como ${ 1 }."
 
+#: src/components/VoiceAlertsPauseControl.vue
+#, javascript-format
+msgid "${ 0 } min"
+msgstr ""
+
 #: src/components/terrain/TerrainVehiclePanel.vue
 #, javascript-format
 msgid "${ 0 } min ${ 1 } s into the mission, ${ 2 } m along, ${ 3 } m clearance."
@@ -11009,6 +11014,10 @@ msgstr "Pausar missão"
 msgid "Pause the ghost run"
 msgstr "Pausar a execução simulada"
 
+#: src/components/VoiceAlertsPauseControl.vue
+msgid "Pause voice alerts for"
+msgstr ""
+
 #: src/components/ExternalFeaturesDiscoveryModal.vue
 msgid "Pending Extension Features"
 msgstr "Recursos de extensões pendentes"
@@ -12349,6 +12358,10 @@ msgstr "${ 0 } ação(ões) ignorada(s) restaurada(s)."
 #, javascript-format
 msgid "Restored ${ 0 } ignored joystick mappings from ${ 1 }."
 msgstr "${ 0 } mapeamentos de joystick ignorados restaurados de ${ 1 }."
+
+#: src/components/VoiceAlertsPauseControl.vue
+msgid "Resume"
+msgstr ""
 
 #: src/App.vue
 msgid "Resume keyboard controls"
@@ -16789,6 +16802,16 @@ msgstr ""
 "Os alertas por voz podem anunciar notificações e problemas durante a "
 "operação, sem cobrir a tela. A voz e as gravidades de alerta anunciadas "
 "podem ser configuradas aqui."
+
+#: src/components/VoiceAlertsPauseControl.vue
+#, javascript-format
+msgid "Voice alerts paused for ${ 0 }"
+msgstr ""
+
+#: src/components/mini-widgets/Alerter.vue
+#, javascript-format
+msgid "Voice alerts paused for ${ 0 }. Click to resume."
+msgstr ""
 
 #: src/views/ConfigurationAlertsView.vue
 msgid "Voice alerts will sound like this."

@@ -10,6 +10,16 @@
         :class="shouldBlinkBorder ? 'bg-[#db151233]' : 'bg-slate-800/75'"
       >
         <p class="mx-1 overflow-hidden text-xl font-medium text-gray-100 text-ellipsis">{{ currentAlert.message }}</p>
+        <v-btn
+          v-if="voiceAlertsPausedRemainingMs > 0"
+          v-tooltip="voiceAlertsPausedLabel"
+          icon="mdi-volume-off"
+          variant="text"
+          size="x-small"
+          class="text-gray-100"
+          :aria-label="voiceAlertsPausedLabel"
+          @click.stop="resumeVoiceAlerts"
+        />
       </div>
       <div
         ref="expandedAlertsBar"
@@ -98,6 +108,7 @@
           class="w-[250px] mt-2"
           :disabled="!alertStore.enableVoiceAlerts"
         />
+        <VoiceAlertsPauseControl class="mt-4" />
       </div>
     </template>
     <template #actions>
@@ -109,8 +120,10 @@
 <script setup lang="ts">
 import { useElementBounding, useElementHover, useTimestamp, useToggle, useWindowSize } from '@vueuse/core'
 import { differenceInSeconds, format } from 'date-fns'
+import { t } from 'ttag'
 import { computed, ref, toRefs, watch } from 'vue'
 
+import { formatDuration } from '@/libs/utils'
 import { useAlertStore } from '@/stores/alert'
 import { useVehicleAlerterStore } from '@/stores/vehicleAlerter'
 import { useWidgetManagerStore } from '@/stores/widgetManager'
@@ -118,6 +131,7 @@ import { Alert, AlertLevel, alertLevelColors } from '@/types/alert'
 import { MiniWidget } from '@/types/widgets'
 
 import InteractionDialog from '../InteractionDialog.vue'
+import VoiceAlertsPauseControl from '../VoiceAlertsPauseControl.vue'
 
 /**
  * Props for the JoystickCommIndicator component
@@ -141,6 +155,17 @@ const timeNow = useTimestamp({ interval: 1000 })
 const alertPersistencyInterval = 10 // in seconds
 
 const formattedDate = (datetime: Date): string => format(datetime, 'HH:mm:ss')
+
+const voiceAlertsPausedRemainingMs = computed(() => (alertStore.voiceAlertsPausedUntil?.getTime() ?? 0) - timeNow.value)
+const voiceAlertsPausedLabel = computed(() => {
+  const remaining = formatDuration(voiceAlertsPausedRemainingMs.value)
+  return t`Voice alerts paused for ${remaining}. Click to resume.`
+})
+
+const resumeVoiceAlerts = (): void => {
+  logUserAction('Resumed the paused voice alerts from the Alerter')
+  alertStore.voiceAlertsPausedUntil = null
+}
 
 const currentAlert = computed(() => {
   const alert = alertStore.currentAlert
