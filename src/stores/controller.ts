@@ -23,7 +23,7 @@ import {
   executeActionCallback,
   releaseActionCallback,
 } from '@/libs/joystick/protocols/cockpit-actions'
-import { updateDataLakeFromJoystick } from '@/libs/joystick/protocols/data-lake'
+import { releaseUnmappedDataLakeVariables, updateDataLakeFromJoystick } from '@/libs/joystick/protocols/data-lake'
 import { modifierKeyActions, otherAvailableActions } from '@/libs/joystick/protocols/other'
 import { settingsManager } from '@/libs/settings-management'
 import { isElectron, isEqual } from '@/libs/utils'
@@ -62,6 +62,8 @@ export const useControllerStore = defineStore('controller', () => {
   // A plain `ref` would unwrap `Joystick` into a shape without its private members
   const joysticks = ref(new Map()) as Ref<Map<number, Joystick>>
   const updateCallbacks = ref<controllerUpdateCallback[]>([])
+  // Last state the callbacks ran with, so a mapping change can be applied without waiting for a stick movement
+  let lastJoystickState: JoystickState | undefined
   const protocolMapping = useBlueOsStorage<JoystickProtocolActionsMapping>(
     joystickFunctionsMappingKey,
     migrateLegacyJoystickMapping() ?? blankMapping
@@ -272,6 +274,7 @@ export const useControllerStore = defineStore('controller', () => {
         console.warn('Disabling joystick forwarding.')
         userWantsForwarding = false
         enableForwarding.value = false
+        lastJoystickState = undefined
       }
     }
 
@@ -352,6 +355,7 @@ export const useControllerStore = defineStore('controller', () => {
   }
 
   const runUpdateCallbacks = (state: JoystickState, modifierKeyId: CockpitModifierKeyOption): void => {
+    lastJoystickState = state
     for (const callback of updateCallbacks.value) {
       try {
         callback(
@@ -585,6 +589,18 @@ export const useControllerStore = defineStore('controller', () => {
   const previousActionStates = ref<Map<string, boolean>>(new Map())
 
   registerControllerUpdateCallback(updateDataLakeFromJoystick)
+
+  // A mapping change reaches the vehicle without a stick movement, so release what it no longer feeds and re-apply the
+  // last state to what it still feeds, which also refreshes their resting values
+  watch(
+    protocolMapping,
+    (mapping) => {
+      releaseUnmappedDataLakeVariables(mapping)
+      if (lastJoystickState === undefined) return
+      runUpdateCallbacks(lastJoystickState, activeModifierKeyId(lastJoystickState, mapping))
+    },
+    { deep: true }
+  )
 
   registerControllerUpdateCallback(async (joystickState, actionsMapping, activeActions, actionsConfirmRequired) => {
     if (!joystickState || !actionsMapping || !activeActions || !actionsConfirmRequired) {

@@ -47,6 +47,32 @@ export const availableDataLakeActions = (): Record<string, DataLakeVariableActio
   return actions
 }
 
+// Resting value of each variable this module has written, so it can be restored when the mapping stops feeding it.
+// Axes are written after buttons, so a variable fed by both rests at the axis centre, the value it reads at rest.
+const writtenVariablesRestValues = new Map<string, number>()
+
+/**
+ * Restore the resting value of every variable that the mapping no longer feeds.
+ * Nothing else writes them back, so they would keep the value the last mapped input left there.
+ * @param {JoystickProtocolActionsMapping} actionsMapping Active protocol mapping
+ */
+export const releaseUnmappedDataLakeVariables = (actionsMapping: JoystickProtocolActionsMapping): void => {
+  const mappedIds = new Set<string>()
+  const addIfDataLake = (action?: ProtocolAction): void => {
+    if (action?.protocol === JoystickProtocol.DataLakeVariable) mappedIds.add(action.id)
+  }
+  Object.values(actionsMapping.buttonsCorrespondencies).forEach((buttons) =>
+    Object.values(buttons).forEach((button) => addIfDataLake(button.action))
+  )
+  Object.values(actionsMapping.axesCorrespondencies).forEach((axis) => addIfDataLake(axis.action))
+
+  writtenVariablesRestValues.forEach((restValue, id) => {
+    if (mappedIds.has(id)) return
+    setDataLakeVariableData(id, restValue)
+    writtenVariablesRestValues.delete(id)
+  })
+}
+
 /**
  * Write mapped joystick button and axis values into their data-lake variables.
  * @param {JoystickState} joystickState Current joystick buttons and axes
@@ -74,12 +100,14 @@ export const updateDataLakeFromJoystick = (
       if (regularMapping?.action?.protocol === JoystickProtocol.DataLakeVariable) {
         const shouldBeActive = btn.value && !useShift
         setDataLakeVariableData(regularMapping.action.id, shouldBeActive ? Number(btn.value) : 0)
+        writtenVariablesRestValues.set(regularMapping.action.id, 0)
       }
 
       // Handle shift+button press
       if (shiftMapping?.action?.protocol === JoystickProtocol.DataLakeVariable) {
         const shouldBeActive = btn.value && useShift
         setDataLakeVariableData(shiftMapping.action.id, shouldBeActive ? Number(btn.value) : 0)
+        writtenVariablesRestValues.set(shiftMapping.action.id, 0)
       }
     })
 
@@ -96,6 +124,7 @@ export const updateDataLakeFromJoystick = (
         // Scale the axis value from [-1, 1] to the configured [min, max] range
         const scaledValue = scale(axis.value, -1, 1, axisMapping.min, axisMapping.max)
         setDataLakeVariableData(axisMapping.action.id, scaledValue)
+        writtenVariablesRestValues.set(axisMapping.action.id, scale(0, -1, 1, axisMapping.min, axisMapping.max))
       }
     })
 }
