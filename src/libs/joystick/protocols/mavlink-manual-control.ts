@@ -6,12 +6,10 @@ import { t } from 'ttag'
 import { capitalize } from 'vue'
 
 import { useInteractionDialog } from '@/composables/interactionDialog'
-import { getDataLakeVariableData } from '@/libs/actions/data-lake'
 import { sendManualControl } from '@/libs/communication/mavlink'
+import { getManualControlAxisValues } from '@/libs/joystick/protocols/manual-control-axes'
 import { modifierKeyActions, otherAvailableActions } from '@/libs/joystick/protocols/other'
-import { round } from '@/libs/utils'
 import type { ArduPilot } from '@/libs/vehicle/ardupilot/ardupilot'
-import { Type as VehicleType } from '@/libs/vehicle/vehicle'
 import { type JoystickProtocolActionsMapping, type JoystickState, type ProtocolAction, CockpitModifierKeyOption, JoystickButton, JoystickProtocol } from '@/types/joystick'
 
 /**
@@ -216,9 +214,6 @@ export enum MAVLinkManualControlButton {
 }
 
 const { showDialog } = useInteractionDialog()
-
-// MANUAL_CONTROL marks an axis as invalid with INT16_MAX, so the autopilot releases it instead of reading a value
-const INT16_MAX = 32767
 
 const manualControlButtonFromParameterName = (name: string): MAVLinkManualControlButton | undefined => {
   const button = Object.entries(MAVLinkManualControlButton).find((entry) => entry[1] === name)?.[0]
@@ -512,6 +507,8 @@ export class MavlinkManualControlManager {
       }
     }
 
+    // Read axis values from data lake output variables (scaling is handled by the data-lake protocol handler)
+    Object.assign(this.manualControlState, getManualControlAxisValues(this.vehicle?.type()))
     this.manualControlState.buttons = buttons_int
     this.manualControlState.buttons2 = buttons2_int
   }
