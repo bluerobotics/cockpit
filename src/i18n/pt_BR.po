@@ -8099,6 +8099,10 @@ msgstr "Ele ultrapassa os limites padrão do veículo."
 msgid "It is made for the BlueBoat and the BlueROV2."
 msgstr "Ele foi feito para o BlueBoat e o BlueROV2."
 
+#: src/stores/mission.ts
+msgid "It is not on the vehicle mission."
+msgstr ""
+
 #: src/components/VehicleDiscoveryDialog.vue
 msgid "It looks like you're not connected to a vehicle!"
 msgstr "Parece que você não está conectado a um veículo!"
@@ -16432,6 +16436,7 @@ msgstr "O veículo voltou para dentro da cerca virtual."
 msgid "Vehicle is disconnected."
 msgstr "O veículo está desconectado."
 
+#: src/stores/mission.ts
 #: src/views/MissionPlanningView.vue
 msgid "Vehicle is not online."
 msgstr "O veículo não está online."
