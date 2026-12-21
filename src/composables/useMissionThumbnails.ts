@@ -41,12 +41,20 @@ export interface MissionThumbnailsApi {
  * @returns {MissionThumbnailsApi} Thumbnail URL resolver plus set/remove helpers.
  */
 export function useMissionThumbnails(): MissionThumbnailsApi {
+  const newestEntriesFor = (missionId: string): VehicleFileMeta[] =>
+    thumbnailStorage.entries.value
+      .filter(({ id }) => id === missionId || id.startsWith(`${missionId}-`))
+      .sort((first, second) => second.createdAt - first.createdAt)
+
   const setThumbnail = async (missionId: string, svg: string): Promise<void> => {
-    // Preserve the original creation time when re-saving an existing mission's thumbnail.
-    const createdAt = thumbnailStorage.entries.value.find((entry) => entry.id === missionId)?.createdAt ?? Date.now()
+    const createdAt = Date.now()
+    const replaced = newestEntriesFor(missionId)
+    // Files sync by id alone, so a redrawn thumbnail needs a new one to reach the vehicle and other computers.
+    const id = replaced.length > 0 ? `${missionId}-${createdAt}` : missionId
     // Callers fire-and-forget, so swallow local-write failures here instead of leaking a rejection.
     try {
-      await thumbnailStorage.add({ id: missionId, createdAt }, svg)
+      await thumbnailStorage.add({ id, createdAt }, svg)
+      for (const entry of replaced) await thumbnailStorage.remove(entry.id)
     } catch (error) {
       console.error(`Could not store thumbnail for mission '${missionId}'. ${error}`)
     }
@@ -54,14 +62,14 @@ export function useMissionThumbnails(): MissionThumbnailsApi {
 
   const removeThumbnail = async (missionId: string): Promise<void> => {
     try {
-      await thumbnailStorage.remove(missionId)
+      for (const entry of newestEntriesFor(missionId)) await thumbnailStorage.remove(entry.id)
     } catch (error) {
       console.error(`Could not remove thumbnail for mission '${missionId}'. ${error}`)
     }
   }
 
   return {
-    urlFor: thumbnailStorage.urlFor,
+    urlFor: (missionId) => thumbnailStorage.urlFor(newestEntriesFor(missionId)[0]?.id ?? missionId),
     setThumbnail,
     removeThumbnail,
   }
