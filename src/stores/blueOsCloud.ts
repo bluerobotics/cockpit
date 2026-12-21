@@ -3,7 +3,12 @@ import { defineStore } from 'pinia'
 import { computed } from 'vue'
 
 import { useBlueOsStorage } from '@/composables/settingsSyncer'
-import { fetchAuthenticatedUser, isTokenValid, refreshAccessToken } from '@/libs/blueos-cloud/auth'
+import {
+  fetchAuthenticatedUser,
+  isTokenValid,
+  refreshAccessToken,
+  RefreshTokenRejected,
+} from '@/libs/blueos-cloud/auth'
 import { BlueOsCloudTokens, BlueOsCloudUser } from '@/libs/blueos-cloud/types'
 
 export const useBlueOsCloudStore = defineStore('blueOsCloud', () => {
@@ -49,6 +54,7 @@ export const useBlueOsCloudStore = defineStore('blueOsCloud', () => {
    * Returns a valid access token, refreshing it on the fly when it has expired.
    *
    * Concurrent callers share a single in-flight refresh, so the refresh token is never exchanged more than once.
+   * The session is cleared only when Auth0 rejects the refresh token, not on a timeout or network error.
    * Throws when there is no active session or when the refresh attempt fails, so callers can show a re-login prompt.
    * @returns {Promise<string>} An access token guaranteed to be valid for the next API call.
    */
@@ -70,7 +76,8 @@ export const useBlueOsCloudStore = defineStore('blueOsCloud', () => {
           return refreshed.accessToken
         })
         .catch((error) => {
-          clearSession()
+          // Keep the session on timeouts and network errors: the refresh token is still good once the link recovers.
+          if (error instanceof RefreshTokenRejected) clearSession()
           throw error
         })
         .finally(() => {
