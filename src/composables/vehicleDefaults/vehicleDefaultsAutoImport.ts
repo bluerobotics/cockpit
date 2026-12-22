@@ -1,6 +1,7 @@
 import { t } from 'ttag'
 import { type Ref, onUnmounted } from 'vue'
 
+import { useInteractionDialog } from '@/composables/interactionDialog'
 import { useBlueOsStorage } from '@/composables/settingsSyncer'
 import { closeSnackbar, openSnackbar } from '@/composables/snackbar'
 import {
@@ -25,6 +26,7 @@ export const useVehicleDefaultsHandledFlag = (): Ref<boolean> =>
  * Wires the per-vehicle defaults flow to the `vehicle-sync-complete` event.
  *
  * Behaviour, evaluated on every sync-complete event:
+ * - Stop showing the example layout, and once the rest is done, offer the edits made to it, if any, through a snackbar.
  * - If the per-vehicle `cockpit-vehicle-defaults-handled` flag is set, do nothing.
  * - Otherwise run the evaluator, silently auto-import any side that comes back as `auto-import`
  *   (with a per-side success snackbar), then re-evaluate. Offer the auto import modal through a snackbar when
@@ -40,8 +42,55 @@ export const useVehicleDefaultsAutoImport = (): void => {
   const mainVehicleStore = useMainVehicleStore()
   const defaultsHandled = useVehicleDefaultsHandledFlag()
   let offerId: number | undefined
+  let previewEditsOfferId: number | undefined
+  const { showDialog, closeDialog } = useInteractionDialog()
+
+  const reviewPreviewEdits = (): void => {
+    logUserAction('Opened the review of the views edited before connecting')
+    showDialog({
+      title: t`Use the views you edited before connecting?`,
+      message: t`You changed the example views before this computer first connected to a vehicle. Use them for this vehicle, replacing its current views, or discard them.`,
+      variant: 'info',
+      // Closing it postpones the choice like the snackbar's close button, since the edits stay saved.
+      persistent: false,
+      actions: [
+        {
+          text: t`Discard edits`,
+          action: () => {
+            widgetStore.discardPreviewViewsGroupEdits()
+            logUserAction('Discarded the views edited before connecting')
+            closeDialog()
+          },
+        },
+        {
+          text: t`Use my edits`,
+          class: 'bg-[#FFFFFF33]',
+          action: () => {
+            widgetStore.applyPreviewViewsGroupEdits()
+            logUserAction('Replaced the vehicle views with the views edited before connecting')
+            closeDialog()
+          },
+        },
+      ],
+    }).catch(() => logUserAction('Closed the review of the views edited before connecting without choosing'))
+  }
+
+  // Edits made to the example layout are only offered, never applied, so the vehicle's own layout stays unless asked.
+  // They stay saved until the user answers, so closing the snackbar or Cockpit only postpones the choice.
+  const offerPreviewEdits = (): void => {
+    if (previewEditsOfferId !== undefined) closeSnackbar(previewEditsOfferId)
+    previewEditsOfferId = undefined
+    if (!widgetStore.hasPendingPreviewViewsGroupEdits()) return
+    previewEditsOfferId = openSnackbar({
+      message: t`You edited the example views before connecting. Use them for this vehicle?`,
+      variant: 'info',
+      persistent: true,
+      action: { label: t`Review`, handler: reviewPreviewEdits },
+    })
+  }
 
   const handleSyncComplete = (): void => {
+    widgetStore.stopShowingPreviewViewsGroup()
     try {
       if (defaultsHandled.value) return
 
@@ -94,6 +143,9 @@ export const useVehicleDefaultsAutoImport = (): void => {
     } catch (error) {
       // A failure in the defaults flow must never wipe the user's current profile or block startup.
       console.error('Failed to evaluate vehicle defaults after sync.', error)
+    } finally {
+      // Offered last, so the layout it would replace is the one the user ends up with, defaults included.
+      offerPreviewEdits()
     }
   }
 
