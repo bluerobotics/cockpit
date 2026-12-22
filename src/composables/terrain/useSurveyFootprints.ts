@@ -76,6 +76,7 @@ export const useSurveyFootprints = (
       vehicleClass,
       () => terrainStore.settings.vesselDraftM,
       () => missionStore.plannedHomePosition,
+      () => terrainStore.plannedWaterLevelM,
     ],
     () => {
       clearTimeout(timer)

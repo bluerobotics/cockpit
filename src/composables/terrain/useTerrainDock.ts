@@ -1,6 +1,7 @@
-import { refThrottled, useThrottleFn } from '@vueuse/core'
+import { refThrottled, useThrottleFn, useTimestamp } from '@vueuse/core'
+import { storeToRefs } from 'pinia'
 import { t } from 'ttag'
-import { type InjectionKey, type Ref, computed, inject, provide, ref, shallowRef, watch } from 'vue'
+import { type InjectionKey, type Ref, computed, inject, onScopeDispose, provide, ref, shallowRef, watch } from 'vue'
 
 import { useBaseStation } from '@/composables/baseStation/useBaseStation'
 import { useMapContext } from '@/composables/map/useMapContext'
@@ -38,6 +39,12 @@ import {
 } from '@/libs/terrain/sight-analysis'
 import type { ResolvedSurveySensor } from '@/libs/terrain/survey-sensors'
 import type { TerrainTileBounds } from '@/libs/terrain/tiles'
+import {
+  type DepartureClearance,
+  type WaterLevelPoint,
+  departureClearances,
+  waterLevelRange,
+} from '@/libs/terrain/water-level'
 import { useHazardStore } from '@/stores/hazards'
 import { useMissionStore } from '@/stores/mission'
 import { useTerrainStore } from '@/stores/terrain'
@@ -237,6 +244,18 @@ export interface TerrainDockState {
    */
   tide: UseMissionTideReturn
   /**
+   * The tide from the start of the mission day until two days later, the water level offset included.
+   */
+  dayTide: Ref<WaterLevelPoint[]>
+  /**
+   * Water under the keel for each start on the mission day.
+   */
+  departures: Ref<DepartureClearance[]>
+  /**
+   * The start on the mission day leaving the most water under the keel, leaving out starts already past.
+   */
+  bestDeparture: Ref<DepartureClearance | undefined>
+  /**
    * Echo sounder and camera a boat or submarine survey can be spaced for, the camera alone for an aircraft, empty
    * for other vehicles.
    */
@@ -287,6 +306,9 @@ const PATH_SIGHT_TEXT: Record<PathSightKind, string> = {
 const MAX_MEASURED_DOTS = 5000
 const COASTLINE_MARGIN_M = 500
 export const DEFAULT_EYE_HEIGHT_M = 1.7
+// A boat's typical mission speed, used when the mission does not set one.
+const FALLBACK_SPEED_MS = 1.5
+const DAY_MS = 24 * 60 * 60 * 1000
 
 const bboxUnion = (a: GeoBbox, b: GeoBbox): GeoBbox => ({
   south: Math.min(a.south, b.south),
@@ -308,6 +330,7 @@ export const provideTerrainDock = (replaceMission: ReplaceMission): TerrainDockS
   const { map } = useMapContext()
   const open = ref(false)
   const keepSafe = ref(false)
+  const { plannedWaterLevelM } = storeToRefs(terrainStore)
   const terrain = useMissionTerrain(
     computed(() => open.value || keepSafe.value),
     true
@@ -565,10 +588,63 @@ export const provideTerrainDock = (replaceMission: ReplaceMission): TerrainDockS
   const water = useMissionWater(
     computed(() => terrain.analysis.value?.profile.samples ?? []),
     computed(() => open.value && ['air', 'ground'].includes(terrain.vehicleClass.value)),
-    () => terrainStore.waterLevelNowM()
+    () => terrainStore.planningWaterLevelM()
   )
 
   const tide = useMissionTide(open, terrain.vehicleClass, () => terrain.points().map(({ coordinates }) => coordinates))
+
+  const dayTide = computed(() => {
+    const fromMs = tide.dayStartMs.value
+    const { waterLevelOffsetM } = terrainStore.settings
+    // A start late in the day still needs the tide until the mission ends, the next day.
+    return terrainStore.tidePredictions
+      .filter(({ timeMs }) => timeMs >= fromMs && timeMs <= fromMs + 2 * DAY_MS)
+      .map((point) => ({ ...point, levelM: point.levelM + waterLevelOffsetM }))
+  })
+
+  const cruiseSpeed = (): number =>
+    missionStore.plannedCruiseSpeed ?? missionStore.defaultCruiseSpeed ?? FALLBACK_SPEED_MS
+
+  const departures = computed<DepartureClearance[]>(() => {
+    const samples = terrain.analysis.value?.profile.samples ?? []
+    const fromMs = tide.dayStartMs.value
+    return departureClearances(samples, dayTide.value, cruiseSpeed(), terrainStore.settings.vesselDraftM).filter(
+      ({ departureMs }) => departureMs >= fromMs && departureMs < fromMs + DAY_MS
+    )
+  })
+
+  const bestDeparture = computed(() => {
+    const now = Date.now()
+    return departures.value.reduce<DepartureClearance | undefined>((best, start) => {
+      if (start.departureMs < now || start.minUnderKeelM === null) return best
+      return !best || start.minUnderKeelM > (best.minUnderKeelM ?? -Infinity) ? start : best
+    }, undefined)
+  })
+
+  const now = useTimestamp({ interval: 60_000 })
+  const plannedLevelM = computed<number | null>(() => {
+    const dayStartMs = tide.dayStartMs.value
+    const startMs = tide.startMs.value
+    // Today without a start time keeps the water level now, since the mission may well start right away.
+    if (startMs === null && dayStartMs <= now.value) return null
+    const pathLengthM = terrain.analysis.value?.profile.samples.at(-1)?.distanceM ?? 0
+    const durationMs = (pathLengthM / cruiseSpeed()) * 1000
+    // A start already past steps forward a mission length at a time, at least 15 minutes, so the window always covers
+    // from now until the mission ends while the level changes once per step rather than with every clock tick.
+    const stepMs = Math.max(durationMs, 15 * 60_000)
+    const steps = startMs === null ? 0 : Math.max(0, Math.floor((now.value - startMs) / stepMs))
+    // Without a start time, any start that day.
+    const fromMs = startMs === null ? dayStartMs : startMs + steps * stepMs
+    const lastStartMs = startMs === null ? dayStartMs + DAY_MS : fromMs + (startMs < now.value ? stepMs : 0)
+    const range = waterLevelRange(dayTide.value, fromMs, lastStartMs + durationMs)
+    if (!range) return null
+    // The least water for a hull, and the most for a vehicle that has to keep clear of it.
+    return ['surface', 'underwater'].includes(terrain.vehicleClass.value) ? range.lowestM : range.highestM
+  })
+  // Settles after one re-check: the level reads only the path length, which the water level does not change.
+  watch(plannedLevelM, (levelM) => (plannedWaterLevelM.value = levelM), { immediate: true })
+  // Leaving the planning view drops the planned tide, so nothing outside it checks against a start nobody is planning.
+  onScopeDispose(() => (plannedWaterLevelM.value = null))
 
   const { sensors: surveySensors, respacedMission: respaceSurvey } = useSurveyCompensation(replaceMission)
 
@@ -659,6 +735,9 @@ export const provideTerrainDock = (replaceMission: ReplaceMission): TerrainDockS
     loadMissionCoastline,
     water,
     tide,
+    dayTide,
+    departures,
+    bestDeparture,
     surveySensors,
     respaceSurvey,
     uploadPreview,

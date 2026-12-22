@@ -46,7 +46,7 @@ export const surveyBottomReading = async (
 ): Promise<SurveyBottomReading> => {
   const terrainStore = useTerrainStore()
   const missionStore = useMissionStore()
-  const waterLevelM = terrainStore.waterLevelNowM()
+  const waterLevelM = terrainStore.planningWaterLevelM()
   const air = vehicleClass === 'air'
   const { vesselDraftM, surveySensor } = terrainStore.settings
   const assumedBottomM = surveySensor.assumedDepthM > 0 ? waterLevelM - surveySensor.assumedDepthM : null

@@ -98,7 +98,7 @@ export const useNextWaypointAltitude = (): UseNextWaypointAltitudeReturn => {
       vehicleClass: vehicleClass(),
       groundAtWaypointM,
       groundAtHomeM,
-      waterLevelM: terrainStore.waterLevelNowM(),
+      waterLevelM: terrainStore.planningWaterLevelM(),
       clearanceM: terrainStore.settings.minimumClearanceM + terrainStore.effectiveSource.verticalUncertaintyM,
     })
     if (settled === wanted) return

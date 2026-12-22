@@ -55,7 +55,7 @@ withDefaults(
     /**
      * Kind of input; number fields leave parsing and logging to `NumberInputField`.
      */
-    type: 'number' | 'date'
+    type: 'number' | 'date' | 'time'
     /**
      * How much room the field takes.
      */

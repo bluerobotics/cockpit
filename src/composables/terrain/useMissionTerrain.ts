@@ -32,6 +32,11 @@ export interface UseMissionTerrainReturn {
    */
   vehicleClass: ComputedRef<TerrainVehicleClass>
   /**
+   * Water surface height the checks run with: the most cautious one over the planned mission while a start time or a
+   * later day is set, otherwise the one now.
+   */
+  waterLevelM: () => number
+  /**
    * Context the checks run with right now.
    */
   context: () => TerrainProfileContext
@@ -94,9 +99,11 @@ export const useMissionTerrain = (live?: Ref<boolean>, needsMissionHome = false)
   const home = computed(() => missionStore.plannedHomePosition ?? missionStore.homeMarkerPosition)
   const vehicleClass = computed(() => terrainVehicleClass(terrainStore.planningVehicleType))
 
+  const waterLevelM = (): number => terrainStore.planningWaterLevelM()
+
   const context = (): TerrainProfileContext => ({
     vehicleClass: vehicleClass.value,
-    waterLevelM: terrainStore.waterLevelNowM(),
+    waterLevelM: waterLevelM(),
     minimumClearanceM: terrainStore.settings.minimumClearanceM,
     minimumUnderKeelM: terrainStore.settings.minimumUnderKeelM,
     draftM: terrainStore.settings.vesselDraftM,
@@ -187,7 +194,8 @@ export const useMissionTerrain = (live?: Ref<boolean>, needsMissionHome = false)
       const homeSet = missionStore.plannedHomePosition !== undefined
       const coastlineVertices = hazardStore.coastlineWater.reduce((count, area) => count + area.coordinates.length, 0)
       const coastline = `${coastlineVertices}:${Object.values(hazardStore.results.coastline?.bbox ?? {})}`
-      return `${waypoints}|${home.value}|${homeSet}|${source}|${thresholds}|${vehicle}|${tidePredictions.length}|${measured}|${coastline}`
+      const tide = `${tidePredictions.length}:${terrainStore.plannedWaterLevelM}`
+      return `${waypoints}|${home.value}|${homeSet}|${source}|${thresholds}|${vehicle}|${tide}|${measured}|${coastline}`
     })
     watchDebounced(signature, (current) => current && void runLive(), { debounce: LIVE_DEBOUNCE_MS, immediate: true })
   }
@@ -206,6 +214,7 @@ export const useMissionTerrain = (live?: Ref<boolean>, needsMissionHome = false)
   return {
     home,
     vehicleClass,
+    waterLevelM,
     context,
     points,
     analyze,

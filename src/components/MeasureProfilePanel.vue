@@ -36,7 +36,7 @@
         :points="profile.points"
         :vehicle-class="terrainVehicleClass(missionStore.effectiveVehicleType)"
         :uncertainty-m="terrainStore.effectiveSource.verticalUncertaintyM"
-        :water-level-m="terrainStore.waterLevelNowM()"
+        :water-level-m="terrainStore.planningWaterLevelM()"
         :draft-m="0"
         :tide-range-m="0"
         :shallows="[]"
