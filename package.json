@@ -17,10 +17,12 @@
     "deploy:electron:mac:x64:pr": "ELECTRON=true CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac --x64 --publish=never -c.mac.identity=null -c.afterSign=scripts/notarize-noop.mjs -c.extraMetadata.version=${COCKPIT_VERSION:-$(git describe --tags --abbrev=0 | sed 's/^v//')}",
     "deploy:electron:mac:arm64:pr": "ELECTRON=true CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac --arm64 --publish=never -c.mac.identity=null -c.afterSign=scripts/notarize-noop.mjs -c.extraMetadata.version=${COCKPIT_VERSION:-$(git describe --tags --abbrev=0 | sed 's/^v//')}",
     "deploy:electron:windows": "powershell -Command \"$v = if ($env:COCKPIT_VERSION) { $env:COCKPIT_VERSION } else { ((git describe --tags --abbrev=0) -replace '^v','').Trim() }; electron-builder --win --publish=never --config.extraMetadata.version=$v\"",
+    "deploy:electron:windows:pr": "powershell -Command \"$v = if ($env:COCKPIT_VERSION) { $env:COCKPIT_VERSION } else { ((git describe --tags --abbrev=0) -replace '^v','').Trim() }; electron-builder --win --publish=never --config.win.signExecutable=false --config.extraMetadata.version=$v\"",
     "deploy:flatpak": "ELECTRON=true electron-builder --linux flatpak --publish=never -c.extraMetadata.version=${COCKPIT_VERSION:-$(git describe --tags --abbrev=0 | sed 's/^v//')}",
     "dev": "vite --host",
     "dev:electron": "cross-env ELECTRON=true vite --host",
     "i18n:extract": "node scripts/extract-i18n.mjs",
+    "licenses:check": "node scripts/license-check.js",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --ignore-path .gitignore --max-warnings=0",
     "lint:fix": "eslint --fix . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --ignore-path .gitignore --max-warnings=0",
     "postinstall": "node scripts/download-ffmpeg.js && node scripts/download-go2rtc.js && node scripts/download-piper.js && node scripts/verify-sdl.js",
@@ -32,48 +34,84 @@
     "build:lib": "cross-env BUILD_MODE=library vite build"
   },
   "dependencies": {
+    "@kmamal/sdl": "github:rafaellehmkuhl/node-sdl#dd1b97aa75bb84a2c899be40b0c48fcb135a4f88",
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "@serialport/bindings-cpp": "13.0.0",
+    "date-fns": "^2.29.3",
+    "electron-log": "^5.2.0",
+    "electron-store": "^10.0.0",
+    "electron-updater": "^6.6.2",
+    "geotiff": "^3.0.5",
+    "serialport": "^13.0.0",
+    "systeminformation": "^5.31.5",
+    "uuid": "^8.3.2",
+    "yauzl": "^3.2.0",
+    "yazl": "^3.3.1"
+  },
+  "devDependencies": {
+    "@electron/notarize": "^3.0.1",
     "@fortawesome/fontawesome-svg-core": "^6.4.0",
     "@fortawesome/free-regular-svg-icons": "^6.4.0",
     "@fortawesome/free-solid-svg-icons": "^6.4.0",
     "@fortawesome/vue-fontawesome": "^3.0.3",
     "@j2only/slide-unlock": "^0.5.5",
-    "@kmamal/sdl": "github:rafaellehmkuhl/node-sdl#dd1b97aa75bb84a2c899be40b0c48fcb135a4f88",
     "@mdi/font": "^7.4.47",
     "@mdi/js": "^7.4.47",
-    "@modelcontextprotocol/sdk": "^1.30.0",
     "@peermetrics/webrtc-stats": "^5.7.1",
+    "@pinia/testing": "^0.0.12",
+    "@rushstack/eslint-patch": "^1.1.0",
     "@sentry/vue": "^8.20.0",
-    "@serialport/bindings-cpp": "13.0.0",
     "@turf/turf": "^7.1.0",
+    "@types/electron-store": "^3.2.2",
+    "@types/file-saver": "^2.0.5",
     "@types/hammerjs": "^2.0.45",
+    "@types/jsdom": "^16.2.14",
+    "@types/leaflet": "^1.9.0",
+    "@types/node": "^17.0.29",
+    "@types/semver": "^7.5.6",
+    "@types/sortablejs": "^1.15.0",
+    "@types/sql.js": "^1.4.11",
+    "@types/three": "^0.187.0",
+    "@types/uuid": "^8.3.4",
     "@types/yauzl": "^2.10.3",
     "@types/yazl": "^3.3.0",
+    "@vitejs/plugin-vue": "5.0.4",
+    "@vue/eslint-config-prettier": "^7.0.0",
+    "@vue/eslint-config-typescript": "^10.0.0",
+    "@vue/test-utils": "^2.0.0-rc.20",
+    "@vue/tsconfig": "^0.1.3",
     "@vueuse/core": "9.8.1",
     "@vueuse/math": "^10.1.2",
     "@zip.js/zip.js": "^2.7.34",
+    "autoprefixer": "^10.4.13",
     "browser-or-node": "^2.0.0",
+    "c8": "^7.11.3",
     "camelcase-keys": "^10.0.1",
     "colord": "^2.9.3",
-    "date-fns": "^2.29.3",
-    "electron-log": "^5.2.0",
-    "electron-store": "^10.0.0",
-    "electron-updater": "^6.6.2",
+    "cross-env": "^10.1.0",
+    "dotenv": "^16.5.0",
+    "electron": "^44.11.6",
+    "electron-builder": "^26.15.3",
+    "eslint": "^8.5.0",
+    "eslint-plugin-jsdoc": "^43.1.1",
+    "eslint-plugin-simple-import-sort": "^7.0.0",
+    "eslint-plugin-vue": "^8.2.0",
     "file-saver": "^2.0.5",
     "floating-vue": "^5.0.3",
     "flowbite": "^2.2.1",
     "flowbite-vue": "^0.1.2",
-    "fuse.js": "^7.0.0",
     "geo-extent": "^1.5.0",
-    "geotiff": "^3.0.5",
     "geotiff-epsg-code": "^0.3.1",
-    "gsap": "^3.11.3",
+    "gettext-parser": "^6.0.0",
+    "gpu-icons-search": "^0.2.0",
     "hammerjs": "^2.0.8",
     "haversine-distance": "^1.2.1",
     "jest-diff": "^29.7.0",
+    "js-yaml": "^4.1.0",
+    "jsdom": "^19.0.0",
     "ky": "^1.2.0",
     "leaflet": "1.9.3",
     "leaflet-edgebuffer": "^1.0.7",
-    "leaflet.offline": "^3.1.0",
     "localforage": "^1.10.0",
     "mathjs": "^13.0.3",
     "mavlink2rest-wasm": "patrickelectric/mavlink2rest-wasm#dbeaf75fbf120a49d8cc4f0b2f7ee67199fc5b28",
@@ -81,70 +119,22 @@
     "piexifjs": "^1.0.6",
     "pinia": "^2.0.13",
     "pmtiles": "^4.4.1",
+    "postcss": "^8.4.21",
     "posthog-js": "^1.194.3",
+    "prettier": "^2.5.1",
     "pretty-format": "^29.7.0",
-    "roboto-fontface": "*",
+    "roboto-fontface": "^0.10.0",
+    "sass": "^1.38.0",
+    "sass-loader": "^10.0.0",
     "semver": "^7.5.4",
-    "serialport": "^13.0.0",
     "slugify": "^1.6.6",
     "sql.js": "^1.14.1",
     "strip-ansi": "^6.0.1",
     "sweetalert2": "^11.7.1",
-    "systeminformation": "^5.31.5",
     "tailwind-scrollbar-hide": "^1.1.7",
+    "tailwindcss": "^3.2.6",
     "three": "^0.187.0",
     "ttag": "^1.8.12",
-    "uuid": "^8.3.2",
-    "vue": "^3.4.21",
-    "vue-draggable-plus": "^0.2.0-beta.2",
-    "vue-draggable-resizable": "3.0.0",
-    "vue-router": "^4.0.14",
-    "vue-virtual-scroller": "^2.0.0-beta.8",
-    "vue3-slider": "^1.9.0",
-    "vuetify": "3.7.0",
-    "webfontloader": "^1.0.0",
-    "webrtc-adapter": "^8.2.0",
-    "yauzl": "^3.2.0",
-    "yazl": "^3.3.1",
-    "zod": "^4.1.12"
-  },
-  "devDependencies": {
-    "@electron/notarize": "^3.0.1",
-    "@pinia/testing": "^0.0.12",
-    "@rushstack/eslint-patch": "^1.1.0",
-    "@types/electron-store": "^3.2.2",
-    "@types/file-saver": "^2.0.5",
-    "@types/jsdom": "^16.2.14",
-    "@types/leaflet": "^1.9.0",
-    "@types/node": "^17.0.29",
-    "@types/semver": "^7.5.6",
-    "@types/sql.js": "^1.4.11",
-    "@types/three": "^0.187.0",
-    "@types/uuid": "^8.3.4",
-    "@types/webfontloader": "^1.0.0",
-    "@vitejs/plugin-vue": "5.0.4",
-    "@vue/eslint-config-prettier": "^7.0.0",
-    "@vue/eslint-config-typescript": "^10.0.0",
-    "@vue/test-utils": "^2.0.0-rc.20",
-    "@vue/tsconfig": "^0.1.3",
-    "autoprefixer": "^10.4.13",
-    "c8": "^7.11.3",
-    "cross-env": "^10.1.0",
-    "dotenv": "^16.5.0",
-    "electron": "^43.4.1",
-    "electron-builder": "^26.15.3",
-    "eslint": "^8.5.0",
-    "eslint-plugin-jsdoc": "^43.1.1",
-    "eslint-plugin-simple-import-sort": "^7.0.0",
-    "eslint-plugin-vue": "^8.2.0",
-    "gettext-parser": "^6.0.0",
-    "js-yaml": "^4.1.0",
-    "jsdom": "^19.0.0",
-    "postcss": "^8.4.21",
-    "prettier": "^2.5.1",
-    "sass": "^1.38.0",
-    "sass-loader": "^10.0.0",
-    "tailwindcss": "^3.2.6",
     "ttag-cli": "^1.12.0",
     "typescript": "~5.4.4",
     "vite": "5.2.8",
@@ -152,9 +142,18 @@
     "vite-plugin-pwa": "^0.19.8",
     "vite-plugin-vuetify": "^1.0.0-alpha.16",
     "vitest": "^0.20.3",
+    "vue": "^3.4.21",
     "vue-cli-plugin-vuetify": "~2.4.8",
-    "vue-tsc": "2.0.10",
-    "vuetify-loader": "^2.0.0-alpha.0"
+    "vue-draggable-plus": "^0.2.0-beta.2",
+    "vue-draggable-resizable": "3.0.0",
+    "vue-router": "^4.0.14",
+    "vue-tsc": "2.2.12",
+    "vue-virtual-scroller": "^2.0.0-beta.8",
+    "vue3-slider": "^1.9.0",
+    "vuetify": "3.7.0",
+    "vuetify-loader": "^2.0.0-alpha.0",
+    "webrtc-adapter": "^8.2.0",
+    "zod": "^4.1.12"
   },
   "resolutions": {
     "strip-ansi": "6.0.1",
@@ -168,7 +167,9 @@
   },
   "build": {
     "files": [
-      "dist"
+      "dist",
+      "!dist/{mac,mac-*,mas,mas-*,*-unpacked}{,/**/*}",
+      "!dist/*.{AppImage,blockmap,dmg,exe,flatpak,yaml,yml,zip}"
     ],
     "extraResources": [
       {
@@ -191,6 +192,18 @@
         "filter": [
           "**/*"
         ]
+      },
+      {
+        "from": "LICENSE.md",
+        "to": "LICENSE.md"
+      },
+      {
+        "from": "LICENSE-agplv3.md",
+        "to": "LICENSE-agplv3.md"
+      },
+      {
+        "from": "THIRD-PARTY-NOTICES.md",
+        "to": "THIRD-PARTY-NOTICES.md"
       }
     ],
     "appId": "org.bluerobotics.cockpit",
@@ -208,16 +221,72 @@
       "icon": "public/icon-mac-512x512.png",
       "hardenedRuntime": true,
       "entitlements": "./src/assets/entitlements.mac.plist",
-      "entitlementsInherit": "./src/assets/entitlements.mac.plist"
+      "entitlementsInherit": "./src/assets/entitlements.mac.plist",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Cockpit records voice notes from your microphone."
+      },
+      "extraResources": [
+        {
+          "from": "node_modules/electron/dist/LICENSE",
+          "to": "LICENSE.electron.txt"
+        },
+        {
+          "from": "node_modules/electron/dist/LICENSES.chromium.html",
+          "to": "LICENSES.chromium.html"
+        }
+      ]
+    },
+    "dmg": {
+      "background": "build/dmg-background.tiff",
+      "icon": "build/dmg-volume.icns",
+      "window": {
+        "width": 660,
+        "height": 420
+      },
+      "iconSize": 112,
+      "contents": [
+        {
+          "x": 170,
+          "y": 236,
+          "type": "file"
+        },
+        {
+          "x": 490,
+          "y": 236,
+          "type": "link",
+          "path": "/Applications"
+        },
+        {
+          "x": 170,
+          "y": 900,
+          "type": "file",
+          "path": "build/dmg-background.tiff",
+          "name": ".background.tiff"
+        },
+        {
+          "x": 490,
+          "y": 900,
+          "type": "file",
+          "path": "build/dmg-volume.icns",
+          "name": ".VolumeIcon.icns"
+        }
+      ]
     },
     "afterSign": "scripts/notarize.mjs",
     "win": {
       "target": "nsis",
-      "icon": "public/pwa-512x512.png"
+      "icon": "public/pwa-512x512.png",
+      "azureSignOptions": {
+        "publisherName": "Blue Robotics Inc.",
+        "endpoint": "https://wus2.codesigning.azure.net/",
+        "codeSigningAccountName": "bluerobotics",
+        "certificateProfileName": "bluerobotics-public"
+      }
     },
     "nsis": {
       "oneClick": false,
-      "allowToChangeInstallationDirectory": true
+      "allowToChangeInstallationDirectory": true,
+      "include": "build/installer.nsh"
     },
     "linux": {
       "icon": "public/pwa-512x512.png",

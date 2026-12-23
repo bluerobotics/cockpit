@@ -122,6 +122,9 @@ Before adding a new dependency, check the `packages.json` file. If theres a depe
 
 > Always sort dependencies alphabetically
 
+Packages only the interface uses go in `devDependencies` (`yarn add -D`), since Vite bundles them. Every entry in
+`dependencies` is copied into the Standalone installer, so it holds only what `src/electron` imports.
+
 When a new dependency is genuinely needed, check it before adding it: is it maintained, is it widely
 used, and is the name the one you meant — typosquats target popular packages. Check the licence too.
 Cockpit ships an installer, so a bundled or downloaded binary, model, or dependency under GPL, LGPL,
@@ -212,6 +215,8 @@ When a `.plan.md` file is attached and the user asks you to implement the plan:
 - If a step turns out to be wrong or unworkable, stop and ask before deviating — do not silently change scope.
 
 ## Reacting to PR review comments
+
+To work through the review rounds of a PR the way the maintainers do — fixups, follow-up comment, asking the review bot for the next round — follow `.agents/skills/pr-review-catchup/SKILL.md`. It runs from any clone, a fork's included.
 
 When the user gives you a PR or review URL and asks you to address it:
 - Read the PR diff and the review with `gh`. Do not trust the review unconditionally — verify each point against the actual code.
@@ -324,6 +329,7 @@ widget the user deletes, or a view that unloads off-screen, must leave nothing r
 
 - Every discrete user action needs visible feedback when it finishes or fails — a snackbar, an unambiguous UI state change, or a dialog. `logUserAction` does not count; it writes to a log the user never sees. Downloads, exports, and saves need this most, since Standalone has no browser-native download notification. The rare exception is when the resulting UI state change is itself unmistakable.
 - `openSnackbar` (`src/composables/snackbar.ts`) already writes to the logger. Do not pair it with a `console.log`/`warn`/`error` of the same message.
+- A dialog opens only from a user action. Anything the app raises on its own — a boot check, a timer, a watcher, a vehicle connecting, a device plugging in — goes in a persistent snackbar (`persistent: true`) whose `action` opens the dialog or the settings that deal with it, so the operator reaches the flight view without closing anything and handles it when they choose. The exception is a failure losing data or control right now, such as a recording that stopped unexpectedly, which may still interrupt with a dialog.
 - Do not open a new dialog while a dialog of the same purpose is already open. Guard against re-opens, especially inside timed loops (snapshots, retries, watchers).
 - A dialog whose open condition reads state that is briefly empty or not yet loaded will flash on every launch. Watch for a reactive effect that writes the state it watches (a flicker loop), a missing "already seen / dismissed" guard, dialog state declared in a scope that re-mounts, and a handler that can fire twice.
 - For modal confirmations and from→to choices, reuse the existing `useInteractionDialog` composable (`src/composables/interactionDialog.ts`) and existing dialog patterns before creating a new component.

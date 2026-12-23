@@ -23,7 +23,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          # Full history without file contents, which git fetches on demand when a step reads them.
           fetch-depth: 0
+          filter: blob:none
 
       - name: Fail on pending-rebase commits
         env:
@@ -83,11 +85,13 @@ jobs:
         with:
           # The script checks out both sides itself, so it needs the base and the head commit present.
           fetch-depth: 0
+          filter: blob:none
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22.13.0'
+          cache: yarn
 
       # `--ignore-scripts` skips the ffmpeg, go2rtc, piper and SDL work that `postinstall` does, none
       # of which this job opens, and which is most of the install. It also keeps a fork's own
@@ -112,8 +116,9 @@ jobs:
           # Read once, minutes after it is written, by the review workflow for this same head.
           retention-days: 3
 
-  test:
-    name: Test
+  # Split from `test` so the lint-side checks and the build run in parallel rather than back to back.
+  lint:
+    name: Lint
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -121,14 +126,11 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Install system dependencies
-        run: |
-          sudo apt install -y xvfb
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22.13.0'
+          cache: yarn
 
       # `yarn lint` covers only the JS/TS globs, so the shell under `.github/scripts/` needs its own
       # check. The command parser fails silently when it regresses — a wrong id list still publishes.
@@ -149,6 +151,9 @@ jobs:
       - name: Check the newest-review lookup
         run: .github/scripts/review-latest.sh --self-check
 
+      - name: Check the review round splitter and appender
+        run: .github/scripts/review-rounds.sh --self-check
+
       - name: Check the review decision tally
         run: .github/scripts/review-decisions.sh --self-check
 
@@ -161,12 +166,25 @@ jobs:
       - name: Check the import cycle finder
         run: node scripts/import-cycles.mjs --self-check
 
-      - name: Install, lint, typecheck, and build
+      # The license policy gate reads npm metadata, which is not always right, so its verdict logic gets
+      # its own check the same way the review scripts above do.
+      - name: Check the license policy logic
+        run: node scripts/license-check.js --self-check
+
+      # No rule reads another source file (no type-aware or import rules), so a file whose content is
+      # unchanged keeps its result. Plugins and the ESLint and Prettier configs are in the key.
+      - name: Restore the lint cache
+        uses: actions/cache@v4
+        with:
+          path: .eslintcache
+          key: eslint-${{ hashFiles('yarn.lock', '.eslintrc.cjs', 'package.json', '.prettierrc*') }}-${{ github.sha }}
+          restore-keys: eslint-${{ hashFiles('yarn.lock', '.eslintrc.cjs', 'package.json', '.prettierrc*') }}-
+
+      - name: Install, lint, and typecheck
         run: |
           yarn install --frozen-lockfile --network-timeout 600000
-          yarn lint
+          yarn lint --cache --cache-strategy content --cache-location .eslintcache
           yarn typecheck
-          yarn build
 
       - name: Check the translation catalogs are up to date
         run: |
@@ -177,6 +195,38 @@ jobs:
       # `eslint .` would drag in `node_modules`. So the scripts get the zero-warning bar of their own.
       - name: Lint the workflow scripts
         run: yarn eslint --no-ignore .github/scripts --ext .js --max-warnings=0
+
+      - name: Type-check the license policy gate
+        run: yarn tsc --noEmit --allowJs --checkJs --skipLibCheck --types node --target es2022 --module commonjs scripts/license-check.js
+
+      # Fails when a dependency reaching the application arrives under a copyleft, custom or unrecognized
+      # license that is not yet recorded. The intentional ones are listed in scripts/license-policy.json.
+      - name: Check dependency licenses
+        run: yarn licenses:check
+
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install system dependencies
+        run: |
+          sudo apt install -y xvfb
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.13.0'
+          cache: yarn
+
+      - name: Install and build
+        run: |
+          yarn install --frozen-lockfile --network-timeout 600000
+          yarn build
 
   # ArduSub SITL for the browser, served by the page under /sitl. ArduPilot is GPLv3, so the
   # licence and the exact source commit are published next to the binaries.
@@ -224,7 +274,7 @@ jobs:
           path: sitl
 
   deploy-page:
-    needs: [test, build-ardusub-wasm]
+    needs: [lint, test, build-ardusub-wasm]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -242,6 +292,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22.13.0'
+          cache: yarn
 
       - name: Install and build
         run: |
@@ -256,7 +307,7 @@ jobs:
           folder: dist
 
   deploy-electron:
-    needs: test
+    needs: [lint, test]
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -267,6 +318,7 @@ jobs:
           arch: x64
           buildExtension: dmg
           uploadExtension: dmg
+          updateArtifact: zip
           latestMetadataName: latest-mac.yml
           deployCommand: deploy:electron:mac:x64
 
@@ -275,6 +327,7 @@ jobs:
           arch: arm64
           buildExtension: dmg
           uploadExtension: dmg
+          updateArtifact: zip
           latestMetadataName: latest-mac-arm64.yml
           deployCommand: deploy:electron:mac:arm64
 
@@ -282,7 +335,7 @@ jobs:
           suffix: linux
           arch: x86_64
           buildExtension: AppImage
-          uploadExtension: AppImage.tar.gz
+          uploadExtension: AppImage
           latestMetadataName: latest-linux.yml
           deployCommand: deploy:electron
 
@@ -290,7 +343,7 @@ jobs:
           suffix: linux
           arch: arm64
           buildExtension: AppImage
-          uploadExtension: AppImage.tar.gz
+          uploadExtension: AppImage
           latestMetadataName: latest-linux-arm64.yml
           deployCommand: deploy:electron
 
@@ -299,6 +352,7 @@ jobs:
           arch: x64
           buildExtension: exe
           uploadExtension: exe
+          updateArtifact: exe
           latestMetadataName: latest.yml
           deployCommand: deploy:electron:windows
 
@@ -308,11 +362,13 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
+          filter: blob:none
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22.13.0'
+          cache: yarn
 
       - name: Set version as environment variable (Windows)
         if: matrix.os == 'windows-latest'
@@ -342,6 +398,14 @@ jobs:
         with:
           path: binaries/piper
           key: piper-macos-arm64-${{ hashFiles('scripts/build-piper-macos-arm64.js', 'scripts/download-piper.js') }}
+
+      # macOS compiles FFmpeg from source during the install below, which is slow and depends only on the pinned tarball.
+      - name: Cache the FFmpeg build (macOS)
+        if: matrix.suffix == 'mac'
+        uses: actions/cache@v4
+        with:
+          path: binaries/ffmpeg
+          key: ffmpeg-macos-${{ matrix.arch }}-${{ hashFiles('scripts/build-ffmpeg-macos.js') }}
 
       - name: Install and build
         run: |
@@ -403,8 +467,32 @@ jobs:
           echo "INFO: Building macOS for Pull Request. Signing and notarization will be skipped."
           yarn ${{ matrix.deployCommand }}:pr
 
-      - name: Deploy (Windows / Linux)
-        if: matrix.os == 'ubuntu-24-arm' || matrix.os == 'ubuntu-latest' || matrix.os == 'windows-latest'
+      # Upstream must sign, so it fails without the secrets; a fork without them builds unsigned instead.
+      - name: Decide whether to sign the Windows build
+        id: windows-signing
+        if: matrix.os == 'windows-latest'
+        shell: bash
+        env:
+          SIGN: ${{ github.event_name != 'pull_request' && (github.repository == 'bluerobotics/cockpit' || secrets.AZURE_CLIENT_SECRET != '') }}
+        run: echo "sign=$SIGN" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy (Windows - Release Build)
+        if: matrix.os == 'windows-latest' && steps.windows-signing.outputs.sign == 'true'
+        # Read by Azure Artifact Signing, which signs the installer and every executable it ships.
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+        run: |
+          yarn ${{ matrix.deployCommand }}
+
+      - name: Deploy (Windows - Unsigned Build)
+        if: matrix.os == 'windows-latest' && steps.windows-signing.outputs.sign != 'true'
+        run: |
+          yarn ${{ matrix.deployCommand }}:pr
+
+      - name: Deploy (Linux)
+        if: matrix.os == 'ubuntu-24-arm' || matrix.os == 'ubuntu-latest'
         # No Apple specific env vars needed here as electron-builder ignores them on these platforms
         run: |
           yarn ${{ matrix.deployCommand }}
@@ -426,14 +514,6 @@ jobs:
             exit 1
           fi
           echo 'minimumSystemVersion: 21.0.0' >> "$FILE"
-
-      - name: Package AppImage in tar.gz (Linux)
-        if: matrix.suffix == 'linux'
-        run: |
-          cd dist
-          chmod +x Cockpit-${{ matrix.suffix }}-${{ matrix.arch }}-${{ env.VERSION }}.${{ matrix.buildExtension }}
-          tar -czvf Cockpit-${{ matrix.suffix }}-${{ matrix.arch }}-${{ env.VERSION }}.${{ matrix.uploadExtension }} \
-            Cockpit-${{ matrix.suffix }}-${{ matrix.arch }}-${{ env.VERSION }}.${{ matrix.buildExtension }}
 
       - name: Upload binary artifact
         uses: actions/upload-artifact@v4
@@ -458,6 +538,37 @@ jobs:
         with:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           file: dist/Cockpit-${{ matrix.suffix }}-${{ matrix.arch }}-${{ env.VERSION }}.zip
+          tag: ${{ github.ref }}
+          overwrite: true
+          prerelease: true
+
+      # electron-updater diffs the new blockmap against the installed version's to download only changed blocks. The
+      # AppImage embeds its own; the mac zip and the Windows installer need theirs on the release.
+      - name: Upload differential update blockmap (mac and windows)
+        uses: svenstaro/upload-release-action@v2
+        if: startsWith(github.ref, 'refs/tags/') && success() && matrix.updateArtifact
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          file: dist/Cockpit-${{ matrix.suffix }}-${{ matrix.arch }}-${{ env.VERSION }}.${{ matrix.updateArtifact }}.blockmap
+          tag: ${{ github.ref }}
+          overwrite: true
+          prerelease: true
+
+      # The LGPL asks for FFmpeg's source to be offered from wherever the binary is, and a cache hit never downloads
+      # it. Both macOS builds use the same tarball, so one job publishes it.
+      - name: Download the FFmpeg source (macOS)
+        if: startsWith(github.ref, 'refs/tags/') && success() && matrix.os == 'macos-15-intel'
+        run: |
+          mkdir -p ffmpeg-source
+          node -e "require('./scripts/build-ffmpeg-macos').downloadFFmpegSource('ffmpeg-source')"
+
+      - name: Upload the FFmpeg source release (macOS)
+        uses: svenstaro/upload-release-action@v2
+        if: startsWith(github.ref, 'refs/tags/') && success() && matrix.os == 'macos-15-intel'
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          file: ffmpeg-source/ffmpeg-*.tar.xz
+          file_glob: true
           tag: ${{ github.ref }}
           overwrite: true
           prerelease: true
@@ -509,6 +620,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22.13.0'
+          cache: yarn
 
       # The merge only needs js-yaml, so the binary downloads in postinstall are skipped.
       - name: Install dependencies
@@ -534,7 +646,7 @@ jobs:
           prerelease: true
 
   deploy-flatpak:
-    needs: test
+    needs: [lint, test]
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -556,11 +668,13 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
+          filter: blob:none
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22.13.0'
+          cache: yarn
 
       - name: Install flatpak
         run: |
@@ -630,7 +744,7 @@ jobs:
           aws s3 cp dist/Cockpit-${{ matrix.suffix }}-${{ matrix.arch }}-${{ env.VERSION }}.${{ matrix.extension }} s3://bcloud-public/cockpit/releases/stable/Cockpit-${{ matrix.suffix }}-${{ matrix.arch }}.${{ matrix.extension }}
 
   deploy-blueos-extension:
-    needs: test
+    needs: [lint, test]
     runs-on: ubuntu-latest
     env:
       PLATFORMS: "linux/arm/v7,linux/arm64/v8,linux/amd64"
@@ -653,6 +767,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22.13.0'
+          cache: yarn
 
       - name: Build cockpit
         run: |

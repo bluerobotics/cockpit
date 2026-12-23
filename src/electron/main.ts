@@ -1,10 +1,14 @@
+import './services/firewall-elevated-run'
+
 import { app, BrowserWindow, powerSaveBlocker, protocol, screen, shell } from 'electron'
 import { join } from 'path'
 
 import { setupAutoUpdater } from './services/auto-update'
 import store from './services/config-store'
 import { setupElectronLogService } from './services/electron-log'
+import { setupFirewallService } from './services/firewall'
 import { setupGo2RTCService } from './services/go2rtc'
+import { setupGpuInfoService } from './services/gpu-info'
 import { setupHardwareTelemetryService } from './services/hardware-telemetry'
 import { setupJoystickMonitoring } from './services/joystick'
 import { linkService } from './services/link'
@@ -15,6 +19,7 @@ import { setupOsmRefererService } from './services/osm-referer'
 import { setupResourceMonitoringService } from './services/resource-monitoring'
 import { setupFilesystemStorage } from './services/storage'
 import { setupSystemInfoService } from './services/system-info'
+import { setupTerrainService } from './services/terrain'
 import { setTrafficServiceMainWindow, setupTrafficService } from './services/traffic'
 import { setupTTSService } from './services/tts'
 import { setupUserAgentService } from './services/user-agent'
@@ -30,6 +35,13 @@ setupElectronLogService()
 if (process.platform === 'linux') {
   app.commandLine.appendSwitch('enable-speech-dispatcher')
 }
+
+// Enable Chromium features required to decode/encode H.265 (HEVC) streams.
+// `PlatformHEVCDecoderSupport` enables hardware HEVC decoding for HTMLVideoElement, while
+// `WebRtcAllowH265Receive`/`WebRtcAllowH265Send` allow HEVC to be negotiated over WebRTC
+// (used by go2rtc when bridging RTSP streams into the renderer).
+// These switches must be appended before the `ready` event fires.
+app.commandLine.appendSwitch('enable-features', 'PlatformHEVCDecoderSupport,WebRtcAllowH265Receive,WebRtcAllowH265Send')
 
 export const ROOT_PATH = {
   dist: join(__dirname, '..'),
@@ -109,7 +121,8 @@ function createWindow(): void {
       shell.openExternal(url)
       return { action: 'deny' }
     }
-    return { action: 'allow' }
+    // A new window would inherit the preload, so a sandboxed DIY widget's popup must never become one.
+    return { action: 'deny' }
   })
 
   // Keep in-app navigation inside Cockpit, but hand external links off to the OS browser
@@ -175,8 +188,11 @@ setupFilesystemStorage()
 setupNetworkService()
 setupOpenCellIdService()
 setupTrafficService()
+setupTerrainService()
 setupResourceMonitoringService()
 setupSystemInfoService()
+setupGpuInfoService()
+setupFirewallService()
 setupHardwareTelemetryService()
 setupUserAgentService()
 setupWorkspaceService()

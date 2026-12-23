@@ -1,25 +1,44 @@
 name: Commit Finality Check
 
 on:
-  pull_request_target:
-    # ready_for_review as well, because a PR opened as a draft is skipped by the
-    # guard below and, without a further push, would never be checked at all.
-    types: [opened, synchronize, reopened, ready_for_review]
+  # Started by `pr-updated.yml`, since `pull_request_target` is blocked by default on public repositories.
+  workflow_run:
+    workflows: [Pull request updated]
+    types: [completed]
 
 concurrency:
-  group: commit-finality-${{ github.event.pull_request.number }}
+  group: commit-finality-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
   cancel-in-progress: true
 
 jobs:
   commit-finality:
-    name: Commit finality check
+    # Not "Commit finality check": a `workflow_run` job reports on the default branch, so the
+    # required check of that name is published onto the PR head by the steps below instead.
+    name: Commit finality
     runs-on: ubuntu-latest
-    if: ${{ !github.event.pull_request.draft }}
+    if: ${{ github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' }}
     permissions:
       contents: read
       pull-requests: read
+      checks: write
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
     steps:
-      # SECURITY: pull_request_target exposes repo secrets (the Anthropic key). We
+      # First, so that any failure after it still ends as a red check on the PR instead of an
+      # "Expected" one that never says why.
+      - name: Start the required check
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          id=$(gh api --method POST "repos/$REPO/check-runs" \
+            -f name='Commit finality check' -f head_sha="$HEAD_SHA" \
+            -f status=in_progress -f details_url="$RUN_URL" --jq .id)
+          echo "CHECK_RUN_ID=$id" >> "$GITHUB_ENV"
+
+      # SECURITY: `workflow_run` exposes repo secrets (the Anthropic key). We
       # check out the trusted base ref, NEVER the PR head, and feed the model only
       # commit *messages* (fetched as data via the API), so no fork code ever runs
       # with access to the key.
@@ -28,11 +47,18 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Fetch commit messages
+      - name: Find the pull request
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          REPO: ${{ github.repository }}
+          HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          set -euo pipefail
+          number=$(.github/scripts/pr-from-workflow-run.sh "$REPO" "$HEAD_REPO" "$HEAD_BRANCH" "$HEAD_SHA")
+          [ -n "$number" ] || echo "No open, ready pull request is at ${HEAD_SHA:0:7} any more."
+          echo "PR_NUMBER=$number" >> "$GITHUB_ENV"
+
+      - name: Fetch commit messages
+        if: ${{ env.PR_NUMBER != '' }}
         run: |
           set -euo pipefail
           gh pr view "$PR_NUMBER" --repo "$REPO" --json commits \
@@ -45,6 +71,7 @@ jobs:
       # A reference in a commit message re-fires on the issue timeline every time
       # a fork syncs that commit, so it has to stay in the PR body.
       - name: Reject GitHub references in commit messages
+        if: ${{ env.PR_NUMBER != '' }}
         run: |
           set -euo pipefail
           # Issue and PR numbers never start with a zero and never reach six
@@ -69,6 +96,7 @@ jobs:
       # GitHub copies Co-authored-by trailers into authors, so matching that list
       # is enough; scanning the message body would fail commits that quote an address.
       - name: Reject AI authorship
+        if: ${{ env.PR_NUMBER != '' }}
         run: |
           set -euo pipefail
           offenders=$(jq -r '
@@ -96,6 +124,7 @@ jobs:
           echo "No AI-authored or AI-co-authored commits."
 
       - name: Write the system prompt
+        if: ${{ env.PR_NUMBER != '' }}
         env:
           SYSTEM_PROMPT: |
             You are a strict git release-hygiene classifier running in CI. You judge
@@ -129,6 +158,7 @@ jobs:
           [ -s "$RUNNER_TEMP/system-prompt.md" ] || { echo "::error::the system prompt is empty"; exit 1; }
 
       - name: Classify commits with Claude
+        if: ${{ env.PR_NUMBER != '' }}
         # A main commit, not a tag: every release installs a Claude Code too old for current models.
         uses: anthropics/claude-code-base-action@52546c80b536daf02c27067b41e637b4e099c63f
         timeout-minutes: 10
@@ -144,6 +174,7 @@ jobs:
             as described in the system instructions.
 
       - name: Enforce verdict
+        if: ${{ env.PR_NUMBER != '' }}
         run: |
           set -euo pipefail
           if [ ! -f verdict.json ]; then
@@ -165,3 +196,19 @@ jobs:
             exit 1
           fi
           echo "All commits look final."
+
+      - name: Finish the required check
+        if: ${{ always() && env.CHECK_RUN_ID != '' }}
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          case "$JOB_STATUS${PR_NUMBER:+-pr}" in
+            success) conclusion=neutral title='No open, ready pull request is at this commit any more.' ;;
+            success-pr) conclusion=success title='All commits look final.' ;;
+            cancelled*) conclusion=cancelled title='Superseded by a newer run.' ;;
+            *) conclusion=failure title='The commit finality check failed.' ;;
+          esac
+          gh api --method PATCH "repos/$REPO/check-runs/$CHECK_RUN_ID" \
+            -f status=completed -f conclusion="$conclusion" \
+            -f 'output[title]'="$title" -f 'output[summary]'='The workflow run linked as details lists each offending commit, or the step that failed.'

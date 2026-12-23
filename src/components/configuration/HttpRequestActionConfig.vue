@@ -32,7 +32,13 @@
 
           <div class="d-flex align-center justify-space-between">
             <h3 class="text-subtitle-2 font-weight-bold">{{ t`URL Parameters` }}</h3>
-            <v-btn variant="text" class="px-2 py-1" density="compact" @click="openUrlParamDialog">
+            <v-btn
+              variant="text"
+              class="px-2 py-1"
+              density="compact"
+              aria-haspopup="dialog"
+              @click="openUrlParamDialog()"
+            >
               <v-icon size="small">mdi-plus</v-icon>
               {{ t`Add` }}
             </v-btn>
@@ -40,21 +46,29 @@
           <div v-if="Object.keys(newActionConfig.urlParams).length > 0" class="mb-2">
             <v-chip-group>
               <v-chip
-                v-for="(param, index) in Object.entries(newActionConfig.urlParams)"
-                :key="`param-${index}`"
+                v-for="(value, key) in newActionConfig.urlParams"
+                :key="key"
+                :link="false"
                 closable
                 size="x-small"
-                class="m-1"
-                @click:close="removeUrlParam(param[0])"
+                class="m-1 cursor-pointer"
+                @click="openUrlParamDialog(key)"
+                @click:close="removeUrlParam(key)"
               >
-                {{ param[0] }}: {{ param[1] }}
+                <button type="button" aria-haspopup="dialog">{{ key }}: {{ value }}</button>
               </v-chip>
             </v-chip-group>
           </div>
 
           <div class="d-flex align-center justify-space-between">
             <h3 class="text-subtitle-2 font-weight-bold">{{ t`Headers` }}</h3>
-            <v-btn variant="text" class="px-2 py-1" density="compact" @click="openHeaderDialog">
+            <v-btn
+              variant="text"
+              class="px-2 py-1"
+              density="compact"
+              aria-haspopup="dialog"
+              @click="openHeaderDialog()"
+            >
               <v-icon size="small">mdi-plus</v-icon>
               {{ t`Add` }}
             </v-btn>
@@ -62,14 +76,16 @@
           <div v-if="Object.keys(newActionConfig.headers).length > 0" class="mb-2">
             <v-chip-group>
               <v-chip
-                v-for="(header, index) in Object.entries(newActionConfig.headers)"
-                :key="`header-${index}`"
+                v-for="(value, key) in newActionConfig.headers"
+                :key="key"
+                :link="false"
                 closable
                 size="x-small"
-                class="m-1"
-                @click:close="removeHeader(header[0])"
+                class="m-1 cursor-pointer"
+                @click="openHeaderDialog(key)"
+                @click:close="removeHeader(key)"
               >
-                {{ header[0] }}: {{ header[1] }}
+                <button type="button" aria-haspopup="dialog">{{ key }}: {{ value }}</button>
               </v-chip>
             </v-chip-group>
           </div>
@@ -103,12 +119,15 @@
   <!-- URL Parameter Dialog -->
   <v-dialog v-model="urlParamDialog.show" max-width="400px">
     <v-card class="rounded-lg px-6 py-2" :style="interfaceStore.globalGlassMenuStyles">
-      <v-card-title class="text-h6 text-center font-weight-bold pb-6">{{ t`Add URL parameter` }}</v-card-title>
+      <v-card-title class="text-h6 text-center font-weight-bold pb-6">{{
+        urlParamDialog.originalKey === undefined ? t`Add URL parameter` : t`Edit URL parameter`
+      }}</v-card-title>
       <v-card-text class="pa-2">
         <v-form class="d-flex flex-column gap-2" @submit.prevent="addUrlParameter">
           <v-text-field
             v-model="urlParamDialog.key"
             :label="t`Parameter Key`"
+            :error-messages="urlParamDialog.keyError"
             required
             variant="outlined"
             density="compact"
@@ -137,7 +156,9 @@
       <v-card-actions class="pa-2 -mb-1">
         <div class="flex w-full justify-between">
           <v-btn color="white" variant="text" size="small" @click="closeUrlParamDialog">{{ t`Cancel` }}</v-btn>
-          <v-btn color="white" size="small" @click="addUrlParameter()"> {{ t`Save` }} </v-btn>
+          <v-btn class="bg-[#FFFFFF33] text-white" size="small" @click="addUrlParameter">
+            {{ t`Save` }}
+          </v-btn>
         </div>
       </v-card-actions>
     </v-card>
@@ -146,7 +167,9 @@
   <!-- Header Dialog -->
   <v-dialog v-model="headerDialog.show" max-width="400px">
     <v-card class="rounded-lg p-3" :style="interfaceStore.globalGlassMenuStyles">
-      <v-card-title class="text-h6 font-weight-bold pb-4 text-center">{{ t`Add header` }}</v-card-title>
+      <v-card-title class="text-h6 font-weight-bold pb-4 text-center">{{
+        headerDialog.originalKey === undefined ? t`Add header` : t`Edit header`
+      }}</v-card-title>
       <v-card-text class="pa-4">
         <v-form class="d-flex flex-column gap-2" @submit.prevent="addHeader">
           <v-text-field
@@ -237,7 +260,11 @@ import {
   registerHttpRequestActionConfig,
   validateHttpRequestHeaders,
 } from '@/libs/actions/http-request'
-import { findUnknownDataLakeVariablesInString } from '@/libs/utils-data-lake'
+import {
+  findDataLakeInputsInString,
+  findUnknownDataLakeVariablesInString,
+  getDataLakeVariableIdFromInput,
+} from '@/libs/utils-data-lake'
 import { useAppInterfaceStore } from '@/stores/appInterface'
 import { HttpRequestActionConfig, HttpRequestMethod } from '@/types/cockpit-actions'
 import { ValidationFunctionReturn } from '@/types/general'
@@ -266,6 +293,8 @@ const bodyInputError = ref('')
 
 const urlParamDialog = ref({
   show: false,
+  originalKey: undefined as string | undefined,
+  keyError: '',
   key: '',
   valueType: 'fixed',
   fixedValue: '',
@@ -280,6 +309,7 @@ const bodyDialog = ref({
 
 const headerDialog = ref({
   show: false,
+  originalKey: undefined as string | undefined,
   key: '',
   value: '',
   keyError: '',
@@ -372,6 +402,12 @@ const validateJsonTemplateForDialog = (template: string): void => {
   bodyDialog.value.isValid = isValid
 }
 
+const urlParamInputId = (value: string): string | null => {
+  const trimmed = value.trim()
+  const [input] = findDataLakeInputsInString(trimmed)
+  return input === trimmed ? getDataLakeVariableIdFromInput(input) : null
+}
+
 const isValidUrlParams = (params: Record<string, string>): boolean => {
   return Object.entries(params).every(([key, value]) => {
     if (value.startsWith('{{') && value.endsWith('}}')) {
@@ -384,12 +420,29 @@ const isValidUrlParams = (params: Record<string, string>): boolean => {
   })
 }
 
-const openUrlParamDialog = (): void => {
+const saveEntry = (
+  entries: Record<string, string>,
+  key: string,
+  value: string,
+  originalKey?: string
+): Record<string, string> => {
+  if (originalKey === undefined) return { ...entries, [key]: value }
+  return Object.fromEntries(Object.entries(entries).map((entry) => (entry[0] === originalKey ? [key, value] : entry)))
+}
+
+const openUrlParamDialog = (originalKey?: string): void => {
+  logUserAction('Opened URL parameter editor')
+  const value = originalKey === undefined ? '' : newActionConfig.value.urlParams[originalKey]
+  const inputId = urlParamInputId(value)
+  const variableId = inputId ? availableInputIds.value.find((id) => isSameDataLakeVariableId(id, inputId)) : undefined
+
   urlParamDialog.value = {
     show: true,
-    key: '',
-    valueType: 'fixed',
-    fixedValue: '',
+    originalKey,
+    keyError: '',
+    key: originalKey ?? '',
+    valueType: variableId ?? 'fixed',
+    fixedValue: variableId === undefined ? value : '',
   }
 }
 
@@ -398,10 +451,24 @@ const closeUrlParamDialog = (): void => {
 }
 
 const addUrlParameter = (): void => {
-  logUserAction('Added URL parameter to HTTP request action')
-  const parsedValue = `{{ ${urlParamDialog.value.valueType} }}`
-  const value = urlParamDialog.value.valueType === 'fixed' ? urlParamDialog.value.fixedValue : parsedValue
-  newActionConfig.value.urlParams[urlParamDialog.value.key] = value
+  const { originalKey, key, valueType, fixedValue } = urlParamDialog.value
+  const params = newActionConfig.value.urlParams
+  const previous = originalKey === undefined ? '' : params[originalKey]
+  const previousInput = urlParamInputId(previous)
+  const template =
+    previousInput !== null && isSameDataLakeVariableId(valueType, previousInput) ? previous : `{{ ${valueType} }}`
+  const value = valueType === 'fixed' ? fixedValue : template
+  urlParamDialog.value.keyError = ''
+  if (originalKey !== key && Object.keys(params).includes(key)) {
+    urlParamDialog.value.keyError = t`A URL parameter with this key already exists`
+    return
+  }
+  logUserAction(
+    originalKey === undefined
+      ? 'Added URL parameter to HTTP request action'
+      : 'Edited URL parameter in HTTP request action'
+  )
+  newActionConfig.value.urlParams = saveEntry(params, key, value, originalKey)
   closeUrlParamDialog()
 }
 
@@ -431,11 +498,13 @@ const removeUrlParam = (key: string): void => {
   delete newActionConfig.value.urlParams[key]
 }
 
-const openHeaderDialog = (): void => {
+const openHeaderDialog = (originalKey?: string): void => {
+  logUserAction('Opened HTTP header editor')
   headerDialog.value = {
     show: true,
-    key: '',
-    value: '',
+    originalKey,
+    key: originalKey ?? '',
+    value: originalKey === undefined ? '' : newActionConfig.value.headers[originalKey],
     keyError: '',
     valueError: '',
   }
@@ -448,14 +517,25 @@ const closeHeaderDialog = (): void => {
 }
 
 const addHeader = (): void => {
-  const { isValid, error, field } = validateHttpRequestHeaders({ [headerDialog.value.key]: headerDialog.value.value })
+  const { originalKey, key, value } = headerDialog.value
+  const { isValid, error, field } = validateHttpRequestHeaders({ [key]: value })
   headerDialog.value.keyError = field === 'key' ? error ?? '' : ''
   headerDialog.value.valueError = field === 'value' ? error ?? '' : ''
-  if (isValid) {
-    logUserAction('Added header to HTTP request action')
-    newActionConfig.value.headers[headerDialog.value.key] = headerDialog.value.value
-    closeHeaderDialog()
+  if (!isValid) return
+
+  const headers = newActionConfig.value.headers
+  const duplicate = Object.keys(headers).some(
+    (existing) => existing !== originalKey && existing.toLowerCase() === key.toLowerCase()
+  )
+  if (key !== originalKey && duplicate) {
+    headerDialog.value.keyError = t`A header with this key already exists`
+    return
   }
+  logUserAction(
+    originalKey === undefined ? 'Added header to HTTP request action' : 'Edited header in HTTP request action'
+  )
+  newActionConfig.value.headers = saveEntry(headers, key, value, originalKey)
+  closeHeaderDialog()
 }
 
 const removeHeader = (key: string): void => {

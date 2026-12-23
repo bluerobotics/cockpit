@@ -4,9 +4,8 @@
     attach="#snackbar-container"
     class="stacked-snackbar"
     rounded="lg"
-    :color="selectedVariantColor"
     :timeout="messageDuration"
-    content-class="bg-[#4f4f4f44] backdrop-filter backdrop-blur-lg text-white"
+    :content-props="{ style: contentStyle }"
     @pointerenter="id !== undefined && pauseSnackbar(id)"
     @pointerleave="id !== undefined && resumeSnackbar(id)"
   >
@@ -26,7 +25,7 @@
           </v-btn>
         </template>
       </v-tooltip>
-      <v-btn v-if="closeButton" color="white" variant="text" :aria-label="t`Dismiss`" @click="closeSnackbar">
+      <v-btn v-if="closeButton" color="white" variant="text" :aria-label="t`Dismiss`" @click="dismissSnackbar">
         <v-icon>mdi-close</v-icon>
       </v-btn>
     </template>
@@ -34,7 +33,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, PropType, ref, watch } from 'vue'
+import { computed, onMounted, PropType, ref, watch } from 'vue'
 
 import {
   closeSnackbar as removeSnackbar,
@@ -43,6 +42,7 @@ import {
   SnackbarAction,
   SnackbarSuppression,
 } from '@/composables/snackbar'
+import { useAppInterfaceStore } from '@/stores/appInterface'
 
 const props = defineProps({
   id: { type: Number, default: undefined },
@@ -77,10 +77,21 @@ const setVariantColor = (variant: string): void => {
       selectedVariantColor.value = '#2196F344'
       break
     default:
-      selectedVariantColor.value = '#FFFFFF33'
+      selectedVariantColor.value = ''
       break
   }
 }
+
+const interfaceStore = useAppInterfaceStore()
+
+// The variant tint is layered over the glass rather than replacing it, so the glass keeps its adaptive darkening
+const contentStyle = computed(() => {
+  const tint = selectedVariantColor.value
+  return {
+    ...interfaceStore.globalGlassMenuStyles,
+    backgroundImage: tint ? `linear-gradient(${tint}, ${tint})` : undefined,
+  }
+})
 
 setVariantColor(props.variant)
 
@@ -93,6 +104,11 @@ const closeSnackbar = (): void => {
   visibility.value = false
   emits('update:showSnackbar', false)
   if (props.id !== undefined) removeSnackbar(props.id)
+}
+
+const dismissSnackbar = (): void => {
+  logUserAction(`Dismissed the snackbar '${props.message}'`)
+  closeSnackbar()
 }
 
 const triggerAction = (): void => {
@@ -137,13 +153,15 @@ onMounted((): void => {
 <style scoped>
 .stacked-snackbar {
   position: static !important;
-  margin-bottom: 10px;
+  margin-block: 0;
   height: fit-content;
   width: 80vw;
   display: inline-block;
 }
 
 ::v-deep .v-snackbar__wrapper {
+  position: relative;
+  width: fit-content;
   max-width: 1200px !important;
   box-shadow: 0px 5px 6px 0px rgba(0, 0, 0, 0.21), 0px 10px 16px 8px rgba(0, 0, 0, 0.105);
   pointer-events: auto;

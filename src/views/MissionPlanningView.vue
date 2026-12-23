@@ -2,7 +2,7 @@
   <div
     class="mission-planning"
     :class="{ 'mission-planning--fence-mode': planningMode === 'geofence' }"
-    :style="glassMenuCssVars"
+    :style="interfaceStore.glassMenuCssVars"
   >
     <div id="planningMap" class="relative" />
     <MeasureExtentInput
@@ -225,6 +225,7 @@
     <MissionPlanningSidebar
       ref="missionToolboxSidebarRef"
       v-model:planning-mode="planningMode"
+      v-model:collapsed="missionToolboxCollapsed"
       :map-center="mapCenter"
       :calculated-height="calculatedHeight"
       :top-offset="missionToolboxTop"
@@ -700,7 +701,7 @@
       <template #activator="{ props: tooltipProps }">
         <v-btn
           v-bind="tooltipProps"
-          class="absolute right-[180px] w-[140px] m-3 mb-[13px] bottom-12 bg-slate-50 text-[12px] font-bold"
+          class="absolute right-[176px] w-[140px] m-3 mb-[13px] bottom-12 bg-slate-50 text-[12px] font-bold"
           elevation="8"
           :text="t`Flight mode`"
           append-icon="mdi-send"
@@ -753,7 +754,6 @@
       </template>
     </v-tooltip>
     <MapCenterControl
-      v-model:open="speedDialOpen"
       :target-follower="targetFollower"
       :follower-target="followerTarget"
       :home="home"
@@ -762,6 +762,26 @@
       :has-mission-waypoints="hasMissionWaypoints"
       :activator-style="{ bottom: '3rem' }"
       @center-on-mission="centerOnMission"
+    />
+    <MapLayerSelector
+      v-if="layerSelectorControl"
+      :control="layerSelectorControl"
+      :activator-style="{ right: '376px', bottom: '3rem' }"
+    />
+    <MapMeasureControl
+      :waypoints="missionStore.currentPlanningWaypoints"
+      :home="home"
+      :vehicle-position="vehiclePosition"
+      :blocked="
+        isCreatingSimplePath ||
+        isCreatingSurvey ||
+        isPlacingMission ||
+        isSettingHomeWaypoint ||
+        fenceDraft.isDrawingPolygon ||
+        fenceDraft.isDrawingCircle
+      "
+      :cruise-speed="missionStore.plannedCruiseSpeed"
+      :activator-style="{ bottom: '3rem', right: '328px' }"
     />
     <MapNorthIndicator class="north-indicator" />
     <v-progress-linear
@@ -797,6 +817,8 @@
     :nearest-segment-index="contextMenuNearestSegmentIndex"
     :can-create-fence-exclusion="contextMenuHazardArea !== undefined"
     :hazard-record-label="contextMenuHazardArea?.sourceRecord?.label"
+    :sensor-compensation-label="compensationLabel(selectedSurvey)"
+    :sensor-compensation-busy="!!selectedSurvey && compensatingIds.has(selectedSurvey.id)"
     @set-home-position="setHomePositionFromContextMenu"
     @close="hideContextMenu"
     @delete-selected-survey="deleteSelectedSurvey"
@@ -807,6 +829,7 @@
     @undo-generated-waypoints="undoGenerateWaypoints"
     @regenerate-survey-waypoints="regenerateSurveyWaypoints"
     @toggle-crosshatch="toggleSurveyCrosshatch"
+    @toggle-sensor-compensation="toggleSurveySensorCompensation"
     @survey-lines-angle="onSurveyLinesAngleChange"
     @remove-waypoint="removeSelectedWaypoint"
     @place-point-of-interest="openPoiDialog"
@@ -853,6 +876,7 @@
       :selected-waypoint="selectedWaypoint"
       @remove-waypoint="removeSelectedWaypoint"
       @should-update-waypoints="handleShouldUpdateWaypoints"
+      @altitude-set="adoptWaypointAltitude"
     />
   </SideConfigPanel>
   <HomePositionSettingHelp v-model="showHomePositionNotSetDialog" />
@@ -912,7 +936,14 @@
       </span>
     </p>
   </div>
-  <MissionEstimatesPanel v-if="!speedDialOpen" v-model="missionStore.showMissionEstimates" />
+  <div class="absolute right-[10px] bottom-[192px] flex flex-col items-end gap-y-[19px] pointer-events-none">
+    <TerrainPlanningDock
+      @select-waypoint="selectWaypointByIndex"
+      @replace-mission="replaceMissionFromTerrain"
+      @update:open="onTerrainDockOpen"
+    />
+    <MissionEstimatesPanel :model-value="missionStore.showMissionEstimates" />
+  </div>
   <MissionLibraryModal
     v-if="interfaceStore.isMissionLibraryVisible"
     :current-mission-snapshot="currentMissionSnapshot"
@@ -931,14 +962,16 @@ import { formatDistanceToNow } from 'date-fns'
 import L, { type LatLngTuple, LeafletMouseEvent, Map, Marker, Polygon } from 'leaflet'
 import { msgid, ngettext, t } from 'ttag'
 import { v4 as uuid } from 'uuid'
-import { type InstanceType, computed, nextTick, onMounted, onUnmounted, ref, shallowRef, toRaw, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, toRaw, watch } from 'vue'
 
 import GeoFenceDrawingActionButtons from '@/components/geofence/GeoFenceDrawingActionButtons.vue'
 import GeoFenceMapLayer from '@/components/geofence/GeoFenceMapLayer.vue'
 import HazardExclusionDialog from '@/components/hazards/HazardExclusionDialog.vue'
+import MapLayerSelector from '@/components/map/MapLayerSelector.vue'
 import MapNorthIndicator from '@/components/map/MapNorthIndicator.vue'
 import MapOverlaysDialog from '@/components/map/MapOverlaysDialog.vue'
 import MapCenterControl from '@/components/MapCenterControl.vue'
+import MapMeasureControl from '@/components/MapMeasureControl.vue'
 import ContextMenu from '@/components/mission-planning/ContextMenu.vue'
 import HomePositionSettingHelp from '@/components/mission-planning/HomePositionSettingHelp.vue'
 import MeasureExtentInput from '@/components/mission-planning/MeasureExtentInput.vue'
@@ -957,6 +990,7 @@ import PoiManager from '@/components/poi/PoiManager.vue'
 import PoiMapArrows from '@/components/poi/PoiMapArrows.vue'
 import RadialMenu, { type RadialMenuItem } from '@/components/RadialMenu.vue'
 import SideConfigPanel from '@/components/SideConfigPanel.vue'
+import TerrainPlanningDock from '@/components/terrain/TerrainPlanningDock.vue'
 import { confirmRemoveBaseStation, useBaseStation } from '@/composables/baseStation/useBaseStation'
 import { useBaseStationOverlay } from '@/composables/baseStation/useBaseStationOverlay'
 import { useMissionPathSignalOverlay } from '@/composables/baseStation/useMissionPathSignalOverlay'
@@ -993,7 +1027,10 @@ import { useWaypointMarkerSize } from '@/composables/map/useWaypointMarkerSize'
 import { goToMenuPage } from '@/composables/menuRouting'
 import { useFenceMapInteraction } from '@/composables/mission-planning/useFenceMapInteraction'
 import { useMissionPreflightChecks } from '@/composables/mission-planning/useMissionPreflightChecks'
+import { useNextWaypointAltitude } from '@/composables/mission-planning/useNextWaypointAltitude'
 import { useSnackbar } from '@/composables/snackbar'
+import { useSurveyCompensation } from '@/composables/terrain/useSurveyCompensation'
+import type { TerrainMissionEdit } from '@/composables/terrain/useTerrainDock'
 import { useGeoFenceEditorDraft } from '@/composables/useGeoFenceEditorDraft'
 import {
   clearAllSurveyAreas,
@@ -1006,13 +1043,16 @@ import { useOfflineTiles } from '@/composables/useOfflineTiles'
 import { useUnitConversion, useUnitInput } from '@/composables/useUnitInput'
 import { MavType } from '@/libs/connection/m2r/messages/mavlink2rest-enum'
 import { MavCmd } from '@/libs/connection/m2r/messages/mavlink2rest-enum'
+import type { MapLayerControl } from '@/libs/map/map-layer-control'
 import type { NoiseTileOptions } from '@/libs/map/map-tile-fallback'
 import { attachTileNoiseFallback, refreshNoiseFallbackTiles } from '@/libs/map/map-tile-fallback'
+import type { OfflineTileLayer } from '@/libs/map/offline-tile-layer'
 import { positionPanelNearBounds, screenBounds } from '@/libs/map/screen-placement'
 import { applyLiveWaypointCoordinates } from '@/libs/map/survey-arrows'
 import { isOverSurveyHandle } from '@/libs/map/survey-polygon-edges'
 import {
   applyFollowZoomMode,
+  applyMapCenterRequest,
   createGridOverlay,
   fitMapToWaypoints,
   mapPointerPositionFromClient,
@@ -1041,7 +1081,7 @@ import { PLANNABLE_VEHICLE_TYPES, vehicleTypeLabel } from '@/libs/mission/librar
 import { endpointSplicePosition } from '@/libs/mission/planning-endpoints'
 import { hasLivePlanningMission } from '@/libs/mission/planning-state'
 import { degrees, escapeHtml, isTouchDevice, messageFromError, round, toPlain } from '@/libs/utils'
-import { vehicleMarkerImageUrl } from '@/libs/vehicle/vehicle-marker'
+import { isAerialVehicle, vehicleMarkerImageUrl, vehicleModelUrl } from '@/libs/vehicle/vehicle-marker'
 import router from '@/router'
 import { useAppInterfaceStore } from '@/stores/appInterface'
 import { useGeoFenceStore } from '@/stores/geoFence'
@@ -1095,8 +1135,7 @@ const {
   estimatedTotalMB,
   estimatedDownloadedMB,
   savePercentage,
-  downloadOfflineMapTiles,
-  attachOfflineProgress,
+  saveOfflineTiles,
 } = useOfflineTiles({ showDialog, closeDialog, openSnackbar })
 
 const clearMissionOnVehicle = (): void => {
@@ -1195,7 +1234,7 @@ const uploadMissionToVehicle = async (): Promise<void> => {
   logUserAction('Uploaded mission to vehicle')
   uploadingMission.value = true
   missionUploadProgress.value = 0
-  const missionItemsToUpload = toPlain(missionStore.currentPlanningWaypoints)
+  const missionItemsToUpload = await prepareMissionUpload(toPlain(missionStore.currentPlanningWaypoints))
 
   const loadingCallback = async (loadingPerc: number): Promise<void> => {
     missionUploadProgress.value = loadingPerc
@@ -1335,6 +1374,7 @@ const downloadMissionFromVehicle = async (): Promise<void> => {
 }
 
 const planningMap = shallowRef<Map | undefined>()
+const layerSelectorControl = shallowRef<MapLayerControl>()
 const mapContext = provideMapContext()
 const { mapReady } = mapContext
 const { observe: observeMapResize } = useMapAutoResize()
@@ -1370,8 +1410,13 @@ useBaseStationOverlay(planningMap, mapReady)
 const mapCenter = ref<WaypointCoordinates>(missionStore.userLastMapCenter ?? missionStore.defaultMapCenter)
 const zoom = ref(missionStore.userLastMapZoom ?? missionStore.defaultMapZoom)
 const followerTarget = ref<string | undefined>(undefined)
-const currentWaypointAltitude = ref(0)
-const currentWaypointAltitudeRefType = ref<AltitudeReferenceType>(AltitudeReferenceType.RELATIVE_TO_HOME)
+const {
+  altitude: currentWaypointAltitude,
+  referenceType: currentWaypointAltitudeRefType,
+  reset: resetWaypointAltitude,
+  adopt: adoptWaypointAltitude,
+  settle: settlePlacedWaypoint,
+} = useNextWaypointAltitude()
 const availableFrames = Object.values(AltitudeReferenceType).map((value: AltitudeReferenceType) => ({
   name: value,
   value,
@@ -1658,10 +1703,9 @@ const cruiseSpeedStatus = computed<'invalid' | 'unchanged' | 'valid'>(() => {
 })
 const isSettingHomeWaypoint = ref(false)
 const downloadMenuOpen = ref(false)
-const speedDialOpen = ref(false)
 const gridLayer = shallowRef<L.LayerGroup | undefined>(undefined)
-let esriSaveBtn: HTMLAnchorElement | undefined
-let osmSaveBtn: HTMLAnchorElement | undefined
+let esriLayer: OfflineTileLayer | undefined
+let osmLayer: OfflineTileLayer | undefined
 const nearMissionPathTolerance = 16 // in pixels
 const waypointPickToleranceInPixels = 10
 const measureLayer = shallowRef<L.LayerGroup | null>(null)
@@ -1676,14 +1720,6 @@ const home = computed({
     missionStore.plannedHomePosition = value
   },
 })
-
-const glassMenuCssVars = computed(() => ({
-  '--glass-background': interfaceStore.globalGlassMenuStyles.backgroundColor,
-  '--glass-filter': interfaceStore.globalGlassMenuStyles.backdropFilter,
-  '--glass-border': interfaceStore.globalGlassMenuStyles.border,
-  '--glass-color': interfaceStore.globalGlassMenuStyles.color,
-  '--glass-box-shadow': interfaceStore.globalGlassMenuStyles.boxShadow,
-}))
 
 const {
   initLiveMeasure,
@@ -1912,12 +1948,12 @@ const onMapMouseMove = (e: L.LeafletMouseEvent): void => {
 
 const saveEsri = (): void => {
   logUserAction('Saved visible Esri map tiles')
-  esriSaveBtn?.click()
+  if (planningMap.value && esriLayer) saveOfflineTiles(planningMap.value, esriLayer, 'Esri')
   downloadMenuOpen.value = false
 }
 const saveOSM = (): void => {
   logUserAction('Saved visible OSM map tiles')
-  osmSaveBtn?.click()
+  if (planningMap.value && osmLayer) saveOfflineTiles(planningMap.value, osmLayer, 'OSM')
   downloadMenuOpen.value = false
 }
 
@@ -2061,6 +2097,7 @@ const clearCurrentMission = (options?: {
 }): void => {
   missionStore.clearMission(options)
   missionStore.clearUndoStack()
+  resetWaypointAltitude()
   Object.values(waypointMarkers.value).forEach((marker) => {
     planningMap.value?.removeLayer(marker)
   })
@@ -2471,6 +2508,7 @@ const insertWaypointAtSegmentMidpoint = (segmentIndex: number): void => {
   }
 
   missionStore.currentPlanningWaypoints.splice(segmentIndex + 1, 0, newWp)
+  void settlePlacedWaypoint(newWp)
   addWaypointMarker(newWp)
   updateWaypointMarkers()
 }
@@ -2868,6 +2906,7 @@ const toggleSurvey = (): void => {
   }
   logUserAction('Enabled mission survey tool')
   surveyDraftEntryCorner.value = 0
+  surveyDraftSensorCompensation.value = undefined
   isCreatingSurvey.value = true
   isDrawingSurveyPolygon.value = true
   hideContextMenu()
@@ -3111,6 +3150,7 @@ const performUndo = (): void => {
     crosshatchDistanceBetweenLines.value =
       removedSurvey.crosshatchDistanceBetweenLines ?? removedSurvey.distanceBetweenLines
     surveyDraftEntryCorner.value = removedSurvey.entryCorner ?? 0
+    surveyDraftSensorCompensation.value = removedSurvey.sensorCompensation
 
     clearSurveyPolygonUndoStack()
     const coords = removedSurvey.polygonCoordinates
@@ -3207,7 +3247,9 @@ const handleKeyDown = (event: KeyboardEvent): void => {
   if (event.key === 'Enter' && isCreatingSurvey.value) {
     generateWaypointsFromSurvey()
   }
-  if (event.key === 'Delete' && !interfaceStore.configPanelVisible && !baseStationStore.configPanelOpen) {
+  const target = event.target as HTMLElement | null
+  const typing = !!target && (['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) || target.isContentEditable)
+  if (event.key === 'Delete' && !typing && !interfaceStore.configPanelVisible && !baseStationStore.configPanelOpen) {
     if (selectedWaypoint.value) {
       removeSelectedWaypoint()
       selectedWaypoint.value = undefined
@@ -3432,6 +3474,7 @@ const addWaypoint = (
   } else {
     missionStore.currentPlanningWaypoints.push(waypoint)
   }
+  void settlePlacedWaypoint(waypoint)
 
   const newMarker = L.marker(coordinates, { draggable: true })
 
@@ -3473,14 +3516,6 @@ const addWaypoint = (
     iconAnchor: iconDimensions.iconAnchor,
   })
   newMarker.setIcon(markerIcon)
-  const markerTooltip = L.tooltip({
-    content: '',
-    permanent: true,
-    direction: 'center',
-    className: 'waypoint-tooltip',
-    opacity: currentMarkerSize === 'md' ? 1 : 0,
-  })
-  newMarker.bindTooltip(markerTooltip)
   planningMap.value.addLayer(newMarker)
   waypointMarkers.value[waypointId] = newMarker
 
@@ -3608,6 +3643,7 @@ const rawSurveyLinesAngle = ref(0)
 const rawTurnaroundDistance = ref(0)
 const surveyCrosshatch = ref(false)
 const surveyDraftEntryCorner = ref(0)
+const surveyDraftSensorCompensation = ref<Survey['sensorCompensation']>()
 const existingWaypoints = ref<Waypoint[]>([])
 const surveyWaypoints = ref<Waypoint[]>([])
 
@@ -4205,6 +4241,7 @@ const generateWaypointsFromSurvey = (): void => {
     crosshatch: surveyCrosshatch.value,
     crosshatchDistanceBetweenLines: crosshatchDistanceBetweenLines.value,
     entryCorner: surveyDraftEntryCorner.value,
+    sensorCompensation: surveyDraftSensorCompensation.value,
     waypoints: newSurveyWaypoints,
   }
 
@@ -4219,9 +4256,21 @@ const generateWaypointsFromSurvey = (): void => {
   isCreatingSurvey.value = false
   isDrawingSurveyPolygon.value = false
   updateWaypointMarkers()
+  if (newSurvey.sensorCompensation) scheduleCompensation(newSurvey.id)
 
   openSnackbar({ variant: 'success', message: t`Waypoints generated from survey path.`, duration: 1000 })
 }
+
+// A waypoint is numbered by its first command, so one carrying several commands advances the next number by that many.
+const waypointNumbers = computed(() => {
+  const numbers: Record<string, number> = {}
+  let next = 1
+  missionStore.currentPlanningWaypoints.forEach((wp) => {
+    numbers[wp.id] = next
+    next += wp.commands.length
+  })
+  return numbers
+})
 
 // Helper function to create waypoint marker HTML with command count indicator
 const createWaypointMarkerHtml = (
@@ -4243,10 +4292,12 @@ const createWaypointMarkerHtml = (
   // A marker is a Leaflet divIcon rather than a component, so the reason rides on the native
   // `title`, which the browser shows at every zoom without a second tooltip fighting the number.
   const breachAttribute = breachTitle ? ` title="${escapeHtml(breachTitle)}"` : ''
+  const number = size === 'md' ? waypointNumbers.value[waypointId] : undefined
 
   return `
     <div class="${markerSizeClass}">
       <div class="${baseClass} waypoint-main-marker${entryExitClass}${endpointClass}${breachClass}"${breachAttribute}></div>
+      ${number === undefined ? '' : `<span class="waypoint-number">${number}</span>`}
       ${showCommandCount ? `<div class="command-count-indicator">${commandCount}</div>` : ''}
       ${showSmallCommandCount ? `<div class="command-count-indicator small">${commandCount}</div>` : ''}
     </div>
@@ -4260,7 +4311,6 @@ const isEndpointWaypoint = (waypointId: string): boolean => {
 }
 
 const updateWaypointMarkers = (): void => {
-  let cumulativeCommandCount = 1 // Start numbering from 1
   if (!planningMap.value) return
 
   const currentZoom = zoom.value
@@ -4289,16 +4339,6 @@ const updateWaypointMarkers = (): void => {
           iconAnchor: dimensions.iconAnchor,
         })
       )
-
-      // Update tooltip visibility and content based on size
-      const tooltip = marker.getTooltip()
-      if (tooltip) {
-        const showNumber = markerSize === 'md'
-        tooltip.setContent(showNumber ? `${cumulativeCommandCount}` : '')
-        tooltip.setOpacity(showNumber ? 1 : 0)
-      }
-
-      cumulativeCommandCount += wp.commands.length
     }
   })
 }
@@ -4411,6 +4451,7 @@ const regenerateSelectedSurveyWaypoints = (angle?: number): void => {
 
     newWaypoints.forEach((waypoint) => addWaypointMarker(waypoint))
     updateWaypointMarkers()
+    if (selectedSurvey.value.sensorCompensation) scheduleCompensation(selectedSurvey.value.id)
   }
 }
 
@@ -4539,6 +4580,7 @@ const undoGenerateWaypoints = (): void => {
   surveyCrosshatch.value = survey.crosshatch ?? false
   crosshatchDistanceBetweenLines.value = survey.crosshatchDistanceBetweenLines ?? survey.distanceBetweenLines
   surveyDraftEntryCorner.value = survey.entryCorner ?? 0
+  surveyDraftSensorCompensation.value = survey.sensorCompensation
 
   isCreatingSurvey.value = true
   isDrawingSurveyPolygon.value = false
@@ -4584,7 +4626,7 @@ const addWaypointMarker = (waypoint: Waypoint): void => {
 
   newMarker.on('click', (event: LeafletMouseEvent) => {
     L.DomEvent.stopPropagation(event)
-    L.DomEvent.preventDefault(event)
+    L.DomEvent.preventDefault(event.originalEvent)
 
     const mouse = event.originalEvent as MouseEvent
     if (mouse.shiftKey) {
@@ -4596,12 +4638,8 @@ const addWaypointMarker = (waypoint: Waypoint): void => {
     }
 
     // Default: open config panel
-    const oldId = selectedWaypoint.value?.id
-    selectedWaypoint.value = waypoint
-    applySelectedWaypointMarkerVisual(waypoint.id, oldId)
-    selectedSurveyId.value = ''
     hideContextMenu()
-    interfaceStore.configPanelVisible = true
+    openWaypointConfig(waypoint)
   })
 
   const currentMarkerSize = getEffectiveMarkerSize(zoom.value)
@@ -4620,16 +4658,6 @@ const addWaypointMarker = (waypoint: Waypoint): void => {
   })
   newMarker.setIcon(markerIcon)
 
-  const currentMarkerSizeForTooltip = getEffectiveMarkerSize(zoom.value)
-  const markerTooltip = L.tooltip({
-    content: '',
-    permanent: true,
-    direction: 'center',
-    className: 'waypoint-tooltip',
-    opacity: currentMarkerSizeForTooltip === 'md' ? 1 : 0,
-  })
-  newMarker.bindTooltip(markerTooltip)
-
   newMarker.addTo(planningMap.value)
   waypointMarkers.value[waypoint.id] = newMarker
 }
@@ -4646,6 +4674,25 @@ const getIconDimensionsFromMarkerSize = (size: MarkerSizes): IconDimensions => {
     return { iconSize: [12, 12], iconAnchor: [6, 6] }
   }
   return { iconSize: [26, 26], iconAnchor: [13, 13] } // md size
+}
+
+const openWaypointConfig = (waypoint: Waypoint): void => {
+  const oldId = selectedWaypoint.value?.id
+  selectedWaypoint.value = waypoint
+  applySelectedWaypointMarkerVisual(waypoint.id, oldId)
+  selectedSurveyId.value = ''
+  interfaceStore.configPanelVisible = true
+}
+
+const selectWaypointByIndex = (index: number): void => {
+  const waypoint = missionStore.currentPlanningWaypoints[index]
+  if (!waypoint) return
+  const oldId = selectedWaypoint.value?.id
+  // Only an already open waypoint panel follows the selection, so a stale flag must not open it.
+  if (!oldId) interfaceStore.configPanelVisible = false
+  selectedWaypoint.value = waypoint
+  applySelectedWaypointMarkerVisual(waypoint.id, oldId)
+  selectedSurveyId.value = ''
 }
 
 // single source of truth for selected-marker visuals
@@ -4729,6 +4776,44 @@ const loadDraftMission = async (
   } catch (error) {
     openSnackbar({ variant: 'error', message: t`Failed to load draft mission: ${error}`, duration: 3000 })
   }
+}
+
+// Edited in place, like undo, so the undo history, a survey being drawn and the open config panel all survive.
+const replaceMissionFromTerrain = (mission: TerrainMissionEdit, message: string, undoable = true): void => {
+  if (undoable) missionStore.pushUndoSnapshot('terrain')
+  Object.values(waypointMarkers.value).forEach((marker) => planningMap.value?.removeLayer(marker))
+  waypointMarkers.value = {}
+  const byId: Record<string, Waypoint | undefined> = Object.fromEntries(
+    mission.waypoints.map((waypoint) => [waypoint.id, waypoint])
+  )
+  const linkedSurveys = mission.surveys.map((survey) => ({
+    ...survey,
+    waypoints: survey.waypoints.map((waypoint) => byId[waypoint.id] ?? waypoint),
+  }))
+  missionStore.currentPlanningWaypoints.splice(0, missionStore.currentPlanningWaypoints.length, ...mission.waypoints)
+  missionStore.currentPlanningSurveys.splice(0, missionStore.currentPlanningSurveys.length, ...linkedSurveys)
+  missionStore.currentPlanningWaypoints.forEach((waypoint) => addWaypointMarker(waypoint))
+  if (selectedWaypoint.value) selectedWaypoint.value = byId[selectedWaypoint.value.id]
+  updateWaypointMarkers()
+  openSnackbar({ variant: 'success', message, duration: 2000 })
+}
+
+const { compensationLabel, scheduleCompensation, compensatingIds } = useSurveyCompensation(
+  replaceMissionFromTerrain,
+  true
+)
+
+const toggleSurveySensorCompensation = (): void => {
+  const survey = selectedSurvey.value
+  if (!survey) return
+  logUserAction(`${survey.sensorCompensation ? 'Disabled' : 'Enabled'} sensor compensation on survey`)
+  if (!survey.sensorCompensation) {
+    scheduleCompensation(survey.id, true)
+    return
+  }
+  missionStore.pushUndoSnapshot()
+  delete survey.sensorCompensation
+  regenerateSelectedSurveyWaypoints()
 }
 
 // Backed by a debounced watcher so the deep clone runs at most once per change burst, instead of
@@ -4833,6 +4918,14 @@ const missionToolboxTop = computed<number>(() => {
 watch(missionActionsMenuExpanded, (expanded) => {
   missionToolboxPinnedTop.value = expanded ? missionToolboxTop.value : null
 })
+
+const missionToolboxCollapsed = ref(false)
+let toolboxCollapsedBeforeTerrain = false
+
+const onTerrainDockOpen = (open: boolean): void => {
+  if (open) toolboxCollapsedBeforeTerrain = missionToolboxCollapsed.value
+  missionToolboxCollapsed.value = open || toolboxCollapsedBeforeTerrain
+}
 
 const handleLoadMissionFromLibrary = (mission: SavedMission): void => {
   if (mission.vehicleType && !vehicleStore.isVehicleOnline) {
@@ -5012,6 +5105,7 @@ onMounted(async () => {
 
   extraOsm?.addTo(planningMap.value)
   planningMap.value.zoomControl.setPosition('bottomright')
+  planningMap.value.attributionControl.setPosition('topleft')
 
   // Replace failed tiles with a procedural noise background sampled by lat/lon, so
   // operators retain a motion-trackable backdrop where imagery is unavailable.
@@ -5059,35 +5153,8 @@ onMounted(async () => {
     zoom.value = planningMap.value?.getZoom() ?? mapCenter.value
   })
 
-  const saveCtlEsri = downloadOfflineMapTiles(esri, 'Esri', 19)
-  const saveCtlOSM = downloadOfflineMapTiles(osm, 'OSM', 19)
-
-  if (planningMap.value) {
-    saveCtlEsri.addTo(planningMap.value)
-    saveCtlOSM.addTo(planningMap.value)
-  }
-
-  // Hide native UI for offline map download controls
-  const hideCtl = (ctl: any): void => {
-    const el = (ctl.getContainer?.() ?? ctl._container) as HTMLElement | undefined
-    if (!el) return
-    el.classList.add('hidden-savetiles')
-    el.style.display = 'none'
-  }
-  hideCtl(saveCtlEsri)
-  hideCtl(saveCtlOSM)
-
-  await nextTick()
-  const getBtns = (ctl: any): HTMLAnchorElement[] => {
-    const el = (ctl.getContainer?.() ?? ctl._container) as HTMLElement | undefined
-    return Array.from(el?.querySelectorAll('a') ?? []) as HTMLAnchorElement[]
-  }
-  ;[esriSaveBtn] = getBtns(saveCtlEsri) // [0]=save, [1]=remove
-  ;[osmSaveBtn] = getBtns(saveCtlOSM)
-
-  // Download progress hooks
-  attachOfflineProgress(esri, 'Esri')
-  attachOfflineProgress(osm, 'OSM')
+  esriLayer = esri
+  osmLayer = osm
 
   await nextTick()
 
@@ -5113,8 +5180,8 @@ onMounted(async () => {
     onMapClick(e)
   })
 
-  const layerControl = createLayerControl()
-  planningMap.value.addControl(layerControl)
+  const layerControl = createLayerControl(() => planningMap.value)
+  layerSelectorControl.value = layerControl
 
   // Render any user-loaded GeoTIFF overlays and keep them in sync with the stored metadata
   await mapOverlays.initOverlays(planningMap.value, layerControl)
@@ -5229,7 +5296,9 @@ const timeAgoSeenText = computed(() => {
   return lastBeat ? `${formatDistanceToNow(lastBeat ?? 0, { includeSeconds: true })} ago` : 'never'
 })
 
-const planningVehicleIconUrl = computed(() => vehicleMarkerImageUrl(vehicleStore.vehicleType))
+const planningVehicleIconUrl = computed(() =>
+  vehicleMarkerImageUrl(vehicleStore.vehicleType, vehicleStore.subFrameConfig)
+)
 
 const vehicleTooltipState = computed<VehicleTooltipState>(() => ({
   coordinates: vehiclePosition.value,
@@ -5245,7 +5314,11 @@ const vehicleMarker = useMapVehicleMarker(planningMap, {
   iconUrl: () => planningVehicleIconUrl.value,
   tooltipContent: () => vehicleTooltipContent(vehicleTooltipState.value, interfaceStore.displayUnitPreferences),
   headingInDegrees: () => vehicleHeading.value,
-  tooltipClassName: 'waypoint-tooltip',
+  iconAppearance: () => missionStore.vehicleIconAppearance,
+  modelUrl: () => vehicleModelUrl(vehicleStore.vehicleType, vehicleStore.subFrameConfig),
+  isArmed: () => vehicleStore.isArmed,
+  isAerial: () => isAerialVehicle(vehicleStore.vehicleType),
+  tooltipClassName: 'vehicle-tooltip',
 })
 
 const homeMarker = shallowRef<L.Marker>()
@@ -5354,7 +5427,7 @@ const {
 })
 
 // Gates the upload on the geofence breach and hazard advisory checks
-const { confirmMissionUpload } = useMissionPreflightChecks({
+const { confirmMissionUpload, prepareMissionUpload } = useMissionPreflightChecks({
   fenceBreaches: { reports: fenceBreachReports, recheck: recheckFenceBreaches, focusBreaches },
 })
 
@@ -5458,7 +5531,7 @@ watch(
   () => missionStore.mapCenterOnRequest,
   (request) => {
     if (!request || !planningMap.value) return
-    planningMap.value.setView(request.coordinates as LatLngTuple, planningMap.value.getZoom(), { animate: true })
+    applyMapCenterRequest(planningMap.value, request)
   }
 )
 </script>
@@ -5620,12 +5693,14 @@ watch(
   display: inline-block;
   padding: 6px 10px;
   border-radius: 16px;
-  background: #00000011;
-  color: #fff;
+  background: var(--glass-background);
+  color: var(--glass-color);
   font-size: 14px;
   line-height: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(10px);
+  border: var(--glass-border);
+  box-shadow: var(--glass-box-shadow);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
   white-space: nowrap;
   transform: translate(0, -50%);
 }
@@ -5678,12 +5753,14 @@ watch(
   transform: translate(-50%, -50%);
   padding: 3px 8px;
   border-radius: 16px;
-  background: #00000022;
-  color: #fff;
+  background: var(--glass-background);
+  color: var(--glass-color);
   font-size: 12px;
   line-height: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(10px);
+  border: var(--glass-border);
+  box-shadow: var(--glass-box-shadow);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
   white-space: nowrap;
 }
 .measure-area-pill {
@@ -5691,12 +5768,14 @@ watch(
   display: inline-block;
   padding: 4px 8px;
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.35);
-  color: #fff;
+  background: var(--glass-background);
+  color: var(--glass-color);
   font-size: 12px;
   line-height: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(6px);
+  border: var(--glass-border);
+  box-shadow: var(--glass-box-shadow);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
   white-space: nowrap;
 }
 .set-home-cursor {
@@ -5897,7 +5976,7 @@ watch(
 /* Style the standard Leaflet scale control */
 :deep(.leaflet-control-scale) {
   position: absolute;
-  right: 338px; /* Position to the left of the buttons */
+  right: 424px; /* Position to the left of the buttons */
   bottom: 54px;
   background: rgba(255, 255, 255, 0.8);
   border-radius: 1px;
@@ -5912,7 +5991,7 @@ watch(
 
 /* Style the Leaflet zoom control */
 :deep(.leaflet-control-zoom.leaflet-bar) {
-  bottom: 33px;
+  bottom: 50px;
   background: var(--glass-background);
   backdrop-filter: var(--glass-filter);
   box-shadow: var(--glass-box-shadow);
@@ -5931,34 +6010,15 @@ watch(
   background: transparent !important;
 }
 
-/* Style the Leaflet layer provider selector */
-:deep(.leaflet-control-layers) {
-  background: var(--glass-background) !important;
-  backdrop-filter: var(--glass-filter) !important;
-  box-shadow: var(--glass-box-shadow) !important;
-  color: var(--glass-color) !important;
-  border: var(--glass-border) !important;
-  border-radius: 4px;
+:deep(.leaflet-control-attribution) {
+  white-space: nowrap;
+  opacity: 0.15;
+  transition: opacity 150ms;
 }
 
-:deep(.leaflet-control-layers-expanded) {
-  background: var(--glass-background) !important;
-  backdrop-filter: var(--glass-filter) !important;
-  box-shadow: var(--glass-box-shadow) !important;
-  color: var(--glass-color) !important;
-  border: var(--glass-border) !important;
-}
-
-:deep(.leaflet-control-layers-list) {
-  background: transparent !important;
-  color: var(--glass-color) !important;
-}
-
-:deep(.leaflet-control-layers-selector) {
-  accent-color: var(--glass-color) !important;
-}
-
-:deep(.leaflet-control-layers label) {
-  color: var(--glass-color) !important;
+:deep(.leaflet-control-attribution:hover),
+:deep(.leaflet-control-attribution:active),
+:deep(.leaflet-control-attribution:focus-within) {
+  opacity: 0.5;
 }
 </style>

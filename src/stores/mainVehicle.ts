@@ -135,6 +135,7 @@ export const useMainVehicleStore = defineStore('main-vehicle', () => {
   const hasVehicleBeenOnlineThisSession = ref(false)
   const firmwareType = ref<MavAutopilot>()
   const vehicleType = ref<MavType>()
+  const subFrameConfig = ref<number>()
   // Machine-local, since it describes what this computer last flew rather than a setting of any one vehicle.
   const lastConnectedVehicleType = useStorage<MavType | null>('cockpit-last-connected-vehicle-type', null)
   const altitude: Altitude = reactive({} as Altitude)
@@ -911,6 +912,9 @@ export const useMainVehicleStore = defineStore('main-vehicle', () => {
     mainVehicle.value.onMissionItemReached.add((sequence: number) => {
       markMissionItemAsReached(sequence)
     })
+    mainVehicle.value.onParameter.add(([parameter]) => {
+      if (parameter?.name === 'FRAME_CONFIG') subFrameConfig.value = parameter.value
+    })
     mainVehicle.value.onIncomingMAVLinkMessage.add(MAVLinkType.HEARTBEAT, (pack: Package) => {
       if (pack.header.component_id != 1) {
         return
@@ -925,6 +929,8 @@ export const useMainVehicleStore = defineStore('main-vehicle', () => {
       if (oldVehicleType !== vehicleType.value && vehicleType.value !== undefined) {
         console.log('Vehicle type changed to', vehicleType.value)
         lastConnectedVehicleType.value = vehicleType.value
+        subFrameConfig.value = undefined
+        if (vehicleType.value === MavType.MAV_TYPE_SUBMARINE) mainVehicle.value?.requestParameter('FRAME_CONFIG')
       }
     })
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -937,28 +943,35 @@ export const useMainVehicleStore = defineStore('main-vehicle', () => {
 
     // Get the ID for the currently connected vehicle, or create one if it does not exist
     // Try this every 5 seconds until we have an ID
+    let newVehicleId: string | undefined
     const updateVehicleId = async (): Promise<void> => {
+      let maybeId: unknown
       try {
-        const maybeId = await getKeyDataFromCockpitVehicleStorage(globalAddress.value, 'cockpit-vehicle-id')
-        if (typeof maybeId !== 'string') {
-          throw new Error('Vehicle ID is not a string.')
-        }
+        maybeId = await getKeyDataFromCockpitVehicleStorage(globalAddress.value, 'cockpit-vehicle-id')
+      } catch (idFetchError) {
+        // A failed read says nothing about whether the vehicle has an ID, so writing one now could replace it.
+        console.error(`Could not get vehicle ID from storage. ${(idFetchError as Error).message}`)
+        console.log('Will try getting the vehicle ID again in 5 seconds...')
+        setTimeout(updateVehicleId, 5000)
+        return
+      }
+      if (typeof maybeId === 'string') {
         currentlyConnectedVehicleId.value = maybeId
         localStorage.setItem('cockpit-last-connected-vehicle-id', currentlyConnectedVehicleId.value)
-      } catch (idFetchError) {
-        console.error(`Could not get vehicle ID from storage. ${(idFetchError as Error).message}`)
+        return
+      }
 
-        const newVehicleId = uuid()
-        console.log(`Setting new vehicle ID: ${newVehicleId}`)
-        try {
-          await setKeyDataOnCockpitVehicleStorage(globalAddress.value, 'cockpit-vehicle-id', newVehicleId)
-          currentlyConnectedVehicleId.value = newVehicleId
-          localStorage.setItem('cockpit-last-connected-vehicle-id', currentlyConnectedVehicleId.value)
-        } catch (idSetError) {
-          console.error(`Could not set vehicle ID in storage. ${(idSetError as Error).message}`)
-          console.log('Will try setting the vehicle ID again in 5 seconds...')
-          setTimeout(updateVehicleId, 5000)
-        }
+      // Kept across retries, so a write that timed out but still landed is not followed by a different ID.
+      newVehicleId ??= uuid()
+      console.log(`Setting new vehicle ID: ${newVehicleId}`)
+      try {
+        await setKeyDataOnCockpitVehicleStorage(globalAddress.value, 'cockpit-vehicle-id', newVehicleId)
+        currentlyConnectedVehicleId.value = newVehicleId
+        localStorage.setItem('cockpit-last-connected-vehicle-id', currentlyConnectedVehicleId.value)
+      } catch (idSetError) {
+        console.error(`Could not set vehicle ID in storage. ${(idSetError as Error).message}`)
+        console.log('Will try setting the vehicle ID again in 5 seconds...')
+        setTimeout(updateVehicleId, 5000)
       }
     }
 
@@ -966,7 +979,7 @@ export const useMainVehicleStore = defineStore('main-vehicle', () => {
 
     // Register BlueOS variables in the data lake
     const blueOsVariables = {
-      cpuTemp: { id: 'blueos/cpu/tempC', name: 'CPU Temperature', type: 'number' },
+      cpuTemp: { id: 'blueos/cpu/tempC', name: 'CPU Temperature', type: 'number', unit: 'degC' },
       cpuUsageAverage: { id: 'blueos/cpu/usageAverage', name: 'BlueOS CPU Usage (average)', type: 'number' },
       cpuFrequencyAverage: {
         id: 'blueos/cpu/frequencyAverage',
@@ -1220,6 +1233,11 @@ export const useMainVehicleStore = defineStore('main-vehicle', () => {
   // would act on the default and rewrite the buttons of a user who turned it off. A failed sync still opens the gate.
   const vehicleSettingsSynced = ref(false)
   window.addEventListener('vehicle-online', () => (vehicleSettingsSynced.value = false))
+  // A sub coming back online may be another one behind the same address, so its frame is read again; the one known so far
+  // stays until the answer arrives, so a brief link drop does not swap the model back and forth.
+  window.addEventListener('vehicle-online', () => {
+    if (vehicleType.value === MavType.MAV_TYPE_SUBMARINE) mainVehicle.value?.requestParameter('FRAME_CONFIG')
+  })
   window.addEventListener('vehicle-sync-complete', () => (vehicleSettingsSynced.value = true))
   watch(
     () => controllerStore.autoAssignVehicleButtonFunctions && vehicleSettingsSynced.value,
@@ -1380,6 +1398,7 @@ export const useMainVehicleStore = defineStore('main-vehicle', () => {
     lastHeartbeat,
     firmwareType,
     vehicleType,
+    subFrameConfig,
     lastConnectedVehicleType,
     altitude,
     attitude,

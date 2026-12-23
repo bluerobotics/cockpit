@@ -1,5 +1,6 @@
 import { contextBridge, ipcRenderer } from 'electron'
 
+import type { RtpSourceConfig } from '@/libs/rtp-source'
 import type { OpenCellIdBboxRequest } from '@/types/baseStation'
 import type { ElectronSDLJoystickControllerStateEventData } from '@/types/joystick'
 import type { McpConfig, McpToolCall, McpToolDefinition, McpToolResult } from '@/types/mcp'
@@ -21,6 +22,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
     ipcRenderer.on('ais-stream-reports', (_event, reports) => callback(reports)),
   onAisStreamError: (callback: (message: string) => void) =>
     ipcRenderer.on('ais-stream-error', (_event, message) => callback(message)),
+  getCopernicusTerrainTile: (z: number, x: number, y: number) =>
+    ipcRenderer.invoke('get-copernicus-terrain-tile', z, x, y),
   getResourceUsage: () => ipcRenderer.invoke('get-resource-usage'),
   onUpdateAvailable: (callback: (info: any) => void) =>
     ipcRenderer.on('update-available', (_event, info) => callback(info)),
@@ -63,6 +66,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   setCockpitFolderPath: (newPath: string): Promise<void> => ipcRenderer.invoke('set-cockpit-folder-path', newPath),
   selectCockpitFolder: (): Promise<string | null> => ipcRenderer.invoke('select-cockpit-folder'),
   openSnapshotFolder: () => ipcRenderer.invoke('open-snapshot-folder'),
+  openAudioFolder: () => ipcRenderer.invoke('open-audio-folder'),
   openVideoFolder: () => ipcRenderer.invoke('open-video-folder'),
   openVideoFile: (fileName: string) => ipcRenderer.invoke('open-video-file', fileName),
   openVideoChunksFolder: () => ipcRenderer.invoke('open-temp-video-chunks-folder'),
@@ -79,6 +83,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
   },
   finalizeVideoRecording: (processId: string) => ipcRenderer.invoke('finalize-video-recording', processId),
   go2rtcAddStream: (name: string, rtspUrl: string) => ipcRenderer.invoke('go2rtc-add-stream', name, rtspUrl),
+  go2rtcAddRtpStream: (name: string, config: RtpSourceConfig) =>
+    ipcRenderer.invoke('go2rtc-add-rtp-stream', name, config),
   go2rtcRemoveStream: (name: string) => ipcRenderer.invoke('go2rtc-remove-stream', name),
   go2rtcGetStreamsInfo: () => ipcRenderer.invoke('go2rtc-get-streams-info'),
   go2rtcGetPort: () => ipcRenderer.invoke('go2rtc-get-port'),
@@ -117,6 +123,9 @@ contextBridge.exposeInMainWorld('electronAPI', {
   restoreUserAgent: () => ipcRenderer.invoke('restore-user-agent'),
   getCurrentUserAgent: () => ipcRenderer.invoke('get-current-user-agent'),
   getSystemInfo: () => ipcRenderer.invoke('get-system-info'),
+  getGpuInfo: () => ipcRenderer.invoke('get-gpu-info'),
+  isBlockedByFirewall: () => ipcRenderer.invoke('firewall-is-blocked'),
+  allowThroughFirewall: () => ipcRenderer.invoke('firewall-allow'),
   getHardwareTelemetryInfo: () => ipcRenderer.invoke('get-hardware-telemetry-info'),
   ttsAvailable: () => ipcRenderer.invoke('tts-available'),
   ttsListVoices: () => ipcRenderer.invoke('tts-list-voices'),

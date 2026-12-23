@@ -1,5 +1,6 @@
 import { isBrowser } from 'browser-or-node'
 
+import type { ElectronGpuReport } from '@/libs/graphics-info'
 import type { NearbyOpenCellIdCell, OpenCellIdBboxRequest } from '@/types/baseStation'
 import { type ElectronLog } from '@/types/electron-general'
 import { ElectronStorageDB } from '@/types/general'
@@ -255,6 +256,14 @@ declare global {
        */
       onAisStreamError: (callback: (message: string) => void) => void
       /**
+       * Build one Terrarium tile from the Copernicus surface model, which has no CORS headers.
+       * @param {number} z Tile zoom
+       * @param {number} x Tile column
+       * @param {number} y Tile row
+       * @returns {Promise<Uint8Array>} The tile as a Terrarium-encoded PNG
+       */
+      getCopernicusTerrainTile: (z: number, x: number, y: number) => Promise<Uint8Array>
+      /**
        * Fast TCP port probe used as a pre-filter during vehicle discovery
        * @param host IPv4 address to probe
        * @param port TCP port to probe
@@ -377,6 +386,10 @@ declare global {
        */
       openSnapshotFolder: () => void
       /**
+       * Open the audio recordings folder in the system file manager
+       */
+      openAudioFolder: () => void
+      /**
        * Open video folder
        */
       openVideoFolder: () => void
@@ -492,6 +505,17 @@ declare global {
        */
       getCurrentUserAgent: () => string
       /**
+       * Tell whether Windows Firewall holds a rule that blocks what is sent to Cockpit
+       * @returns Promise of true if blocked, always false outside Windows
+       */
+      isBlockedByFirewall: () => Promise<boolean>
+      /**
+       * Replace the Windows Firewall rules blocking Cockpit with one allowing it, after the user confirms it as an
+       * administrator
+       * @returns Promise of true if Cockpit is let through
+       */
+      allowThroughFirewall: () => Promise<boolean>
+      /**
        * Get system information including platform and architecture
        * @returns Promise containing system information
        */
@@ -526,6 +550,11 @@ declare global {
           scaleFactor: number
         }>
       }>
+      /**
+       * Get the GPU devices, drivers and Chromium's GPU feature status
+       * @returns {Promise<ElectronGpuReport>} The GPU report from the main process
+       */
+      getGpuInfo: () => Promise<ElectronGpuReport>
       /**
        * Hardware snapshot for telemetry (main process / systeminformation)
        * @returns {Promise<TelemetrySystemHardwareInfo>} Serializable hardware fields
@@ -595,8 +624,15 @@ declare global {
        * Register an RTSP stream with the go2rtc sidecar for WebRTC consumption
        * @param name - Unique stream name used for WebRTC signaling
        * @param rtspUrl - Full RTSP URL including optional credentials
+       * @returns True if the stream is read through FFmpeg, as H.265 cameras are once they answer
        */
-      go2rtcAddStream: (name: string, rtspUrl: string) => Promise<void>
+      go2rtcAddStream: (name: string, rtspUrl: string) => Promise<boolean>
+      /**
+       * Register a raw RTP over UDP stream with the go2rtc sidecar for WebRTC consumption
+       * @param name - Unique stream name used for WebRTC signaling
+       * @param config - Port to listen on, and the codec to expect there
+       */
+      go2rtcAddRtpStream: (name: string, config: import('@/libs/rtp-source').RtpSourceConfig) => Promise<void>
       /**
        * Remove an RTSP stream from the go2rtc sidecar
        * @param name - The stream name to remove
@@ -703,7 +739,9 @@ window.cockpit = {
   getAllDataLakeVariablesInfo: getAllDataLakeVariablesInfo,
   getDataLakeVariableInfo: getDataLakeVariableInfo,
   setDataLakeVariableData: setDataLakeVariableData,
-  createDataLakeVariable: createDataLakeVariable,
+  // Only user scripts reach this API, so the variables they create are the user's, which DIY widgets may then change.
+  createDataLakeVariable: (variable, initialValue) =>
+    createDataLakeVariable({ systemOwned: false, ...variable }, initialValue),
   updateDataLakeVariableInfo: updateDataLakeVariableInfo,
   deleteDataLakeVariable: deleteDataLakeVariable,
   getDataLakeVariableLastUpdateTimestamp: getDataLakeVariableLastUpdateTimestamp,

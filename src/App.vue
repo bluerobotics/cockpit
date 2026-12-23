@@ -1,6 +1,7 @@
 <template>
   <v-app>
     <v-main>
+      <GlassToneFilter />
       <div
         v-if="
           !widgetStore.editingMode &&
@@ -75,7 +76,11 @@
           </div>
           <MissionPlanningView v-if="baseRouteName === 'Mission planning'" />
         </div>
-        <EditMenu :edit-mode="widgetStore.editingMode" @update:edit-mode="setEditMode" />
+        <EditMenu
+          :edit-mode="widgetStore.editingMode"
+          @update:edit-mode="setEditMode"
+          @palette-resize="editPaletteHeight = $event"
+        />
       </div>
     </v-main>
   </v-app>
@@ -124,7 +129,7 @@
 </template>
 
 <script setup lang="ts">
-import { useStorage } from '@vueuse/core'
+import { useElementSize, useStorage, useThrottleFn } from '@vueuse/core'
 import { t } from 'ttag'
 import { type Component, computed, onBeforeMount, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
@@ -137,6 +142,7 @@ import DataPrivacyModal from '@/components/DataPrivacyModal.vue'
 import ExternalFeaturesDiscoveryModal from '@/components/ExternalFeaturesDiscoveryModal.vue'
 import FloatingWrapper from '@/components/FloatingWrapper.vue'
 import GlassModal from '@/components/GlassModal.vue'
+import GlassToneFilter from '@/components/GlassToneFilter.vue'
 import StickModeSelector from '@/components/joysticks/StickModeSelector.vue'
 import OtherControlStationWarningDialog from '@/components/OtherControlStationWarningDialog.vue'
 import SkullAnimation from '@/components/SkullAnimation.vue'
@@ -153,9 +159,11 @@ import {
   registerActionCallback,
   unregisterActionCallback,
 } from '@/libs/joystick/protocols/cockpit-actions'
+import { startKeyboardControl } from '@/libs/keyboard'
 import { isElectron, sleep } from '@/libs/utils'
 import { useGeoFenceStore } from '@/stores/geoFence'
 import { useMissionStore } from '@/stores/mission'
+import { useTerrainStore } from '@/stores/terrain'
 import { SubMenuComponentName } from '@/types/general'
 import ConfigurationActionsView from '@/views/ConfigurationActionsView.vue'
 import ConfigurationAlertsView from '@/views/ConfigurationAlertsView.vue'
@@ -195,17 +203,19 @@ import {
   useActiveMenuRoute,
   useMenuRouteSync,
 } from './composables/menuRouting'
-import { useSnackbar } from './composables/snackbar'
+import { openActionErrorSnackbar, useSnackbar } from './composables/snackbar'
+import { useFirewallWarning } from './composables/useFirewallWarning'
 import { useMcpBridge } from './composables/useMcpBridge'
 import { useOffCenterAxisWarning } from './composables/useOffCenterAxisWarning'
 import { usePointsOfInterest } from './composables/usePointsOfInterest'
+import { useVoiceRecorder } from './composables/useVoiceRecorder'
 import { useVehicleDefaultsAutoImport } from './composables/vehicleDefaults/vehicleDefaultsAutoImport'
 import { checkBlueOsUserDataSimilarity } from './libs/blueos'
 import { useAppInterfaceStore } from './stores/appInterface'
 import { useDevelopmentStore } from './stores/development'
 import { useMainVehicleStore } from './stores/mainVehicle'
 import { useWidgetManagerStore } from './stores/widgetManager'
-const { openSnackbar, closeSnackbar } = useSnackbar()
+const { openSnackbar, closeSnackbar, snackbars } = useSnackbar()
 import { useSnapshotStore } from './stores/snapshot'
 
 const { baseRouteName, isFlightVisible, activeMenuPage, isAboutOpen } = useActiveMenuRoute()
@@ -270,6 +280,8 @@ useCustomTileProviderVehicleSync()
 
 useMcpBridge()
 
+useFirewallWarning()
+
 // Created at boot so external software can manage points of interest before any map is mounted.
 usePointsOfInterest()
 
@@ -278,6 +290,35 @@ useExternalMapOverlays()
 
 // Created at boot so the vehicle's fence is re-read on every connection, before any map is mounted.
 useGeoFenceStore()
+
+// Created at boot so the vehicle's terrain requests are answered before any map is mounted.
+useTerrainStore()
+
+let keysHeldWarningId: number | undefined
+
+const warnKeysHeldByFocus = (held: boolean): void => {
+  if (!held) {
+    if (keysHeldWarningId !== undefined) closeSnackbar(keysHeldWarningId)
+    return
+  }
+  // Shown again on the next held key once the user has closed it
+  if (snackbars.some((snackbar) => snackbar.id === keysHeldWarningId)) return
+  keysHeldWarningId = openSnackbar({
+    message: t`Keyboard controls are paused while a control on the screen is selected.`,
+    variant: 'warning',
+    persistent: true,
+    action: {
+      label: t`Resume keyboard controls`,
+      handler: () => {
+        logUserAction('Resumed keyboard controls from the paused warning')
+        if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+      },
+    },
+  })
+}
+
+// Started at boot so mapped keys work before the controllers configuration is ever opened.
+const stopKeyboardControl = startKeyboardControl(openActionErrorSnackbar, warnKeysHeldByFocus)
 
 // Keep the main menu and the address showing the same destination.
 useMenuRouteSync()
@@ -348,6 +389,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', handleEscKey)
+  stopKeyboardControl()
 })
 
 /* eslint-disable jsdoc/require-jsdoc  */
@@ -380,7 +422,14 @@ watch(
   }
 )
 
-const routerSection = ref()
+const routerSection = ref<HTMLElement>()
+const { height: routerHeight } = useElementSize(routerSection)
+const editPaletteHeight = ref(0)
+const editViewScale = computed(() => {
+  if (!routerHeight.value) return 0.78
+  // Scale the entire canvas to leave room for the palette without changing widget layout dimensions.
+  return Math.max(0, Math.min(0.78, 1 - editPaletteHeight.value / routerHeight.value))
+})
 const currentSelectedViewName = computed(() => widgetStore.currentView.name)
 
 // Control showing mouse
@@ -412,9 +461,15 @@ const topBarToggleCallbackId = registerActionCallback(availableCockpitActions.to
   showTopBarNow.value = !showTopBarNow.value
   logUserAction(`Toggled top bar visibility to ${showTopBarNow.value}`)
 })
+// Registered here rather than by the widget, so the binding works on views without one.
+const voiceRecordingToggleCallbackId = registerActionCallback(
+  availableCockpitActions.toggle_voice_recording,
+  useThrottleFn(useVoiceRecorder().toggleRecording, 1000)
+)
 onBeforeUnmount(() => {
   unregisterActionCallback(bottomBarToggleCallbackId)
   unregisterActionCallback(topBarToggleCallbackId)
+  unregisterActionCallback(voiceRecordingToggleCallbackId)
 })
 
 // Dynamic styles
@@ -485,7 +540,14 @@ body.hide-cursor {
   position: relative;
 }
 
+@screen short-landscape {
+  .router-view:has(> .main-view.edit-mode) {
+    background-color: #031c2b;
+  }
+}
+
 .main-view {
+  transform-origin: top right;
   transition: all 0.2s;
   width: 100%;
   height: 100%;
@@ -495,9 +557,24 @@ body.hide-cursor {
 }
 
 .main-view.edit-mode {
-  transform: scale(0.78);
-  right: -11%;
-  top: -11%;
+  transform: scale(v-bind('editViewScale'));
+}
+
+@screen phone-portrait {
+  .router-view {
+    --portrait-edit-scale: 0.5;
+    --portrait-palette-height: 22%;
+    --edit-sidebar-width: calc((1 - var(--portrait-edit-scale)) * 100%);
+  }
+
+  .router-view:has(> .main-view.edit-mode) {
+    background-color: #031c2b;
+  }
+
+  .main-view.edit-mode {
+    transform: scale(var(--portrait-edit-scale));
+    top: calc((100% - var(--portrait-palette-height) - var(--portrait-edit-scale) * 100%) / 2);
+  }
 }
 
 /* A scale of 0.78 leaves a seam a 1px overlap does not cover, so tiles overlap by 2px. This replaces the mini map's overlap while edit mode is on. */

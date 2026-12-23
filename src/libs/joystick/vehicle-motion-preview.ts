@@ -1,6 +1,4 @@
 import {
-  type Material,
-  type Object3D,
   Box3,
   DirectionalLight,
   GridHelper,
@@ -9,21 +7,27 @@ import {
   Mesh,
   OrthographicCamera,
   PlaneGeometry,
-  PMREMGenerator,
   Quaternion,
   Scene,
   ShadowMaterial,
-  Texture,
   Vector3,
   WebGLRenderer,
 } from 'three'
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
-import dracoWasmUrl from 'three/examples/jsm/libs/draco/gltf/draco_decoder.wasm?url'
-import dracoWrapperUrl from 'three/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js?url'
-import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js'
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 
 import type { VehicleMotion } from '@/libs/joystick/stick-modes'
+import { idleFrameIntervalMs, idlePropellerSpeed } from '@/libs/vehicle/propeller-spin'
+import {
+  bodyBounds,
+  controlSurfacesOf,
+  disposeObject,
+  loadModel,
+  materialsOf,
+  prepareMaterials,
+  propellersOf,
+  rollWheels,
+  roomEnvironment,
+  wheelsOf,
+} from '@/libs/vehicle/vehicle-model'
 
 /**
  * A rendered vehicle that acts out the motions a stick commands.
@@ -31,8 +35,15 @@ import type { VehicleMotion } from '@/libs/joystick/stick-modes'
 export interface VehicleMotionPreview {
   /**
    * Moves the vehicle one body length along a linear motion, or 30 degrees about a rotational one, and back to rest.
+   * A throttle motion speeds the propellers up or slows them down instead, and a model with control surfaces
+   * deflects them with the motion they command.
    */
   play: (motion: VehicleMotion, direction: number) => void
+  /**
+   * Sets where the throttle stands, from 0 (closed) to 1 (wide open). A vehicle with a throttle motion turns its
+   * propellers in proportion to it; the others ignore it.
+   */
+  setThrottle: (level: number) => void
   /**
    * Stops the animation and releases the renderer and every GPU resource the vehicle holds.
    */
@@ -60,108 +71,54 @@ interface MotionAnimation {
 const rotationAmplitude = Math.PI / 6
 const motionDurationMs = 1600
 const framingMargin = 1.1
-const idlePropellerSpeed = (390 * 2 * Math.PI) / 60
 const commandedPropellerSpeedFactor = 1.5
-const idleFrameIntervalMs = 1000 / 30
+// A throttled propeller turns in proportion to the throttle, from standing still up to 200 rpm.
+const fullThrottlePropellerSpeed = (200 * 2 * Math.PI) / 60
+// How far a throttle motion played on its own moves the throttle from where it stands.
+const throttleMotionSwing = 0.5
+// A three-bladed propeller drawn more than 60 degrees further each frame reads as turning backwards, and one hovering
+// around that reads as shaking, so on a slow frame a throttled propeller turns less instead of stepping past it.
+const maxThrottledPropellerStep = (50 * Math.PI) / 180
+// A turning throttled propeller is drawn at 60 fps, since at 30 its three blades would step close to landing on each other.
+const throttledFrameIntervalMs = 1000 / 60
+const controlSurfaceAmplitude = (25 * Math.PI) / 180
+const hingeAxis = new Vector3(1, 0, 0)
+// How far below itself a flying vehicle keeps the floor, in body heights.
+const flightHeight = 1.5
 
 // glTF models face +Z with +Y up, which leaves their right side towards -X. Turning right is clockwise seen from above,
-// so a negative turn about +Y.
-const motionAxes: Record<VehicleMotion, Vector3> = {
+// so a negative turn about +Y; pitching nose down turns about the left side, and rolling right about the nose.
+const motionAxes: Record<Exclude<VehicleMotion, 'throttle'>, Vector3> = {
   surge: new Vector3(0, 0, 1),
   sway: new Vector3(-1, 0, 0),
   heave: new Vector3(0, 1, 0),
   yaw: new Vector3(0, -1, 0),
+  pitch: new Vector3(1, 0, 0),
+  roll: new Vector3(0, 0, 1),
 }
 
 // Looking from above the vehicle's left front quarter, so its nose faces the viewer: forward reads down and to the left
 // on screen, and right reads up and to the left.
 const isometricDirection = new Vector3(1, 1, 1).normalize()
 
-const materialsOf = (object: Object3D): Material[] =>
-  ([] as Material[]).concat((object as Partial<Mesh>).material ?? [])
-
-const disposeObject = (root: Object3D): void => {
-  root.traverse((object) => {
-    ;(object as Partial<Mesh>).geometry?.dispose()
-    materialsOf(object).forEach((material) => {
-      Object.values(material).forEach((value) => value instanceof Texture && value.dispose())
-      material.dispose()
-    })
-  })
-}
-
-const enclosureOpacity = 0.35
-
-// Only the acrylic of the enclosure and the light lenses reads as see-through, so every other part is drawn solid.
-const prepareMaterials = (model: Object3D): void => {
-  model.traverse((object) => {
-    materialsOf(object).forEach((material) => {
-      const acrylic = material.name.toLowerCase().includes('acrilic')
-      material.transparent = acrylic
-      material.opacity = acrylic ? enclosureOpacity : 1
-      material.depthWrite = !acrylic
-    })
-  })
-}
-
-// The BlueROV2 tether trails well behind the frame, so it is left out of the body the motions are scaled by.
-const tetherNodeName = 'BezierCurve012'
-
-const bodyBounds = (model: Object3D): Box3 => {
-  const bounds = new Box3()
-  const visit = (object: Object3D): void => {
-    if (object.name === tetherNodeName) return
-    if ((object as Partial<Mesh>).isMesh) bounds.expandByObject(object)
-    object.children.forEach(visit)
-  }
-  model.updateWorldMatrix(true, true)
-  visit(model)
-  return bounds
-}
-
-/**
- * A propeller of the model, turning about its hub.
- */
-interface Propeller {
-  /**
-   * Node holding the propeller, with its origin on the hub and its Y axis along the shaft.
-   */
-  node: Object3D
-  /**
-   * 1 when it turns counter-clockwise seen from above, -1 when clockwise.
-   */
-  spin: number
-}
-
-// Models mark their propellers with nodes named `propeller-cw-*` or `propeller-ccw-*`, for the rotation seen from above.
-const propellersOf = (model: Object3D): Propeller[] => {
-  const propellers: Propeller[] = []
-  model.traverse((node) => {
-    const rotation = /^propeller-(cw|ccw)-/.exec(node.name)?.[1]
-    if (rotation !== undefined) propellers.push({ node, spin: rotation === 'ccw' ? 1 : -1 })
-  })
-  return propellers
-}
-
-const loadModel = async (url: string): Promise<Object3D> => {
-  const draco = new DRACOLoader().setDecoderPath({ js: dracoWrapperUrl, wasm: dracoWasmUrl })
-  try {
-    return (await new GLTFLoader().setDRACOLoader(draco).loadAsync(url)).scene
-  } finally {
-    draco.dispose()
-  }
-}
-
 type MotionOffsets = Partial<Record<VehicleMotion, number>>
 
 const linearMotions = ['surge', 'sway', 'heave'] as const
+// In the aerospace order: heading first, then pitch, then roll about the pitched nose.
+const rotationalMotions = ['yaw', 'pitch', 'roll'] as const
 
 const offsetOf = (offsets: MotionOffsets, motion: VehicleMotion): number =>
   Math.min(1, Math.max(-1, offsets[motion] ?? 0))
 
 // Linear motions are along the body axes, so they follow the heading the yaw has turned the vehicle to.
 const poseMatrix = (size: Vector3, offsets: MotionOffsets): Matrix4 => {
-  const rotation = new Quaternion().setFromAxisAngle(motionAxes.yaw, rotationAmplitude * offsetOf(offsets, 'yaw'))
+  const rotation = rotationalMotions.reduce(
+    (turned, motion) =>
+      turned.multiply(
+        new Quaternion().setFromAxisAngle(motionAxes[motion], rotationAmplitude * offsetOf(offsets, motion))
+      ),
+    new Quaternion()
+  )
   const translation = linearMotions.reduce(
     (sum, motion) =>
       sum.addScaledVector(motionAxes[motion], Math.abs(motionAxes[motion].dot(size)) * offsetOf(offsets, motion)),
@@ -217,7 +174,9 @@ export const createVehicleMotionPreview = async (
     material.transparent = true
     material.opacity = 0.15
   })
-  floor.position.y = extent.min.y - (motions.includes('heave') ? size.y : 0)
+  // A vehicle with a throttle to play is a plane, shown in level flight well clear of the floor.
+  const isThrottled = motions.includes('throttle')
+  floor.position.y = extent.min.y - (motions.includes('heave') ? size.y : 0) - (isThrottled ? size.y * flightHeight : 0)
   scene.add(floor)
 
   // Lit from straight above, so the shadow stays under the vehicle and the gap to it shows how far it rose or sank.
@@ -254,11 +213,7 @@ export const createVehicleMotionPreview = async (
   renderer.shadowMap.enabled = true
   host.appendChild(renderer.domElement)
 
-  const pmrem = new PMREMGenerator(renderer)
-  const room = new RoomEnvironment()
-  scene.environment = pmrem.fromScene(room, 0.04).texture
-  room.dispose()
-  pmrem.dispose()
+  scene.environment = roomEnvironment(renderer)
 
   const distance = reach * 10
   const camera = new OrthographicCamera()
@@ -297,11 +252,20 @@ export const createVehicleMotionPreview = async (
 
   // Propellers keep turning while the vehicle rests, so a model that has them keeps being drawn.
   const propellers = propellersOf(model)
+  // Wheels roll by however far the pose moved since the last frame, so they turn back as the vehicle returns to rest.
+  const wheels = wheelsOf(model)
+  let wheelPose = { surge: 0, yaw: 0 }
+  let throttleLevel = 0.5
+  const controlSurfaces = controlSurfacesOf(model).map((surface) => ({
+    ...surface,
+    rest: surface.node.quaternion.clone(),
+  }))
 
   const tick = (now: number): void => {
     animations = animations.filter((animation) => now - animation.start < motionDurationMs)
     // ponytail: the idle spin redraws the shadowed scene at 30 fps; freeze the shadow map while idle if that costs too much.
-    if (animations.length === 0 && lastTick !== undefined && now - lastTick < idleFrameIntervalMs) {
+    const frameIntervalMs = isThrottled && throttleLevel > 0 ? throttledFrameIntervalMs : idleFrameIntervalMs
+    if (animations.length === 0 && lastTick !== undefined && now - lastTick < frameIntervalMs) {
       frame = requestAnimationFrame(tick)
       return
     }
@@ -312,9 +276,24 @@ export const createVehicleMotionPreview = async (
       offsets[motion] = (offsets[motion] ?? 0) + direction * pulse
     })
     poseMatrix(size, offsets).decompose(pivot.position, pivot.quaternion, pivot.scale)
+    const pose = { surge: size.z * offsetOf(offsets, 'surge'), yaw: rotationAmplitude * offsetOf(offsets, 'yaw') }
+    rollWheels(wheels, pose.surge - wheelPose.surge, pose.yaw - wheelPose.yaw)
+    wheelPose = pose
     const elapsedSeconds = lastTick === undefined ? 0 : (now - lastTick) / 1000
-    const speed = idlePropellerSpeed * (animations.length > 0 ? commandedPropellerSpeedFactor : 1)
-    propellers.forEach(({ node, spin }) => node.rotateY(spin * speed * elapsedSeconds))
+    const throttle = Math.min(1, Math.max(0, throttleLevel + throttleMotionSwing * offsetOf(offsets, 'throttle')))
+    const commanded = idlePropellerSpeed * (animations.length > 0 ? commandedPropellerSpeedFactor : 1)
+    const turned = (isThrottled ? fullThrottlePropellerSpeed * throttle : commanded) * elapsedSeconds
+    const step = isThrottled ? Math.min(turned, maxThrottledPropellerStep) : turned
+    propellers.forEach(({ node, spin }) => node.rotateY(spin * step))
+    // Pitch is positive nose down, which the elevators give with their trailing edges down; rolling right raises the
+    // right aileron and lowers the left; the rudder swings to the side the nose is to go.
+    controlSurfaces.forEach(({ node, kind, side, rest }) => {
+      const commands = { aileron: -side * offsetOf(offsets, 'roll'), elevator: -offsetOf(offsets, 'pitch') }
+      const command = kind === 'rudder' ? offsetOf(offsets, 'yaw') : commands[kind]
+      node.quaternion
+        .copy(rest)
+        .multiply(new Quaternion().setFromAxisAngle(hingeAxis, controlSurfaceAmplitude * command))
+    })
     lastTick = now
     render()
     frame = animations.length > 0 || propellers.length > 0 ? requestAnimationFrame(tick) : undefined
@@ -326,6 +305,9 @@ export const createVehicleMotionPreview = async (
       if (direction === 0) return
       animations.push({ motion, direction, start: performance.now() })
       frame ??= requestAnimationFrame(tick)
+    },
+    setThrottle: (level) => {
+      throttleLevel = Math.min(1, Math.max(0, level))
     },
     dispose: () => {
       if (frame !== undefined) cancelAnimationFrame(frame)

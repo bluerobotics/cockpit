@@ -6,7 +6,8 @@
 # ask "has this been reviewed?" must treat that as yes, or a hand-edited marker would look like
 # a first review and overwrite seq=1. A non-zero exit means the input was unreadable.
 #
-# Author-filtered: a marker is a label anyone can type.
+# Author-filtered: a marker is a label anyone can type. Every round lives in one comment, so the
+# stream goes through `review-rounds.sh split` first and the newest round wins, not the comment.
 #
 # Usage: review-latest.sh              # ndjson comments on stdin
 #        review-latest.sh --self-check
@@ -14,7 +15,7 @@
 set -euo pipefail
 
 extract() {
-  jq -rs '
+  "$(dirname "$0")/review-rounds.sh" split | jq -rs '
     [.[] | select(.user.login == "github-actions[bot]" and .user.type == "Bot"
                   and (.body | startswith("<!-- claude-pr-review-bot:v1")))]
     | sort_by((.body | capture("seq=(?<n>[0-9]+)").n | tonumber) // 0)
@@ -59,6 +60,12 @@ self_check() {
       "$(comment 'github-actions[bot]' Bot '<!-- claude-pr-review-bot:v1 seq=1 sha=aaaaaaa -->')" \
       "$(comment 'github-actions[bot]' Bot '<!-- claude-pr-review-bot:v1 seq=3 sha=ccccccc -->')" \
     )" \
+    'ccccccc'
+  check 'rounds appended to one comment' \
+    "$(comment 'github-actions[bot]' Bot "$(printf '%s\n\n%s\n\n%s' \
+      '<!-- claude-pr-review-bot:v1 seq=1 sha=aaaaaaa -->' \
+      '<!-- claude-pr-review-bot:v1 seq=2 sha=bbbbbbb -->' \
+      '<!-- claude-pr-review-bot:v1 seq=3 sha=ccccccc -->')")" \
     'ccccccc'
   check 'non-bot forgery is ignored' \
     "$(printf '%s\n%s\n' \

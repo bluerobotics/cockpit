@@ -4,7 +4,7 @@
     v-contextmenu="handleContextMenu"
     class="page-base"
     :class="widgetStore.editingMode ? 'pointer-events-none' : 'pointer-events-auto'"
-    :style="glassMenuCssVars"
+    :style="interfaceStore.glassMenuCssVars"
   >
     <div :id="mapId" ref="map" class="map">
       <v-menu v-model="downloadMenuOpen" :close-on-content-click="false" location="top end">
@@ -60,7 +60,7 @@
         <template #activator="{ props: tooltipProps }">
           <v-btn
             v-bind="tooltipProps"
-            class="absolute right-[193px] w-[140px] mb-[13px] bottom-button bg-slate-50 text-[12px] font-bold"
+            class="absolute right-[191px] w-[140px] mb-[13px] bottom-button bg-slate-50 text-[12px] font-bold"
             elevation="4"
             :text="t`Edit mission`"
             append-icon="mdi-map-marker-radius-outline"
@@ -90,6 +90,21 @@
         :has-mission-waypoints="hasMissionWaypoints"
         :activator-style="{ bottom: bottomButtonsDisplacement, zIndex: 1002 }"
         @center-on-mission="centerOnMission"
+      />
+      <MapLayerSelector
+        v-if="showButtons"
+        v-model:open="layerSelectorOpen"
+        :control="layerControl"
+        :activator-style="{ right: '423px', bottom: bottomButtonsDisplacement, zIndex: 1002 }"
+      />
+      <MapMeasureControl
+        v-model:open="measureDialOpen"
+        :show-activator="showButtons"
+        :waypoints="mapWaypoints"
+        :home="home"
+        :vehicle-position="vehiclePosition"
+        :cruise-speed="missionStore.cruiseSpeed"
+        :activator-style="{ bottom: bottomButtonsDisplacement, right: '377px', zIndex: 1002 }"
       />
       <MapNorthIndicator v-if="showButtons" class="north-indicator" />
       <PoiMapArrows
@@ -267,9 +282,11 @@ import ExpansiblePanel from '@/components/ExpansiblePanel.vue'
 import GeoFenceEnforcementControl from '@/components/geofence/GeoFenceEnforcementControl.vue'
 import GeoFenceMapLayer from '@/components/geofence/GeoFenceMapLayer.vue'
 import GlobalOriginDialog from '@/components/GlobalOriginDialog.vue'
+import MapLayerSelector from '@/components/map/MapLayerSelector.vue'
 import MapNorthIndicator from '@/components/map/MapNorthIndicator.vue'
 import MapOverlaysDialog from '@/components/map/MapOverlaysDialog.vue'
 import MapCenterControl from '@/components/MapCenterControl.vue'
+import MapMeasureControl from '@/components/MapMeasureControl.vue'
 import MissionChecklist from '@/components/MissionChecklist.vue'
 import PoiActionPopup from '@/components/poi/PoiActionPopup.vue'
 import PoiManager from '@/components/poi/PoiManager.vue'
@@ -316,6 +333,7 @@ import type { NoiseTileOptions } from '@/libs/map/map-tile-fallback'
 import { attachTileNoiseFallback, refreshNoiseFallbackTiles } from '@/libs/map/map-tile-fallback'
 import {
   applyFollowZoomMode,
+  applyMapCenterRequest,
   createGridOverlay,
   fitMapToWaypoints,
   metersPerPixel,
@@ -331,7 +349,7 @@ import { missionControlPanelSetupInfo } from '@/libs/mission-control-panel'
 import { datalogger, DatalogVariable } from '@/libs/sensors-logging'
 import { copyToClipboard, degrees, messageFromError } from '@/libs/utils'
 import type { MAVLinkVehicle } from '@/libs/vehicle/mavlink/vehicle'
-import { vehicleMarkerImageUrl } from '@/libs/vehicle/vehicle-marker'
+import { isAerialVehicle, vehicleMarkerImageUrl, vehicleModelUrl } from '@/libs/vehicle/vehicle-marker'
 import { useAppInterfaceStore } from '@/stores/appInterface'
 import { useGeoFenceStore } from '@/stores/geoFence'
 import { useMainVehicleStore } from '@/stores/mainVehicle'
@@ -361,8 +379,7 @@ const {
   estimatedTotalMB,
   estimatedDownloadedMB,
   savePercentage,
-  downloadOfflineMapTiles,
-  attachOfflineProgress,
+  saveOfflineTiles,
 } = useOfflineTiles({ showDialog, closeDialog, openSnackbar })
 // Instantiate the necessary stores
 const vehicleStore = useMainVehicleStore()
@@ -388,12 +405,16 @@ const mapId = computed(() => `map-${widget.value.hash}`)
 // dial has to keep the buttons mounted without also opening its neighbour.
 const centerDialOpen = ref(false)
 const fenceDialOpen = ref(false)
+const layerSelectorOpen = ref(false)
+const measureDialOpen = ref(false)
 const showButtons = computed(
   () =>
     isMouseOver.value ||
     downloadMenuOpen.value ||
     centerDialOpen.value ||
     fenceDialOpen.value ||
+    layerSelectorOpen.value ||
+    measureDialOpen.value ||
     widgetStore.isFullScreen(widget.value)
 )
 const mapReady = ref(false)
@@ -417,9 +438,6 @@ const { initMapBoxZoom } = useMapBoxZoom({
 })
 const isPinching = ref(false)
 const isMissionChecklistOpen = ref(false)
-let esriSaveBtn: HTMLAnchorElement | undefined
-let osmSaveBtn: HTMLAnchorElement | undefined
-let seamarksSaveBtn: HTMLAnchorElement | undefined
 const downloadMenuOpen = ref(false)
 const missionItemsInVehicle = ref<Waypoint[]>([])
 const missionSeqToMarkerSeq = shallowRef<Record<number, number>>({})
@@ -428,27 +446,19 @@ const home = computed(() => missionStore.homeMarkerPosition)
 
 const { isConfirmedByVehicle: isHomeConfirmedByVehicle } = useVehicleHomePosition()
 
-const glassMenuCssVars = computed(() => ({
-  '--glass-background': interfaceStore.globalGlassMenuStyles.backgroundColor,
-  '--glass-filter': interfaceStore.globalGlassMenuStyles.backdropFilter,
-  '--glass-border': interfaceStore.globalGlassMenuStyles.border,
-  '--glass-color': interfaceStore.globalGlassMenuStyles.color,
-  '--glass-box-shadow': interfaceStore.globalGlassMenuStyles.boxShadow,
-}))
-
 const saveEsri = (): void => {
   logUserAction('Saved visible Esri map tiles for offline use')
-  esriSaveBtn?.click()
+  if (map.value) saveOfflineTiles(map.value, esri, 'Esri')
   downloadMenuOpen.value = false
 }
 const saveOSM = (): void => {
   logUserAction('Saved visible OSM map tiles for offline use')
-  osmSaveBtn?.click()
+  if (map.value) saveOfflineTiles(map.value, osm, 'OSM')
   downloadMenuOpen.value = false
 }
 const saveSeamarks = (): void => {
   logUserAction('Saved visible Seamarks map tiles for offline use')
-  seamarksSaveBtn?.click()
+  if (map.value && tileLayers.seamarks) saveOfflineTiles(map.value, tileLayers.seamarks, 'Seamarks')
   downloadMenuOpen.value = false
 }
 
@@ -493,9 +503,7 @@ const getReachedWaypointIndices = computed(() => {
   return waypointIndices
 })
 
-const { getEffectiveMarkerSize } = useWaypointMarkerSize(() => {
-  if (map.value) refreshReachedWaypointMarkerStyles()
-})
+const { getEffectiveMarkerSize } = useWaypointMarkerSize()
 
 const getIconDimensionsFromMarkerSize = (size: MarkerSizes): IconDimensions => {
   if (size === 'xs') {
@@ -507,7 +515,7 @@ const getIconDimensionsFromMarkerSize = (size: MarkerSizes): IconDimensions => {
   return { iconSize: [26, 26], iconAnchor: [13, 13] } // md size
 }
 
-const createWaypointMarkerHtml = (isReached: boolean, isCurrent = false): string => {
+const createWaypointMarkerHtml = (isReached: boolean, isCurrent: boolean, seq: number): string => {
   let baseClass = 'marker-icon'
   if (isReached) {
     baseClass = 'marker-icon marker-icon--reached'
@@ -516,20 +524,22 @@ const createWaypointMarkerHtml = (isReached: boolean, isCurrent = false): string
   }
   const size = getEffectiveMarkerSize(zoom.value)
   const markerSizeClass = `wp-marker-${size}`
+  const number = size === 'md' ? `<span class="waypoint-number">${seq}</span>` : ''
 
   return `
     <div class="${markerSizeClass}">
       <div class="${baseClass} waypoint-main-marker"></div>
+      ${number}
     </div>
   `
 }
 
-const createWaypointMarkerIcon = (isReached: boolean, isCurrent = false): L.DivIcon => {
+const createWaypointMarkerIcon = (isReached: boolean, isCurrent: boolean, seq: number): L.DivIcon => {
   const markerSize = getEffectiveMarkerSize(zoom.value)
   const dimensions = getIconDimensionsFromMarkerSize(markerSize)
 
   return L.divIcon({
-    html: createWaypointMarkerHtml(isReached, isCurrent),
+    html: createWaypointMarkerHtml(isReached, isCurrent, seq),
     className: 'waypoint-marker-icon',
     iconSize: dimensions.iconSize,
     iconAnchor: dimensions.iconAnchor,
@@ -542,33 +552,7 @@ const applyWaypointMarkerStyle = (seq: number): void => {
   const isReached = getReachedWaypointIndices.value.has(seq)
   const idx = seq - 1
   const isCurrent = currentMapWpIndex.value >= 0 && idx === currentMapWpIndex.value
-  const markerSize = getEffectiveMarkerSize(zoom.value)
-  const dimensions = getIconDimensionsFromMarkerSize(markerSize)
-
-  marker.setIcon(
-    L.divIcon({
-      html: createWaypointMarkerHtml(isReached, isCurrent),
-      className: 'waypoint-marker-icon',
-      iconSize: dimensions.iconSize,
-      iconAnchor: dimensions.iconAnchor,
-    })
-  )
-
-  // Updates the tooltip class for reached/current waypoints and visibility based on size
-  const tooltip = marker.getTooltip()
-  if (tooltip) {
-    tooltip.setOpacity(markerSize === 'md' ? 1 : 0)
-
-    const tooltipElement = tooltip.getElement()
-    if (tooltipElement) {
-      tooltipElement.classList.remove('waypoint-tooltip--reached', 'waypoint-tooltip--current-waypoint')
-      if (isReached) {
-        tooltipElement.classList.add('waypoint-tooltip--reached')
-      } else if (isCurrent) {
-        tooltipElement.classList.add('waypoint-tooltip--current-waypoint')
-      }
-    }
-  }
+  marker.setIcon(createWaypointMarkerIcon(isReached, isCurrent, seq))
 }
 
 const refreshReachedWaypointMarkerStyles = (): void => {
@@ -664,8 +648,7 @@ onBeforeMount(() => {
 
 // Build the shared base maps and overlays (tile-provider definitions live in useMapTileLayers)
 const tileLayers = useMapTileLayers({ seamarks: true, marineProfile: true })
-const { osm, esri, overlays } = tileLayers
-const seamarks = overlays['Seamarks']
+const { osm, esri } = tileLayers
 
 // Restore and persist the user's base-map and overlay selection
 const { preferredBaseLayer, getInitialLayers, createLayerControl, registerLayerSync } =
@@ -722,18 +705,16 @@ const mapBase = ref<HTMLElement>()
 const isMouseOver = useElementHover(mapBase)
 
 const zoomControl = L.control.zoom({ position: 'bottomright' })
-const layerControl = createLayerControl()
+const layerControl = createLayerControl(() => map.value)
 const gridLayer = shallowRef<L.LayerGroup | undefined>(undefined)
 
 watch(showButtons, () => {
   if (map.value === undefined) return
   if (showButtons.value) {
     map.value.addControl(zoomControl)
-    map.value.addControl(layerControl)
     createScaleControl()
   } else {
     map.value.removeControl(zoomControl)
-    map.value.removeControl(layerControl)
     removeScaleControl()
   }
 })
@@ -864,51 +845,9 @@ onMounted(async () => {
     }
   })
 
-  // Builds map layers offline content controls
-  const saveCtlEsri = downloadOfflineMapTiles(esri, 'Esri', 19)
-  const saveCtlOSM = downloadOfflineMapTiles(osm, 'OSM', 19)
-  const saveCtlSeamarks = downloadOfflineMapTiles(seamarks, 'Seamarks', 18)
-
-  if (map.value) {
-    saveCtlEsri.addTo(map.value)
-    saveCtlOSM.addTo(map.value)
-    saveCtlSeamarks.addTo(map.value)
-  }
-
-  // Hide native UI for offline map download controls
-  const hideCtl = (ctl: any): void => {
-    const el = (ctl.getContainer?.() ?? ctl._container) as HTMLElement | undefined
-    if (!el) return
-    el.classList.add('hidden-savetiles')
-    el.style.display = 'none'
-  }
-
-  hideCtl(saveCtlEsri)
-  hideCtl(saveCtlOSM)
-  hideCtl(saveCtlSeamarks)
-
-  await nextTick()
-
-  const getBtns = (ctl: any): HTMLAnchorElement[] => {
-    const container = (ctl.getContainer?.() ?? ctl._container) as HTMLElement | undefined
-    return Array.from(container?.querySelectorAll('a') ?? []) as HTMLAnchorElement[]
-  }
-
-  const [esriSave] = getBtns(saveCtlEsri)
-  const [osmSave] = getBtns(saveCtlOSM)
-  const [seaSave] = getBtns(saveCtlSeamarks)
-
-  esriSaveBtn = esriSave
-  osmSaveBtn = osmSave
-  seamarksSaveBtn = seaSave
-
-  attachOfflineProgress(esri, 'Esri')
-  attachOfflineProgress(osm, 'OSM')
-  attachOfflineProgress(seamarks, 'Seamarks')
-
   map.value.on('dragstart', () => {
     isDragging.value = true
-    // While the user drags the map, suppress the permanent waypoint tooltips and the waypoint marker DOM elements via CSS.
+    // While the user drags the map, suppress the waypoint marker DOM elements, numbers included, via CSS.
     map.value?.getContainer().classList.add('cockpit-drag-active')
   })
 
@@ -926,15 +865,7 @@ onMounted(async () => {
 
   // Refreshes the marker positions when the map is ready
   map.value.whenReady(() => {
-    nextTick(() => {
-      Object.entries(reachedWaypoints.value).forEach(([seq, marker]) => {
-        const seqNum = Number(seq)
-        const idx = seqNum - 1
-        const isReached = getReachedWaypointIndices.value.has(seqNum)
-        const isCurrent = currentMapWpIndex.value >= 0 && idx === currentMapWpIndex.value
-        marker.setIcon(createWaypointMarkerIcon(isReached, isCurrent))
-      })
-    })
+    nextTick(refreshReachedWaypointMarkerStyles)
   })
 
   map.value.on('contextmenu', (event: LeafletMouseEvent) => {
@@ -968,10 +899,9 @@ onMounted(async () => {
 
   // Apply the current showButtons state to the leaflet controls
   // Registered before the data layers below: rendering a stored GeoTIFF can take seconds, and the map
-  // must not be left without its own zoom, layer and scale controls while that runs.
+  // must not be left without its own zoom and scale controls while that runs.
   if (showButtons.value && map.value) {
     map.value.addControl(zoomControl)
-    map.value.addControl(layerControl)
     createScaleControl()
   }
 
@@ -1013,7 +943,7 @@ watch(
   () => missionStore.mapCenterOnRequest,
   (request) => {
     if (!request || !map.value || !isFlightVisible.value) return
-    map.value.setView(request.coordinates as LatLngTuple, map.value.getZoom(), { animate: true })
+    applyMapCenterRequest(map.value, request)
   }
 )
 
@@ -1236,11 +1166,14 @@ watch(zoom, (newZoom, oldZoom) => {
 })
 
 // Watch for zoom level changes to update waypoint marker sizes
-watch(zoom, () => {
-  if (map.value) {
-    refreshReachedWaypointMarkerStyles()
+watch(
+  () => getEffectiveMarkerSize(zoom.value),
+  () => {
+    if (map.value) {
+      refreshReachedWaypointMarkerStyles()
+    }
   }
-})
+)
 
 // Allow following a given target
 const followerTarget = ref<string | undefined>(undefined)
@@ -1291,9 +1224,13 @@ watch([home, map], async () => {
 // Create marker for the vehicle
 const vehicleMarker = useMapVehicleMarker(map, {
   position: () => vehiclePosition.value,
-  iconUrl: () => vehicleMarkerImageUrl(vehicleStore.vehicleType),
+  iconUrl: () => vehicleMarkerImageUrl(vehicleStore.vehicleType, vehicleStore.subFrameConfig),
   tooltipContent: () => vehicleTooltipContent(vehicleTooltipState.value, interfaceStore.displayUnitPreferences),
   headingInDegrees: () => vehicleHeading.value,
+  iconAppearance: () => missionStore.vehicleIconAppearance,
+  modelUrl: () => vehicleModelUrl(vehicleStore.vehicleType, vehicleStore.subFrameConfig),
+  isArmed: () => vehicleStore.isArmed,
+  isAerial: () => isAerialVehicle(vehicleStore.vehicleType),
   tooltipClassName: 'vehicle-tooltip',
   paneName: 'vehiclePane',
   paneZIndex: '650',
@@ -1384,24 +1321,10 @@ watch(mapWaypoints, (newWaypoints) => {
     if (!marker) {
       const isReached = getReachedWaypointIndices.value.has(seq)
       const isCurrent = idx === currentMapWpIndex.value
-      const markerIcon = createWaypointMarkerIcon(isReached, isCurrent)
+      const markerIcon = createWaypointMarkerIcon(isReached, isCurrent, seq)
       marker = L.marker(waypoint.coordinates, { icon: markerIcon })
       reachedWaypoints.value[seq] = marker
 
-      const markerSizeForTooltip = getEffectiveMarkerSize(zoom.value)
-      const markerTooltip = L.tooltip({
-        content: seq.toString(),
-        permanent: true,
-        direction: 'center',
-        className: isReached
-          ? 'waypoint-tooltip waypoint-tooltip--reached'
-          : isCurrent
-          ? 'waypoint-tooltip waypoint-tooltip--current-waypoint'
-          : 'waypoint-tooltip',
-        opacity: markerSizeForTooltip === 'md' ? 1 : 0,
-      })
-
-      marker.bindTooltip(markerTooltip)
       marker.on('contextmenu', (e: L.LeafletMouseEvent) => {
         L.DomEvent.stopPropagation(e)
         e.originalEvent.stopPropagation()
@@ -1411,43 +1334,13 @@ watch(mapWaypoints, (newWaypoints) => {
       map.value?.addLayer(marker)
     } else {
       marker.setLatLng(waypoint.coordinates as LatLngTuple)
-      const markerSizeForUpdate = getEffectiveMarkerSize(zoom.value)
-      const tooltip = marker.getTooltip()
-      if (tooltip) {
-        const showNumber = markerSizeForUpdate === 'md'
-        if (showNumber) tooltip.setContent(seq.toString())
-        tooltip.setOpacity(showNumber ? 1 : 0)
-      }
       applyWaypointMarkerStyle(seq)
     }
   })
 })
 
 // Keep an eye on the current mission status and update the waypoint markers accordingly
-watch([getReachedWaypointIndices, currentMapWpIndex], () => {
-  Object.entries(reachedWaypoints.value).forEach(([seqStr, marker]) => {
-    const seq = Number(seqStr)
-    const idx = seq - 1
-    const isCurrent = currentMapWpIndex.value >= 0 && idx === currentMapWpIndex.value
-    const isReached = getReachedWaypointIndices.value.has(seq)
-
-    applyWaypointMarkerStyle(seq)
-
-    const tooltip = marker.getTooltip()
-    if (tooltip) {
-      const tooltipElement = tooltip.getElement()
-      if (tooltipElement) {
-        tooltipElement.classList.remove('waypoint-tooltip--reached', 'waypoint-tooltip--current-waypoint')
-        if (isReached) {
-          tooltipElement.classList.add('waypoint-tooltip--reached')
-        } else if (isCurrent) {
-          tooltipElement.classList.add('waypoint-tooltip--current-waypoint')
-        }
-      }
-      tooltip.update()
-    }
-  })
-})
+watch([getReachedWaypointIndices, currentMapWpIndex], refreshReachedWaypointMarkerStyles)
 
 useMapMissionLayer(map, {
   waypoints: () => mapWaypoints.value,
@@ -1856,6 +1749,7 @@ const pauseMapWhileHidden = (): void => {
   showGlobalOriginDialog.value = false
   centerDialOpen.value = false
   fenceDialOpen.value = false
+  measureDialOpen.value = false
   hideContextMenuAndMarker()
   poiPopupRef.value?.close()
   poiManagerMapWidgetRef.value?.closeDialog(false)
@@ -2022,9 +1916,6 @@ const bottomButtonsDisplacement = computed(() => {
   return `${Math.max(-widgetStore.widgetClearanceForVisibleArea(widget.value).bottom, 0)}px`
 })
 
-// The fence control only mounts on ArduPilot, so the scale control clears its slot only when it is there.
-const scaleControlRightDisplacement = computed(() => (fenceStore.isArduPilot ? '383px' : '338px'))
-
 const topProgressBarDisplacement = computed(() => {
   return `${Math.max(-widgetStore.widgetClearanceForVisibleArea(widget.value).top, 0)}px`
 })
@@ -2124,27 +2015,10 @@ const centerOnMission = (): void => {
   z-index: 100;
 }
 
-/* While the user is actively dragging the map, hide the numbered waypoint tooltips and
- * the waypoint marker DOM elements. Singular icon tooltips (home, goto, global origin,
- * default-position) are kept visible. */
-:global(.leaflet-container.cockpit-drag-active .waypoint-tooltip:not(.waypoint-tooltip--icon)),
+/* While the user is actively dragging the map, hide the waypoint marker DOM elements, numbers
+ * included. Singular icon tooltips (home, goto, global origin, default-position) are kept visible. */
 :global(.leaflet-container.cockpit-drag-active .waypoint-marker-icon) {
   display: none !important;
-}
-
-:deep(.vehicle-tooltip) {
-  background-color: var(--glass-background) !important;
-  backdrop-filter: var(--glass-filter);
-  border: var(--glass-border) !important;
-  box-shadow: var(--glass-box-shadow);
-  color: var(--glass-color);
-  padding: 0.75rem;
-  border-radius: 8px;
-  z-index: 100;
-}
-
-:deep(.vehicle-tooltip::before) {
-  border-right-color: var(--glass-background) !important;
 }
 
 :deep(.history-polyline-tooltip) {
@@ -2209,26 +2083,6 @@ const centerOnMission = (): void => {
 :deep(.history-tooltip-reset:hover) {
   opacity: 1;
   background-color: theme('colors.odometer / 15%');
-}
-
-:deep(.waypoint-tooltip--current-waypoint) {
-  background-color: #925801;
-  border: 1px solid #ffffffaa;
-  border-radius: 50%;
-  box-shadow: 2px 3px 1px rgba(0, 0, 0, 0.3);
-  color: white;
-  padding: 0;
-  width: 1.6rem;
-  height: 1.6rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-}
-
-:deep(.waypoint-tooltip--reached) {
-  color: #000000;
-  font-weight: bold;
 }
 
 .vehicle-marker {
@@ -2314,17 +2168,12 @@ const centerOnMission = (): void => {
   padding: 5px 8px;
 }
 
-:deep(.leaflet-control-savetiles),
-:deep(.hidden-savetiles) {
-  display: none !important;
-}
-
 /* Style the standard Leaflet scale control */
 :deep(.leaflet-control-scale) {
   position: absolute;
   bottom: v-bind('bottomButtonsDisplacement');
   margin-bottom: 12px;
-  right: v-bind('scaleControlRightDisplacement'); /* Position to the left of the buttons */
+  right: 470px; /* Position to the left of the buttons */
   background: rgba(255, 255, 255, 0.8);
   border-radius: 1px;
   padding: 6px 6px;
@@ -2355,37 +2204,6 @@ const centerOnMission = (): void => {
 :deep(.leaflet-control-zoom.leaflet-bar a:hover),
 :deep(.leaflet-control-zoom.leaflet-bar a:focus) {
   background: transparent !important;
-}
-
-/* Style the Leaflet layer provider selector */
-:deep(.leaflet-control-layers) {
-  background: var(--glass-background) !important;
-  backdrop-filter: var(--glass-filter) !important;
-  box-shadow: var(--glass-box-shadow) !important;
-  color: var(--glass-color) !important;
-  border: var(--glass-border) !important;
-  border-radius: 4px;
-}
-
-:deep(.leaflet-control-layers-expanded) {
-  background: var(--glass-background) !important;
-  backdrop-filter: var(--glass-filter) !important;
-  box-shadow: var(--glass-box-shadow) !important;
-  color: var(--glass-color) !important;
-  border: var(--glass-border) !important;
-}
-
-:deep(.leaflet-control-layers-list) {
-  background: transparent !important;
-  color: var(--glass-color) !important;
-}
-
-:deep(.leaflet-control-layers-selector) {
-  accent-color: var(--glass-color) !important;
-}
-
-:deep(.leaflet-control-layers label) {
-  color: var(--glass-color) !important;
 }
 </style>
 

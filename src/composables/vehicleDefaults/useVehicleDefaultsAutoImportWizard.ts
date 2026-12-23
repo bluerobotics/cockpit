@@ -44,7 +44,7 @@ export const useVehicleDefaultsAutoImportWizard = () => {
     return [
       t`Cockpit detected that you are not using the default configuration for your connected ${vehicleTypeName}. You can import Cockpit's defaults now, or keep your current setup.`,
       t`On the next screens you can review joystick mapping and views group defaults. For views, you may append the default views after yours or replace your entire views group. For joystick mapping, select which default bindings to import.`,
-      t`Cockpit offers this walkthrough for this vehicle until you finish it. After that, it will not be offered again. You can still import defaults later from the Edit menu (views) or Joystick configuration (import button on the mapping toolbar).`,
+      t`Cockpit offers this walkthrough for this vehicle until you finish it. After that, it will not be offered again. You can still import defaults later from the Edit menu (views) or Controllers configuration (import button on the mapping toolbar).`,
     ]
   })
 

@@ -11,9 +11,11 @@ import {
   HAZARD_SOURCE_IDS,
   HAZARD_SOURCES,
 } from '@/libs/hazards/sources'
+import type { MapLayerControl } from '@/libs/map/map-layer-control'
+import { terrainAttribution } from '@/libs/terrain/elevation-service'
 import { escapeHtml } from '@/libs/utils'
 import { useHazardStore } from '@/stores/hazards'
-import type { HazardArea, HazardSourceId } from '@/types/hazards'
+import type { HazardArea, HazardGridSourceId, HazardSourceId } from '@/types/hazards'
 import type { WaypointCoordinates } from '@/types/mission'
 
 const HAZARD_PANE = 'hazardAdvisoryPane'
@@ -38,7 +40,7 @@ export interface UseHazardOverlayReturn {
   /**
    * Binds the overlay to a Leaflet map and its layer control, and starts syncing the loaded areas.
    */
-  initHazardOverlay: (map: LeafletMap, layerControl?: L.Control.Layers) => void
+  initHazardOverlay: (map: LeafletMap, layerControl?: MapLayerControl) => void
   /**
    * Stops syncing and removes every hazard layer from the map and the layer control.
    */
@@ -112,7 +114,7 @@ export const useHazardOverlay = ({ shownSources }: UseHazardOverlayOptions = {})
 
   const groups = new Map<HazardSourceId, L.LayerGroup>()
   let mapRef: LeafletMap | undefined
-  let controlRef: L.Control.Layers | undefined
+  let controlRef: MapLayerControl | undefined
   let renderer: L.Canvas | undefined
   let stopWatches: (() => void)[] = []
   let labels: {
@@ -144,10 +146,10 @@ export const useHazardOverlay = ({ shownSources }: UseHazardOverlayOptions = {})
   )
   // The grid sources also follow their elevation thresholds, which change far more often than any fetch.
   const gridSignature = computed(() => {
-    const { terrainClearanceMeters, shallowWaterDepthMeters } = hazardStore.settings
+    const { shallowWaterDepthMeters } = hazardStore.settings
     const enabled = HAZARD_GRID_SOURCE_IDS.map((sourceId) => (isShown(sourceId) ? 1 : 0)).join('')
     const loadedAt = `${hazardStore.terrainGrid?.fetchedAtMs ?? 0}:${hazardStore.terrainGrid?.clearedAtMs ?? 0}`
-    return `${enabled}:${loadedAt}:${terrainClearanceMeters}:${shallowWaterDepthMeters}`
+    return `${enabled}:${loadedAt}:${hazardStore.highGroundAboveMeters}:${shallowWaterDepthMeters}`
   })
 
   const areasOf = (sourceId: HazardSourceId): HazardArea[] =>
@@ -180,7 +182,9 @@ export const useHazardOverlay = ({ shownSources }: UseHazardOverlayOptions = {})
       weight: 2,
       opacity: 0.9,
       dashArray: '6 4',
-      attribution: meta.attribution,
+      attribution: HAZARD_GRID_SOURCE_IDS.includes(area.sourceId as HazardGridSourceId)
+        ? terrainAttribution()
+        : meta.attribution,
     }
     if (area.kind === 'polygon') {
       if (area.coordinates.length < 3) return undefined
@@ -300,7 +304,6 @@ export const useHazardOverlay = ({ shownSources }: UseHazardOverlayOptions = {})
         labels.push({ tooltip, bounds: (layer as L.Polygon).getBounds(), sourceId })
       })
       groups.set(sourceId, group)
-      // Added to the map before the control knows it, or the control reports it as an operator's `overlayadd`.
       if (wasVisible) group.addTo(mapRef as LeafletMap)
       if (!shownSources) controlRef?.addOverlay(group, HAZARD_SOURCES[sourceId].label)
     })
@@ -309,7 +312,7 @@ export const useHazardOverlay = ({ shownSources }: UseHazardOverlayOptions = {})
     stackBySize()
   }
 
-  const initHazardOverlay = (map: LeafletMap, layerControl?: L.Control.Layers): void => {
+  const initHazardOverlay = (map: LeafletMap, layerControl?: MapLayerControl): void => {
     mapRef = map
     controlRef = layerControl
     rebuild()

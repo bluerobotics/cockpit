@@ -1,3 +1,5 @@
+import { t } from 'ttag'
+
 import {
   cockpitStandardToProtocols,
   defaultBoatMappingHash,
@@ -102,24 +104,31 @@ export const rcFunctionName = (action?: ProtocolAction): string | undefined => {
 }
 
 /**
- * A motion of the vehicle along or about one of its own axes, positive forward, right, up and turning right.
+ * A motion of the vehicle along or about one of its own axes, positive forward, right, up and turning right. A plane
+ * is flown by attitude and engine power instead: pitch is positive nose down, as the stick pushed forward commands it,
+ * roll is positive right wing down, and throttle is positive for more power.
  */
-export type VehicleMotion = 'surge' | 'sway' | 'heave' | 'yaw'
+export type VehicleMotion = 'surge' | 'sway' | 'heave' | 'yaw' | 'pitch' | 'roll' | 'throttle'
 
 const motionNames: Record<VehicleMotion, string> = {
   surge: 'Forward/back',
   sway: 'Left/right',
   heave: 'Up/down',
   yaw: 'Turn left/right',
+  pitch: t`Pitch down/up`,
+  roll: t`Roll left/right`,
+  throttle: t`Throttle`,
 }
 
 // Each firmware reads the manual-control axes its own way, so the same stick drives a different motion on each
-// vehicle. Taken from the handlers themselves: ArduSub/joystick.cpp, Rover/GCS_MAVLink_Rover.cpp and
-// ArduCopter/GCS_MAVLink_Copter.cpp. A rover only reads two of them, so the other two do nothing on a boat.
+// vehicle. Taken from the handlers themselves: ArduSub/joystick.cpp, Rover/GCS_MAVLink_Rover.cpp,
+// ArduCopter/GCS_MAVLink_Copter.cpp and ArduPlane/GCS_MAVLink_Plane.cpp. A rover only reads two of them, so the other
+// two do nothing on a boat.
 const vehicleMotions: Partial<Record<VehicleType, Partial<Record<StickFunction, VehicleMotion>>>> = {
   [VehicleType.Sub]: { axis_x: 'surge', axis_y: 'sway', axis_z: 'heave', axis_r: 'yaw' },
   [VehicleType.Copter]: { axis_x: 'surge', axis_y: 'sway', axis_z: 'heave', axis_r: 'yaw' },
   [VehicleType.Rover]: { axis_y: 'yaw', axis_z: 'surge' },
+  [VehicleType.Plane]: { axis_x: 'pitch', axis_y: 'roll', axis_z: 'throttle', axis_r: 'yaw' },
 }
 
 /**

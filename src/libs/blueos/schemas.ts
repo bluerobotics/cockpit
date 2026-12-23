@@ -17,9 +17,9 @@ const toKebabCase = (str: string): string => {
 /**
  * Creates a preprocessing Zod schema that converts all keys to camelCase before validation
  * @param {z.ZodTypeAny} schema The Zod schema to convert
- * @returns {z.ZodTypeAny} The converted Zod schema
+ * @returns {z.ZodPipe<z.ZodTransform, T>} The converted Zod schema
  */
-const preprocessCamelCase = <T extends z.ZodTypeAny>(schema: T): z.ZodTypeAny => {
+const preprocessCamelCase = <T extends z.ZodTypeAny>(schema: T): z.ZodPipe<z.ZodTransform, T> => {
   return z.preprocess((val: Record<string, unknown>) => camelcaseKeys(val, { deep: true }), schema)
 }
 
@@ -43,6 +43,8 @@ export const ServiceSchema = preprocessCamelCase(
   })
 )
 
+// The extras manifest, from here to ExtrasJsonSchema, is specified for extension authors at
+// https://blueos.cloud/cockpit/docs/latest/development/external-integrations/, so update it with these schemas.
 const ExternalWidgetSetupInfoSchema = z
   .object({
     name: z.string(),

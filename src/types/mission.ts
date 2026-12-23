@@ -289,6 +289,11 @@ export interface Survey {
    */
   entryCorner?: number
   /**
+   * When set, the lines are re-spaced for the configured echo sounder or camera so its strips leave no gap on
+   * the bottom, instead of keeping `distanceBetweenLines`. Unset on surveys saved before this field existed.
+   */
+  sensorCompensation?: 'sonar' | 'camera'
+  /**
    * Executable mission waypoints.
    */
   waypoints: Waypoint[]
@@ -659,6 +664,21 @@ export type MapTileProvider = 'Esri World Imagery' | 'OpenStreetMap' | 'OpenTopo
  * Otherwise, the map is forced to open with the specified provider.
  */
 export type MapTileProviderPreference = MapTileProvider | 'Use last selected'
+
+/**
+ * How the vehicle is drawn on the maps.
+ */
+export interface VehicleIconAppearance {
+  /**
+   * The vehicle's picture, the picture with a heading arrow ahead of it, an arrow in place of the picture, or a 3D
+   * model tilted to the vehicle's attitude and tagged with its altitude.
+   */
+  style: 'picture' | 'picture-with-arrow' | 'arrow' | '3d-model'
+  /** Fill color of the arrow. */
+  arrowColor: string
+  /** Outline color of the arrow. */
+  arrowOutlineColor: string
+}
 
 /**
  * How a GeoTIFF map overlay's raster values are mapped to colors.

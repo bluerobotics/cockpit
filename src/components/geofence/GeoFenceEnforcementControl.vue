@@ -4,6 +4,7 @@
     location="top center"
     transition="slide-y-reverse-transition"
     content-class="speed-dial-glow"
+    :content-props="{ style: interfaceStore.glassMenuCssVars }"
     @update:model-value="onFenceSpeedDialToggle"
   >
     <template #activator="{ props: activatorProps }">
@@ -13,7 +14,7 @@
             v-bind="{ ...activatorProps, ...tooltipProps }"
             :class="[
               enforcementActive ? 'text-white' : 'bg-slate-50',
-              'absolute right-[338px] m-3 text-[14px]',
+              'absolute right-[332px] m-3 text-[14px]',
               { 'opacity-60': !hasVehicleFence },
             ]"
             :style="[
@@ -54,6 +55,7 @@
       :close-on-content-click="false"
       transition="slide-x-reverse-transition"
       content-class="speed-dial-glow"
+      :content-props="{ style: interfaceStore.glassMenuCssVars }"
       @update:model-value="onLayersMenuToggle"
     >
       <template #activator="{ props: menuProps }">

@@ -176,8 +176,8 @@ body then opens with the open and closed counts alone, as a subtitle to it — n
 again, since a second copy is one more line that can end up disagreeing with the first. Name the
 `critical` ids explicitly and count the rest (`2 critical (1.1, 1.2) and 6 major`); a line listing
 eight ids is one nobody reads. On a first review nothing has been closed yet, so give the open count
-alone rather than spending half the line on a zero. This paragraph is the only definition of those
-two lines: the contract below shows where they sit, not how to word them.
+alone rather than spending half the line on a zero. This paragraph and the `[drop]` one below are
+the only definition of those two lines: the contract below shows where they sit, not how to word them.
 
 | Verdict | On the `<summary>` line |
 | --- | --- |
@@ -193,6 +193,11 @@ rendered, so they do survive in a `<summary>` — but the literal needs no subst
 context. The counts line below it is markdown, and a plain blockquote rather than a GitHub alert,
 because an alert does not render inside a `<details>` and the whole comment is now inside one: it
 would publish as a blockquote with a literal `[!CAUTION]` line in it.
+
+When `dropped-commits.txt` is not empty, or a commit in `pr.json` starts or ends with `[drop]` but
+is missing from it, end the `<summary>` line after the round with ` · N [drop] commits skipped`,
+adding `, M reviewed anyway` when some were not cut. It goes on that line rather than in the body
+because the line is all a reader scrolling the PR sees.
 
 **One short paragraph on what the PR does.** Plain language, no file paths. Do not reuse the PR
 description — say what the code does, which you established in the Change map.
@@ -287,6 +292,7 @@ Sub-check ALL of the following, but only write out the ones that produce a findi
   - Button tokens: the opaque `color="white"` fill still common on footer commits is the legacy form being replaced, graded `minor` — not the same mistake as `color="primary"`. In a hand-rolled footer, or one written into the `useInteractionDialog` `#actions` slot where the author styles each button, also flag a committing action left indistinguishable from the dismiss. A footer passed through the shell's `actions` prop is exempt: the prop styles its buttons uniformly and the primary is differentiated by passing a fill class (`bg-[#FFFFFF33]`) on the committing action.
   - Footer actions: the few multi-action footers still in the tree are the form being replaced, so grade an added third action as `minor`, and a lone action on the left the same. A footer passed through the shell's `actions` prop exposes no per-action variant, so do not demand `variant="text"` on the dismiss there.
   - Icon-only controls: `minor` when the glyph or an adjacent label already conveys the action, `major` only when the unlabeled control is the user's sole affordance, so a screen reader announces nothing.
+- Unrequested dialogs: flag a dialog that opens without a user action — from boot, a timer, a watcher, a vehicle connecting or a device plugging in. It should be a persistent snackbar (`persistent: true`) whose `action` opens the dialog or the settings that resolve it. Do not flag a failure losing data or control right now (e.g. a recording that stopped unexpectedly), which may still interrupt with a dialog.
 - Dialog spam: flag code that can open the same dialog repeatedly from a timed loop, retry routine, or watcher without first checking whether one is already open (e.g. timed-snapshot failures opening a new dialog every tick).
 - Action feedback: flag discrete user actions that finish (or fail) without visible feedback — a snackbar, an unambiguous UI state change, or a dialog. `logUserAction` is not user feedback; it writes to a log the user never sees. Downloads, exports, and saves need this most, since Standalone has no browser-native download notification and a flow that leans on the browser to announce completion looks like it did nothing.
 - Interaction logging: flag new user-interaction features (menus, buttons, tab switches, dialog open/close, etc.) whose interactions are not logged via the global `logUserAction` helper (`src/libs/cosmos.ts`, captured by `system-logging.ts`). Each discrete user action should produce a `logUserAction(...)` entry describing what the user did; flag direct `console.*` logging or ad-hoc tracking used in its place, and `watch`-based logging of `v-model` settings that would also fire on BlueOS settings-sync. Do not require logging on high-frequency non-interaction paths. Flag entries that break the established voice: they read in the past tense and name what was done to which target (`Uploaded the mission to the vehicle`, not `Upload mission`).
@@ -319,6 +325,7 @@ Sub-check ALL of the following, but only write out the ones that produce a findi
 - Oversized commits: flag a single very large commit (several hundred lines and up) even when it is nominally one thing. It cannot be reviewed as a unit and there were almost certainly atomic steps inside it.
 - Self-correcting commits: flag a commit that reverts or reimplements an earlier commit in the same PR. The reviewer has to read the original and then the one undoing it, which raises the review burden and leaves more room for mistakes; it should have been squashed into its target. The exception is a reviewer-requested architectural change late in a long PR, where rebasing everything costs more rework than it saves.
 - Stacked PRs: flag commits replicated from a sibling or base PR. They should be rebased away once that PR merges rather than carried into this one's history.
+- `[drop]` commits listed in `dropped-commits.txt` are the exception: they are carried from a stacked base PR that is reviewed on its own, and `pr.diff` starts after them. Raise no finding on them in any section, and let them move nothing in the verdict; the summary line only counts them. Their changes still show in `pr.json`'s file list and line counts, in `complexity-report.json` entries for functions the diff does not touch, and in `incremental.diff` when the base PR was rebased — none of those is a finding. A commit whose subject starts or ends with `[drop]` but is missing from the file was not cut — it comes after a regular commit, the branch has a merge, or the author lacks write access — so it is reviewed like any other and counted on the summary line as reviewed anyway.
 - Behavior changes ride alone: flag a fix or a modification to existing behavior folded into a feature commit that happens to touch the same code. It has to be reviewable on its own, and revertable or backportable without dragging the feature along. The exception is a large refactor of that same behavior, where the change genuinely belongs to the refactor commit and splitting it out would be artificial.
 
 ### 9. Tests
@@ -344,7 +351,7 @@ apply — never replaced by a placeholder saying they are empty.
 ```
 <!-- claude-pr-review-bot:v1 seq=$SEQ sha=$HEAD_SHA -->
 <details>
-<summary>[the verdict, in the summary-line form from section 0's table] (Automated PR Review — round $SEQ)</summary>
+<summary>[the verdict, in the summary-line form from section 0's table] (Automated PR Review — round $SEQ)[the drop count from section 0, when there is one]</summary>
 
 <the counts line, worded exactly as section 0 specifies>
 
@@ -394,7 +401,7 @@ _Generated by Claude. This is advisory; a human reviewer must still approve._
 ```
 
 - The marker on line 1 is parsed by two other workflows and by the maintainers' tooling, so its shape is fixed. The ledger is the last thing in the file, with nothing after it, which puts both of them outside the outer block — neither is rendered, and the ledger must stay reachable by a reader that never opens it.
-- The verdict is the one placeholder written in square brackets, because it is the one whose bracket style matters: an unsubstituted `<…>` inside the `<summary>` element is parsed as a tag and dropped, publishing the round line with nothing in front of it, while a `[…]` or a `$SEQ` on that same line publishes visibly. Substitute it or the review says nothing about whether it blocks the merge.
+- The verdict and the drop count are the placeholders written in square brackets, because they sit on the `<summary>` line, where bracket style matters: an unsubstituted `<…>` inside the `<summary>` element is parsed as a tag and dropped, publishing the round line with nothing in front of it, while a `[…]` or a `$SEQ` on that same line publishes visibly. Substitute the verdict or the review says nothing about whether it blocks the merge, and drop the count placeholder entirely when there is no count.
 - The ledger holds every finding the PR has ever had: each entry carried in from the previous round with its new status, plus the ones raised this round. Carry the closed entries — `addressed`, `obsolete` and `resolved` alike — through as well; the ledger is the full history, even though the table above shows only what is open.
 - A finding closed by `/resolve` goes in the since-last-round block naming who resolved it and quoting their reason, so the decision is visible without opening the comment that made it. One closed by a vote on its decision comment goes there too, naming who accepted the argument and linking that comment by its `url`, so the block still asking for a decision is one click from the answer it got. An argument refused by a vote is reported the same way, naming who refused it and linking its comment, because that comment stays on the thread saying the vote is open when it is not.
 - The Change map is rebuilt every round, never carried over.

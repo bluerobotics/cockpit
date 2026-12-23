@@ -39,7 +39,6 @@ export const OVERLAY_DEFAULTS = {
   },
   [INTERVAL_KEY]: 1000,
 }
-export const OVERLAY_KEYS = Object.keys(OVERLAY_DEFAULTS)
 
 const centre = (page, expr) =>
   page.eval(`(() => { const el = ${expr}; if (!el) return null; el.scrollIntoView({ block: 'nearest' }); const r = el.getBoundingClientRect()
@@ -47,7 +46,7 @@ const centre = (page, expr) =>
 
 // The row of the options panel whose label reads `label`.
 const row = (label) =>
-  `[...document.querySelectorAll('span')].find((s) => s.getClientRects().length && s.textContent.trim() === ${JSON.stringify(
+  `[...document.querySelectorAll('span')].find((s) => s.checkVisibility({ visibilityProperty: true }) && s.textContent.trim() === ${JSON.stringify(
     label
   )})?.parentElement`
 
@@ -57,8 +56,18 @@ const row = (label) =>
  * @param {string} panel - Panel title, e.g. "Overlay Options"
  */
 export async function openTelemetryPanel(page, panel) {
-  if (!(await page.exists('text=On screen telemetry data'))) await openMenuPage(page, 'Settings', 'Telemetry')
-  await page.click(`text=${panel}`, { settle: 1200 })
+  if (!(await page.exists('text=On screen telemetry data'))) await openMenuPage(page, 'settings-telemetry')
+  // Aimed at the title's own text: the box matched by its label reaches down onto the next panel's header.
+  const at = await page.eval(`(() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      if (n.textContent.trim() !== ${JSON.stringify(
+        panel
+      )} || !n.parentElement.checkVisibility({ visibilityProperty: true })) continue
+      const range = document.createRange(); range.selectNodeContents(n); const r = range.getBoundingClientRect()
+      if (r.width) return { x: r.x + r.width / 2, y: r.y + r.height / 2 } }
+    return null })()`)
+  if (!at) throw new Error(`no "${panel}" panel`)
+  await page.click(at, { settle: 1200 })
 }
 
 /**

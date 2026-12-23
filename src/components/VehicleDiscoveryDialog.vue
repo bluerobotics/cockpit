@@ -10,7 +10,7 @@
       <div v-if="props.showAutoSearchOption && preventAutoSearch">
         <div class="text-sm mb-4">{{ t`You can still search for vehicles in the general configuration menu.` }}</div>
       </div>
-      <div v-else class="flex flex-col items-center justify-center gap-4 min-w-[300px] min-h-[100px]">
+      <div v-else class="flex flex-col items-center justify-center gap-4 min-w-[min(300px,100%)] min-h-[100px]">
         <div v-if="displaySearching" class="flex flex-col items-center gap-2 mb-2 max-w-[420px]">
           <v-progress-circular class="mb-2" indeterminate />
           <span v-if="vehicles.length === 0">{{ t`Searching for vehicles in your network...` }}</span>
@@ -29,10 +29,14 @@
           </div>
         </div>
 
-        <div v-if="vehicles.length > 0" class="flex flex-col gap-2 mb-3">
+        <div v-if="vehicles.length > 0" class="flex flex-col max-w-full gap-2 mb-3">
           <div v-if="!displaySearching" class="h-4 font-weight-bold text-center mb-5">{{ t`Vehicles found!` }}</div>
           <div v-for="vehicle in vehicles" :key="vehicle.address" class="flex items-center gap-2">
-            <v-btn variant="tonal" class="max-w-[500px] justify-start truncate" @click="selectVehicle(vehicle.address)">
+            <v-btn
+              variant="tonal"
+              class="max-w-[min(500px,100%)] justify-start truncate [&_.v-btn__content]:min-w-0"
+              @click="selectVehicle(vehicle.address)"
+            >
               <span class="max-w-[300px] truncate">{{ vehicle.name }}</span>
               <span class="text-xs ml-2 opacity-50">({{ vehicle.address }})</span>
             </v-btn>

@@ -8,6 +8,72 @@
     justify-content: center;
 }
 
+/*
+ * Arrow of a vehicle icon. The parent holds it next to the vehicle's picture, must be positioned, and picks the
+ * look with `data-icon-style` and the colors with the two custom properties.
+ */
+.vehicle-heading-arrow {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    width: max(12px, 25%);
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    background-color: var(--vehicle-arrow-outline-color);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3 20 20 12 16 4 20Z' stroke='black' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    pointer-events: none;
+}
+
+.vehicle-heading-arrow::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--vehicle-arrow-color);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3 20 20 12 16 4 20Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+[data-icon-style='picture-with-arrow'] > .vehicle-heading-arrow,
+[data-icon-style='arrow'] > .vehicle-heading-arrow {
+    display: block;
+}
+
+[data-icon-style='arrow'] > .vehicle-heading-arrow {
+    top: 50%;
+    bottom: auto;
+    width: 60%;
+    transform: translate(-50%, -50%);
+}
+
+[data-icon-style='arrow'] > img,
+[data-icon-style='3d-model']:has(> .vehicle-attitude-model[data-drawn]) > img {
+    visibility: hidden;
+}
+
+.vehicle-attitude-model {
+    display: none;
+    position: absolute;
+    inset: -13.25%;
+    width: 126.5%;
+    height: 126.5%;
+    transition: transform 0.8s ease-in-out;
+    pointer-events: none;
+}
+
+[data-icon-style='3d-model'] > .vehicle-attitude-model {
+    display: block;
+}
+
+/* Drawn inside a Leaflet marker on both maps, so it takes the glass from the variables the map root sets. */
+.vehicle-altitude-tag {
+    background-color: var(--glass-background);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+    border: var(--glass-border);
+    box-shadow: var(--glass-box-shadow);
+    color: var(--glass-color);
+}
+
 @supports(padding:max(0px)) {
     body, header, footer {
         padding-left: min(0vmin, env(safe-area-inset-left));
@@ -83,12 +149,6 @@ select:focus {
     }
 }
 
-/* Leaflet pads the expanded layers control asymmetrically (6px left, 10px right). Even it out on the controls
-   that carry a full-width action row, so the button sits equidistant from both panel edges. */
-.cockpit-leaflet-layers-with-action.leaflet-control-layers-expanded {
-    padding: 6px 8px;
-}
-
 /* Traffic tooltips read like the vehicle marker's, and both maps draw them, so the glass block lives here rather
    than being repeated in each view's scoped styles. The glass variables come from the map root above them. */
 .traffic-tooltip {
@@ -108,6 +168,33 @@ select:focus {
     border-left-color: var(--glass-background) !important;
 }
 
+/* Waypoint numbers ride inside the marker icon, not a permanent tooltip, which Leaflet re-measures on every zoom
+   step. Both maps draw them. */
+/* Its own layer per marker, so the number's text is not repainted whenever anything else on the map changes. */
+.waypoint-marker-icon {
+    will-change: transform;
+}
+.waypoint-number {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    pointer-events: none;
+    /* Over the mission planner's marker fill (100), under its command-count badge (200). */
+    z-index: 101;
+}
+.marker-icon--reached + .waypoint-number {
+    color: black;
+    font-weight: bold;
+}
+.marker-icon-active + .waypoint-number {
+    background-color: #925801;
+    border: 1px solid #ffffffaa;
+    border-radius: 50%;
+}
+
 /* Speed-dial content is teleported to <body>, so no component's scoped styles reach it. Shared by every
    map speed dial, which is why it cannot live in whichever one happens to be mounted. */
 .speed-dial-glow {
@@ -118,10 +205,11 @@ select:focus {
     position: absolute;
     inset: -8px -10px -7px -10px;
     border-radius: 4px;
-    background: rgba(30, 30, 30, 0.15);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
+    background: var(--glass-background);
+    border: var(--glass-border);
+    box-shadow: var(--glass-box-shadow);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
     pointer-events: none;
     z-index: -1;
 }
@@ -139,4 +227,59 @@ select:focus {
     background-color: #00000077;
     -webkit-backdrop-filter: var(--glass-filter);
     backdrop-filter: var(--glass-filter);
+}
+
+/* The vehicle tooltip on both maps, read from the glass variables each map view sets on its root. */
+.leaflet-tooltip.vehicle-tooltip {
+    background-color: var(--glass-background) !important;
+    backdrop-filter: var(--glass-filter);
+    border: var(--glass-border) !important;
+    box-shadow: var(--glass-box-shadow);
+    color: var(--glass-color);
+    padding: 0.75rem;
+    border-radius: 8px;
+    z-index: 100;
+}
+
+.leaflet-tooltip.vehicle-tooltip::before {
+    border-right-color: var(--glass-background) !important;
+}
+
+.leaflet-tooltip-left.vehicle-tooltip::before {
+    border-right-color: transparent !important;
+    border-left-color: var(--glass-background) !important;
+}
+
+.leaflet-tooltip-top.vehicle-tooltip::before {
+    border-right-color: transparent !important;
+    border-top-color: var(--glass-background) !important;
+}
+
+.leaflet-tooltip-bottom.vehicle-tooltip::before {
+    border-right-color: transparent !important;
+    border-bottom-color: var(--glass-background) !important;
+}
+
+/* A ruler's readout moving to another side of its point: steady speed between very short ramps at each end. */
+.leaflet-tooltip.measure-tag-glide {
+    transition-property: transform, margin;
+    transition-duration: 420ms;
+    transition-timing-function: linear(
+        0, 0.004 3%, 0.017 6%, 0.038 9%, 0.068 12%, 0.932 88%, 0.962 91%, 0.983 94%, 0.996 97%, 1
+    );
+}
+
+/* Chip of the mission library cards, shared by its missions and its terrain datasets. */
+.info-pill {
+    display: inline-flex;
+    align-items: center;
+    background: var(--glass-background);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+    border: var(--glass-border);
+    box-shadow: var(--glass-box-shadow);
+    color: var(--glass-color);
+    font-size: 10px;
+    border-radius: 999px;
+    padding: 2px 8px;
 }

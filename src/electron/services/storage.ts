@@ -62,7 +62,8 @@ export const filesystemStorage = {
       const buffer = await fs.readFile(filePath)
       return new Uint8Array(buffer).buffer
     } catch (error) {
-      if (error.code === 'ENOENT' || error.code === 'EISDIR') return null
+      const { code } = error as NodeJS.ErrnoException
+      if (code === 'ENOENT' || code === 'EISDIR') return null
       throw error
     }
   },
@@ -88,7 +89,7 @@ export const filesystemStorage = {
       const entries = await fs.readdir(dirPath, { withFileTypes: true })
       return entries.filter((e) => e.isFile()).map((e) => e.name)
     } catch (error) {
-      if (error.code === 'ENOENT') return []
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') return []
       throw error
     }
   },
@@ -123,6 +124,11 @@ export const setupFilesystemStorage = (): void => {
     const snapshotFolderPath = join(cockpitFolderPath, 'snapshots')
     await fs.mkdir(snapshotFolderPath, { recursive: true })
     await shell.openPath(snapshotFolderPath)
+  })
+  ipcMain.handle('open-audio-folder', async () => {
+    const audioFolderPath = join(cockpitFolderPath, 'audio')
+    await fs.mkdir(audioFolderPath, { recursive: true })
+    await shell.openPath(audioFolderPath)
   })
   ipcMain.handle('open-video-file', async (_, fileName: string) => {
     const videoFolderPath = join(cockpitFolderPath, 'videos')

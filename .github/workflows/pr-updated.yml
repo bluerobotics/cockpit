@@ -1,0 +1,20 @@
+name: Pull request updated
+
+# `pull_request_target` is blocked by default on public repositories since 2026-12-02. This run gets
+# no token and no secrets: it only starts the review and commit workflows through `workflow_run`,
+# which always runs their copies on the default branch.
+on:
+  pull_request:
+    # ready_for_review as well, because a PR opened as a draft is skipped by the
+    # guard below and, without a further push, would never be checked at all.
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions: {}
+
+jobs:
+  trigger:
+    name: Request the review and commit checks
+    runs-on: ubuntu-latest
+    if: ${{ !github.event.pull_request.draft }}
+    steps:
+      - run: echo "Requesting the review and commit checks"

@@ -11,7 +11,11 @@
     >
       <source :src="widget.options.source" />
     </video>
-    <v-dialog v-model="widgetStore.widgetManagerVars(widget.hash).configMenuOpen" min-width="400" max-width="35%">
+    <v-dialog
+      v-model="widgetStore.widgetManagerVars(widget.hash).configMenuOpen"
+      min-width="min(400px, calc(100% - 48px))"
+      max-width="35%"
+    >
       <v-card class="pa-2" :style="interfaceStore.globalGlassMenuStyles">
         <v-card-title class="text-center">{{ t`Video Source` }}</v-card-title>
         <v-card-text>

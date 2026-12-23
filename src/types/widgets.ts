@@ -81,7 +81,7 @@ export interface ExternalWidgetSetupInfo {
   /**
    *  Widget icon, this is the icon that will be displayed on the widget browser
    */
-  icon: string
+  icon?: string
   /**
    *  Default size for the widget when first added (optional)
    */
@@ -110,6 +110,7 @@ export enum WidgetType {
   MiniWidgetsBar = 'MiniWidgetsBar',
   MissionControlPanel = 'MissionControlPanel',
   Plotter = 'Plotter',
+  RovSideView = 'RovSideView',
   URLVideoPlayer = 'URLVideoPlayer',
   VideoPlayer = 'VideoPlayer',
   VirtualHorizon = 'VirtualHorizon',
@@ -142,6 +143,7 @@ export enum MiniWidgetType {
   TakeoffLandCommander = 'TakeoffLandCommander',
   VeryGenericIndicator = 'VeryGenericIndicator',
   ViewSelector = 'ViewSelector',
+  VoiceRecorder = 'VoiceRecorder',
 }
 
 /**
@@ -615,10 +617,6 @@ export type WidgetManagerVars = {
    */
   allowMoving: boolean
   /**
-   * If the widget should be allowed to resize
-   */
-  allowResizing: boolean
-  /**
    * Last widget X position when it wasn't maximized
    */
   lastNonMaximizedX: number
@@ -883,9 +881,10 @@ export const isWidgetConfigurable: Record<WidgetType, boolean> = {
   [WidgetType.MiniMap]: true,
   [WidgetType.MiniWidgetsBar]: false,
   [WidgetType.Plotter]: true,
+  [WidgetType.RovSideView]: true,
   [WidgetType.URLVideoPlayer]: true,
   [WidgetType.VideoPlayer]: true,
-  [WidgetType.VirtualHorizon]: false,
+  [WidgetType.VirtualHorizon]: true,
   [WidgetType.MissionControlPanel]: false,
 }
 
@@ -912,6 +911,7 @@ export const isMiniWidgetConfigurable: Record<MiniWidgetType, boolean> = {
   [MiniWidgetType.ViewSelector]: true,
   [MiniWidgetType.SnapshotTool]: true,
   [MiniWidgetType.MiniMissionControlPanel]: false,
+  [MiniWidgetType.VoiceRecorder]: false,
 }
 
 export const widgetHasOwnContextMenu: Record<WidgetType, boolean> = {
@@ -927,6 +927,7 @@ export const widgetHasOwnContextMenu: Record<WidgetType, boolean> = {
   [WidgetType.MiniMap]: false,
   [WidgetType.MiniWidgetsBar]: false,
   [WidgetType.Plotter]: false,
+  [WidgetType.RovSideView]: false,
   [WidgetType.URLVideoPlayer]: false,
   [WidgetType.VideoPlayer]: false,
   [WidgetType.VirtualHorizon]: false,
@@ -949,6 +950,7 @@ export const widgetKeepsInputInEditMode: Record<WidgetType, boolean> = {
   [WidgetType.MiniMap]: false,
   [WidgetType.MiniWidgetsBar]: true,
   [WidgetType.Plotter]: false,
+  [WidgetType.RovSideView]: false,
   [WidgetType.URLVideoPlayer]: false,
   [WidgetType.VideoPlayer]: false,
   [WidgetType.VirtualHorizon]: false,
@@ -971,6 +973,7 @@ export const widgetDefaultSizes: Partial<Record<WidgetType, SizeRect2D>> = {
   [WidgetType.MiniMap]: { width: 0.18, height: 0.32 },
   [WidgetType.MiniWidgetsBar]: { width: 0.2, height: 0.1 },
   [WidgetType.Plotter]: { width: 0.4, height: 0.3 },
+  [WidgetType.RovSideView]: { width: 0.062, height: 0.118 },
   [WidgetType.URLVideoPlayer]: { width: 0.5, height: 0.4 },
   [WidgetType.VideoPlayer]: { width: 0.6, height: 0.6 },
   [WidgetType.VirtualHorizon]: { width: 0.062, height: 0.118 },

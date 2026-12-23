@@ -15,20 +15,20 @@
         </v-btn>
       </div>
 
-      <div class="flex items-center justify-center mb-6">
-        <v-icon class="text-yellow text-[60px] mx-8">mdi-alert-rhombus</v-icon>
-        <p class="w-[560px] text-balance">
+      <div class="flex items-center justify-center mb-6 xs:flex-col xs:gap-3 xs:text-center">
+        <v-icon class="text-yellow text-[60px] mx-8 xs:mx-0">mdi-alert-rhombus</v-icon>
+        <p class="w-[560px] min-w-0 max-w-full text-balance">
           {{
             t`The vehicle is currently armed, and the main-menu contains configurations and tools that can cause unsafe situations.`
           }}
         </p>
-        <p class="w-[560px] text-balance">
+        <p class="w-[560px] min-w-0 max-w-full text-balance">
           {{ t`Come back later, or proceed carefully with one of the following options:` }}
         </p>
       </div>
     </template>
     <template #actions>
-      <div class="flex items-center justify-between gap-8 w-full text-md">
+      <div class="flex items-center justify-between gap-8 w-full text-md xs:flex-col xs:items-stretch xs:gap-2">
         <button class="option-button" @click="neverAskAgain">{{ t`Continue and never warn again` }}</button>
         <button class="option-button" @click="doNotAskAgainInThisSession">
           {{ t`Continue and don't warn again during this session` }}
@@ -124,5 +124,11 @@ const disarmVehicle = (): void => {
 
 .option-button:hover {
   background-color: rgba(88, 94, 103, 0.2);
+}
+
+@screen xs {
+  .option-button {
+    max-width: none;
+  }
 }
 </style>

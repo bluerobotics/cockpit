@@ -19,6 +19,7 @@ export const CockpitActionsFunction = {
   stop_recording_all_streams: 'stop_recording_all_streams',
   toggle_recording_all_streams: 'toggle_recording_all_streams',
   take_snapshot: 'take_snapshot',
+  toggle_voice_recording: 'toggle_voice_recording',
   hold_to_confirm: 'hold_to_confirm',
   gimbal_center: 'gimbal_center',
   gimbal_point_down: 'gimbal_point_down',
@@ -68,6 +69,7 @@ export const predefinedCockpitActions: { [key in CockpitActionsFunction]: Cockpi
   [CockpitActionsFunction.stop_recording_all_streams]: new CockpitAction(CockpitActionsFunction.stop_recording_all_streams, 'Stop recording all streams'),
   [CockpitActionsFunction.toggle_recording_all_streams]: new CockpitAction(CockpitActionsFunction.toggle_recording_all_streams, 'Toggle recording all streams'),
   [CockpitActionsFunction.take_snapshot]: new CockpitAction(CockpitActionsFunction.take_snapshot, 'Take snapshot'),
+  [CockpitActionsFunction.toggle_voice_recording]: new CockpitAction(CockpitActionsFunction.toggle_voice_recording, 'Toggle voice recording'),
   [CockpitActionsFunction.hold_to_confirm]: new CockpitAction(CockpitActionsFunction.hold_to_confirm, 'Hold to confirm'),
   [CockpitActionsFunction.gimbal_center]: new CockpitAction(CockpitActionsFunction.gimbal_center, 'Center gimbal'),
   [CockpitActionsFunction.gimbal_point_down]: new CockpitAction(CockpitActionsFunction.gimbal_point_down, 'Point gimbal down'),
@@ -93,6 +95,10 @@ interface CallbackEntry {
    * Callback to be called
    */
   callback: CockpitActionCallback
+  /**
+   * Called when the input that ran the action is released
+   */
+  onRelease?: () => void
 }
 
 /**
@@ -110,8 +116,8 @@ export class CockpitActionsManager {
     delete this.availableActions[id]
   }
 
-  registerActionCallback = (action: CockpitAction, callback: CockpitActionCallback): string => {
-    this.actionsCallbacks[action.id] = { action, callback }
+  registerActionCallback = (action: CockpitAction, callback: CockpitActionCallback, onRelease?: () => void): string => {
+    this.actionsCallbacks[action.id] = { action, callback, onRelease }
     return action.id
   }
 
@@ -137,6 +143,10 @@ export class CockpitActionsManager {
       handleError(error)
     }
   }
+
+  releaseActionCallback = (id: string): void => {
+    this.actionsCallbacks[id]?.onRelease?.()
+  }
 }
 
 export const cockpitActionsManager = new CockpitActionsManager()
@@ -151,8 +161,19 @@ export const deleteAction = (id: CockpitActionsFunction): void => {
   console.debug(`Unregistered action with id (${id}).`)
 }
 
-export const registerActionCallback = (action: CockpitAction, callback: CockpitActionCallback): string => {
-  return cockpitActionsManager.registerActionCallback(action, callback)
+/**
+ * Register the callback an action runs, replacing the one it had
+ * @param {CockpitAction} action The action to register the callback for
+ * @param {CockpitActionCallback} callback Called when the action is executed
+ * @param {() => void} onRelease Called when the button or key that executed the action is released
+ * @returns {string} The id to unregister the callback with
+ */
+export const registerActionCallback = (
+  action: CockpitAction,
+  callback: CockpitActionCallback,
+  onRelease?: () => void
+): string => {
+  return cockpitActionsManager.registerActionCallback(action, callback, onRelease)
 }
 
 export const unregisterActionCallback = (id: string): void => {
@@ -161,6 +182,14 @@ export const unregisterActionCallback = (id: string): void => {
 
 export const executeActionCallback = (id: string, onError?: (error: unknown) => void): void => {
   cockpitActionsManager.executeActionCallback(id, onError)
+}
+
+/**
+ * Tell an action that the button or key that executed it was released, which most actions ignore
+ * @param {string} id The id of the action
+ */
+export const releaseActionCallback = (id: string): void => {
+  cockpitActionsManager.releaseActionCallback(id)
 }
 
 export const availableCockpitActions = cockpitActionsManager.availableActions

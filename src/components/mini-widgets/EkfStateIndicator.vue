@@ -18,7 +18,13 @@
         </v-btn>
       </template>
 
-      <v-card min-width="420" min-height="280" class="rounded-lg" :style="interfaceStore.globalGlassMenuStyles">
+      <v-card
+        min-width="min(420px, calc(100dvw - 24px))"
+        max-width="calc(100dvw - 24px)"
+        min-height="280"
+        class="rounded-lg"
+        :style="interfaceStore.globalGlassMenuStyles"
+      >
         <v-card-text class="pa-3">
           <div v-if="dataStatus === 'error'" class="text-center mb-3">
             <v-alert type="warning" density="compact" class="text-sm">
@@ -29,7 +35,7 @@
             <v-progress-circular indeterminate size="20" width="2" class="mr-2" />
             <span class="text-sm text-white opacity-70">{{ t`Waiting for EKF data...` }}</span>
           </div>
-          <div class="d-flex">
+          <div class="d-flex ekf-details">
             <!-- EKF Bars Section -->
             <div class="bars-container">
               <div v-for="(bar, index) in ekfBars" :key="index" class="bar-wrapper">
@@ -384,5 +390,34 @@ onUnmounted(() => {
   color: rgba(255, 255, 255, 0.9);
   flex: 1;
   text-align: left;
+}
+
+@media (max-width: 443px) {
+  .ekf-details {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .bars-container {
+    padding-right: 0;
+  }
+
+  .flags-section {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .flags-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flag-content {
+    min-width: 0;
+  }
+
+  .flag-name {
+    overflow-wrap: anywhere;
+  }
 }
 </style>

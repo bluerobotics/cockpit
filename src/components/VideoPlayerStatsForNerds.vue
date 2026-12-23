@@ -45,17 +45,18 @@ const props = defineProps({
   },
 })
 
-const isRtspStream = (): boolean => {
+// Streams the go2rtc sidecar ingests report their stats through it, rather than through WebRTC's own stats.
+const isGo2rtcStream = (): boolean => {
   if (!props.streamName) return false
-  return videoStore.getStreamProtocol(props.streamName) === 'rtsp'
+  return videoStore.getStreamProtocol(props.streamName) !== 'webrtc'
 }
 
-const canvasRef = ref(null)
-const framerateData = ref([])
-const bitrateData = ref([])
-const packetLostData = ref([])
-let animationFrameId = null
-let intervalId = null
+const canvasRef = ref<HTMLCanvasElement | null>(null)
+const framerateData = ref<number[]>([])
+const bitrateData = ref<number[]>([])
+const packetLostData = ref<number[]>([])
+let animationFrameId = 0
+let intervalId: ReturnType<typeof setInterval> | undefined
 let bitrate = 0
 // cumulative values
 let packetsLost = 0
@@ -104,8 +105,10 @@ function normalizeValue(value: number, max: number): number {
  * Draw the line plots and stats
  */
 function draw(): void {
-  const canvas = canvasRef.value
-  const ctx = canvas.getContext('2d')
+  const context = canvasRef.value?.getContext('2d')
+  if (!context) return
+  // The hoisted `drawPlot` below does not see the narrowing on `context`
+  const ctx = context
   const { width, height } = props
 
   ctx.clearRect(0, 0, width, height)
@@ -132,8 +135,8 @@ function draw(): void {
   ctx.font = '10px Arial'
 
   // Draw stats and plots for both types of streams.
-  // The stats and plots are different from one to another since RTSP and WebRTC streams provide different types of information.
-  if (isRtspStream()) {
+  // The stats and plots are different from one to another since go2rtc-backed and WebRTC streams provide different types of information.
+  if (isGo2rtcStream()) {
     drawPlot(rtspBitrateData.value, 'rgb(255, 165, 0)', maxRtspBitrate)
     drawPlot(rtspPacketRateData.value, 'rgb(100, 200, 255)', maxRtspPacketRate)
     drawPlot(rtspStallData.value, 'rgb(255, 0, 0)', 1)
@@ -218,10 +221,17 @@ watch(videoStore.activeStreams, (streams): void => {
 })
 
 const fetchRtspInfo = async (): Promise<void> => {
-  if (!isRtspStream() || !window.electronAPI) return
+  if (!isGo2rtcStream() || !window.electronAPI) return
   try {
     const allInfo = await window.electronAPI.go2rtcGetStreamsInfo()
     const info = allInfo[props.streamName]
+    if (info && info.width === undefined) {
+      // This payload is fetched here at 10 Hz for the plots below, while the store polls the same endpoint at its
+      // own pace and fills in the size go2rtc cannot report, so the size is taken from that copy.
+      const filledInfo = videoStore.go2rtcStreamInfo[props.streamName]
+      info.width = filledInfo?.width
+      info.height = filledInfo?.height
+    }
     rtspInfo.value = info
     if (info) {
       if (rtspStartTime === 0) rtspStartTime = Date.now()
@@ -247,7 +257,7 @@ onMounted(() => {
   intervalId = setInterval(update, props.updateInterval)
   draw()
 
-  if (isRtspStream()) {
+  if (isGo2rtcStream()) {
     fetchRtspInfo()
     rtspInfoInterval = setInterval(fetchRtspInfo, 100)
   }

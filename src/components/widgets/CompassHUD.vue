@@ -44,7 +44,11 @@
       </div>
     </div>
   </div>
-  <v-dialog v-model="widgetStore.widgetManagerVars(widget.hash).configMenuOpen" min-width="400" max-width="35%">
+  <v-dialog
+    v-model="widgetStore.widgetManagerVars(widget.hash).configMenuOpen"
+    min-width="min(400px, calc(100% - 48px))"
+    max-width="35%"
+  >
     <v-card class="px-8 pb-2 pt-2" :style="interfaceStore.globalGlassMenuStyles">
       <v-card-title class="text-center">{{ t`HUD Compass widget config` }}</v-card-title>
       <v-btn
@@ -56,6 +60,12 @@
         <v-icon>mdi-close</v-icon>
       </v-btn>
       <v-card-text>
+        <DataSourceSelect
+          :config="headingSourceConfig"
+          :presets="headingSourceOptions"
+          :label="t`Heading source`"
+          :custom-hint="t`Any numeric data lake variable, read in degrees when it has no unit`"
+        />
         <div class="flex w-full justify-between">
           <v-switch
             class="ma-1"
@@ -145,24 +155,23 @@
 <script setup lang="ts">
 import { useDebounceFn, useElementVisibility, useThrottleFn, useWindowSize } from '@vueuse/core'
 import { colord } from 'colord'
-import gsap from 'gsap'
 import { t } from 'ttag'
 import { computed, onBeforeMount, onBeforeUnmount, onMounted, reactive, ref, toRefs, watch } from 'vue'
 
+import DataSourceSelect from '@/components/DataSourceSelect.vue'
 import { useBaseStation } from '@/composables/baseStation/useBaseStation'
 import { useDataLakeVariable } from '@/composables/useDataLakeVariable'
+import { useDataSourceConfig } from '@/composables/useDataSourceConfig'
 import { usePointsOfInterest } from '@/composables/usePointsOfInterest'
 import { useResolvedDataLakeTemplate } from '@/composables/useResolvedDataLakeTemplate'
 import { useVehicleHomePosition } from '@/composables/useVehicleHomePosition'
-import { defaultHeadingVariableId, rawHeadingToDegrees } from '@/libs/data-sources/heading'
-import {
-  defaultLatitudeVariableId,
-  defaultLongitudeVariableId,
-  rawCoordinateToDegrees,
-} from '@/libs/data-sources/position'
+import { defaultHeadingVariableId, headingDataSource, headingSourceOptions } from '@/libs/data-sources/heading'
+import { defaultLatitudeVariableId, defaultLongitudeVariableId } from '@/libs/data-sources/position'
+import { mergeDataSourceOptions } from '@/libs/data-sources/source-options'
 import { calculateHaversineDistance } from '@/libs/mission/general-estimates'
 import { datalogger, DatalogVariable } from '@/libs/sensors-logging'
-import { formatDistance } from '@/libs/units'
+import { elasticOut, tweenTo } from '@/libs/tween'
+import { convertValueTo, formatDistance } from '@/libs/units'
 import { degrees, radians, resetCanvas } from '@/libs/utils'
 import { useAppInterfaceStore } from '@/stores/appInterface'
 import { useMainVehicleStore } from '@/stores/mainVehicle'
@@ -221,7 +230,7 @@ type RenderVariables = {
    * Object that stores the current state of the variables used on rendering
    * It acts like a buffer between the system state variables and the rendering process
    * Without it the state variables would be synced with rendering, which would
-   * make the rendering aliased. With this buffer we use GSAP to control the transisioning smoothing process.
+   * make the rendering aliased. With this buffer we use tweens to control the transisioning smoothing process.
    */
   yawLinesX: { [angle: string]: number }
 }
@@ -241,6 +250,7 @@ const defaultOptions = {
   useNegativeRange: false,
   showHomeOnHUD: true,
   yawVariableId: defaultHeadingVariableId,
+  useCustomYawVariable: false,
   latVariableId: defaultLatitudeVariableId,
   lonVariableId: defaultLongitudeVariableId,
   poi: {
@@ -251,7 +261,7 @@ const defaultOptions = {
 
 onBeforeMount(() => {
   // Set initial widget options if they don't exist
-  widget.value.options = { ...defaultOptions, ...widget.value.options }
+  widget.value.options = mergeDataSourceOptions(defaultOptions, widget.value.options, [headingDataSource])
 })
 
 onMounted(() => {
@@ -270,20 +280,23 @@ const canvasSize = computed(() => ({
   height: 64,
 }))
 
-const resolvedYawVariableId = useResolvedDataLakeTemplate(() => widget.value.options.yawVariableId)
+const headingSourceConfig = useDataSourceConfig({
+  widget,
+  isConfigMenuOpen: () => widgetStore.widgetManagerVars(widget.value.hash).configMenuOpen,
+  source: headingDataSource,
+  defaultVariableId: defaultHeadingVariableId,
+  sourceName: 'heading',
+})
+const resolvedYawVariableId = headingSourceConfig.resolvedVariableId
 const resolvedLatVariableId = useResolvedDataLakeTemplate(() => widget.value.options.latVariableId)
 const resolvedLonVariableId = useResolvedDataLakeTemplate(() => widget.value.options.lonVariableId)
-const { value: rawYaw } = useDataLakeVariable(resolvedYawVariableId)
-const { value: rawLat } = useDataLakeVariable(resolvedLatVariableId)
-const { value: rawLon } = useDataLakeVariable(resolvedLonVariableId)
+const { value: rawYaw, unit: yawUnit } = useDataLakeVariable(resolvedYawVariableId)
+const { value: rawLat, unit: latUnit } = useDataLakeVariable(resolvedLatVariableId)
+const { value: rawLon, unit: lonUnit } = useDataLakeVariable(resolvedLonVariableId)
 
 const rawVehiclePosition = computed<PointOfInterestCoordinates | undefined>(() => {
-  if (resolvedLatVariableId.value === undefined || resolvedLonVariableId.value === undefined) return undefined
   if (typeof rawLat.value !== 'number' || typeof rawLon.value !== 'number') return undefined
-  return [
-    rawCoordinateToDegrees(resolvedLatVariableId.value, rawLat.value),
-    rawCoordinateToDegrees(resolvedLonVariableId.value, rawLon.value),
-  ]
+  return [convertValueTo(rawLat.value, latUnit.value, 'deg'), convertValueTo(rawLon.value, lonUnit.value, 'deg')]
 })
 
 // Honour the user's position update-rate limit, as the vehicle store does for its own coordinates.
@@ -302,8 +315,8 @@ const vehicleLongitude = computed(() => vehiclePosition.value?.[1])
 // the system Yaw (from vehicle) updates, preventing unnecessary performance bottlenecks.
 const yaw = ref(0)
 watch(rawYaw, (newYaw) => {
-  if (resolvedYawVariableId.value === undefined || typeof newYaw !== 'number') return
-  const deg = rawHeadingToDegrees(resolvedYawVariableId.value, newYaw)
+  if (typeof newYaw !== 'number') return
+  const deg = convertValueTo(newYaw, yawUnit.value, 'deg')
   if (Math.abs(deg - yaw.value) > 0.1) {
     yaw.value = deg
   }
@@ -747,19 +760,21 @@ const updatePoiMarkers = (): void => {
   poiMarkers.value = markers
 }
 
-// Update the X position of each line in the render variables with GSAP to smooth the transition
+const yawLineEase = elasticOut(1.2, 0.5)
+
+// Update the X position of each line in the render variables with a tween to smooth the transition
 watch(yaw, () => {
   yawAngles.forEach((angle: number) => {
     const position = angleX(angle)
     // Ensure the line exists before tweening. The yaw watcher can fire before onMounted populates yawLinesX,
-    // and gsap.to() against a missing property emits "Invalid property ... Missing plugin?" warnings.
+    // and tweenTo() against a missing property makes it jump instead of animating.
     renderVars.yawLinesX[angle] ??= position
-    // Only interpolate angle render with GSAP when the angle is not changing
+    // Only interpolate angle render with a tween when the angle is not changing
     // sides, so it doesn't cross across the screen.
     if (Math.abs(renderVars.yawLinesX[angle] - position) > 90) {
       renderVars.yawLinesX[angle] = position
     } else {
-      gsap.to(renderVars.yawLinesX, { duration: 2.5, ease: 'elastic.out(1.2, 0.5)', [angle]: position })
+      tweenTo(renderVars.yawLinesX, 2.5, { [angle]: position }, yawLineEase)
     }
   })
 })

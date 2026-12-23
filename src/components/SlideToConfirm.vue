@@ -1,5 +1,5 @@
 <template>
-  <div v-if="showSlideToConfirm">
+  <div v-if="showSlideToConfirm" ref="container" tabindex="-1" class="outline-none">
     <div class="flex items-center space-x-4 mb-3">
       <slide-unlock
         ref="vueslideunlock"
@@ -29,7 +29,7 @@
 <script setup lang="ts">
 import SlideUnlock from '@j2only/slide-unlock'
 import { v4 as uuid } from 'uuid'
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 
 import {
   confirmationSliderText,
@@ -54,6 +54,8 @@ const slideUniqueId = ref('')
 const cancelled = ref(false)
 const expired = ref(false)
 
+const container = ref<HTMLElement>()
+
 // Watch for changes in showSlideToConfirm to assign new uuid
 watch(showSlideToConfirm, (value) => {
   if (value) {
@@ -66,6 +68,9 @@ watch(showSlideToConfirm, (value) => {
         expiresAction()
       }
     }, slideExpireIntervalMs)
+
+    // Focus left on the button that asked for the confirmation would have a hold key like Space press it again
+    nextTick(() => container.value?.focus())
   }
 })
 
