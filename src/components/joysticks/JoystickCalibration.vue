@@ -350,6 +350,7 @@ const allowSavingCalibration = ref(false)
 const deadzoneThresholds = ref<number[]>([])
 const isCalibrating = ref(false)
 const calibrationStartTime = ref(0)
+let calibrationTimeout: ReturnType<typeof setTimeout> | undefined
 const maxDeviations = ref<number[]>([])
 const calibratingAxis = ref<number | null>(null)
 
@@ -426,15 +427,35 @@ const startCalibration = (axisIndex?: number): void => {
   } else {
     maxDeviations.value = maxDeviations.value.map(() => 0)
   }
+  // Joystick events only come when a value changes, so a stick at rest would never end the calibration by itself
+  calibrationTimeout = setTimeout(finishCalibration, 5000)
+}
+
+const stopCalibration = (): void => {
+  clearTimeout(calibrationTimeout)
+  isCalibrating.value = false
+  calibratingAxis.value = null
+}
+
+const finishCalibration = (): void => {
+  const calibratedInputs = calibrationPanels.value.filter(
+    (index) => calibratingAxis.value === null || calibratingAxis.value === index
+  )
+  stopCalibration()
+  calibratedInputs.forEach((index) => {
+    deadzoneThresholds.value[index] = Math.min(1, round(maxDeviations.value[index] ?? 0, 2))
+  })
 }
 
 const cancelCalibration = (): void => {
   logUserAction('Cancelled joystick calibration')
+  stopCalibration()
   showCalibrationModal.value = false
 }
 
 const saveCalibration = (): void => {
   logUserAction('Saved joystick calibration')
+  stopCalibration()
   currentCalibration.value.deadband.thresholds.axes = deadzoneThresholds.value.slice(0, numAxes.value)
   currentCalibration.value.deadband.thresholds.buttons = deadzoneThresholds.value.slice(numAxes.value)
   currentCalibration.value.exponential.factors.axes = exponentialFactors.value.slice(0, numAxes.value)
@@ -599,7 +620,6 @@ watch(
     })
     // Deadband calibration logic
     if (isCalibrating.value) {
-      const elapsed = Date.now() - calibrationStartTime.value
       // Hidden digital buttons are skipped, as a press during calibration would give them a deadband of 1
       calibrationPanels.value.forEach((index) => {
         if (calibratingAxis.value === null || calibratingAxis.value === index) {
@@ -607,16 +627,6 @@ watch(
           maxDeviations.value[index] = Math.max(maxDeviations.value[index] ?? 0, deviation)
         }
       })
-      if (elapsed >= 5000) {
-        isCalibrating.value = false
-        // Set the deadzone threshold to the maximum deviation plus a small buffer
-        calibrationPanels.value.forEach((index) => {
-          if (calibratingAxis.value === null || calibratingAxis.value === index) {
-            deadzoneThresholds.value[index] = Math.min(1, round(maxDeviations.value[index], 2) ?? 0)
-          }
-        })
-        calibratingAxis.value = null
-      }
     }
     allowSavingCalibration.value =
       deadzoneThresholds.value.every((threshold) => threshold >= 0 && threshold <= 1) &&
@@ -642,6 +652,7 @@ onMounted(() => {
   window.addEventListener('mouseup', onDeadbandRegionMouseUp)
 })
 onBeforeUnmount(() => {
+  stopCalibration()
   window.removeEventListener('mousemove', onDeadbandRegionMouseMove)
   window.removeEventListener('mouseup', onDeadbandRegionMouseUp)
 })
