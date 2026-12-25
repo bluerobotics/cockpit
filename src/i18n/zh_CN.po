@@ -592,6 +592,11 @@ msgid ""
 "the space the signal needs."
 msgstr "任务中 ${ 0 }% 的航程链路畅通。最差在 ${ 1 } 之间，仅有信号所需空间的 ${ 2 }%。"
 
+#: src/components/joysticks/JoystickCalibration.vue
+#, javascript-format
+msgid "${ 0 }% on ${ 1 }"
+msgstr ""
+
 #: src/components/terrain/TerrainSurveyPanel.vue
 #, javascript-format
 msgid "${ 0 }, ${ 1 } m range, ${ 2 }% overlap"
@@ -4360,6 +4365,11 @@ msgstr "死区"
 #: src/components/joysticks/JoystickCalibration.vue
 msgid "Deadband:"
 msgstr "死区："
+
+#: src/components/joysticks/JoystickCalibration.vue
+#, javascript-format
+msgid "Deadzones set to ${ 0 }."
+msgstr ""
 
 #: src/components/mini-widgets/VeryGenericIndicator.vue
 #: src/components/widgets/Plotter.vue
@@ -9262,6 +9272,10 @@ msgstr "未选择可删除的会话（当前会话无法删除）"
 #: src/components/widgets/CompassHUD.vue
 msgid "No distance tags"
 msgstr "不显示距离标签"
+
+#: src/components/joysticks/JoystickCalibration.vue
+msgid "No drift detected, deadzones set to 0."
+msgstr ""
 
 #: src/components/widgets/MiniMap.vue
 msgid "No dynamic POIs available"
