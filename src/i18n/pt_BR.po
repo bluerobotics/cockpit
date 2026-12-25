@@ -670,6 +670,11 @@ msgstr ""
 "${ 0 }% da missão tem um link livre. Pior de ${ 1 }, com ${ 2 }% do espaço "
 "de que o sinal precisa."
 
+#: src/components/joysticks/JoystickCalibration.vue
+#, javascript-format
+msgid "${ 0 }% on ${ 1 }"
+msgstr ""
+
 #: src/components/terrain/TerrainSurveyPanel.vue
 #, javascript-format
 msgid "${ 0 }, ${ 1 } m range, ${ 2 }% overlap"
@@ -4737,6 +4742,11 @@ msgstr "Zona morta"
 #: src/components/joysticks/JoystickCalibration.vue
 msgid "Deadband:"
 msgstr "Zona morta:"
+
+#: src/components/joysticks/JoystickCalibration.vue
+#, javascript-format
+msgid "Deadzones set to ${ 0 }."
+msgstr ""
 
 #: src/components/mini-widgets/VeryGenericIndicator.vue
 #: src/components/widgets/Plotter.vue
@@ -9977,6 +9987,10 @@ msgstr "Nenhuma sessão excluível selecionada (a sessão atual não pode ser ex
 #: src/components/widgets/CompassHUD.vue
 msgid "No distance tags"
 msgstr "Sem tags de distância"
+
+#: src/components/joysticks/JoystickCalibration.vue
+msgid "No drift detected, deadzones set to 0."
+msgstr ""
 
 #: src/components/widgets/MiniMap.vue
 msgid "No dynamic POIs available"

@@ -308,7 +308,12 @@
         <div class="flex w-full justify-between items-center px-1 py-2">
           <v-btn variant="text" size="small" @click="cancelCalibration">{{ t`Cancel` }}</v-btn>
           <div class="flex gap-x-10">
-            <v-btn variant="text" size="small" :disabled="isCalibrating" @click="startCalibration()">
+            <v-btn
+              variant="text"
+              size="small"
+              :disabled="isCalibrating || calibrationPanels.length === 0"
+              @click="startCalibration()"
+            >
               {{ t`Auto calibrate deadzones` }}
             </v-btn>
             <v-btn
@@ -327,10 +332,12 @@
 </template>
 
 <script setup lang="ts">
+import { t } from 'ttag'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 import { defaultJoystickCalibration } from '@/assets/defaults'
 import InteractionDialog from '@/components/InteractionDialog.vue'
+import { openSnackbar } from '@/composables/snackbar'
 import { hasTriggerAxes, JoystickModel } from '@/libs/joystick/manager'
 import { round } from '@/libs/utils'
 import { useControllerStore } from '@/stores/controller'
@@ -445,6 +452,14 @@ const finishCalibration = (): void => {
   calibratedInputs.forEach((index) => {
     deadzoneThresholds.value[index] = Math.min(1, round(maxDeviations.value[index] ?? 0, 2))
   })
+  if (!currentCalibration.value.deadband.enabled) setDeadbandEnabled(true)
+
+  const results = calibratedInputs
+    .filter((index) => deadzoneThresholds.value[index] > 0)
+    .map((index) => t`${round(deadzoneThresholds.value[index] * 100)}% on ${inputName(index)}`)
+    .join(', ')
+  const message = results ? t`Deadzones set to ${results}.` : t`No drift detected, deadzones set to 0.`
+  openSnackbar({ message, variant: 'success', duration: 5000 })
 }
 
 const cancelCalibration = (): void => {
