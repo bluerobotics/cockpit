@@ -347,6 +347,7 @@ jobs:
           # Same depth and filter as claude-pr-review.yml, for the reason given there.
           fetch-depth: 200
           filter: tree:0
+          persist-credentials: false
 
       - name: Gather PR state and previous review
         env:
