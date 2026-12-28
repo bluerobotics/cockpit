@@ -2266,6 +2266,7 @@ msgstr ""
 msgid "Button"
 msgstr "按钮"
 
+#: src/components/joysticks/ButtonMappingSearch.vue
 #: src/views/ConfigurationJoystickView.vue
 #, javascript-format
 msgid "Button ${ 0 }"
@@ -9177,6 +9178,10 @@ msgstr "未找到可用流。"
 msgid "No axis detected."
 msgstr "未检测到轴。"
 
+#: src/components/joysticks/ButtonMappingSearch.vue
+msgid "No buttons assigned"
+msgstr "尚未分配按键"
+
 #: src/composables/baseStation/useBaseStationOverlay.ts
 msgid "No cached mobile coverage data was stored for the current view."
 msgstr "当前视图没有缓存的移动网络覆盖数据。"
@@ -9352,6 +9357,10 @@ msgid ""
 "No map position under the cursor. Right-click on the map where the base "
 "station should go."
 msgstr "光标下没有地图位置。请在地图上应放置基站的位置单击右键。"
+
+#: src/components/joysticks/ButtonMappingSearch.vue
+msgid "No matching buttons"
+msgstr "无匹配按键"
 
 #: src/components/DataLakeExpressionInput.vue
 msgid "No matching variables"
@@ -11762,6 +11771,10 @@ msgstr "海床高于起点 ${ 0 }"
 msgid "Seabed ${ 0 } below home"
 msgstr "海床低于起点 ${ 0 }"
 
+#: src/components/joysticks/ButtonMappingSearch.vue
+msgid "Search actions or labels"
+msgstr "搜索动作或标签"
+
 #: src/views/ConfigurationJoystickView.vue
 msgid "Search actions..."
 msgstr "搜索动作..."
@@ -11773,6 +11786,10 @@ msgstr "再次搜索"
 #: src/components/MavlinkDumpViewer.vue
 msgid "Search and select variables above to plot them."
 msgstr "在上方搜索并选择变量以绘制曲线。"
+
+#: src/components/joysticks/ButtonMappingSearch.vue
+msgid "Search button mappings"
+msgstr "搜索按键映射"
 
 #: src/App.vue
 #: src/components/VehicleDiscoveryDialog.vue
