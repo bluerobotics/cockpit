@@ -10,13 +10,13 @@
     <div
       v-for="label in labelOverlays"
       :key="label.id"
-      class="absolute pointer-events-none select-none"
+      class="absolute pointer-events-none select-none text-white"
+      :class="{ 'rounded bg-black/50 ring-2 ring-black/50': label.pressed }"
       :style="{
         top: `${label.anchorY}px`,
         left: `${label.anchorX}px`,
         transform: labelTransform(label.textAnchor),
         fontSize: `${labelFontSize}px`,
-        color: label.color,
         fontStyle: label.italic ? 'italic' : 'normal',
         fontFamily: '\'Fira Mono for Powerline\', monospace',
         fontWeight: '500',
@@ -193,7 +193,7 @@ interface LabelOverlay {
   anchorX: number
   anchorY: number
   textAnchor: string
-  color: string
+  pressed: boolean
   italic: boolean
 }
 
@@ -301,7 +301,7 @@ const computeOverlayPositions = (): void => {
       anchorX: objectRect.left + svgDocX - wrapperRect.left,
       anchorY: objectRect.top + svgDocY - wrapperRect.top,
       textAnchor,
-      color: textColor,
+      pressed: false,
       italic: false,
     })
   })
@@ -351,6 +351,7 @@ waitTimer = setInterval(() => {
       resizeRafId = requestAnimationFrame(() => {
         resizeRafId = null
         computeOverlayPositions()
+        updateButtonsState()
         updateLabelsState()
       })
     })
@@ -456,7 +457,7 @@ function toggleButton(button: JoystickButton, state: boolean): void {
 
   const labelId = buttonPath[button].replace('path', 'text')
   const overlay = labelOverlays.value.find((l) => l.id === labelId)
-  if (overlay) overlay.color = state ? 'red' : textColor
+  if (overlay) overlay.pressed = state
 }
 
 /**
