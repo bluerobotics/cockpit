@@ -111,7 +111,7 @@
                     <v-tab value="svg">{{ t`Visual` }}</v-tab>
                     <v-tab value="table">{{ t`Table` }}</v-tab>
                     <div class="flex w-full h-[46px] justify-end align-center mr-[5px]">
-                      <div />
+                      <ButtonMappingSearch :mappings="selectedProfileButtonsCorrespondencies" />
                       <div class="flex justify-between mr-5">
                         <div
                           class="flex border-[1px] border-[#FFFFFF22] rounded-md elevation-1"
@@ -811,6 +811,7 @@ import InteractionDialog from '@/components/InteractionDialog.vue'
 import AxisDraftActions from '@/components/joysticks/AxisDraftActions.vue'
 import AxisRangeWarningDialog from '@/components/joysticks/AxisRangeWarningDialog.vue'
 import AxisVisualization from '@/components/joysticks/AxisVisualization.vue'
+import ButtonMappingSearch from '@/components/joysticks/ButtonMappingSearch.vue'
 import JoystickCalibration from '@/components/joysticks/JoystickCalibration.vue'
 import JoystickPS from '@/components/joysticks/JoystickPS.vue'
 import StickModeButton from '@/components/joysticks/StickModeButton.vue'

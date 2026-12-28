@@ -2474,6 +2474,7 @@ msgstr ""
 msgid "Button"
 msgstr "Botão"
 
+#: src/components/joysticks/ButtonMappingSearch.vue
 #: src/views/ConfigurationJoystickView.vue
 #, javascript-format
 msgid "Button ${ 0 }"
@@ -9885,6 +9886,10 @@ msgstr "Nenhum stream disponível encontrado."
 msgid "No axis detected."
 msgstr "Nenhum eixo detectado."
 
+#: src/components/joysticks/ButtonMappingSearch.vue
+msgid "No buttons assigned"
+msgstr "Nenhum botão atribuído"
+
 #: src/composables/baseStation/useBaseStationOverlay.ts
 msgid "No cached mobile coverage data was stored for the current view."
 msgstr "Nenhum dado de cobertura móvel em cache foi armazenado para a área atual."
@@ -10076,6 +10081,10 @@ msgid ""
 msgstr ""
 "Nenhuma posição do mapa sob o cursor. Clique com o botão direito no mapa "
 "onde a estação base deve ficar."
+
+#: src/components/joysticks/ButtonMappingSearch.vue
+msgid "No matching buttons"
+msgstr "Nenhum botão correspondente"
 
 #: src/components/DataLakeExpressionInput.vue
 msgid "No matching variables"
@@ -12690,6 +12699,10 @@ msgstr "Fundo do mar ${ 0 } acima do Home"
 msgid "Seabed ${ 0 } below home"
 msgstr "Fundo do mar ${ 0 } abaixo do Home"
 
+#: src/components/joysticks/ButtonMappingSearch.vue
+msgid "Search actions or labels"
+msgstr "Buscar ações ou rótulos"
+
 #: src/views/ConfigurationJoystickView.vue
 msgid "Search actions..."
 msgstr "Buscar ações..."
@@ -12701,6 +12714,10 @@ msgstr "Buscar novamente"
 #: src/components/MavlinkDumpViewer.vue
 msgid "Search and select variables above to plot them."
 msgstr "Busque e selecione variáveis acima para plotá-las."
+
+#: src/components/joysticks/ButtonMappingSearch.vue
+msgid "Search button mappings"
+msgstr "Buscar mapeamentos de botões"
 
 #: src/App.vue
 #: src/components/VehicleDiscoveryDialog.vue
