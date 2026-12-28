@@ -4817,11 +4817,17 @@ msgstr "Graus"
 #: src/components/poi/PoiManager.vue
 #: src/components/sources/GnssDeviceDialog.vue
 #: src/composables/terrain/useTerrainLibrary.ts
+#: src/composables/useWidgetContextMenu.ts
 #: src/composables/videoChunkManager.ts
 #: src/views/ConfigurationLogsView.vue
 #: src/views/ToolsDataLakeView.vue
 msgid "Delete"
 msgstr "Excluir"
+
+#: src/composables/useWidgetContextMenu.ts
+#, javascript-format
+msgid "Delete \"${ 0 }\" from this view?"
+msgstr ""
 
 #: src/components/MissionLibraryModal.vue
 #, javascript-format
@@ -4987,6 +4993,10 @@ msgstr "Excluir vídeo"
 #: src/components/mission-planning/WaypointConfigPanel.vue
 msgid "Delete waypoint"
 msgstr "Excluir waypoint"
+
+#: src/composables/useWidgetContextMenu.ts
+msgid "Delete widget"
+msgstr ""
 
 #: src/composables/videoChunkManager.ts
 #, javascript-format
@@ -14524,6 +14534,10 @@ msgstr[0] ""
 msgstr[1] ""
 "As faixas do joystick de ${ 0 } estão descentralizadas para ${ 1 }, então o "
 "veículo pode se mover com o manche em repouso."
+
+#: src/composables/useWidgetContextMenu.ts
+msgid "The layout changed and the widget could not be deleted"
+msgstr ""
 
 #: src/views/ConfigurationActionsView.vue
 msgid ""

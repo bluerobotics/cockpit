@@ -88,6 +88,7 @@ import { useElementHover, useElementSize, useMediaQuery, useWindowSize } from '@
 import { t } from 'ttag'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, toRefs, watch } from 'vue'
 
+import { useWidgetDeleteMenuItem } from '@/composables/useWidgetContextMenu'
 import { useWidgetGeometry } from '@/composables/useWidgetGeometry'
 import { cancelLongPress, longPressMoveTolerance } from '@/directives/contextMenu'
 import { constrain, snapToInterval } from '@/libs/utils'
@@ -195,12 +196,14 @@ const openWidgetConfig = (): void => {
   widgetStore.widgetManagerVars(widget.value.hash).configMenuOpen = true
 }
 
+const deleteItem = useWidgetDeleteMenuItem(widget)
+
 const contextMenuItems = computed(() => {
   const registered = widgetStore.widgetManagerVars(widget.value.hash).contextMenuItems ?? []
   const optionsItem = isWidgetConfigurable[widget.value.component as WidgetType]
     ? [{ item: t`Options`, action: openWidgetConfig, icon: 'mdi-cog' }]
     : []
-  return [...registered, ...optionsItem]
+  return [...registered, ...optionsItem, deleteItem]
 })
 
 const { width: windowWidth, height: windowHeight } = useWindowSize()

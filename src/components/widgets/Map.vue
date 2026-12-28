@@ -318,6 +318,7 @@ import { openSnackbar } from '@/composables/snackbar'
 import { useOfflineTiles } from '@/composables/useOfflineTiles'
 import { usePointsOfInterest } from '@/composables/usePointsOfInterest'
 import { useVehicleHomePosition } from '@/composables/useVehicleHomePosition'
+import { useWidgetDeleteMenuItem } from '@/composables/useWidgetContextMenu'
 import {
   baseStationMenuIcon,
   baseStationPlaceMenuLabel,
@@ -1397,6 +1398,7 @@ const staticBottomMenuItems = [
     action: () => onMenuOptionSelect('clear-vehicle-path-history'),
     icon: 'mdi-gesture',
   },
+  useWidgetDeleteMenuItem(widget),
 ]
 
 const baseStationMenuEntries = computed(() => {

@@ -4440,11 +4440,17 @@ msgstr "度"
 #: src/components/poi/PoiManager.vue
 #: src/components/sources/GnssDeviceDialog.vue
 #: src/composables/terrain/useTerrainLibrary.ts
+#: src/composables/useWidgetContextMenu.ts
 #: src/composables/videoChunkManager.ts
 #: src/views/ConfigurationLogsView.vue
 #: src/views/ToolsDataLakeView.vue
 msgid "Delete"
 msgstr "删除"
+
+#: src/composables/useWidgetContextMenu.ts
+#, javascript-format
+msgid "Delete \"${ 0 }\" from this view?"
+msgstr ""
 
 #: src/components/MissionLibraryModal.vue
 #, javascript-format
@@ -4604,6 +4610,10 @@ msgstr "删除视频"
 #: src/components/mission-planning/WaypointConfigPanel.vue
 msgid "Delete waypoint"
 msgstr "删除航点"
+
+#: src/composables/useWidgetContextMenu.ts
+msgid "Delete widget"
+msgstr ""
 
 #: src/composables/videoChunkManager.ts
 #, javascript-format
@@ -13435,6 +13445,10 @@ msgid_plural ""
 "The joystick ranges of ${ 0 } are off-center for ${ 1 }, so the vehicle can "
 "move with the stick at rest."
 msgstr[0] "${ 0 } 的摇杆范围在 ${ 1 } 处偏离中位，因此摇杆静止时设备也可能移动。"
+
+#: src/composables/useWidgetContextMenu.ts
+msgid "The layout changed and the widget could not be deleted"
+msgstr ""
 
 #: src/views/ConfigurationActionsView.vue
 msgid ""
