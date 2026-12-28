@@ -92,6 +92,8 @@ const positionStyles = computed<CSSProperties>(() => {
 
   const style: CSSProperties = {
     userSelect: 'none',
+    maxHeight: isAboveCenter ? `calc(100vh - ${internalPosition.y}px)` : `${internalPosition.y}px`,
+    overflowY: 'auto',
     top: isAboveCenter ? internalPosition.y + 'px' : 'auto',
     bottom: !isAboveCenter ? window.innerHeight - internalPosition.y + 'px' : 'auto',
   }
