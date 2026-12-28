@@ -785,6 +785,11 @@ export type MiniWidgetContainer = {
   name: string
 }
 
+/**
+ * Mini-widget bar identified by its owning widget even when the bar is renamed.
+ */
+export type WidgetBarContainer = MiniWidgetContainer & Pick<Widget, 'hash'>
+
 export type CustomWidgetElementContainer = {
   /**
    * Array of widgets that are stored in the container
@@ -879,7 +884,7 @@ export const isWidgetConfigurable: Record<WidgetType, boolean> = {
   [WidgetType.ImageView]: true,
   [WidgetType.Map]: true,
   [WidgetType.MiniMap]: true,
-  [WidgetType.MiniWidgetsBar]: false,
+  [WidgetType.MiniWidgetsBar]: true,
   [WidgetType.Plotter]: true,
   [WidgetType.RovSideView]: true,
   [WidgetType.URLVideoPlayer]: true,

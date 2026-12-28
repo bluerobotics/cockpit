@@ -167,7 +167,7 @@
                   <p
                     class="ml-3 overflow-hidden 2xl:text-sm text-xs text-ellipsis whitespace-nowrap phone-portrait:!ml-1 phone-portrait:w-[calc(100%-2rem)] phone-portrait:whitespace-normal phone-portrait:[overflow-wrap:anywhere]"
                   >
-                    {{ widget.name }}
+                    {{ widget.options?.miniWidgetsContainer?.name ?? widget.name }}
                   </p>
                   <div class="grow" />
                   <v-divider vertical class="opacity-10 mr-[2px]" />
@@ -194,7 +194,7 @@
         hover-effect
         elevation-effect
         no-bottom-divider
-        :is-expanded="store.miniWidgetContainersInCurrentView.length > 0"
+        :is-expanded="store.currentMiniWidgetsProfile.containers.length > 0"
       >
         <template #title>
           <div
@@ -203,9 +203,10 @@
             {{ t`Top Bar` }}
             <v-badge
               :content="
-                store.miniWidgetContainersInCurrentView.reduce((count, container) => {
-                  return count + (container.name.startsWith('Top') ? container.widgets.length : 0)
-                }, 0)
+                store.currentMiniWidgetsProfile.containers.reduce(
+                  (count, container) => count + container.widgets.length,
+                  0
+                )
               "
               color="#3B7B62"
               rounded="md"
@@ -216,11 +217,11 @@
         </template>
         <template #content>
           <div
-            v-for="miniWidgetContainer in store.miniWidgetContainersInCurrentView"
+            v-for="miniWidgetContainer in store.currentMiniWidgetsProfile.containers"
             :key="miniWidgetContainer.name"
             class="w-full mb-1"
           >
-            <div v-if="miniWidgetContainer.name.startsWith('Top')">
+            <div>
               <span class="w-full px-1 2xl:text-sm text-xs text-left select-none text-slate-400">{{
                 miniWidgetContainer.name
               }}</span>
@@ -263,7 +264,7 @@
         invert-chevron
         hover-effect
         elevation-effect
-        :is-expanded="store.miniWidgetContainersInCurrentView.length > 0"
+        :is-expanded="store.currentView.miniWidgetContainers.length > 0"
       >
         <template #title>
           <div
@@ -272,9 +273,7 @@
             {{ t`Bottom Bar` }}
             <v-badge
               :content="
-                store.miniWidgetContainersInCurrentView.reduce((count, container) => {
-                  return count + (container.name.startsWith('Bottom') ? container.widgets.length : 0)
-                }, 0)
+                store.currentView.miniWidgetContainers.reduce((count, container) => count + container.widgets.length, 0)
               "
               color="#3B7B62"
               rounded="md"
@@ -285,11 +284,11 @@
         </template>
         <template #content>
           <div
-            v-for="miniWidgetContainer in store.miniWidgetContainersInCurrentView"
+            v-for="miniWidgetContainer in store.currentView.miniWidgetContainers"
             :key="miniWidgetContainer.name"
             class="w-full overflow-y-auto mb-1"
           >
-            <div v-if="miniWidgetContainer.name.startsWith('Bottom')">
+            <div>
               <span class="w-full px-1 2xl:text-sm text-xs text-left select-none text-slate-400">{{
                 miniWidgetContainer.name
               }}</span>
@@ -332,7 +331,7 @@
       </ExpansiblePanel>
       <ExpansiblePanel
         v-for="miniWidgetContainer in miniWidgetsBars"
-        :key="miniWidgetContainer.name"
+        :key="miniWidgetContainer.hash"
         :compact="interfaceStore.isLg || interfaceStore.isOnSmallScreen ? true : false"
         invert-chevron
         hover-effect
@@ -344,7 +343,7 @@
           <div
             class="flex w-[90%] phone-portrait:w-4/5 phone-portrait:gap-1 justify-between items-center 2xl:text-[18px] xl:text-[16px] lg:text-[14px] phone-portrait:text-sm -mb-3 font-normal ml-2"
           >
-            {{ miniWidgetContainer.name }}
+            <span class="truncate">{{ miniWidgetContainer.name }}</span>
             <v-badge
               :content="miniWidgetContainer.widgets?.length"
               color="#3B7B62"
@@ -629,6 +628,7 @@ import type { Point2D, SizeRect2D } from '@/types/general'
 import {
   type View,
   type Widget,
+  type WidgetBarContainer,
   CustomWidgetElementContainer,
   CustomWidgetElementType,
   ExternalWidgetSetupInfo,
@@ -636,7 +636,6 @@ import {
   isMiniWidgetConfigurable,
   isWidgetConfigurable,
   MiniWidget,
-  MiniWidgetContainer,
   MiniWidgetType,
   widgetDefaultSizes,
   WidgetType,
@@ -659,15 +658,9 @@ const openVehicleDefaultsImportModal = (): void => {
   interfaceStore.openVehicleDefaultsViewsImport()
 }
 
-const miniWidgetsBars = computed(() => {
-  let regularContainers = store.miniWidgetContainersInCurrentView.filter(
-    (container) => !container.name.startsWith('Top') && !container.name.startsWith('Bottom')
-  )
-  let customContainers = getAllMiniWidgetFromCustomWidget()
-  return [...regularContainers, ...customContainers]
-})
+const miniWidgetsBars = computed(() => [...store.floatingWidgetContainers, ...getAllMiniWidgetFromCustomWidget()])
 
-const getAllMiniWidgetFromCustomWidget = (): MiniWidgetContainer[] => {
+const getAllMiniWidgetFromCustomWidget = (): WidgetBarContainer[] => {
   const allCustomBases = store.currentView.widgets.filter(
     (widget) => widget.component === WidgetType.CollapsibleContainer
   )
@@ -679,6 +672,7 @@ const getAllMiniWidgetFromCustomWidget = (): MiniWidgetContainer[] => {
     )
 
     return {
+      hash: base.hash,
       name: baseName,
       widgets: miniWidgets,
     }
