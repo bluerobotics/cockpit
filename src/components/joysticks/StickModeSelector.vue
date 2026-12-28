@@ -113,7 +113,7 @@
             variant="flat"
             size="small"
             class="bg-[#FFFFFF22] disabled:!bg-[#FFFFFF22] disabled:!text-white/55 disabled:!opacity-50"
-            :disabled="selectedMode === null"
+            :disabled="selectedMode === null || selectedMode === currentMode"
             @click="apply"
           >
             {{ selectedMode === null ? 'Apply' : `Apply mode ${selectedMode}` }}
