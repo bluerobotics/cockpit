@@ -31,7 +31,7 @@
             <div v-if="currentMode === null" class="my-1 flex items-center rounded-lg bg-[#FFFFFF11] px-4">
               <div class="flex w-[110px] flex-col">
                 <span class="text-body-2 font-weight-bold">Custom</span>
-                <span class="text-caption">Current</span>
+                <CurrentStickModeBadge />
               </div>
               <StickDiagram
                 v-for="stick in stickAxes"
@@ -60,7 +60,7 @@
                 <div class="flex items-center">
                   <div class="flex w-[110px] flex-col">
                     <span class="text-body-2 font-weight-bold">Mode {{ option.mode }}</span>
-                    <span class="text-caption">{{ option.mode === currentMode ? 'Current' : '' }}</span>
+                    <CurrentStickModeBadge v-if="option.mode === currentMode" />
                   </div>
                   <StickDiagram
                     v-for="stick in stickAxes"
@@ -113,7 +113,7 @@
             variant="flat"
             size="small"
             class="bg-[#FFFFFF22] disabled:!bg-[#FFFFFF22] disabled:!text-white/55 disabled:!opacity-50"
-            :disabled="selectedMode === null"
+            :disabled="selectedMode === null || selectedMode === currentMode"
             @click="apply"
           >
             {{ selectedMode === null ? 'Apply' : `Apply mode ${selectedMode}` }}
@@ -128,6 +128,7 @@
 import { computed, onUnmounted, ref, watch } from 'vue'
 
 import GlassModal from '@/components/GlassModal.vue'
+import CurrentStickModeBadge from '@/components/joysticks/CurrentStickModeBadge.vue'
 import StickDiagram from '@/components/joysticks/StickDiagram.vue'
 import VehicleMotionPreview from '@/components/joysticks/VehicleMotionPreview.vue'
 import { openSnackbar } from '@/composables/snackbar'
