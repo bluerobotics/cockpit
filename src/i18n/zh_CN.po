@@ -721,6 +721,10 @@ msgstr "POI 的 ID 创建后不可更改"
 msgid "A URL parameter with this key already exists"
 msgstr "已存在使用此键的 URL 参数"
 
+#: src/components/widgets/MiniWidgetsBar.vue
+msgid "A bar with this name already exists"
+msgstr ""
+
 #: src/components/CameraReplacementDialog.vue
 msgid "A camera used by your widgets is gone, and another one is available."
 msgstr "您的小部件使用的摄像头已不存在，但有另一个摄像头可用。"
@@ -2446,6 +2450,7 @@ msgstr "加拿大水文局对加拿大水域的测量数据，已测量区域每
 #: src/components/vehicle-defaults/VehicleDefaultsJoystickImportModal.vue
 #: src/components/vehicle-defaults/VehicleDefaultsReplaceConfirmationDialog.vue
 #: src/components/vehicle-defaults/VehicleDefaultsViewsImportModal.vue
+#: src/components/widgets/MiniWidgetsBar.vue
 #: src/components/widgets/MissionControlPanel.vue
 #: src/composables/baseStation/useBaseStation.ts
 #: src/composables/interactionDialog.ts
@@ -3006,6 +3011,7 @@ msgstr "克隆小部件到"
 #: src/components/widgets/IFrame.vue
 #: src/components/widgets/ImageView.vue
 #: src/components/widgets/MiniMap.vue
+#: src/components/widgets/MiniWidgetsBar.vue
 #: src/components/widgets/Plotter.vue
 #: src/components/widgets/RovSideView.vue
 #: src/components/widgets/URLVideoPlayer.vue
@@ -8991,6 +8997,7 @@ msgstr "NOAA 海岸模型（美国）"
 #: src/components/recipes/CreateRecipeDialog.vue
 #: src/components/recipes/RecipeDialog.vue
 #: src/components/sources/GnssDeviceDialog.vue
+#: src/components/widgets/MiniWidgetsBar.vue
 #: src/views/ConfigurationActionsView.vue
 #: src/views/ConfigurationDiyWidgetsView.vue
 #: src/views/ConfigurationJoystickView.vue
@@ -11227,6 +11234,10 @@ msgstr "移除设备"
 msgid "Removed \"${ 0 }\" from the library."
 msgstr "已从库中移除“${ 0 }”。"
 
+#: src/components/widgets/MiniWidgetsBar.vue
+msgid "Rename bar"
+msgstr ""
+
 #: src/components/mini-widgets/MissionIdentifier.vue
 msgid "Rename current mission"
 msgstr "重命名当前任务"
@@ -11603,6 +11614,7 @@ msgstr "已用卫星数"
 #: src/components/mini-widgets/MissionIdentifier.vue
 #: src/components/poi/PoiManager.vue
 #: src/components/widgets/CollapsibleContainer.vue
+#: src/components/widgets/MiniWidgetsBar.vue
 #: src/views/ConfigurationMissionView.vue
 #: src/views/ConfigurationVideoView.vue
 msgid "Save"

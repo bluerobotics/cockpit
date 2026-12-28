@@ -38,6 +38,7 @@ import {
   type Profile,
   type View,
   type Widget,
+  type WidgetBarContainer,
   CustomWidgetElement,
   CustomWidgetElementContainer,
   DragState,
@@ -118,7 +119,6 @@ export const useWidgetManagerStore = defineStore('widget-manager', () => {
   const elementToShowOnDrawer = ref<CustomWidgetElement>()
   const widgetToEdit = ref<Widget>()
   const miniWidgetLastValues = useBlueOsStorage<Record<string, any>>('cockpit-mini-widget-last-values', {})
-  const floatingWidgetContainers = ref<MiniWidgetContainer[]>([])
   const currentContextMenu = ref<any | null>(null)
   const widgetDragState = ref<DragState>({ widget: null, position: null })
 
@@ -347,15 +347,17 @@ export const useWidgetManagerStore = defineStore('widget-manager', () => {
     unmountHiddenViews.value = enabled
   }
 
-  const miniWidgetContainersInCurrentView = computed(() => {
-    const fixedBarContainers = currentMiniWidgetsProfile.value.containers
-    const viewBarContainers = currentView.value.miniWidgetContainers
-    floatingWidgetContainers.value = currentView.value.widgets
-      .filter((w) => w.component === WidgetType.MiniWidgetsBar)
-      .filter((w) => w.options && w.options.miniWidgetsContainer)
-      .map((w) => w.options.miniWidgetsContainer)
-    return [...fixedBarContainers, ...viewBarContainers, ...floatingWidgetContainers.value]
-  })
+  const floatingWidgetContainers = computed<WidgetBarContainer[]>(() =>
+    currentView.value.widgets
+      .filter((widget) => widget.component === WidgetType.MiniWidgetsBar && widget.options?.miniWidgetsContainer)
+      .map((widget) => ({ ...widget.options.miniWidgetsContainer, hash: widget.hash }))
+  )
+
+  const miniWidgetContainersInCurrentView = computed(() => [
+    ...currentMiniWidgetsProfile.value.containers,
+    ...currentView.value.miniWidgetContainers,
+    ...floatingWidgetContainers.value,
+  ])
 
   /**
    * Get view where given widget is at
@@ -928,6 +930,7 @@ export const useWidgetManagerStore = defineStore('widget-manager', () => {
     viewsToShow,
     unmountHiddenViews,
     setUnmountHiddenViews,
+    floatingWidgetContainers,
     miniWidgetContainersInCurrentView,
     currentMiniWidgetsProfile,
     viewsGroup,
