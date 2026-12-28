@@ -945,6 +945,7 @@ msgid "Actions can also be tested/run manually, using the play button."
 msgstr "操作也可以使用播放按钮手动测试/运行。"
 
 #: src/components/GraphicsInfo.vue
+#: src/components/joysticks/CurrentStickModeBadge.vue
 msgid "Active"
 msgstr "当前使用"
 
