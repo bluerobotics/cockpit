@@ -330,7 +330,7 @@ const compactReading = (value: number): string => value.toFixed(Math.abs(value) 
 
 const currentDisplayValue = computed(() => {
   if (current.value === undefined) return '--'
-  return Math.abs(current.value) >= 100 ? current.value.toFixed(0) : current.value.toFixed(1)
+  return compactReading(current.value)
 })
 
 const powerDisplay = computed(() => {
