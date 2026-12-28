@@ -1,7 +1,7 @@
 <template>
   <v-tooltip :text="remainingTooltip">
     <template #activator="{ props: tooltipProps }">
-      <div v-bind="tooltipProps" class="flex items-center w-[95px] h-12 text-white justify-center">
+      <div v-bind="tooltipProps" class="flex items-center min-w-[95px] h-12 text-white justify-center">
         <div v-if="remainingDisplayValue >= 0" class="relative w-[1.5rem] battery-icon">
           <i class="mdi mdi-battery-outline"></i>
 
@@ -43,7 +43,9 @@
           ></span>
         </div>
 
-        <div class="relative right-0 flex flex-col w-[4rem] select-none text-sm font-semibold leading-4 text-end -mr-2">
+        <div
+          class="relative right-0 flex flex-col min-w-[4rem] select-none text-sm font-semibold leading-4 text-end -mr-2"
+        >
           <div class="w-full">
             <div class="flex justify-end gap-x-1 items-center">
               <span class="font-mono">{{ voltageDisplayValue }}</span>
@@ -59,8 +61,8 @@
             </template>
             <template v-else>
               <div class="flex justify-end gap-x-1 items-center text-yellow-100">
-                <span class="font-mono mt-[2px]">{{ instantaneousWattsDisplayValue }}</span>
-                <div class="w-[15px]">W</div>
+                <span class="font-mono mt-[2px]">{{ powerDisplay.value }}</span>
+                <div class="min-w-[15px]">{{ powerDisplay.unit }}</div>
               </div>
             </template>
           </div>
@@ -323,14 +325,20 @@ const voltageDisplayValue = computed(() => {
   return Math.abs(voltage) >= 100 ? voltage.toFixed(0) : voltage.toFixed(1)
 })
 
+// A tenth can round up to three digits, so drop the decimal before it widens the reading.
+const compactReading = (value: number): string => value.toFixed(Math.abs(value) >= 99.95 ? 0 : 1)
+
 const currentDisplayValue = computed(() => {
   if (current.value === undefined) return '--'
   return Math.abs(current.value) >= 100 ? current.value.toFixed(0) : current.value.toFixed(1)
 })
 
-const instantaneousWattsDisplayValue = computed(() => {
-  if (rawVoltage.value === null || current.value === undefined) return '--'
-  return (rawVoltage.value * current.value).toFixed(1)
+const powerDisplay = computed(() => {
+  if (rawVoltage.value === null || current.value === undefined) return { value: '--', unit: 'W' }
+  // Millivolts times centiamps resolve to five decimal places. Remove conversion noise at rounding boundaries.
+  const watts = Math.round(rawVoltage.value * current.value * 100_000) / 100_000
+  if (Math.round(Math.abs(watts)) >= 1000) return { value: (watts / 1000).toFixed(1), unit: 'kW' }
+  return { value: compactReading(watts), unit: 'W' }
 })
 
 const remainingDisplayValue = computed(() => {
