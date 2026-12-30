@@ -196,17 +196,17 @@ const modalPositionStyle = computed(() => {
   }
 })
 
-const closeModal = (): void => {
+const resetModalPosition = (): void => {
   if (props.storageKey) {
     localStorage.removeItem(props.storageKey)
   }
   customPosition.value = null
-  emit('outside-click')
 }
 
 onClickOutside(modal, () => {
   if (!isPersistent.value && !props.noCloseOnOutsideClick) {
-    closeModal()
+    resetModalPosition()
+    emit('outside-click')
   }
   if (!isAlwaysOnTop.value) {
     zIndexToggle.value = 100
@@ -226,7 +226,7 @@ watch(isVisible, (newVal) => {
     }
   }
   if (!newVal) {
-    closeModal()
+    resetModalPosition()
   }
 })
 
