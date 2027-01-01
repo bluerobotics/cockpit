@@ -305,6 +305,7 @@ const handleDragStart = (event: MouseEvent): void => {
   draggingWidget.value = true
   initialMousePos.value = { x: event.clientX, y: event.clientY }
   initialWidgetPos.value = { x: position.value.x, y: position.value.y }
+  initialWidgetSize.value = { ...size.value }
   collectAlignmentLines()
   outerWidgetRef.value.style.cursor = 'grabbing'
   document.documentElement.classList.add('widget-dragging')
@@ -566,28 +567,31 @@ const handleResize = (event: MouseEvent): void => {
 }
 
 const handleEnd = (): void => {
-  if (!outerWidgetRef.value) return
-  if (draggingWidget.value || isResizing.value) {
-    activeAlignmentGuides.value = { x: [], y: [] }
-    touchPoints.clear()
-    pinchStart = undefined
-    document.documentElement.classList.remove('widget-dragging')
-  }
-  if (draggingWidget.value) {
-    const x = position.value.x.toFixed(3)
-    const y = position.value.y.toFixed(3)
-    logUserAction(`Moved widget '${widget.value.name}' to x:${x}, y:${y}`)
-    draggingWidget.value = false
-    syncPositionToWidget()
-    outerWidgetRef.value.style.cursor = 'grab'
-  } else if (isResizing.value) {
+  if (!outerWidgetRef.value || (!draggingWidget.value && !isResizing.value)) return
+  activeAlignmentGuides.value = { x: [], y: [] }
+  touchPoints.clear()
+  pinchStart = undefined
+
+  document.documentElement.classList.remove('widget-dragging')
+  if (draggingWidget.value) outerWidgetRef.value.style.cursor = 'grab'
+  draggingWidget.value = false
+  isResizing.value = false
+  resizeHandle.value = null
+
+  // A tap or a resize from the right must not save this window's temporary position.
+  const moved = position.value.x !== initialWidgetPos.value.x || position.value.y !== initialWidgetPos.value.y
+  const resized =
+    size.value.width !== initialWidgetSize.value.width || size.value.height !== initialWidgetSize.value.height
+  if (moved) syncPositionToWidget()
+  if (resized) {
+    syncSizeToWidget()
     const width = size.value.width.toFixed(3)
     const height = size.value.height.toFixed(3)
     logUserAction(`Resized widget '${widget.value.name}' to width:${width}, height:${height}`)
-    isResizing.value = false
-    resizeHandle.value = null
-    syncPositionToWidget()
-    syncSizeToWidget()
+  } else if (moved) {
+    const x = position.value.x.toFixed(3)
+    const y = position.value.y.toFixed(3)
+    logUserAction(`Moved widget '${widget.value.name}' to x:${x}, y:${y}`)
   }
 }
 
@@ -612,14 +616,6 @@ onMounted(async () => {
     resizeWidgetToMinimalSize()
   }
   widgetStore.widgetManagerVars(widget.value.hash).everMounted = true
-
-  // Sanitize persisted layouts so widgets that were previously dragged past the
-  // visible area (e.g., covering the top/bottom bar) get snapped back into bounds
-  // automatically on load, without requiring the user to drag them (issue #2608).
-  const sanitizedPosition = clampPositionToValidArea(position.value, size.value)
-  if (sanitizedPosition.x !== position.value.x || sanitizedPosition.y !== position.value.y) {
-    position.value = sanitizedPosition
-  }
 
   if (widgetResizeHandles.value) {
     for (let i = 0; i < widgetResizeHandles.value.length; i++) {

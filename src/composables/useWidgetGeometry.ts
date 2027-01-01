@@ -43,10 +43,7 @@ export function useWidgetGeometry(
     widget.value.size = { ...size.value }
   }
 
-  watch(position, (newPosition) => {
-    if (draggingWidget.value || isResizing.value) return
-    widget.value.position = newPosition
-  })
+  // Only a completed gesture should save a position. Fitting a window is local to this display.
   watch(size, (newSize) => {
     if (draggingWidget.value || isResizing.value) return
     widget.value.size = newSize
