@@ -1,5 +1,5 @@
 <template>
-  <div class="main">
+  <div ref="hud" class="main">
     <canvas ref="canvasRef" :width="canvasSize.width" :height="canvasSize.height" />
     <!-- POI icons container -->
     <div v-if="widget.options.poi?.showPoiOnHUD || widget.options.showHomeOnHUD" ref="poiIconsContainer">
@@ -153,7 +153,7 @@
 </template>
 
 <script setup lang="ts">
-import { useDebounceFn, useElementVisibility, useThrottleFn, useWindowSize } from '@vueuse/core'
+import { useDebounceFn, useElementSize, useElementVisibility, useThrottleFn } from '@vueuse/core'
 import { colord } from 'colord'
 import { t } from 'ttag'
 import { computed, onBeforeMount, onBeforeUnmount, onMounted, reactive, ref, toRefs, watch } from 'vue'
@@ -273,10 +273,10 @@ onMounted(() => {
   }
 })
 
-// Make canvas size follows window resizing
-const { width: windowWidth } = useWindowSize()
+const hud = ref<HTMLElement>()
+const { width: hudWidth } = useElementSize(hud)
 const canvasSize = computed(() => ({
-  width: widget.value.size.width * windowWidth.value,
+  width: hudWidth.value,
   height: 64,
 }))
 
@@ -560,6 +560,9 @@ const renderCanvas = (): void => {
   ctx.font = `bold ${linesFontSize}px Arial`
   ctx.fillStyle = 'white'
 
+  // On narrow HUDs keep the compass points and omit the intervening numbers.
+  const labelInterval = canvasSize.value.width < 400 ? 45 : 15
+
   // Draw line for each angle
   for (const [angle, x] of Object.entries(renderVars.yawLinesX)) {
     if (x < -90 || x > 90) continue
@@ -570,10 +573,11 @@ const renderCanvas = (): void => {
     ctx.lineTo(anglePositionX, halfCanvasHeight * 2 - linesFontSize - stdPad - minorLinesGap)
     ctx.lineWidth = '1'
 
-    // For angles that are multiple of 15 degrees, use a bolder line and write angle down
     if (Number(angle) % 15 === 0) {
       ctx.lineWidth = '2'
       ctx.lineTo(anglePositionX, halfCanvasHeight * 2 - linesFontSize - stdPad)
+    }
+    if (Number(angle) % labelInterval === 0) {
       let finalAngle = Number(angle)
       if (!widget.value.options.useNegativeRange) {
         finalAngle = finalAngle < 0 ? finalAngle + 360 : finalAngle
@@ -847,7 +851,7 @@ onBeforeUnmount(() => {
   justify-content: center;
   position: relative;
   min-width: 200px;
-  min-height: 60px;
+  min-height: 64px;
 }
 
 .poi-icon-marker {
