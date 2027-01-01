@@ -109,6 +109,7 @@
   <BaseStationConfigPanel :is-mission-planning-context="baseRouteName === 'Mission planning'" />
   <BaseStationContextPopup />
   <SnackbarContainer />
+  <CriticalAlerts />
   <FloatingWrapper v-model="devStore.showConsole" :title="t`Console`">
     <ConsoleViewer
       :disabled="!devStore.enableSystemLogging"
@@ -138,6 +139,7 @@ import BaseStationConfigPanel from '@/components/BaseStationConfigPanel.vue'
 import BaseStationContextPopup from '@/components/BaseStationContextPopup.vue'
 import CameraReplacementDialog from '@/components/CameraReplacementDialog.vue'
 import ConsoleViewer from '@/components/ConsoleViewer.vue'
+import CriticalAlerts from '@/components/CriticalAlerts.vue'
 import DataPrivacyModal from '@/components/DataPrivacyModal.vue'
 import ExternalFeaturesDiscoveryModal from '@/components/ExternalFeaturesDiscoveryModal.vue'
 import FloatingWrapper from '@/components/FloatingWrapper.vue'
@@ -164,6 +166,7 @@ import { isElectron, sleep } from '@/libs/utils'
 import { useGeoFenceStore } from '@/stores/geoFence'
 import { useMissionStore } from '@/stores/mission'
 import { useTerrainStore } from '@/stores/terrain'
+import { useVehicleAlerterStore } from '@/stores/vehicleAlerter'
 import { SubMenuComponentName } from '@/types/general'
 import ConfigurationActionsView from '@/views/ConfigurationActionsView.vue'
 import ConfigurationAlertsView from '@/views/ConfigurationAlertsView.vue'
@@ -290,6 +293,7 @@ useExternalMapOverlays()
 
 // Created at boot so the vehicle's fence is re-read on every connection, before any map is mounted.
 useGeoFenceStore()
+useVehicleAlerterStore()
 
 // Created at boot so the vehicle's terrain requests are answered before any map is mounted.
 useTerrainStore()

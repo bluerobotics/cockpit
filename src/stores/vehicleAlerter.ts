@@ -12,10 +12,16 @@ export const useVehicleAlerterStore = defineStore('vehicle-alerter', () => {
   const alertStore = useAlertStore()
   const fenceStore = useGeoFenceStore()
 
-  watch(vehicleStore.statusText, () => {
-    if (!vehicleStore.statusText.text) return
-    alertStore.pushAlert(new Alert(vehicleStore.statusText.severity, vehicleStore.statusText.text))
-  })
+  watch(
+    () => vehicleStore.statusText,
+    ({ text, severity }, previous) => {
+      if (!text) return
+      const repeated = text === previous.text && severity === previous.severity
+      if (repeated && (severity !== AlertLevel.Critical || alertStore.unacknowledgedCriticalAlerts.has(text))) return
+      alertStore.pushAlert(new Alert(severity, text))
+    },
+    { flush: 'sync' }
+  )
 
   watch(
     () => vehicleStore.mode,
@@ -39,12 +45,17 @@ export const useVehicleAlerterStore = defineStore('vehicle-alerter', () => {
     }
   )
 
+  // A lost connection leaves the fence state unknown until the next report.
+  let lastKnownBreach = false
   watch(
     () => fenceStore.fenceBreached,
-    (breached, wasBreached) => {
-      if (breached === true && wasBreached !== true) {
+    (breached) => {
+      if (breached === undefined) return
+      const wasBreached = lastKnownBreach
+      lastKnownBreach = breached
+      if (breached) {
         alertStore.pushAlert(new Alert(AlertLevel.Critical, t`Vehicle is outside the geofence.`), 'geofence')
-      } else if (breached === false && wasBreached === true) {
+      } else if (wasBreached) {
         alertStore.pushAlert(new Alert(AlertLevel.Success, t`Vehicle is back inside the geofence.`), 'geofence')
       }
     }

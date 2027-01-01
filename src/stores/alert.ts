@@ -31,6 +31,15 @@ export const useAlertStore = defineStore('alert', () => {
     /** Volume captured on arrival, or zero after voice alerts are disabled. */
     volume: number
   }[] = []
+  // Playback can be muted or superseded. A repeated warning only needs one acknowledgement.
+  const criticalMessages = reactive(new Map<string, string>())
+  const unacknowledgedCriticalAlerts = computed(() => new Set(criticalMessages.values()))
+  const acknowledgeCriticalAlert = (message: string): void => {
+    for (const [key, pending] of criticalMessages) {
+      if (pending === message) criticalMessages.delete(key)
+    }
+  }
+
   const currentAlert = ref(alerts[0])
   const lastAlertPlaybackFinishedAt = ref(currentAlert.value.time_created)
   const isProcessingAlerts = ref(false)
@@ -53,13 +62,19 @@ export const useAlertStore = defineStore('alert', () => {
   /**
    * Record an alert and queue its announcement.
    * @param {Alert} alert - Alert to retain in history.
-   * @param {string} [replacementKey] - Supersede older pending announcements in this group.
+   * @param {string} [replacementKey] - Supersede pending announcements and critical warnings in this group.
    * Pass a shared key for state transitions with different severity levels so priority cannot reorder stale state.
    * Already playing speech and recorded history are kept.
    * @returns {void}
    */
   const pushAlert = (alert: Alert, replacementKey?: string): void => {
     alerts.push(alert)
+    if (alert.level === AlertLevel.Critical) {
+      const key = replacementKey === undefined ? `message:${alert.message}` : `state:${replacementKey}`
+      criticalMessages.set(key, alert.message)
+    } else if (replacementKey !== undefined) {
+      criticalMessages.delete(`state:${replacementKey}`)
+    }
     enqueueAlert(alert, replacementKey)
 
     switch (alert.level) {
@@ -146,6 +161,8 @@ export const useAlertStore = defineStore('alert', () => {
     enableVoiceAlerts,
     enabledAlertLevels,
     sortedAlerts,
+    unacknowledgedCriticalAlerts,
+    acknowledgeCriticalAlert,
     pushAlert,
     pushSuccessAlert,
     pushErrorAlert,
