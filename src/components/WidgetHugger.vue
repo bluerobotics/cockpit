@@ -21,6 +21,7 @@
   <div ref="outerWidgetRef" class="outerWidget" @pointermove="lastPointerType = $event.pointerType">
     <div
       v-if="widgetHasOwnContextMenu[widget.component as WidgetType]"
+      ref="innerWidgetRef"
       class="innerWidget"
       :class="{ 'overflow-hidden': hideOverflow, 'content-locked': contentLocked }"
       :style="{ opacity: widget.options.opacity ?? 1 }"
@@ -123,6 +124,8 @@ export interface Props {
    * Widget reference
    */
   widget: Widget
+  /** Position adjusted for this screen only. */
+  fittedPosition?: Point2D
   /**
    * To allow or not the widget to be moved
    */
@@ -138,6 +141,7 @@ export interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  fittedPosition: undefined,
   allowMoving: true,
   allowResizing: true,
   hideOverflow: false,
@@ -145,23 +149,29 @@ const props = withDefaults(defineProps<Props>(), {
 
 const widget = toRefs(props).widget
 // Create refs for position and size that will be updated when widget changes
-const position = ref(widget.value.position)
+const position = ref(props.fittedPosition ?? widget.value.position)
 const size = ref(widget.value.size)
 
 // Set up watchers to update position and size when widget changes
-watch(
-  [() => widget.value.position, () => widget.value.size],
-  ([newPosition, newSize]) => {
-    position.value = newPosition
-    size.value = newSize
-  },
-  { immediate: true }
-)
+watch([() => props.fittedPosition ?? widget.value.position, () => widget.value.size], ([newPosition, newSize]) => {
+  if (draggingWidget.value || isResizing.value) return
+  position.value = newPosition
+  size.value = newSize
+})
 
 const allowMoving = toRefs(props).allowMoving
 const allowResizing = toRefs(props).allowResizing
 const outerWidgetRef = ref<HTMLElement | undefined>()
 const innerWidgetRef = ref<HTMLElement | undefined>()
+const measureContent = (): DOMRect[] => {
+  const inner = innerWidgetRef.value
+  if (!inner) return []
+  const roots = inner.querySelectorAll(':scope > *, :scope > * > canvas')
+  return Array.from(roots, (root) => root.getBoundingClientRect())
+}
+
+defineExpose({ widget, outerWidgetRef, measureContent })
+
 const widgetView = computed(() => outerWidgetRef.value?.parentElement)
 const widgetResizeHandles = computed(() => outerWidgetRef.value?.getElementsByClassName('resize-handle'))
 const contextMenuRef = ref()
@@ -612,7 +622,10 @@ const resizeWidgetToMinimalSize = (): void => {
 }
 
 onMounted(async () => {
-  if (widgetStore.widgetManagerVars(widget.value.hash).everMounted === false) {
+  if (
+    !widgetHasOwnContextMenu[widget.value.component as WidgetType] &&
+    widgetStore.widgetManagerVars(widget.value.hash).everMounted === false
+  ) {
     resizeWidgetToMinimalSize()
   }
   widgetStore.widgetManagerVars(widget.value.hash).everMounted = true
