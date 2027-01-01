@@ -21,6 +21,7 @@
   <div ref="outerWidgetRef" class="outerWidget" @pointermove="lastPointerType = $event.pointerType">
     <div
       v-if="widgetHasOwnContextMenu[widget.component as WidgetType]"
+      ref="innerWidgetRef"
       class="innerWidget"
       :class="{ 'overflow-hidden': hideOverflow, 'content-locked': contentLocked }"
       :style="{ opacity: widget.options.opacity ?? 1 }"
@@ -123,6 +124,8 @@ export interface Props {
    * Widget reference
    */
   widget: Widget
+  /** Position adjusted for this screen only. */
+  fittedPosition?: Point2D
   /**
    * To allow or not the widget to be moved
    */
@@ -138,6 +141,7 @@ export interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  fittedPosition: undefined,
   allowMoving: true,
   allowResizing: true,
   hideOverflow: false,
@@ -145,23 +149,29 @@ const props = withDefaults(defineProps<Props>(), {
 
 const widget = toRefs(props).widget
 // Create refs for position and size that will be updated when widget changes
-const position = ref(widget.value.position)
+const position = ref(props.fittedPosition ?? widget.value.position)
 const size = ref(widget.value.size)
 
 // Set up watchers to update position and size when widget changes
-watch(
-  [() => widget.value.position, () => widget.value.size],
-  ([newPosition, newSize]) => {
-    position.value = newPosition
-    size.value = newSize
-  },
-  { immediate: true }
-)
+watch([() => props.fittedPosition ?? widget.value.position, () => widget.value.size], ([newPosition, newSize]) => {
+  if (draggingWidget.value || isResizing.value) return
+  position.value = newPosition
+  size.value = newSize
+})
 
 const allowMoving = toRefs(props).allowMoving
 const allowResizing = toRefs(props).allowResizing
 const outerWidgetRef = ref<HTMLElement | undefined>()
 const innerWidgetRef = ref<HTMLElement | undefined>()
+const measureContent = (): DOMRect[] => {
+  const inner = innerWidgetRef.value
+  if (!inner) return []
+  const roots = inner.querySelectorAll(':scope > *, :scope > * > canvas')
+  return Array.from(roots, (root) => root.getBoundingClientRect())
+}
+
+defineExpose({ widget, outerWidgetRef, measureContent })
+
 const widgetView = computed(() => outerWidgetRef.value?.parentElement)
 const widgetResizeHandles = computed(() => outerWidgetRef.value?.getElementsByClassName('resize-handle'))
 const contextMenuRef = ref()
@@ -305,6 +315,7 @@ const handleDragStart = (event: MouseEvent): void => {
   draggingWidget.value = true
   initialMousePos.value = { x: event.clientX, y: event.clientY }
   initialWidgetPos.value = { x: position.value.x, y: position.value.y }
+  initialWidgetSize.value = { ...size.value }
   collectAlignmentLines()
   outerWidgetRef.value.style.cursor = 'grabbing'
   document.documentElement.classList.add('widget-dragging')
@@ -566,28 +577,31 @@ const handleResize = (event: MouseEvent): void => {
 }
 
 const handleEnd = (): void => {
-  if (!outerWidgetRef.value) return
-  if (draggingWidget.value || isResizing.value) {
-    activeAlignmentGuides.value = { x: [], y: [] }
-    touchPoints.clear()
-    pinchStart = undefined
-    document.documentElement.classList.remove('widget-dragging')
-  }
-  if (draggingWidget.value) {
-    const x = position.value.x.toFixed(3)
-    const y = position.value.y.toFixed(3)
-    logUserAction(`Moved widget '${widget.value.name}' to x:${x}, y:${y}`)
-    draggingWidget.value = false
-    syncPositionToWidget()
-    outerWidgetRef.value.style.cursor = 'grab'
-  } else if (isResizing.value) {
+  if (!outerWidgetRef.value || (!draggingWidget.value && !isResizing.value)) return
+  activeAlignmentGuides.value = { x: [], y: [] }
+  touchPoints.clear()
+  pinchStart = undefined
+
+  document.documentElement.classList.remove('widget-dragging')
+  if (draggingWidget.value) outerWidgetRef.value.style.cursor = 'grab'
+  draggingWidget.value = false
+  isResizing.value = false
+  resizeHandle.value = null
+
+  // A tap or a resize from the right must not save this window's temporary position.
+  const moved = position.value.x !== initialWidgetPos.value.x || position.value.y !== initialWidgetPos.value.y
+  const resized =
+    size.value.width !== initialWidgetSize.value.width || size.value.height !== initialWidgetSize.value.height
+  if (moved) syncPositionToWidget()
+  if (resized) {
+    syncSizeToWidget()
     const width = size.value.width.toFixed(3)
     const height = size.value.height.toFixed(3)
     logUserAction(`Resized widget '${widget.value.name}' to width:${width}, height:${height}`)
-    isResizing.value = false
-    resizeHandle.value = null
-    syncPositionToWidget()
-    syncSizeToWidget()
+  } else if (moved) {
+    const x = position.value.x.toFixed(3)
+    const y = position.value.y.toFixed(3)
+    logUserAction(`Moved widget '${widget.value.name}' to x:${x}, y:${y}`)
   }
 }
 
@@ -608,18 +622,13 @@ const resizeWidgetToMinimalSize = (): void => {
 }
 
 onMounted(async () => {
-  if (widgetStore.widgetManagerVars(widget.value.hash).everMounted === false) {
+  if (
+    !widgetHasOwnContextMenu[widget.value.component as WidgetType] &&
+    widgetStore.widgetManagerVars(widget.value.hash).everMounted === false
+  ) {
     resizeWidgetToMinimalSize()
   }
   widgetStore.widgetManagerVars(widget.value.hash).everMounted = true
-
-  // Sanitize persisted layouts so widgets that were previously dragged past the
-  // visible area (e.g., covering the top/bottom bar) get snapped back into bounds
-  // automatically on load, without requiring the user to drag them (issue #2608).
-  const sanitizedPosition = clampPositionToValidArea(position.value, size.value)
-  if (sanitizedPosition.x !== position.value.x || sanitizedPosition.y !== position.value.y) {
-    position.value = sanitizedPosition
-  }
 
   if (widgetResizeHandles.value) {
     for (let i = 0; i < widgetResizeHandles.value.length; i++) {

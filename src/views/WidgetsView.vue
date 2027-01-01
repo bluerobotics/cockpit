@@ -1,5 +1,5 @@
 <template>
-  <div class="widgets-view">
+  <div ref="canvas" class="widgets-view">
     <div v-for="view in store.viewsToShow" :key="view.hash" class="widget-view">
       <div class="w-full h-full bg-slate-500 flex justify-center align-center">
         <div
@@ -37,11 +37,13 @@
       <template v-for="widget in view.widgets.slice().reverse()" :key="widget.hash">
         <WidgetHugger
           v-if="componentExists(widget.component)"
+          ref="huggers"
           :widget="widget"
+          :fitted-position="positions.get(widget.hash)"
           :allow-moving="store.widgetManagerVars(widget.hash).allowMoving"
           :allow-resizing="store.editingMode"
         >
-          <component :is="componentFromType(widget.component)" :widget="widget" />
+          <component :is="componentFromType(widget.component)" :widget="widget" @vue:mounted="scheduleFit" />
         </WidgetHugger>
       </template>
     </div>
@@ -53,6 +55,7 @@ import { type AsyncComponentLoader, computed, defineAsyncComponent, provide } fr
 
 import { flightHiddenKey } from '@/composables/interactionDialog'
 import { useActiveMenuRoute } from '@/composables/menuRouting'
+import { useWidgetFit } from '@/composables/useWidgetFit'
 import { useWidgetManagerStore } from '@/stores/widgetManager'
 import { WidgetType } from '@/types/widgets'
 
@@ -60,6 +63,7 @@ import SnappingGrid from '../components/SnappingGrid.vue'
 import WidgetHugger from '../components/WidgetHugger.vue'
 
 const store = useWidgetManagerStore()
+const { canvas, huggers, positions, scheduleFit } = useWidgetFit()
 const { isFlightVisible } = useActiveMenuRoute()
 // Only this tree is hidden with Flight; the top and bottom bars sit outside and must keep their dialogs.
 provide(
