@@ -50,12 +50,11 @@ import type {
   PageDescription,
   PowerSupply,
   StatusGPS,
-  StatusText,
   VehicleConfigurationSettings,
   VehiclePayloadParameters,
   Velocity,
 } from '@/libs/vehicle/types'
-import { Coordinates } from '@/libs/vehicle/types'
+import { Coordinates, StatusText } from '@/libs/vehicle/types'
 import * as Vehicle from '@/libs/vehicle/vehicle'
 import { VehicleFactory } from '@/libs/vehicle/vehicle-factory'
 import { canSuggestCabledLink, createWirelessTrafficWatcher } from '@/libs/wireless-traffic-warning'
@@ -150,7 +149,7 @@ export const useMainVehicleStore = defineStore('main-vehicle', () => {
   const icon = ref<string | undefined>(undefined)
   const configurationPages = ref<PageDescription[]>([])
   const timeNow = useTimestamp({ interval: 100 })
-  const statusText: StatusText = reactive({} as StatusText)
+  const statusText = ref(new StatusText())
   const statusGPS: StatusGPS = reactive({} as StatusGPS)
   const vehicleArmingTime = ref<Date | undefined>(undefined)
   const currentVehicleName = ref<string | undefined>(undefined)
@@ -904,7 +903,8 @@ export const useMainVehicleStore = defineStore('main-vehicle', () => {
           : undefined
     })
     mainVehicle.value.onStatusText.add((newStatusText: StatusText) => {
-      Object.assign(statusText, newStatusText)
+      // The vehicle reuses its StatusText object, even for a new occurrence of the same warning.
+      statusText.value = { ...newStatusText }
     })
     mainVehicle.value.onStatusGPS.add((newStatusGPS: StatusGPS) => {
       Object.assign(statusGPS, newStatusGPS)

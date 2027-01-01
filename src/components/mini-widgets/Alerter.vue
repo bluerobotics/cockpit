@@ -112,7 +112,6 @@ import { differenceInSeconds, format } from 'date-fns'
 import { computed, ref, toRefs, watch } from 'vue'
 
 import { useAlertStore } from '@/stores/alert'
-import { useVehicleAlerterStore } from '@/stores/vehicleAlerter'
 import { useWidgetManagerStore } from '@/stores/widgetManager'
 import { Alert, AlertLevel, alertLevelColors } from '@/types/alert'
 import { MiniWidget } from '@/types/widgets'
@@ -133,7 +132,6 @@ const miniWidget = toRefs(props).miniWidget
 miniWidget.value.options.enableColorCoding ??= true
 miniWidget.value.options.lockExpansion ??= false
 
-useVehicleAlerterStore()
 const alertStore = useAlertStore()
 const widgetStore = useWidgetManagerStore()
 const timeNow = useTimestamp({ interval: 1000 })
@@ -145,9 +143,13 @@ const formattedDate = (datetime: Date): string => format(datetime, 'HH:mm:ss')
 const currentAlert = computed(() => {
   const alert = alertStore.currentAlert
   const secsSinceAlert = differenceInSeconds(new Date(timeNow.value), alertStore.lastAlertPlaybackFinishedAt)
-  return !alertStore.isProcessingAlerts && secsSinceAlert > alertPersistencyInterval
-    ? new Alert(AlertLevel.Info, 'No recent alerts.')
-    : alert
+  const expired = !alertStore.isProcessingAlerts && secsSinceAlert > alertPersistencyInterval
+  if (!expired && (alert.level !== AlertLevel.Critical || alertStore.unacknowledgedCriticalAlerts.has(alert.message))) {
+    return alert
+  }
+
+  const pending = alertStore.unacknowledgedCriticalAlerts.values().next().value
+  return pending ? new Alert(AlertLevel.Critical, pending) : new Alert(AlertLevel.Info, 'No recent alerts.')
 })
 
 const colorCodeBorderStyle = computed(() => {

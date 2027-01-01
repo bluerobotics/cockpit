@@ -7569,6 +7569,10 @@ msgstr "Como as colunas das variáveis são rotuladas nos arquivos CSV e JSON."
 msgid "Hull mounting holes on the starboard keel, looking down"
 msgstr "Furos de fixação do casco na quilha de boreste, apontando para baixo"
 
+#: src/components/CriticalAlerts.vue
+msgid "I am aware"
+msgstr ""
+
 #: src/components/poi/PoiManager.vue
 msgid "ID"
 msgstr "ID"

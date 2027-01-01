@@ -86,6 +86,25 @@ const enablePiper = (synthesize: (text: string) => Promise<ArrayBuffer>): void =
   })
 }
 
+test('critical alerts wait for individual acknowledgement even when muted or superseded', async () => {
+  const { useAlertStore } = await import('@/stores/alert')
+  const store = useAlertStore()
+  store.enableVoiceAlerts = false
+  store.pushCriticalAlert('Leak')
+  store.pushCriticalAlert('Leak')
+  store.pushCriticalAlert('Battery')
+  store.pushInfoAlert('Mode changed')
+  await flushSpeech()
+  vi.advanceTimersByTime(15000)
+
+  expect([...store.unacknowledgedCriticalAlerts]).toEqual(['Leak', 'Battery'])
+  store.acknowledgeCriticalAlert('Leak')
+  expect([...store.unacknowledgedCriticalAlerts]).toEqual(['Battery'])
+  expect(store.alerts.filter((alert) => alert.message === 'Leak')).toHaveLength(2)
+  store.pushCriticalAlert('Leak')
+  expect([...store.unacknowledgedCriticalAlerts]).toEqual(['Battery', 'Leak'])
+})
+
 test('disabling voice stops active speech and keeps old queued alerts silent after re-enabling', async () => {
   const { useAlertStore } = await import('@/stores/alert')
   const store = useAlertStore()
@@ -429,11 +448,31 @@ test.each([true, false])('pending geofence alerts end on the latest breach state
   activeUtterance?.onend?.({} as SpeechSynthesisEvent)
   await flushSpeech()
   const expected = breached ? 'Vehicle is outside the geofence.' : 'Vehicle is back inside the geofence.'
+  expect([...store.unacknowledgedCriticalAlerts]).toEqual(breached ? [expected] : [])
   expect(store.currentAlert.message).toBe(expected)
   activeUtterance?.onend?.({} as SpeechSynthesisEvent)
   await flushSpeech()
   expect(spoken).toEqual(['Active', expected])
   expect(store.isProcessingAlerts).toBe(false)
+  alerter.$dispose()
+  store.$dispose()
+})
+
+test('a confirmed recovery after reconnect clears only the fence warning', async () => {
+  const { useAlertStore } = await import('@/stores/alert')
+  const { useVehicleAlerterStore } = await import('@/stores/vehicleAlerter')
+  const store = useAlertStore()
+  const alerter = useVehicleAlerterStore()
+  store.enableVoiceAlerts = false
+  store.pushCriticalAlert('Leak')
+  fence.fenceBreached = true
+  await nextTick()
+  fence.fenceBreached = undefined
+  await nextTick()
+  expect([...store.unacknowledgedCriticalAlerts]).toEqual(['Leak', 'Vehicle is outside the geofence.'])
+  fence.fenceBreached = false
+  await flushSpeech()
+  expect([...store.unacknowledgedCriticalAlerts]).toEqual(['Leak'])
   alerter.$dispose()
   store.$dispose()
 })

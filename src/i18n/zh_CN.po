@@ -6997,6 +6997,10 @@ msgstr "变量列在 CSV 和 JSON 文件中的标注方式。"
 msgid "Hull mounting holes on the starboard keel, looking down"
 msgstr ""
 
+#: src/components/CriticalAlerts.vue
+msgid "I am aware"
+msgstr ""
+
 #: src/components/poi/PoiManager.vue
 msgid "ID"
 msgstr "ID"
